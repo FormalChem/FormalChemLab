@@ -1,0 +1,6 @@
+'FormalChemLab.M1.TargetA.tightStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalChemLab.M1.TargetA.publishedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalChemLab.M1.TargetA.translatedFault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalChemLab.M1.TargetA.tightenedFault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalChemLab.M1.TargetA.translatedFaultRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalChemLab.M1.TargetA.tightenedFaultRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]

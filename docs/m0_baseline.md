@@ -81,6 +81,21 @@ No published end-to-end Lean 4 kernel-verified stiff or non-isothermal chemical 
 - Exact performance and scalability of `SymLean`'s `ndsolve` on stiff coupled chemical ODEs (e.g., non-isothermal CSTR, Robertson) and parametric interval IVPs have not been audited in source or benchmarked (`unknown`).
 - Public repository URL, license, and non-polynomial/Arrhenius extensions for the Radii Polynomial Lean 4 framework (`arXiv:2610.02335`) are `unknown`.
 
+### 1.4 Related Physics, Statistical Learning, and Verification-Audit Benchmarks
+
+Beyond interval arithmetic and validated ODE libraries, eight open-source repositories inform FormalChemLab's formalization methodology, statistical uncertainty bounds, thermodynamics coverage, and audit discipline:
+
+| Repository | URL | SPDX License | Scope & Relevance to FormalChemLab |
+| :--- | :--- | :--- | :--- |
+| `leanprover-community/physlib` | `https://github.com/leanprover-community/physlib` | `Apache-2.0` | Community Lean 4 physics library (formerly `HEPLean/PhysLean`) spanning 20 physics domains, including `Thermodynamics` and `Units`; reference benchmark for typed physical quantities and thermodynamic conventions. |
+| `mrdouglasny/seiberg-witten` | `https://github.com/mrdouglasny/seiberg-witten` | `Apache-2.0` | Establishes a zero-physical-`axiom` formalization methodology using explicit named hypotheses (`H0–H7`), a physical-to-mathematical transcription audit (`audit/FIDELITY_REVIEW.md`), and golden `#print axioms` reports; directly adopted in FormalChemLab Module 1 (`modules/m1_uncertainty/FIDELITY_REVIEW.md`). |
+| `Robby955/FormalSLT` | `https://github.com/Robby955/FormalSLT` | `MIT` | Lean 4 formalization of empirical Bernstein inequalities and time-uniform PAC-Bayes bounds; relevant to finite-sample experimental confidence bounds and sequential hypothesis testing across Modules 1–2. |
+| `YuanheZ/lean-stat-learning-theory` | `https://github.com/YuanheZ/lean-stat-learning-theory` | `Apache-2.0` | Zero-`sorry` Lean 4 statistical learning theory library (ICML 2026); reference infrastructure for formalizing finite-sample statistical generalization and concentration inequalities. |
+| `facebookresearch/ProvenChance` | `https://github.com/facebookresearch/ProvenChance` | `Other` *(methodology reference only; license audit required prior to any code reuse)* | Binds probability distributions, numerical error upper bounds, and statistical guarantees directly to executable code; architectural reference for coupling statistical uncertainty bounds with verified checkers. |
+| `jdhart81/viridis-canon` | `https://github.com/jdhart81/viridis-canon` | `Apache-2.0` | Pairs Lean 4 proofs with rerunnable comparator certificates and executable decision functions; aligns with FormalChemLab's decoupled external-computation plus in-kernel-verification workflow. |
+| `ATOMSLab/LeanSAFT` | `https://github.com/ATOMSLab/LeanSAFT` | `Apache-2.0` | Lean 4 formalization of Statistical Associating Fluid Theory (SAFT) equations of state in chemical engineering thermodynamics; direct domain sibling for thermodynamic property formalization. |
+| `Sounio-lang/sounio` | `https://github.com/Sounio-lang/sounio` | `Apache-2.0` | Scientific computing language integrating physical units and uncertainty tracking at the language level; design reference for typed uncertainty propagation outside the proof assistant. |
+
 ---
 
 ## 2. Contrapositive Mechanism Falsification, OED for Model Discrimination, and Real Experimental Datasets

@@ -8,7 +8,7 @@ FormalChemLab is developed sequentially — one foundational module at a time. E
 
 ## Module 1: Measurement Uncertainty, Interval Arithmetic & Model Discrepancy ($\delta$)
 - Formalize how real experimental error bars (rate constants, activation energies, temperature drift, concentration noise) and explicit model-discrepancy bounds enter verifiable statements to certify a physical **operating envelope**.
-- Minimal prototype: literature-grounded kinetic or exothermic reactor system demonstrating uncertainty quantification -> rational/interval certificate -> verifiable check.
+- Minimal prototype: literature-grounded kinetic, electrochemical, and exothermic reactor benchmarks demonstrating uncertainty quantification -> rational/interval certificate -> verifiable check.
 
 ## Module 2: Contrapositive Falsification & Discriminative Experimental Design (OED)
 - Given competing chemical mechanisms $M_1, \dots, M_k$ with proven observable bounds $M_i \implies Y_i$, identify experimental conditions where $Y_i$ and $Y_j$ are mutually exclusive so minimal experiments falsify wrong hypotheses.

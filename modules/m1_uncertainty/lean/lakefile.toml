@@ -1,0 +1,23 @@
+name = "FormalChemLabM1"
+version = "0.1.0"
+defaultTargets = ["CertFoundations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CertFoundations"
+
+[[lean_lib]]
+name = "GeneratedCertA"
+
+[[lean_lib]]
+name = "GeneratedCertB"
+
+[[lean_lib]]
+name = "GeneratedCertC"
