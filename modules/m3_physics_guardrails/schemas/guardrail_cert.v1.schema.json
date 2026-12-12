@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "guardrail_cert@1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "den"],
+      "properties": {
+        "num": { "type": "integer" },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "cert_id",
+    "spec_id",
+    "invariant_class",
+    "verdict",
+    "raw_residual_sq",
+    "projected_residual_sq",
+    "projection_displacement_sq",
+    "witness_payload",
+    "lean_theorem_name",
+    "lean_status",
+    "provenance_tier"
+  ],
+  "properties": {
+    "schema": { "const": "guardrail_cert@1" },
+    "cert_id": { "type": "string", "minLength": 1 },
+    "spec_id": { "type": "string", "minLength": 1 },
+    "invariant_class": {
+      "type": "string",
+      "enum": [
+        "stoichiometry_charge",
+        "barrier_enthalpy_cone",
+        "wegscheider_hess_cycle",
+        "mlip_rigid_body_momentum",
+        "mlip_path_work_conservatism"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "repaired_certified",
+        "rejected_hard_invariant",
+        "rejected_non_conservative"
+      ]
+    },
+    "raw_residual_sq": { "$ref": "#/$defs/exact_rational" },
+    "projected_residual_sq": {
+      "oneOf": [
+        { "$ref": "#/$defs/exact_rational" },
+        { "type": "null" }
+      ]
+    },
+    "projection_displacement_sq": {
+      "oneOf": [
+        { "$ref": "#/$defs/exact_rational" },
+        { "type": "null" }
+      ]
+    },
+    "witness_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["witness_kind", "summary", "rational_witnesses", "integer_witnesses"],
+      "properties": {
+        "witness_kind": {
+          "type": "string",
+          "enum": ["pass_zero_residual", "kkt_projection", "violation_witness"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "rational_witnesses": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/exact_rational" },
+              { "type": "array", "items": { "$ref": "#/$defs/exact_rational" } }
+            ]
+          }
+        },
+        "integer_witnesses": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "integer" },
+              { "type": "string", "minLength": 1 },
+              { "type": "array", "items": { "type": "integer" } }
+            ]
+          }
+        }
+      }
+    },
+    "lean_theorem_name": { "type": ["string", "null"], "minLength": 1 },
+    "lean_status": { "type": "string", "enum": ["verified", "not_run", "failed"] },
+    "provenance_tier": {
+      "type": "string",
+      "enum": [
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "synthetic_perturbation_over_real_data"
+      ]
+    }
+  }
+}

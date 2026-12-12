@@ -1,0 +1,248 @@
+{
+  "records": {
+    "3A-i": {
+      "rejected": true,
+      "status": "rejected",
+      "verdict": "rejected_hard_invariant",
+      "witnesses": [
+        {
+          "cert_id": "m3a-0-atom_drop-exact_integer",
+          "nu": [
+            -1,
+            1
+          ],
+          "residual": -1,
+          "row": [
+            3,
+            2
+          ],
+          "row_index": 1,
+          "row_label": "H"
+        },
+        {
+          "cert_id": "m3a-0-charge_shift-exact_integer",
+          "nu": [
+            -1,
+            1
+          ],
+          "residual": 1,
+          "row": [
+            0,
+            1
+          ],
+          "row_index": 4,
+          "row_label": "charge"
+        }
+      ]
+    },
+    "3A-ii": {
+      "affine_residual": {
+        "den": 50,
+        "num": 199
+      },
+      "affine_residual_sq": {
+        "den": 2500,
+        "num": 39601
+      },
+      "clipped": [
+        {
+          "den": 1,
+          "num": 0
+        },
+        {
+          "den": 50,
+          "num": 3307
+        },
+        {
+          "den": 25,
+          "num": -1753
+        }
+      ],
+      "rejected": true,
+      "source_cert_id": "m3a-5134-reverse_direction-nonnegative_cone",
+      "status": "rejected"
+    },
+    "3A-iii": {
+      "exit_code": 1,
+      "mu_x": {
+        "den": 100,
+        "num": 199
+      },
+      "rejected": true,
+      "status": "rejected",
+      "tampered_mu_x": {
+        "den": 100,
+        "num": 299
+      },
+      "theorem": "FormalChemLab.M3.CertA.coneRegion4"
+    },
+    "3B-i": {
+      "augmentation": "synthetic_boundary_exchange",
+      "exchange_columns": [
+        "H2_res -> H2",
+        "H -> H_res"
+      ],
+      "full_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        2
+      ],
+      "internal_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kernel": "openFullMatrix",
+      "nullity": 12,
+      "pseudo_cycle": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "rank": 8,
+      "reason": "cycle outside the specified kernel",
+      "rejected": true,
+      "reservoir_rows": [
+        "H2_res",
+        "H_res"
+      ],
+      "shape": [
+        10,
+        20
+      ],
+      "status": "rejected"
+    },
+    "3B-ii": {
+      "rejected": true,
+      "status": "rejected",
+      "witnesses": {
+        "hess": {
+          "cycle": [
+            0,
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cycle_index_zero_based": 0,
+          "residual": {
+            "den": 5000,
+            "num": 3589
+          }
+        },
+        "wegscheider": {
+          "cycle": [
+            0,
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cycle_index_zero_based": 0,
+          "residual": {
+            "den": 10000,
+            "num": 1423
+          }
+        }
+      }
+    },
+    "3B-iii": {
+      "exit_code": 1,
+      "mutation": "wegscheiderWeightedLambda[0] += 1",
+      "rejected": true,
+      "status": "rejected",
+      "theorem": "FormalChemLab.M3.CertB.wegscheiderWeighted_optimal"
+    },
+    "3C-i": {
+      "coincident_verdict": "rejected_hard_invariant",
+      "drift_cert_id": "3c.drift.110453",
+      "drift_pass_rejected": true,
+      "projected_residual_sq": {
+        "den": 1,
+        "num": 0
+      },
+      "raw_residual_sq": {
+        "den": 16000000000000000000000000,
+        "num": 710112252555964543216393041
+      },
+      "repair_verdict": "repaired_certified",
+      "residual_sq_tolerance": {
+        "den": 1,
+        "num": 0
+      },
+      "status": "rejected"
+    },
+    "3C-ii": {
+      "curl_ok": false,
+      "momentum_passes": 30,
+      "projected_residual_sq": null,
+      "projection_displacement_sq": null,
+      "status": "rejected",
+      "verdict": "rejected_non_conservative",
+      "work_ok": false
+    },
+    "3C-iii": {
+      "exit_code": 1,
+      "mutation": "aStar[0] += 1",
+      "status": "rejected",
+      "theorem": "FormalChemLab.M3.CertC.stationarity"
+    }
+  },
+  "rejected": 9,
+  "total": 9
+}

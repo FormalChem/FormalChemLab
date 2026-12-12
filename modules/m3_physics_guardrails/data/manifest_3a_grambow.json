@@ -1,0 +1,196 @@
+{
+  "provenance_tier": "real_dft_benchmark",
+  "doi": "10.5281/zenodo.3715478",
+  "title": "Reactants, products, and transition states of elementary chemical reactions based on quantum chemistry",
+  "authors": [
+    "Grambow, Colin A.",
+    "Pattanaik, Lagnajit",
+    "Green, William H."
+  ],
+  "version": "1.0.1",
+  "spdx": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://zenodo.org/api/records/3715478/files/wb97xd3.csv/content",
+  "raw": {
+    "path": "outputs/cache/wb97xd3.csv",
+    "bytes": 2667411,
+    "sha256": "43d8b2952988a323e62c07bc0c554ec694e329f17d35901e58aecdd659005dd4"
+  },
+  "slice": {
+    "path": "data/raw/case_3a/grambow_wb97xd3_slice200.csv",
+    "bytes": 42114,
+    "sha256": "c85cf9ea6eda5af9dceb39212e1a3f2883581490879ad8d5b3f594af2cc61bae"
+  },
+  "units": "kcal/mol",
+  "source_note": "The record description reports 12001 reactions. The actual CSV has 11961 data rows with consecutive indices 0 through 11960. Counts refer to the CSV.",
+  "selection_rule": "Keep all unbalanced rows and all rows with either barrier <= 1. Add first and last five by each of ea, reverse and dh (ascending, ties by idx). Add first four by idx for each of charged_atom, single_deficit_site, valence_deficit, stereo_atom, stereo_bond, aromatic, multiple_components. Deduplicate. Sort remainder by (dh >= 0, ea, reverse, idx). To fill n slots take zero-based positions floor((2j+1)*remaining_count/(2n)), j=0..n-1. Copy header and rows unchanged in source order.",
+  "barrier_rule": "Exact decimal ea and reverse = ea - dh. A row is submerged if either value is strictly negative. There are no submerged observations to include.",
+  "parser": "Consume each atom and bond token, validate branches, ring closures and unique map IDs on each side. Count H, C, N and O including lowercase aromatic forms, bracket hydrogen suffixes and signed integer formal charges. Every observed atom is bracketed and mapped. No implicit organic-subset hydrogens. All flags count rows with a feature on either side unless otherwise indicated. explicit_h requires mapped hydrogen on both sides.",
+  "radical_screen": "Valence deficit after explicit bonds and maximum aromatic double-bond matching, using H=1, C=4-abs(charge), N=3+charge, O=2+charge. single_deficit_site flags non-aromatic atoms one bond order short. These are structural radical candidates, not measured spin states.",
+  "full_census": {
+    "balanced": 11955,
+    "same_elements": 11961,
+    "same_charge": 11955,
+    "same_map": 11961,
+    "charged_atom": 3536,
+    "nonzero_net_charge": 6,
+    "valence_deficit": 2000,
+    "single_deficit_site": 30,
+    "attached_hydrogens": 0,
+    "stereo_atom": 6846,
+    "stereo_bond": 2160,
+    "aromatic": 2037,
+    "multiple_components": 3569,
+    "explicit_h": 11951,
+    "rows": 11961,
+    "unbalanced": 6,
+    "parse_errors": 0,
+    "unbracketed_atoms": 0,
+    "unmapped_atoms": 0,
+    "implicit_hydrogens": 0,
+    "unbalanced_indices": [
+      412,
+      1756,
+      2659,
+      4005,
+      4615,
+      7763
+    ],
+    "charge_witnesses": [
+      {
+        "idx": 412,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 1756,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 2659,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 4005,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 4615,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 7763,
+        "reactant": 0,
+        "product": 1
+      }
+    ],
+    "submerged_indices": [],
+    "exothermic": 1424,
+    "endothermic": 10537,
+    "thermoneutral": 0,
+    "submerged_rows": 0,
+    "ea": {
+      "minimum": "10.7272582517625",
+      "maximum": "204.654825435568",
+      "negative": 0,
+      "zero": 0,
+      "positive_up_to_1": 0,
+      "negative_values": []
+    },
+    "reverse": {
+      "minimum": "0.0227469057980",
+      "maximum": "161.9888579441218",
+      "negative": 0,
+      "zero": 0,
+      "positive_up_to_1": 48,
+      "negative_values": []
+    }
+  },
+  "slice_census": {
+    "balanced": 194,
+    "same_elements": 200,
+    "same_charge": 194,
+    "same_map": 200,
+    "charged_atom": 81,
+    "nonzero_net_charge": 6,
+    "valence_deficit": 48,
+    "single_deficit_site": 9,
+    "attached_hydrogens": 0,
+    "stereo_atom": 98,
+    "stereo_bond": 34,
+    "aromatic": 52,
+    "multiple_components": 55,
+    "explicit_h": 198,
+    "rows": 200,
+    "unbalanced": 6,
+    "parse_errors": 0,
+    "unbracketed_atoms": 0,
+    "unmapped_atoms": 0,
+    "implicit_hydrogens": 0,
+    "unbalanced_indices": [
+      412,
+      1756,
+      2659,
+      4005,
+      4615,
+      7763
+    ],
+    "charge_witnesses": [
+      {
+        "idx": 412,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 1756,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 2659,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 4005,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 4615,
+        "reactant": 0,
+        "product": 1
+      },
+      {
+        "idx": 7763,
+        "reactant": 0,
+        "product": 1
+      }
+    ],
+    "submerged_indices": [],
+    "exothermic": 27,
+    "endothermic": 173,
+    "thermoneutral": 0,
+    "submerged_rows": 0,
+    "ea": {
+      "minimum": "10.7272582517625",
+      "maximum": "204.654825435568",
+      "negative": 0,
+      "zero": 0,
+      "positive_up_to_1": 0,
+      "negative_values": []
+    },
+    "reverse": {
+      "minimum": "0.0227469057980",
+      "maximum": "161.9888579441218",
+      "negative": 0,
+      "zero": 0,
+      "positive_up_to_1": 48,
+      "negative_values": []
+    }
+  }
+}
