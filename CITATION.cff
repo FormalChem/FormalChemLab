@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use FormalChemLab in your research, please cite it as below."
+title: "FormalChemLab: Bridging Formal Chemical Theory and Experimental Chemistry"
+type: software
+authors:
+  - family-names: "Hu"
+    given-names: "Keqin"
+    alias: "hukq16"
+  - name: "FormalChem Contributors"
+repository-code: "https://github.com/FormalChem/FormalChemLab"
+license: "Apache-2.0"
+version: "0.0.1"
+date-released: "2026-12-12"
