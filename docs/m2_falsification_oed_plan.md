@@ -260,7 +260,7 @@ Per [AI-POLICY.md](../AI-POLICY.md), negative dataset-screening outcomes are rec
 
 ### 4.1 Directory Layout (`modules/m2_falsification_oed/`)
 
-Module 2 reuses Module 1's exact rational interval and contract primitives (`modules/m1_uncertainty/src/{intervals,transcendentals,contracts}.py` and `modules/m1_uncertainty/lean/CertFoundations.lean`), respects [.gitignore](../.gitignore) (storing git-tracked acceptance evidence under `reports/` as `.md`/`.json`/`.txt`, never `*.log`, and regenerable full JSON dumps under git-ignored `outputs/`), and caps tracked raw `CC-BY-4.0` data slices at $\le 100\ \text{KB}$ per file:
+Module 2 reuses Module 1's exact rational interval and contract primitives (`modules/m1_uncertainty/src/{intervals,transcendentals,contracts}.py` and `modules/m1_uncertainty/lean/CertFoundations.lean`), respects [.gitignore](../.gitignore) (storing git-tracked acceptance evidence under `reports/` as `.md`/`.json`/`.txt`, never `*.log`, and regenerable full JSON dumps under git-ignored `outputs/`), and caps tracked raw `CC-BY-4.0` data slices at $\le 300\ \text{KB}$ per file (well below the repository's 1 MB threshold so unmodified upstream CSVs such as `Figure_4.csv` at `265.5 KB` retain verbatim SHA-256 provenance):
 
 ```text
 modules/m2_falsification_oed/
