@@ -1,0 +1,22 @@
+name = "FormalChemLabM3"
+version = "0.1.0"
+defaultTargets = ["GuardrailFoundations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "FormalChemLabM1"
+path = "../../m1_uncertainty/lean"
+
+[[lean_lib]]
+name = "GuardrailFoundations"
+
+[[lean_lib]]
+name = "GeneratedGuardCertA"
+
+[[lean_lib]]
+name = "GeneratedGuardCertB"
+
+[[lean_lib]]
+name = "GeneratedGuardCertC"
