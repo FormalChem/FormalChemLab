@@ -69,9 +69,13 @@ cd lean && lake build
 
 ---
 
-## Governance & License
+## Governance, Review & License
 
-- [ROADMAP.md](./ROADMAP.md) — Sequential `Module 0` through `Module 5` research roadmap
+- [GOVERNANCE.md](./GOVERNANCE.md) — Repository stewardship, two-tier quality/promotion model, and ecosystem boundaries
+- [DECISION_MAKING.md](./DECISION_MAKING.md) — Tiered change-control gates, anti-weakening invariant, and versioning policy
+- [roadmap/README.md](./roadmap/README.md) — Human-steered thematic research roadmap (`observability-and-non-identifiability`, `verified-feasibility-prototypes`, and `chemlib-v05-integration`)
+- [review/rubrics/README.md](./review/rubrics/README.md) — Short-circuiting adversarial review rubrics (correctness & axioms, physical/experimental fidelity, feasibility scope & honesty)
+- [ROADMAP.md](./ROADMAP.md) — Sequential `Module 0` through `Module 5` v1.0 milestone index
 - [AI-POLICY.md](./AI-POLICY.md) — Epistemic rigor, provenance, and verification policy
-- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution and clean-room licensing guidelines
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution, clean-room licensing, and review workflow guidelines
 - [LICENSE](./LICENSE) — Licensed under the Apache License 2.0
