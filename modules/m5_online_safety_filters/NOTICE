@@ -1,0 +1,99 @@
+FormalChemLab — Module 5: Online Safety Filters & Residual Monitoring
+Third-Party Dataset, Software Audit, and Methodological Attribution Notice
+
+This module is distributed under the Apache License, Version 2.0 (see repository
+root LICENSE). It incorporates deterministic slices derived from open-license
+experimental datasets (CC-BY-4.0) and references upstream open-source formal
+verification libraries without copying their source code.
+
+================================================================================
+1. Open-License Experimental Datasets (CC-BY-4.0)
+================================================================================
+
+1.1 Manipal Pilot-Plant CSTR Open-Loop Multilevel PRBS Dataset (Case 5A)
+- Title: CSTR Open Loop Dataset for a Multilevel PRBS
+- DOI: https://doi.org/10.5281/zenodo.22753301
+- License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/
+- Source File: CSTR_24aug_PRBS_dataset.xlsx (sheet "CSTR Dataset")
+- Modifications: Extracted 3,131 valid rows spanning 0..1565 s (0.5 s sampling)
+  with 222 trailing empty rows removed, selecting time, hot-oil circulation
+  signal, and four RTD temperature channels into
+  data/raw/case_5a/manipal_cstr_rtd_noise.csv for empirical RTD sensor noise
+  grounding only.
+
+1.2 Anion-Exchange-Membrane (AEM) Water Electrolyzer 20-h Durability Dataset (Case 5B)
+- Title: Dataset of "Durable, pure-water-fed, anion-exchange-membrane
+  electrolyzers through interphase engineering"
+- Authors: Hou, Y., Sekar, A., Jaramillo, T. F., Boettcher, S. W., et al. (2025)
+- Associated Publication: Science, DOI: https://doi.org/10.1126/science.adw7100
+- Dataset DOI: https://doi.org/10.5281/zenodo.14868077
+- License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/
+- Source Files:
+  * Fig. 2 IrOx-additives-ionomer.xlsx (sheet "20-h durability")
+  * Fig. 2 IrOx-ionomer.xlsx (sheet "20-h durability")
+  * Fig. 2 e-CoOH-additive-ionomer.xlsx (sheet "20-h durability")
+  * Fig. 2 e-CoOH-ionomer.xlsx (sheet "20-h durability")
+- Modifications: Deterministically downsampled ten 20-h chronopotentiometry
+  trajectories (3 stabilized IrOx-additives-ionomer, 3 degrading IrOx-ionomer,
+  2 stabilized e-CoOH-additive-ionomer, 2 degrading e-CoOH-ionomer) to 1-minute
+  bin means (1,200 bins, 0.01 mV resolution) in
+  data/raw/case_5b/aem_durability_1min.csv.
+
+1.3 PEM Water Electrolyzer Model and Experimental Polarization/EIS Dataset
+    (Case 5B Cross-System Reference via Module 1 Target B)
+- Title: 1D PEM Water Electrolyzer Model with Joint Voltage and Area-Specific
+  Resistance Calibration
+- DOI: https://doi.org/10.5281/zenodo.23086317
+- License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/
+- Usage: Referenced solely via Module 1 Target B's audited 60 C steady-state
+  discrepancy scale as a cross-system comparison anchor; no raw data from this
+  deposit is redistributed in Module 5.
+
+1.4 Continuous Distillation Mini-Plant Anomaly Detection Dataset (Case 5C)
+- Title: Time series data from a continuous distillation plant with and without
+  anomalies for developing machine learning anomaly detection methods
+- Authors: Muraleedharan, A., Ferre, A., Burger, J., et al. (2025, RPTU /
+  Fraunhofer ITWM)
+- Companion Preprint DOI: https://doi.org/10.31224/5631
+- Dataset DOI: https://doi.org/10.5281/zenodo.17628963
+- License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/
+- Source Archive: ContinuousDistillationData.zip
+  (ScenarioB_BinaryComponent_n-butanolwater/operating_point_001/)
+- Redistributed Verbatim Files (zero downsampling, unmodified bytes):
+  * data/raw/case_5c/train_normal_experiment_001.csv
+  * data/raw/case_5c/test_anormal_experiment_001.csv
+  * data/raw/case_5c/train_normal_experiment_001.yaml
+  * data/raw/case_5c/test_anormal_experiment_001.yaml
+
+================================================================================
+2. Upstream Formal Library Audit Reference (Apache-2.0)
+================================================================================
+
+- Repository: FormalControl/FormalControl
+  https://github.com/FormalControl/FormalControl
+- License: Apache License, Version 2.0 (Apache-2.0)
+- Audited Commits:
+  * 31578b895c2adef39962ae1d083af10fedde10d7 (read-only interface audit of
+    sampled-data CBF, digital assumptions, stochastic barrier, and ISS
+    reference declarations)
+  * cb298e6018301cc8ae07d4428750f751ffae3a71 (Henson-Seborg ExothermicCSTR
+    benchmark anchor via Modules 1 and 4)
+- Clean-Room Boundary: Module 5 does not vendor, copy, or import FormalControl
+  as a Lake dependency; all Module 5 Lean 4 theorems are authored independently
+  in this repository.
+
+================================================================================
+3. Methodological Inspiration Notice (MIT)
+================================================================================
+
+- Repository: Robby955/FormalSLT
+  https://github.com/Robby955/FormalSLT
+- License: MIT License
+- Clean-Room Boundary: Cited solely for methodological inspiration regarding
+  Lean 4 formalization of finite-horizon sequential concentration / martingale
+  inequalities alongside Howard et al. (2021) and Waudby-Smith & Ramdas (2024).
+  No code or files from Robby955/FormalSLT are copied or imported into Module 5.

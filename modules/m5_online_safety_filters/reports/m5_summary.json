@@ -1,0 +1,559 @@
+{
+  "cases": {
+    "5A": {
+      "audit_counts": {
+        "certs_validated": 9,
+        "fallback_events_validated": 6,
+        "fault_injections_passed": 3,
+        "lean_theorems": 10,
+        "lean_verified": 9,
+        "specs_validated": 9
+      },
+      "certs": 9,
+      "fallback_events": 6,
+      "lean_status": {
+        "verified": 9
+      },
+      "specs": 9,
+      "verdicts": {
+        "certified_fallback_latched": 4,
+        "certified_filtered": 2,
+        "certified_nominal": 1,
+        "rejected_assumption_violation": 2
+      }
+    },
+    "5B": {
+      "audit_counts": {
+        "certs_validated": 11,
+        "fallback_events_validated": 6,
+        "fault_injections_passed": 3,
+        "lean_theorems": 5,
+        "lean_verified": 3,
+        "specs_validated": 11
+      },
+      "certs": 11,
+      "fallback_events": 6,
+      "lean_status": {
+        "not_run": 8,
+        "verified": 3
+      },
+      "specs": 11,
+      "verdicts": {
+        "certified_fallback_latched": 6,
+        "certified_nominal": 5
+      }
+    },
+    "5C": {
+      "audit_counts": {
+        "certs_validated": 3,
+        "fallback_events_validated": 2,
+        "fault_injections_passed": 3,
+        "lean_theorems": 4,
+        "lean_verified": 3,
+        "specs_validated": 3
+      },
+      "certs": 3,
+      "fallback_events": 2,
+      "lean_status": {
+        "verified": 3
+      },
+      "specs": 3,
+      "verdicts": {
+        "certified_fallback_latched": 1,
+        "certified_nominal": 1,
+        "rejected_assumption_violation": 1
+      }
+    }
+  },
+  "citations": {
+    "arxiv": 2,
+    "crossref": 16,
+    "github": 2,
+    "isbn": 1,
+    "resolved": 25,
+    "source": "data/bib_resolution.json",
+    "total": 25,
+    "zenodo": 4
+  },
+  "contracts": {
+    "certs": 23,
+    "fallback_events": 14,
+    "lean_status": {
+      "not_run": 8,
+      "verified": 15
+    },
+    "reused": {
+      "ag_contracts": 1,
+      "discrepancy_certs": 1,
+      "m4_certs": 1,
+      "m4_specs": 1,
+      "mechanism_refs": 1
+    },
+    "specs": 23,
+    "total": 60,
+    "validated_including_reused": 65,
+    "verdicts": {
+      "certified_fallback_latched": 11,
+      "certified_filtered": 2,
+      "certified_nominal": 7,
+      "rejected_assumption_violation": 3
+    }
+  },
+  "differential_checks": {
+    "cases": {
+      "absorbing_latch": {
+        "dwell": 0,
+        "mode": "Fallback",
+        "primary": null
+      },
+      "below_hysteresis": {
+        "dwell": 0,
+        "mode": "Filtered",
+        "primary": null
+      },
+      "betting_floor": {
+        "alarm_steps": [
+          1,
+          1
+        ],
+        "cusum": [
+          "3",
+          "6"
+        ],
+        "wealth": [
+          "8/5",
+          "13/5"
+        ]
+      },
+      "clamped": "3",
+      "cusum": {
+        "alarm_steps": [
+          null,
+          1
+        ],
+        "cusum": [
+          "2",
+          "4"
+        ],
+        "wealth": [
+          "27/20",
+          "37/20"
+        ]
+      },
+      "degraded_infeasible": {
+        "dwell": 0,
+        "mode": "Fallback",
+        "primary": "filter_box_infeasible"
+      },
+      "degraded_warning": {
+        "dwell": 0,
+        "mode": "Degraded",
+        "primary": "layer2_drift_warning"
+      },
+      "dwell_pending": {
+        "dwell": 1,
+        "mode": "Filtered",
+        "primary": null
+      },
+      "dwell_recovery": {
+        "dwell": 2,
+        "mode": "Nominal",
+        "primary": null
+      },
+      "farkas": "filter_box_infeasible",
+      "feasible": "2",
+      "intervention": {
+        "dwell": 0,
+        "mode": "Filtered",
+        "primary": "cbf_filter_intervention"
+      },
+      "negative_face": "3/2",
+      "quiet": {
+        "alarm_steps": [
+          null,
+          null
+        ],
+        "cusum": [
+          "0",
+          "0"
+        ],
+        "wealth": [
+          "3/5",
+          "1/2"
+        ]
+      },
+      "weighted_nonoptimal": false,
+      "weighted_optimal": true
+    },
+    "matched": 16,
+    "total": 16
+  },
+  "fault_injections": {
+    "categories": {
+      "lean_kernel_tamper": 3,
+      "real_data_detection": 2,
+      "synthetic_fault_injection": 4
+    },
+    "passed": 9,
+    "tamper_exit_codes": {
+      "FI-5A-3": 1,
+      "FI-5B-3": 1,
+      "FI-5C-3": 1
+    },
+    "total": 9
+  },
+  "foundations_build": {
+    "exit_code": 0,
+    "targets": [
+      "SafetyFilterFoundations"
+    ]
+  },
+  "hygiene": {
+    "cjk": 0,
+    "files_scanned": 39,
+    "lake_packages": {
+      "git": 9,
+      "path": 3
+    },
+    "local_paths": 0,
+    "logs": 0,
+    "max_slice_bytes": 112143,
+    "outputs": 0,
+    "slice_bytes": {
+      "data/raw/case_5a/manipal_cstr_rtd_noise.csv": 101890,
+      "data/raw/case_5b/aem_durability_1min.csv": 101113,
+      "data/raw/case_5c/test_anormal_experiment_001.csv": 112143,
+      "data/raw/case_5c/test_anormal_experiment_001.yaml": 3762,
+      "data/raw/case_5c/train_normal_experiment_001.csv": 81068,
+      "data/raw/case_5c/train_normal_experiment_001.yaml": 225
+    },
+    "slice_cap_bytes": 300000,
+    "tests": 0
+  },
+  "lean_audit": {
+    "axiom_counts": {
+      "Classical.choice": 36,
+      "Quot.sound": 36,
+      "propext": 36
+    },
+    "axiom_free": 0,
+    "distinct_certificate_theorems": 15,
+    "exit_code": 0,
+    "forbidden_tokens": {
+      "Lean.ofReduceBool": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "sorry": 0,
+      "sorryAx": 0
+    },
+    "lean_version": "4.36.0",
+    "theorem_counts": {
+      "GeneratedFilterCertA": 10,
+      "GeneratedFilterCertB": 5,
+      "GeneratedFilterCertC": 4,
+      "SafetyFilterFoundations": 17
+    },
+    "total_theorems": 36
+  },
+  "lean_build": {
+    "exit_code": 0,
+    "targets": [
+      "SafetyFilterFoundations",
+      "GeneratedFilterCertA",
+      "GeneratedFilterCertB",
+      "GeneratedFilterCertC"
+    ]
+  },
+  "schema_checks": {
+    "additional_controls": [
+      "degraded-control"
+    ],
+    "meta_schemas": [
+      "safety_filter_spec@1",
+      "runtime_monitor_cert@1",
+      "fallback_event@1"
+    ],
+    "negative_checks": 261,
+    "positive_by_schema": {
+      "fallback_event@1": 14,
+      "mechanism_ref@1": 1,
+      "model_discrepancy_cert@1": 1,
+      "protocol_ag_contract@1": 1,
+      "protocol_cert@1": 1,
+      "protocol_spec@1": 1,
+      "runtime_monitor_cert@1": 24,
+      "safety_filter_spec@1": 23
+    },
+    "positive_records": 66,
+    "positive_verdicts": [
+      "certified_degraded",
+      "certified_fallback_latched",
+      "certified_filtered",
+      "certified_nominal",
+      "rejected_assumption_violation"
+    ],
+    "rejected": [
+      "m0.mechanism_extra",
+      "m0.discrepancy_type",
+      "m4.extra",
+      "m4.cert_id",
+      "m4.discrepancy_cert_id",
+      "m4.cbf_budget",
+      "spec.extra",
+      "spec.domain",
+      "spec.source",
+      "spec.binary_float",
+      "spec.ag_contract_id.missing",
+      "spec.ag_contract_id.null_id",
+      "spec.ag_contract_id.null_link",
+      "spec.5A-01-spec.linked_m4_contract_ref.ag_contract_id",
+      "spec.discrepancy_cert_id.missing",
+      "spec.discrepancy_cert_id.null_id",
+      "spec.discrepancy_cert_id.null_link",
+      "spec.5A-01-spec.linked_m1_audit_ref.discrepancy_cert_id",
+      "spec.mechanism_only",
+      "spec.graph_only",
+      "spec.graph_mismatch",
+      "spec.5A-01-spec.linked_m1_audit_ref.audit_sha256",
+      "spec.5A-01-spec.rta_policy.fallback_action",
+      "spec.5A-01-spec.rta_policy.dwell_steps_k",
+      "spec.5A-01-spec.rta_policy.hysteresis_margin_eta",
+      "spec.5A-01-spec.rta_policy.fallback_is_absorbing",
+      "spec.missing_pre_hold",
+      "spec.missing_equilibrium",
+      "spec.dimension",
+      "spec.duplicate_channel",
+      "spec.monitor_cbf",
+      "spec.monitor_channels",
+      "spec.5A.missing_cbf",
+      "spec.5A.empty_channels",
+      "spec.5A-01-spec.cbf_parameters.delta_unit",
+      "spec.5A-01-spec.cbf_parameters.state_unit",
+      "spec.5A-01-spec.cbf_parameters.ceiling_unit",
+      "spec.5B.missing_cbf",
+      "spec.5B.empty_channels",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.delta_unit",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.state_unit",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.ceiling_unit",
+      "spec.5A.channel.u_min",
+      "spec.5A.channel.u_max",
+      "spec.5A.channel.certified_u_min",
+      "spec.5A.channel.certified_u_max",
+      "spec.5A.channel.lipschitz_Lu",
+      "spec.5A.channel.actuator_bound",
+      "spec.5B.channel.u_min",
+      "spec.5B.channel.u_max",
+      "spec.5B.channel.certified_u_min",
+      "spec.5B.channel.qp_weight",
+      "spec.5B.channel.lipschitz_Lu",
+      "spec.5B.channel.actuator_bound",
+      "spec.5B.channel.unit",
+      "spec.feed_unit",
+      "spec.5B-spec-irox_add_rep1.sampling_and_timing.tau_min",
+      "spec.5B-spec-irox_add_rep1.sampling_and_timing.delay_max_min",
+      "spec.5B-spec-irox_add_rep1.sampling_and_timing.max_age_min",
+      "spec.5B-spec-irox_add_rep1.sampling_and_timing.max_consecutive_dropouts",
+      "spec.5B-spec-irox_add_rep1.sampling_and_timing.tau_eff_max_min",
+      "spec.negative_delay",
+      "spec.period",
+      "spec.m1.gamma",
+      "spec.m1.tc_ref",
+      "spec.m1.d0",
+      "spec.m1.d_x_m1",
+      "spec.m1.sensor_bound",
+      "spec.m1.field_lipschitz_Lf",
+      "spec.m1.lipschitz_Lx",
+      "spec.m1.nominal_residual_loss_m1",
+      "spec.m1.delta_cert",
+      "spec.m1.cbf_residual_ref",
+      "spec.m1.cbf_margin",
+      "spec.m1.held_margin",
+      "spec.m1.certified_box_floor",
+      "spec.m1.certified_box_ceiling",
+      "spec.m1.safety_envelope_ceiling",
+      "spec.d_x_eff.below",
+      "spec.d_x_eff.above_single_hold",
+      "spec.d_x_eff.unchanged_extended",
+      "spec.nominal_residual_loss_tau_eff_max.below",
+      "spec.nominal_residual_loss_tau_eff_max.above_single_hold",
+      "spec.nominal_residual_loss_tau_eff_max.unchanged_extended",
+      "spec.5A-03-spec.cbf_parameters.tc_ref",
+      "spec.5A-03-spec.cbf_parameters.d_x_m1",
+      "spec.5A-03-spec.cbf_parameters.nominal_residual_loss_m1",
+      "spec.5A-03-spec.cbf_parameters.certified_box_floor",
+      "spec.5A-03-spec.cbf_parameters.certified_box_ceiling",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.issf_delta_excess_max",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.degraded_margin_eta",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.certified_box_ceiling",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.gamma",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.nominal_residual_loss_tau_eff_max",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.d_x_eff",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.lipschitz_Lx",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.sensor_bound",
+      "spec.5B-spec-irox_add_rep1.cbf_parameters.d0",
+      "spec.negative_issf",
+      "spec.5A-01-spec.residual_monitor_config.layer1_bound_mode",
+      "spec.5A-01-spec.residual_monitor_config.layer1_bound_basis",
+      "spec.5A-01-spec.residual_monitor_config.layer1_unit",
+      "spec.5A-01-spec.residual_monitor_config.stuck_sensor_window_k",
+      "spec.5A-01-spec.residual_monitor_config.stuck_sensor_active_channels",
+      "spec.5A-03-spec.residual_monitor_config.layer1_bound_mode",
+      "spec.5A-03-spec.residual_monitor_config.layer1_bound_basis",
+      "spec.5A-03-spec.residual_monitor_config.layer1_unit",
+      "spec.5A-03-spec.residual_monitor_config.stuck_sensor_window_k",
+      "spec.5A-03-spec.residual_monitor_config.stuck_sensor_active_channels",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.layer1_bound_mode",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.layer1_bound_basis",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.layer1_unit",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.stuck_sensor_window_k",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.stuck_sensor_active_channels",
+      "spec.spec-5C-heldout.residual_monitor_config.layer1_bound_mode",
+      "spec.spec-5C-heldout.residual_monitor_config.layer1_bound_basis",
+      "spec.spec-5C-heldout.residual_monitor_config.layer1_unit",
+      "spec.spec-5C-heldout.residual_monitor_config.stuck_sensor_window_k",
+      "spec.spec-5C-heldout.residual_monitor_config.stuck_sensor_active_channels",
+      "spec.5A-01-spec.residual_monitor_config.layer1_delta_cert",
+      "spec.5A-01-spec.residual_monitor_config.layer1_noise_margin",
+      "spec.5A-01-spec.residual_monitor_config.betting_deadband",
+      "spec.5A-03-spec.residual_monitor_config.layer1_delta_cert",
+      "spec.5A-03-spec.residual_monitor_config.layer1_noise_margin",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.layer1_delta_cert",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.layer1_noise_margin",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.betting_deadband",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.betting_rounding_grid_den",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.betting_mu0",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.betting_alpha_alarm",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.betting_alpha_warn",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.cusum_slack_kappa",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.cusum_h_alarm",
+      "spec.5B-spec-irox_add_rep1.residual_monitor_config.cusum_h_warn",
+      "spec.spec-5C-heldout.residual_monitor_config.betting_deadband",
+      "spec.spec-5C-heldout.residual_monitor_config.layer1_delta_cert",
+      "spec.spec-5C-heldout.residual_monitor_config.betting_mu0",
+      "spec.spec-5C-heldout.residual_monitor_config.betting_alpha_alarm",
+      "spec.betting_grid.sum",
+      "spec.betting_grid.weight",
+      "spec.betting_grid.lambda_limit",
+      "spec.betting_grid.negative_lambda",
+      "spec.rational.unreduced",
+      "cert.unreduced",
+      "event.unreduced",
+      "spec.rational.zero_denominator",
+      "cert.zero_denominator",
+      "event.zero_denominator",
+      "spec.rational.binary_float",
+      "cert.binary_float",
+      "event.binary_float",
+      "cert.extra",
+      "cert.spec_id",
+      "cert.filter_domain",
+      "cert.steps_evaluated",
+      "cert.absorbing_latch_preserved",
+      "cert.hysteresis_dwell_preserved",
+      "cert.lean_theorem_name",
+      "cert.lean_status",
+      "cert.final_mode",
+      "cert.unaudited",
+      "cert.provenance.5A-01",
+      "cert.provenance.5A-06",
+      "cert.provenance.5C-heldout",
+      "cert.provenance.irox_add_rep2_frozen",
+      "cert.certified_nominal.fallback_event_id",
+      "cert.certified_nominal.fallback_event_ids",
+      "cert.certified_nominal.fallback_latched",
+      "cert.certified_nominal.first_fallback_step",
+      "cert.certified_nominal.first_fallback_trigger",
+      "certified_nominal.emitted_event",
+      "cert.certified_filtered.fallback_event_id",
+      "cert.certified_filtered.fallback_event_ids",
+      "cert.certified_filtered.fallback_latched",
+      "cert.certified_filtered.first_fallback_step",
+      "cert.certified_filtered.first_fallback_trigger",
+      "certified_filtered.emitted_event",
+      "cert.certified_degraded.fallback_event_id",
+      "cert.certified_degraded.fallback_event_ids",
+      "cert.certified_degraded.fallback_latched",
+      "cert.certified_degraded.first_fallback_step",
+      "cert.certified_degraded.first_fallback_trigger",
+      "certified_degraded.emitted_event",
+      "cert.nominal_with_filter",
+      "cert.certified_filtered.nominal_only",
+      "cert.certified_degraded.nominal_only",
+      "cert.certified_fallback_latched.first_fallback_step",
+      "cert.certified_fallback_latched.fallback_event_id",
+      "cert.certified_fallback_latched.fallback_event_ids",
+      "cert.certified_fallback_latched.fallback_latched",
+      "cert.certified_fallback_latched.final_mode",
+      "cert.certified_fallback_latched.first_fallback_trigger",
+      "cert.rejected_assumption_violation.first_fallback_step",
+      "cert.rejected_assumption_violation.fallback_event_id",
+      "cert.rejected_assumption_violation.fallback_event_ids",
+      "cert.rejected_assumption_violation.fallback_latched",
+      "cert.rejected_assumption_violation.final_mode",
+      "cert.rejected_assumption_violation.first_fallback_trigger",
+      "cert.fallback_layer1",
+      "cert.rejected_infeasible",
+      "cert.soft_cusum",
+      "cert.monitor_filter",
+      "cert.monitor_stats",
+      "cert.missing.column_thermal_parity",
+      "cert.missing.heater_tracking",
+      "cert.missing.mass_balance_parity",
+      "cert.missing.pressure_margin",
+      "cert.max_residual",
+      "cert.alarm_range",
+      "cert.kkt.length.a_vec",
+      "cert.kkt.length.u_nom",
+      "cert.kkt.length.u_star",
+      "cert.kkt.length.qp_weights",
+      "cert.kkt.length.mu_lo",
+      "cert.kkt.length.mu_hi",
+      "cert.kkt.stationarity",
+      "cert.kkt.dual",
+      "cert.kkt.weights",
+      "cert.kkt.primal",
+      "cert.kkt.complementarity",
+      "cert.kkt.box_complementarity",
+      "cert.farkas.barrier_id",
+      "cert.farkas.deficit",
+      "cert.farkas.phi_max",
+      "cert.farkas.a_vec",
+      "cert.farkas.step_index",
+      "cert.farkas.b_rob",
+      "cert.farkas.missing_id",
+      "cert.farkas.missing",
+      "event.extra",
+      "event.event_id",
+      "event.cert_id",
+      "event.spec_id",
+      "event.ag_contract_id",
+      "event.discrepancy_cert_id",
+      "event.previous_mode",
+      "event.new_mode",
+      "event.step_index",
+      "event.latch_engaged",
+      "event.recalibration_required",
+      "event.fallback_action_commanded",
+      "event.provenance_tier",
+      "event.time_unit",
+      "event.active_triggers",
+      "duplicate.specs",
+      "unresolved.specs",
+      "duplicate.certs",
+      "unresolved.certs",
+      "duplicate.fallback_events",
+      "unresolved.fallback_events",
+      "duplicate.mechanism_refs",
+      "unresolved.mechanism_refs",
+      "duplicate.discrepancy_certs",
+      "unresolved.discrepancy_certs",
+      "duplicate.ag_contracts",
+      "unresolved.ag_contracts",
+      "duplicate.m4_specs",
+      "unresolved.m4_specs",
+      "duplicate.m4_certs",
+      "unresolved.m4_certs",
+      "unresolved.event_parent"
+    ]
+  }
+}
