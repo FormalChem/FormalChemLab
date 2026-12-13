@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "observable_observation@1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "observation_id",
+    "quantity",
+    "operating_conditions",
+    "value_lower",
+    "value_upper",
+    "unit",
+    "uncertainty_type",
+    "bound_interpretation",
+    "coverage_factor",
+    "dataset_doi",
+    "dataset_license",
+    "data_sha256",
+    "source"
+  ],
+  "properties": {
+    "schema": { "const": "observable_observation@1" },
+    "observation_id": { "type": "string", "minLength": 1 },
+    "quantity": { "type": "string", "minLength": 1 },
+    "operating_conditions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lower", "upper", "unit"],
+        "properties": {
+          "lower": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "upper": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "value_lower": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+    "value_upper": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+    "unit": { "type": "string", "minLength": 1 },
+    "uncertainty_type": {
+      "type": "string",
+      "enum": [
+        "reported_error_bar",
+        "replicate_spread",
+        "instrument_spec",
+        "bot_eot_drift",
+        "digitized_assumed",
+        "assumed",
+        "simulated_benchmark"
+      ]
+    },
+    "bound_interpretation": {
+      "type": "string",
+      "enum": ["hard_bound", "expanded_uncertainty", "standard_uncertainty"]
+    },
+    "coverage_factor": { "type": ["string", "null"], "pattern": "^[1-9][0-9]*(/[1-9][0-9]*)?$" },
+    "dataset_doi": { "type": "string", "minLength": 1 },
+    "dataset_license": { "type": "string", "minLength": 1 },
+    "data_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "source": { "type": "string", "minLength": 1 }
+  }
+}

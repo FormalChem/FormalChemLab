@@ -1,0 +1,925 @@
+{
+  "manifest": "data/manifest_a.json",
+  "dataset": {
+    "doi": "10.24388/k10003002",
+    "method": "Reflected shock wave, OH absorption",
+    "table": "Table S1, X_C2H5OH = 9.383e-5, X_tBH Sol`n = 2.536e-5",
+    "properties": {
+      "temperature": {
+        "id": "x1",
+        "label": "T",
+        "name": "temperature",
+        "sourcetype": "reported",
+        "units": "K"
+      },
+      "rate constant": {
+        "id": "x2",
+        "label": "k",
+        "name": "rate constant",
+        "sourcetype": "estimated",
+        "units": "cm3 mol-1 s-1"
+      }
+    },
+    "native_uncertainty_columns": 0,
+    "count": 9,
+    "normalized_unit": "cm3 mol-1 s-1"
+  },
+  "assumptions": {
+    "source": "Target A sensitivity scenario. No native rate error column. Coverage probability unknown.",
+    "relative_rate": "0.10",
+    "temperature_K": "10",
+    "coverage_factor": "2"
+  },
+  "native_uncertainty_fixtures": {
+    "x10003006.xml": {
+      "doi": "10.24388/x10003006",
+      "count": 7,
+      "tag": {
+        "id": "x4",
+        "label": "d_T",
+        "name": "uncertainty",
+        "sourcetype": "reported",
+        "units": "K",
+        "reference": "ignition delay",
+        "kind": "absolute",
+        "bound": "plusminus"
+      },
+      "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "reference_unit": "us",
+      "reference_unit_matches": false
+    },
+    "x60010002.xml": {
+      "doi": "10.24388/x60010002",
+      "count": 25,
+      "tag": {
+        "id": "x3",
+        "label": "d_[NH2]",
+        "name": "uncertainty",
+        "sourcetype": "reported",
+        "units": "mole fraction",
+        "reference": "composition",
+        "kind": "relative",
+        "bound": "plusminus"
+      },
+      "values": [
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5",
+        "2/5"
+      ],
+      "reference_unit": "mole fraction",
+      "reference_unit_matches": true
+    }
+  },
+  "equation": {
+    "reaction": "C2H5OH+OH=PRODUCTS",
+    "law": "k=A*exp(-B/T)",
+    "B": "Ea/R",
+    "B_unit": "K",
+    "T_unit": "K",
+    "k_unit": "cm3 mol-1 s-1",
+    "A_unit": "cm3 mol-1 s-1"
+  },
+  "equation_sha256": "1f340fd5bb4fd1816c7c489c4d357fa2270cacf335371659dbebfe846bf05921",
+  "exact_converted_A": {
+    "lower": "12465831373200",
+    "upper": "17644872426800",
+    "unit": "cm3 mol-1 s-1"
+  },
+  "parameters": {
+    "tight": [
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "A",
+        "lower": "14754244862000",
+        "upper": "15356458938000",
+        "unit": "cm3 mol-1 s-1",
+        "basis": "assumed",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Assumed +/-0.02 relative to the converted nominal A."
+      },
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "Ea_over_R",
+        "lower": "901",
+        "upper": "921",
+        "unit": "K",
+        "basis": "assumed",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Assumed +/-10 K about nominal Ea/R."
+      }
+    ],
+    "literature": [
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "A",
+        "lower": "12466000000000",
+        "upper": "17645000000000",
+        "unit": "cm3 mol-1 s-1",
+        "basis": "literature",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Specified five-significant-digit molar endpoints rounded to nearest. The lower endpoint exceeds the exact converted lower endpoint."
+      },
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "Ea_over_R",
+        "lower": "720",
+        "upper": "1102",
+        "unit": "K",
+        "basis": "literature",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Published slope interval in K."
+      }
+    ],
+    "translated": [
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "A",
+        "lower": "14754244862000",
+        "upper": "15356458938000",
+        "unit": "cm3 mol-1 s-1",
+        "basis": "assumed",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Assumed +/-0.02 relative to the converted nominal A."
+      },
+      {
+        "schema": "parameter_interval@1",
+        "mechanism_ref_id": "respecth-k10003002-arrhenius",
+        "graph_sha256": null,
+        "parameter": "Ea_over_R",
+        "lower": "3401",
+        "upper": "3421",
+        "unit": "K",
+        "basis": "assumed",
+        "provenance": "10.1021/jp104759d, Reaction D in the abstract, 857-1297 K. Assumed +/-10 K about nominal Ea/R. Fault injection adds 2500 K to both endpoints."
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "10.24388/k10003002:1",
+      "T_K": "1287",
+      "k": "9786000000000",
+      "observed": {
+        "lower": "8807400000000",
+        "upper": "10764600000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1277",
+        "upper": "1297",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:2",
+      "T_K": "1297",
+      "k": "8190000000000",
+      "observed": {
+        "lower": "7371000000000",
+        "upper": "9009000000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1287",
+        "upper": "1307",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:3",
+      "T_K": "1150",
+      "k": "6624000000000",
+      "observed": {
+        "lower": "5961600000000",
+        "upper": "7286400000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1140",
+        "upper": "1160",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:4",
+      "T_K": "1148",
+      "k": "6474000000000",
+      "observed": {
+        "lower": "5826600000000",
+        "upper": "7121400000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1138",
+        "upper": "1158",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:5",
+      "T_K": "1022",
+      "k": "6173000000000",
+      "observed": {
+        "lower": "5555700000000",
+        "upper": "6790300000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1012",
+        "upper": "1032",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:6",
+      "T_K": "1108",
+      "k": "6444000000000",
+      "observed": {
+        "lower": "5799600000000",
+        "upper": "7088400000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1098",
+        "upper": "1118",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:7",
+      "T_K": "1171",
+      "k": "6775000000000",
+      "observed": {
+        "lower": "6097500000000",
+        "upper": "7452500000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1161",
+        "upper": "1181",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:8",
+      "T_K": "1109",
+      "k": "6474000000000",
+      "observed": {
+        "lower": "5826600000000",
+        "upper": "7121400000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1099",
+        "upper": "1119",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "10.24388/k10003002:9",
+      "T_K": "1036",
+      "k": "5932000000000",
+      "observed": {
+        "lower": "5338800000000",
+        "upper": "6525200000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "temperature": {
+        "lower": "1026",
+        "upper": "1046",
+        "unit": "K"
+      }
+    }
+  ],
+  "width_unit": "cm3 mol-1 s-1",
+  "coverage_rule": "Nonempty closed interval intersection at each row independently",
+  "baseline": "Parameter box and temperature tolerance at zero discrepancy",
+  "delta_star": "Upper bound on the minimum common log discrepancy before output rounding",
+  "sweep": {
+    "tight": {
+      "delta_star_lower": "1387361447/10000000000",
+      "delta_star_upper": "173420181/1250000000",
+      "rows": [
+        {
+          "label": "grid_0",
+          "delta_ln": "0",
+          "covered": 8,
+          "count": 9,
+          "coverage_rate": "8/9",
+          "missed_K": [
+            "1287"
+          ],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "0",
+            "max": "0"
+          },
+          "total_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "certificate_ids": [
+            "tight_grid_0_1",
+            "tight_grid_0_2",
+            "tight_grid_0_3",
+            "tight_grid_0_4",
+            "tight_grid_0_5",
+            "tight_grid_0_6",
+            "tight_grid_0_7",
+            "tight_grid_0_8",
+            "tight_grid_0_9"
+          ]
+        },
+        {
+          "label": "grid_1",
+          "delta_ln": "1/20",
+          "covered": 8,
+          "count": 9,
+          "coverage_rate": "8/9",
+          "missed_K": [
+            "1287"
+          ],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "6117683685728/9",
+            "max": "746955081913"
+          },
+          "total_width": {
+            "mean": "3493003414877/3",
+            "max": "1241077198439"
+          },
+          "certificate_ids": [
+            "tight_grid_1_1",
+            "tight_grid_1_2",
+            "tight_grid_1_3",
+            "tight_grid_1_4",
+            "tight_grid_1_5",
+            "tight_grid_1_6",
+            "tight_grid_1_7",
+            "tight_grid_1_8",
+            "tight_grid_1_9"
+          ]
+        },
+        {
+          "label": "grid_2",
+          "delta_ln": "1/10",
+          "covered": 8,
+          "count": 9,
+          "coverage_rate": "8/9",
+          "missed_K": [
+            "1287"
+          ],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "4087190118445/3",
+            "max": "1497013503268"
+          },
+          "total_width": {
+            "mean": "16622896914238/9",
+            "max": "1991135619794"
+          },
+          "certificate_ids": [
+            "tight_grid_2_1",
+            "tight_grid_2_2",
+            "tight_grid_2_3",
+            "tight_grid_2_4",
+            "tight_grid_2_5",
+            "tight_grid_2_6",
+            "tight_grid_2_7",
+            "tight_grid_2_8",
+            "tight_grid_2_9"
+          ]
+        },
+        {
+          "label": "grid_3",
+          "delta_ln": "3/20",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "6149007641903/3",
+            "max": "2252050800810"
+          },
+          "total_width": {
+            "mean": "22808349484612/9",
+            "max": "2746172917336"
+          },
+          "certificate_ids": [
+            "tight_grid_3_1",
+            "tight_grid_3_2",
+            "tight_grid_3_3",
+            "tight_grid_3_4",
+            "tight_grid_3_5",
+            "tight_grid_3_6",
+            "tight_grid_3_7",
+            "tight_grid_3_8",
+            "tight_grid_3_9"
+          ]
+        },
+        {
+          "label": "grid_4",
+          "delta_ln": "1/5",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "24689508250136/9",
+            "max": "3013954961063"
+          },
+          "total_width": {
+            "mean": "9683611603013/3",
+            "max": "3508077077589"
+          },
+          "certificate_ids": [
+            "tight_grid_4_1",
+            "tight_grid_4_2",
+            "tight_grid_4_3",
+            "tight_grid_4_4",
+            "tight_grid_4_5",
+            "tight_grid_4_6",
+            "tight_grid_4_7",
+            "tight_grid_4_8",
+            "tight_grid_4_9"
+          ]
+        },
+        {
+          "label": "grid_5",
+          "delta_ln": "1/4",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "10334878597828/3",
+            "max": "3784631141285"
+          },
+          "total_width": {
+            "mean": "35365962352387/9",
+            "max": "4278753257811"
+          },
+          "certificate_ids": [
+            "tight_grid_5_1",
+            "tight_grid_5_2",
+            "tight_grid_5_3",
+            "tight_grid_5_4",
+            "tight_grid_5_5",
+            "tight_grid_5_6",
+            "tight_grid_5_7",
+            "tight_grid_5_8",
+            "tight_grid_5_9"
+          ]
+        },
+        {
+          "label": "grid_6",
+          "delta_ln": "3/10",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "37408196664025/9",
+            "max": "4566006433355"
+          },
+          "total_width": {
+            "mean": "41769523222928/9",
+            "max": "5060128549881"
+          },
+          "certificate_ids": [
+            "tight_grid_6_1",
+            "tight_grid_6_2",
+            "tight_grid_6_3",
+            "tight_grid_6_4",
+            "tight_grid_6_5",
+            "tight_grid_6_6",
+            "tight_grid_6_7",
+            "tight_grid_6_8",
+            "tight_grid_6_9"
+          ]
+        },
+        {
+          "label": "delta_star",
+          "delta_ln": "173420181/1250000000",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "4361326558903/9",
+            "max": "494122116526"
+          },
+          "incremental_width": {
+            "mean": "17049158428345/9",
+            "max": "2081426484781"
+          },
+          "total_width": {
+            "mean": "21410484987248/9",
+            "max": "2575548601307"
+          },
+          "certificate_ids": [
+            "tightStar",
+            "tight_delta_star_2",
+            "tight_delta_star_3",
+            "tight_delta_star_4",
+            "tight_delta_star_5",
+            "tight_delta_star_6",
+            "tight_delta_star_7",
+            "tight_delta_star_8",
+            "tight_delta_star_9"
+          ]
+        }
+      ]
+    },
+    "literature": {
+      "delta_star_lower": "0",
+      "delta_star_upper": "0",
+      "rows": [
+        {
+          "label": "grid_0",
+          "delta_ln": "0",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "0",
+            "max": "0"
+          },
+          "total_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "certificate_ids": [
+            "publishedZero",
+            "literature_grid_0_2",
+            "literature_grid_0_3",
+            "literature_grid_0_4",
+            "literature_grid_0_5",
+            "literature_grid_0_6",
+            "literature_grid_0_7",
+            "literature_grid_0_8",
+            "literature_grid_0_9"
+          ]
+        },
+        {
+          "label": "grid_1",
+          "delta_ln": "1/20",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "2143455389456/3",
+            "max": "779731899614"
+          },
+          "total_width": {
+            "mean": "5446309516916",
+            "max": "5656126135614"
+          },
+          "certificate_ids": [
+            "literature_grid_1_1",
+            "literature_grid_1_2",
+            "literature_grid_1_3",
+            "literature_grid_1_4",
+            "literature_grid_1_5",
+            "literature_grid_1_6",
+            "literature_grid_1_7",
+            "literature_grid_1_8",
+            "literature_grid_1_9"
+          ]
+        },
+        {
+          "label": "grid_2",
+          "delta_ln": "1/10",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "12983299832567/9",
+            "max": "1573607060712"
+          },
+          "total_width": {
+            "mean": "55569719316443/9",
+            "max": "6450001296712"
+          },
+          "certificate_ids": [
+            "literature_grid_2_1",
+            "literature_grid_2_2",
+            "literature_grid_2_3",
+            "literature_grid_2_4",
+            "literature_grid_2_5",
+            "literature_grid_2_6",
+            "literature_grid_2_7",
+            "literature_grid_2_8",
+            "literature_grid_2_9"
+          ]
+        },
+        {
+          "label": "grid_3",
+          "delta_ln": "3/20",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "19675186740031/9",
+            "max": "2383610584708"
+          },
+          "total_width": {
+            "mean": "62261606223907/9",
+            "max": "7260004820708"
+          },
+          "certificate_ids": [
+            "literature_grid_3_1",
+            "literature_grid_3_2",
+            "literature_grid_3_3",
+            "literature_grid_3_4",
+            "literature_grid_3_5",
+            "literature_grid_3_6",
+            "literature_grid_3_7",
+            "literature_grid_3_8",
+            "literature_grid_3_9"
+          ]
+        },
+        {
+          "label": "grid_4",
+          "delta_ln": "1/5",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "8840920031227/3",
+            "max": "3211767902323"
+          },
+          "total_width": {
+            "mean": "23036393192519/3",
+            "max": "8088162138323"
+          },
+          "certificate_ids": [
+            "literature_grid_4_1",
+            "literature_grid_4_2",
+            "literature_grid_4_3",
+            "literature_grid_4_4",
+            "literature_grid_4_5",
+            "literature_grid_4_6",
+            "literature_grid_4_7",
+            "literature_grid_4_8",
+            "literature_grid_4_9"
+          ]
+        },
+        {
+          "label": "grid_5",
+          "delta_ln": "1/4",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "33543142393639/9",
+            "max": "4060149838219"
+          },
+          "total_width": {
+            "mean": "76129561877515/9",
+            "max": "8936544074219"
+          },
+          "certificate_ids": [
+            "literature_grid_5_1",
+            "literature_grid_5_2",
+            "literature_grid_5_3",
+            "literature_grid_5_4",
+            "literature_grid_5_5",
+            "literature_grid_5_6",
+            "literature_grid_5_7",
+            "literature_grid_5_8",
+            "literature_grid_5_9"
+          ]
+        },
+        {
+          "label": "grid_6",
+          "delta_ln": "3/10",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "40753888252406/9",
+            "max": "4930877789139"
+          },
+          "total_width": {
+            "mean": "83340307736282/9",
+            "max": "9807272025139"
+          },
+          "certificate_ids": [
+            "literature_grid_6_1",
+            "literature_grid_6_2",
+            "literature_grid_6_3",
+            "literature_grid_6_4",
+            "literature_grid_6_5",
+            "literature_grid_6_6",
+            "literature_grid_6_7",
+            "literature_grid_6_8",
+            "literature_grid_6_9"
+          ]
+        },
+        {
+          "label": "delta_star",
+          "delta_ln": "0",
+          "covered": 9,
+          "count": 9,
+          "coverage_rate": "1",
+          "missed_K": [],
+          "baseline_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "incremental_width": {
+            "mean": "0",
+            "max": "0"
+          },
+          "total_width": {
+            "mean": "14195473161292/3",
+            "max": "4876394236000"
+          },
+          "certificate_ids": [
+            "literature_delta_star_1",
+            "literature_delta_star_2",
+            "literature_delta_star_3",
+            "literature_delta_star_4",
+            "literature_delta_star_5",
+            "literature_delta_star_6",
+            "literature_delta_star_7",
+            "literature_delta_star_8",
+            "literature_delta_star_9"
+          ]
+        }
+      ]
+    }
+  },
+  "fault_injections": {
+    "translatedFault": {
+      "box": "translated",
+      "delta_ln": "173420181/1250000000",
+      "temperature_K": "1287",
+      "envelope": {
+        "lower": "881491146977",
+        "upper": "1281546074277",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "empirical_verdict": "inconsistent_at_coverage",
+      "observed": {
+        "lower": "8807400000000",
+        "upper": "10764600000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "refutation": "translatedFaultRefutation"
+    },
+    "tightenedFault": {
+      "box": "tight",
+      "delta_ln": "173420181/2500000000",
+      "temperature_K": "1287",
+      "envelope": {
+        "lower": "6692189786117",
+        "upper": "8217156338314",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "empirical_verdict": "inconsistent_at_coverage",
+      "observed": {
+        "lower": "8807400000000",
+        "upper": "10764600000000",
+        "unit": "cm3 mol-1 s-1"
+      },
+      "refutation": "tightenedFaultRefutation"
+    },
+    "tampered_endpoint": {
+      "theorem": "tightStar",
+      "envelope_H": "8807400001430",
+      "tampered_H": "8807400001429",
+      "python_rejected": true,
+      "lean_exit_code": 1,
+      "goal": "False"
+    }
+  },
+  "lean": {
+    "command": "lake env lean GeneratedCertA.lean",
+    "cwd": "lean",
+    "version": "4.36.0",
+    "exit_code": 0,
+    "theorems": [
+      "tightStar",
+      "publishedZero",
+      "translatedFault",
+      "tightenedFault",
+      "translatedFaultRefutation",
+      "tightenedFaultRefutation"
+    ],
+    "axioms_file": "reports/target_a_axioms.txt",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "temperature_K": "1287"
+  },
+  "contracts": {
+    "directory": "outputs/target_a",
+    "validated_certificates": 146,
+    "lean_verified_ids": [
+      "tightStar",
+      "publishedZero",
+      "translatedFault",
+      "tightenedFault"
+    ],
+    "python_only_certificates": 142
+  }
+}

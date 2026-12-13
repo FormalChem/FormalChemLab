@@ -1,0 +1,52 @@
+{
+  "lean_build": {
+    "elapsed_sec": 3.873,
+    "exit_code": 0,
+    "status": "verified",
+    "targets": [
+      "CertFoundations",
+      "GeneratedCertA",
+      "GeneratedCertB",
+      "GeneratedCertC"
+    ]
+  },
+  "targets": {
+    "target_a": {
+      "audit_file": "reports/target_a_audit.json",
+      "elapsed_sec": 22.493,
+      "exit_code": 0,
+      "module": "src.target_a_respecth",
+      "stdout_tail": [
+        "'FormalChemLab.M1.TargetA.tightenedFaultRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "Tampered.lean exit 1: unsolved goals, target False",
+        "tight: delta_star in [1387361447/10000000000, 173420181/1250000000], coverage counts [8, 8, 8, 9, 9, 9, 9, 9]",
+        "literature: delta_star in [0, 0], coverage counts [9, 9, 9, 9, 9, 9, 9, 9]",
+        "Validated 146 bundles, 4 Lean certificates, 3 fault checks"
+      ]
+    },
+    "target_b": {
+      "audit_file": "reports/target_b_audit.json",
+      "elapsed_sec": 25.168,
+      "exit_code": 0,
+      "module": "src.target_b_electrolysis",
+      "stdout_tail": [
+        "60 C: delta_star=30.656732 mV, coverage counts=[8, 11, 12, 14, 18, 19, 19]",
+        "AEM mean drift=70.332498 mV",
+        "translation: inconsistent_at_coverage",
+        "tightened delta: inconsistent_at_coverage",
+        "Lean exit: 0 tampered exit: 1"
+      ]
+    },
+    "target_c": {
+      "audit_file": "reports/target_c_audit.json",
+      "elapsed_sec": 16.486,
+      "exit_code": 0,
+      "module": "src.target_c_cstr",
+      "stdout_tail": [
+        "full: delta=66.56858560 dX=2.73225352 cost=100.08406665 ref_lower=12.24142387 CBF=False RK4_peak=355.90017120",
+        "single_hold: delta=1.27180493 dX=0.59730855 cost=8.51172194 ref_lower=12.24142387 CBF=True RK4_peak=355.43665825",
+        "local delta_max=14.12067538 held_margin=1.56232014 Lean=0 tampered=1 faults_rejected=3"
+      ]
+    }
+  }
+}

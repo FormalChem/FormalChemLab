@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "model_discrepancy_cert@1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cert_id",
+    "mechanism_ref_id",
+    "input_digests",
+    "observation_ids",
+    "domain",
+    "delta_bound",
+    "delta_semantics",
+    "delta_space",
+    "envelope_L",
+    "envelope_H",
+    "initial_bound_d0",
+    "trajectory_bound_dX",
+    "input_bound_dU",
+    "lipschitz_Lx",
+    "lipschitz_Lu",
+    "checker_backend",
+    "lean_certificate_path",
+    "proof_status",
+    "empirical_verdict"
+  ],
+  "properties": {
+    "schema": { "const": "model_discrepancy_cert@1" },
+    "cert_id": { "type": "string", "minLength": 1 },
+    "mechanism_ref_id": { "type": "string", "minLength": 1 },
+    "input_digests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mechanism_ref_sha256",
+        "parameter_intervals_sha256",
+        "observations_sha256"
+      ],
+      "properties": {
+        "mechanism_ref_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "parameter_intervals_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "observations_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "observation_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "domain": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lower", "upper", "unit"],
+        "properties": {
+          "lower": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "upper": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "delta_bound": { "type": "string", "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "delta_semantics": { "type": "string", "enum": ["observable_residual", "vector_field_bound"] },
+    "delta_space": { "type": "string", "enum": ["linear", "log"] },
+    "envelope_L": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+    "envelope_H": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+    "initial_bound_d0": { "type": ["string", "null"], "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "trajectory_bound_dX": { "type": ["string", "null"], "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "input_bound_dU": { "type": ["string", "null"], "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "lipschitz_Lx": { "type": ["string", "null"], "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "lipschitz_Lu": { "type": ["string", "null"], "pattern": "^[0-9]+(/[1-9][0-9]*)?$" },
+    "checker_backend": { "type": "string", "enum": ["python_interval", "lean4_rat", "lean4_floatlib"] },
+    "lean_certificate_path": { "type": ["string", "null"], "minLength": 1 },
+    "proof_status": { "type": "string", "enum": ["verified", "failed", "not_run"] },
+    "empirical_verdict": {
+      "type": "string",
+      "enum": ["consistent", "inconsistent_at_coverage", "falsified_hard_bound", "not_evaluated"]
+    }
+  }
+}
