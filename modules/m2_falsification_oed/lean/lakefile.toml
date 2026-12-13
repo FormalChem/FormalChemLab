@@ -1,0 +1,22 @@
+name = "FormalChemLabM2"
+version = "0.1.0"
+defaultTargets = ["DiscriminationFoundations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "FormalChemLabM1"
+path = "../../m1_uncertainty/lean"
+
+[[lean_lib]]
+name = "DiscriminationFoundations"
+
+[[lean_lib]]
+name = "GeneratedDiscCertA"
+
+[[lean_lib]]
+name = "GeneratedDiscCertB"
+
+[[lean_lib]]
+name = "GeneratedDiscCertC"

@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "case_2a": {
+      "audit_file": "reports/m2_case_a_audit.json",
+      "axioms_file": "reports/m2_case_a_axioms.txt",
+      "elapsed_sec": 37.794,
+      "exit_code": 0,
+      "module": "src.case_2a_odhe",
+      "stdout_tail": [
+        "max_interval_separation 4 0 3",
+        "cost_weighted_separation 4 0 3",
+        "hunter_reiner 4 0 3",
+        "box_hill 99 0 3",
+        "buzzi_ferraris_forzatti 99 0 3",
+        "Lean 0 axioms 19 rejected faults 3"
+      ]
+    },
+    "case_2b": {
+      "audit_file": "reports/m2_case_b_audit.json",
+      "axioms_file": "reports/m2_case_b_axioms.txt",
+      "elapsed_sec": 29.942,
+      "exit_code": 0,
+      "module": "src.case_2b_electrochem",
+      "stdout_tail": [
+        "{\"contracts\": {\"mechanism_ref@1\": 6, \"observable_observation@1\": 21, \"model_discrepancy_cert@1\": 63, \"parameter_interval@1\": 16, \"discrimination_task@1\": 5, \"discrimination_result@1\": 5}, \"witness_j\": \"2\", \"missed\": {\"M1\": 8, \"M2\": 7, \"M3\": 0}, \"lean\": {\"version\": \"4.36.0\", \"exit_code\": 0, \"axiom_checks\": 18, \"axioms\": \"reports/m2_case_b_axioms.txt\", \"command\": \"lake env lean GeneratedDiscCertB.lean\", \"scope\": \"Rational endpoint implications. CSV reduction and logarithm evaluation in Python.\"}, \"faults\": {\"overlapping_witness\": {\"python_rejected\": true, \"pair\": [\"temkinVTIntermediate\", \"temkinVHIntermediate\"], \"gap\": \"0\", \"exit_code\": 1, \"rejected\": true, \"theorem\": \"invalidSplit\"}, \"swapped_observation\": {\"rejected\": true, \"expected\": [\"pem60-19\"], \"supplied\": \"pem60-1\", \"error\": \"observation IDs must identify exactly the supplied observations\"}, \"tampered_endpoint\": {\"old\": \"95941323/50000000\", \"new\": \"193451901/100000000\", \"exit_code\": 1, \"rejected\": true, \"theorem\": \"pemGap\"}}}"
+      ]
+    },
+    "case_2c": {
+      "audit_file": "reports/m2_case_c_audit.json",
+      "axioms_file": "reports/m2_case_c_axioms.txt",
+      "elapsed_sec": 24.601,
+      "exit_code": 0,
+      "module": "src.case_2c_bff83",
+      "stdout_tail": [
+        "skewed cost_weighted_separation 10 10 2.0 15.0 0",
+        "skewed hunter_reiner 10 10 1.7 12.5 0",
+        "skewed box_hill 10 10 2.0 14.0 0",
+        "skewed buzzi_ferraris_forzatti 10 10 1.7 12.5 0",
+        "Validated {'mechanism_ref@1': 5, 'parameter_interval@1': 25, 'observable_observation@1': 223, 'model_discrepancy_cert@1': 392, 'discrimination_task@1': 106, 'discrimination_result@1': 106}",
+        "Lean 0 tampered 1"
+      ]
+    }
+  },
+  "consolidated": {
+    "axioms_audit_file": "reports/m2_lean_axioms_audit.txt",
+    "fault_injection_file": "reports/m2_fault_injection.json",
+    "theorem_axiom_lines": {
+      "case_2a": 19,
+      "case_2b": 18,
+      "case_2c": 13
+    }
+  },
+  "lean_build": {
+    "elapsed_sec": 11.838,
+    "exit_code": 0,
+    "status": "verified",
+    "targets": [
+      "DiscriminationFoundations",
+      "GeneratedDiscCertA",
+      "GeneratedDiscCertB",
+      "GeneratedDiscCertC"
+    ]
+  }
+}

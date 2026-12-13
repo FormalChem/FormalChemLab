@@ -1,0 +1,90 @@
+{
+  "case_2a": {
+    "overlapping_witness": {
+      "diameter": "46216237302516601781/4611686018427387904",
+      "error": "unsolved goals",
+      "exit_code": 1,
+      "gap": "0",
+      "id": 4,
+      "line": 17,
+      "pair": "M1-M2",
+      "python_rejected": true,
+      "rejected": true
+    },
+    "swapped_observation": {
+      "reason": "certificate input digest mismatch",
+      "rejected": true,
+      "swapped_ids": [
+        4,
+        5
+      ]
+    },
+    "tampered_endpoint": {
+      "altered_upper": "4084487053/100000000",
+      "error": "Tactic `decide` failed to reduce",
+      "exit_code": 1,
+      "line": 78,
+      "original_upper": "4084587053/100000000",
+      "rejected": true
+    }
+  },
+  "case_2b": {
+    "overlapping_witness": {
+      "exit_code": 1,
+      "gap": "0",
+      "pair": [
+        "temkinVTIntermediate",
+        "temkinVHIntermediate"
+      ],
+      "python_rejected": true,
+      "rejected": true,
+      "theorem": "invalidSplit"
+    },
+    "swapped_observation": {
+      "error": "observation IDs must identify exactly the supplied observations",
+      "expected": [
+        "pem60-19"
+      ],
+      "rejected": true,
+      "supplied": "pem60-1"
+    },
+    "tampered_endpoint": {
+      "exit_code": 1,
+      "new": "193451901/100000000",
+      "old": "95941323/50000000",
+      "rejected": true,
+      "theorem": "pemGap"
+    }
+  },
+  "case_2c": {
+    "overlapping_witness": {
+      "diameter": "1/500",
+      "gap": "0",
+      "lean_theorem": "rejectOverlap",
+      "pair": [
+        "M1",
+        "M5"
+      ],
+      "rejected": true,
+      "u": [
+        15,
+        200,
+        10
+      ]
+    },
+    "swapped_observation": {
+      "cert_id": "symmetric_0_max_interval_separation_1_M1",
+      "reason": "observation IDs must identify exactly the supplied observations",
+      "rejected": true,
+      "supplied_id": "symmetric_0_max_interval_separation_2"
+    },
+    "tampered_certificate": {
+      "diagnostic": "GeneratedDiscCertC.lean:110:71: error: unsolved goals",
+      "endpoint": "round1M1Env.lo",
+      "exit_code": 1,
+      "original": "132421813588621321911342560657419/3966376855375817519558382425000000",
+      "rejected": true,
+      "replacement": "0"
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "uncertainty_type": "simulated_benchmark",
+  "dataset_license": "MIT",
+  "dataset_doi": "10.1016/0009-2509(83)85004-0",
+  "bound_interpretation": "hard_bound",
+  "coverage_factor": null,
+  "source": "https://github.com/cog-imperial/GPdoemd/blob/485265a66585a8ebe88d1ba3da957199159dbcbf/GPdoemd/case_studies/analytic/bff1983.py",
+  "equations": {
+    "M1": "(x1*x2^2 - x3/Keq) / (K1 + K2*x1 + K3*x2 + K4*x3)^2",
+    "M2": "(x1*x2^2 - x3/Keq) / (K1 + K2*x1 + K3*x2 + K4*x1*x2)",
+    "M3": "(x1*x2^2 - x3/Keq) / (x2^2*(K1 + K2*x3 + K3*x2) + K4*x2*x3)",
+    "M4": "(x1*x2^2 - x3/Keq) / (x2*(K1 + K2*x1 + K3*x3/x2 + K4*x3)^2)",
+    "M5": "(x1*x2^2 - x3/Keq) / (K1 + K2*x2 + K3*x1*x2 + K4*x3)^2"
+  },
+  "ground_truth": "M5",
+  "source_license": "https://github.com/cog-imperial/GPdoemd/blob/485265a66585a8ebe88d1ba3da957199159dbcbf/LICENSE",
+  "reference": "Buzzi-Ferraris and Forzatti, Chemical Engineering Science 38(2), 225-232 (1983)",
+  "true_parameters": {
+    "K1": 1704,
+    "K2": "17/4",
+    "K3": "241/1000",
+    "K4": "2223/5",
+    "Keq": "17/1000000"
+  },
+  "grid": {
+    "x1": [
+      15,
+      20,
+      25
+    ],
+    "x2": [
+      200,
+      210,
+      220,
+      230,
+      240,
+      250
+    ],
+    "x3": [
+      5,
+      7,
+      10
+    ]
+  },
+  "units": "Normalized benchmark coordinates and rate.",
+  "initial_design": [
+    [
+      23,
+      218,
+      6
+    ],
+    [
+      21,
+      234,
+      9
+    ],
+    [
+      20,
+      206,
+      7
+    ],
+    [
+      23,
+      227,
+      6
+    ],
+    [
+      22,
+      206,
+      6
+    ],
+    [
+      23,
+      218,
+      9
+    ]
+  ],
+  "initial_cost": "2781/125",
+  "calibration": {
+    "observations": "Six noiseless simulated M5 references shared by every run.",
+    "design_selection": "Interior points selected in a pilot to give distinct rival maxima.",
+    "method": "Bounded NLS for K1-K4 with known common Keq. Centers rounded to 1e-6.",
+    "limits": {
+      "K1": [
+        1,
+        10000
+      ],
+      "K2": [
+        "1/100",
+        10
+      ],
+      "K3": [
+        "1/10000",
+        1
+      ],
+      "K4": [
+        1,
+        1000
+      ]
+    },
+    "radius": "center/1000 clipped to GPdoemd limits. Keq has zero radius.",
+    "delta": "Maximum absolute center residual on calibration points rounded up to 1e-8.",
+    "scope": "Locked box and discrepancy assumptions apply to sequential rounds only.",
+    "subboxes_per_prediction": 2,
+    "models": {
+      "M1": {
+        "center": [
+          "3390345117/1000000",
+          "10",
+          "1",
+          "88557133/200000"
+        ],
+        "delta_bound": "14773/25000000",
+        "intervals": {
+          "K1": [
+            "3386954771883/1000000000",
+            "3393735462117/1000000000"
+          ],
+          "K2": [
+            "999/100",
+            "10"
+          ],
+          "K3": [
+            "999/1000",
+            "1"
+          ],
+          "K4": [
+            "88468575867/200000000",
+            "88645690133/200000000"
+          ]
+        }
+      },
+      "M2": {
+        "center": [
+          "10000",
+          "10",
+          "1",
+          "1000"
+        ],
+        "delta_bound": "13994457/100000000",
+        "intervals": {
+          "K1": [
+            "9990",
+            "10000"
+          ],
+          "K2": [
+            "999/100",
+            "10"
+          ],
+          "K3": [
+            "999/1000",
+            "1"
+          ],
+          "K4": [
+            "999",
+            "1000"
+          ]
+        }
+      },
+      "M3": {
+        "center": [
+          "863918719/1000000",
+          "10",
+          "1/10000",
+          "1000"
+        ],
+        "delta_bound": "137383/50000000",
+        "intervals": {
+          "K1": [
+            "863054800281/1000000000",
+            "864782637719/1000000000"
+          ],
+          "K2": [
+            "999/100",
+            "10"
+          ],
+          "K3": [
+            "1/10000",
+            "1001/10000000"
+          ],
+          "K4": [
+            "999",
+            "1000"
+          ]
+        }
+      },
+      "M4": {
+        "center": [
+          "244623717/1000000",
+          "587767/500000",
+          "1",
+          "14030721/500000"
+        ],
+        "delta_bound": "24697/100000000",
+        "intervals": {
+          "K1": [
+            "244379093283/1000000000",
+            "244868340717/1000000000"
+          ],
+          "K2": [
+            "587179233/500000000",
+            "588354767/500000000"
+          ],
+          "K3": [
+            "999/1000",
+            "1"
+          ],
+          "K4": [
+            "14016690279/500000000",
+            "14044751721/500000000"
+          ]
+        }
+      },
+      "M5": {
+        "center": [
+          "1704",
+          "17/4",
+          "241/1000",
+          "2223/5"
+        ],
+        "delta_bound": "0",
+        "intervals": {
+          "K1": [
+            "212787/125",
+            "213213/125"
+          ],
+          "K2": [
+            "16983/4000",
+            "17017/4000"
+          ],
+          "K3": [
+            "240759/1000000",
+            "241241/1000000"
+          ],
+          "K4": [
+            "2220777/5000",
+            "2225223/5000"
+          ]
+        }
+      }
+    }
+  },
+  "cost": "1 + ((x1-15)/5)^2 + ((x2-200)/25)^2",
+  "cost_units": "Assumed relative time for setup and increasing feed compression loads.",
+  "noise": {
+    "epsilon_obs": "1/1000",
+    "variance": "1/2500000",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "equiprobable_multipliers_of_epsilon": {
+      "symmetric": [
+        -1,
+        "-1/2",
+        "-1/2",
+        "-1/2",
+        "-1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        1
+      ],
+      "skewed": [
+        "-2/5",
+        "-2/5",
+        "-2/5",
+        "-2/5",
+        "-2/5",
+        1,
+        1
+      ]
+    },
+    "sampling": "Random(seed).choice per round, paired across methods within regime.",
+    "adaptation": "Bounded zero-mean errors replace Gaussian noise at matched variance."
+  },
+  "stopping": "Stop at fewer than two survivors or 12 distinct sequential designs.",
+  "statistical_assumptions": {
+    "predictions": "Frozen NLS means. Linearized variances use independent uniform box widths.",
+    "likelihood": "Independent Gaussian predictive errors, measurement plus prediction variance.",
+    "box_hill": "Equal prior. Update by predictive density and discard posterior below 0.01.",
+    "hunter_reiner_and_bff": "Cumulative squared standardized residual above chi2(0.95, t).",
+    "scope": "Pointwise adequacy thresholds without sequential error control."
+  }
+}
