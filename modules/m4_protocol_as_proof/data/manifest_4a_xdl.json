@@ -1,0 +1,1924 @@
+{
+  "benchmark_case": "4A",
+  "source_format": "xdl_xml",
+  "license": "CC-BY-4.0",
+  "deposits": [
+    {
+      "doi": "10.5281/zenodo.15080399",
+      "title": "A Programmable Modular Robot for the Synthesis of Molecular Machines",
+      "creators": [
+        "Cronin, Lee",
+        "Ayme, Jean-Francois Ayme",
+        "Rauschen, Robert",
+        "Matysiak, Bartosz",
+        "Thomas, Dean"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "metadata_url": "https://zenodo.org/api/records/15080399",
+      "files": [
+        {
+          "name": "Graph_1_No_NMR_No_Chromatography.json",
+          "url": "https://zenodo.org/api/records/15080399/files/Graph_1_No_NMR_No_Chromatography.json/content",
+          "retrieved_utc": "2026-12-13T00:17:42+00:00",
+          "http_status": 200,
+          "bytes": 22871,
+          "sha256": "2185614e635a4ec1fa48a64bdcb3e9943cbbf4ff1b4b00d28e7e660379728aa6"
+        },
+        {
+          "name": "Graph_2_No_NMR_No_Chromatography.json",
+          "url": "https://zenodo.org/api/records/15080399/files/Graph_2_No_NMR_No_Chromatography.json/content",
+          "retrieved_utc": "2026-12-13T00:17:43+00:00",
+          "http_status": 200,
+          "bytes": 22240,
+          "sha256": "568bd70d9073111366700426581f339ea4831c1b65123126b08e71c62ab09fe1"
+        },
+        {
+          "name": "Graph_3_Full_Platform.json",
+          "url": "https://zenodo.org/api/records/15080399/files/Graph_3_Full_Platform.json/content",
+          "retrieved_utc": "2026-12-13T00:17:44+00:00",
+          "http_status": 200,
+          "bytes": 42823,
+          "sha256": "78ac108d11a0994a18083ca8a801fdc89b3f0826aa22cf135ef9bac4894f169b"
+        },
+        {
+          "name": "XDL_1_4a_Synthesis.xdl",
+          "url": "https://zenodo.org/api/records/15080399/files/XDL_1_4a_Synthesis.xdl/content",
+          "retrieved_utc": "2026-12-13T00:17:42+00:00",
+          "http_status": 200,
+          "bytes": 13831,
+          "sha256": "4f1c437019509e90ff7f9bcd2eafd996b3d41fafb1816cee17b8748349412c4c"
+        },
+        {
+          "name": "XDL_1_4b_Synthesis.xdl",
+          "url": "https://zenodo.org/api/records/15080399/files/XDL_1_4b_Synthesis.xdl/content",
+          "retrieved_utc": "2026-12-13T00:17:42+00:00",
+          "http_status": 200,
+          "bytes": 13833,
+          "sha256": "21924fe8c092fc2d7970d59f94cc5e332b3313d50d34fb31c72df9a2ab76f709"
+        },
+        {
+          "name": "XDL_2_5ax_Synthesis.xdl",
+          "url": "https://zenodo.org/api/records/15080399/files/XDL_2_5ax_Synthesis.xdl/content",
+          "retrieved_utc": "2026-12-13T00:17:43+00:00",
+          "http_status": 200,
+          "bytes": 6877,
+          "sha256": "0962725418da5eb023df94e3676a560dc97d9755845da65b1a137c60cabd9374"
+        },
+        {
+          "name": "XDL_2_5bx_Synthesis.xdl",
+          "url": "https://zenodo.org/api/records/15080399/files/XDL_2_5bx_Synthesis.xdl/content",
+          "retrieved_utc": "2026-12-13T00:17:43+00:00",
+          "http_status": 200,
+          "bytes": 6935,
+          "sha256": "b73eebdd9d16500f0be03a3b6b2320e15557785b705f3035895493e2e3d08cbc"
+        }
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.15235814",
+      "title": "Achieving Operational Universality through a Turing Complete Chemputer",
+      "creators": [
+        "Cronin, Lee",
+        "Thomas, Dean",
+        "Gahler, Daniel",
+        "Lach, Slawomir"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "metadata_url": "https://zenodo.org/api/records/15235814",
+      "files": [
+        {
+          "name": "XDL-Blueprints-Procedures.zip",
+          "url": "https://zenodo.org/api/records/15235814/files/XDL-Blueprints-Procedures.zip/content",
+          "retrieved_utc": "2026-12-13T00:17:44+00:00",
+          "http_status": 200,
+          "bytes": 36524,
+          "sha256": "37d8cc7b2dbde7f3e44e1e07a361294ff1232a8bd26adcdff0fd18324651ee75"
+        }
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.3955107",
+      "title": "Benchmarking results and the XDL XML schema.",
+      "creators": [
+        "Mehr, Hessam",
+        "Craven, Matthew",
+        "Leonov, Artem",
+        "Keenan, Graham",
+        "Cronin, Leroy"
+      ],
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "metadata_url": "https://zenodo.org/api/records/3955107",
+      "files": [
+        {
+          "name": "misc-data.zip",
+          "url": "https://zenodo.org/api/records/3955107/files/misc-data.zip/content",
+          "retrieved_utc": "2026-12-13T00:17:45+00:00",
+          "http_status": 200,
+          "bytes": 200405,
+          "sha256": "fcebc3377aaa154f34cdfd40c1c56b4cb2edb3fcd1ed2ab083184c75a1911143"
+        }
+      ]
+    }
+  ],
+  "tracked_files": [
+    {
+      "path": "raw/case_4a/Graph_1_No_NMR_No_Chromatography.json",
+      "bytes": 21819,
+      "sha256": "8b7d46949583173f2dbffc694116197f89990cb7f2b69626311ca25557690c45"
+    },
+    {
+      "path": "raw/case_4a/Graph_2_No_NMR_No_Chromatography.json",
+      "bytes": 21242,
+      "sha256": "0d82a5a90d3a115a86fdf93ff853659bc76976618fc828a5930c41a49abbd3e3"
+    },
+    {
+      "path": "raw/case_4a/Graph_3_Full_Platform.json",
+      "bytes": 41575,
+      "sha256": "567641e5cb2ee5425a186d7c25e16bcef3c1cb576b064769925a17baf913bde5"
+    },
+    {
+      "path": "raw/case_4a/XDL_1_4a_Synthesis.xdl",
+      "bytes": 13835,
+      "sha256": "8d07e18118da8dfc2c1c1418f90264da80f20e0c5b77baa47e0f05e67e059835"
+    },
+    {
+      "path": "raw/case_4a/XDL_1_4b_Synthesis.xdl",
+      "bytes": 13837,
+      "sha256": "29a032978b9f8c4862b41771b29a45f6023ba9453a5b0bf6d204ab2547d66f7d"
+    },
+    {
+      "path": "raw/case_4a/XDL_2_5ax_Synthesis.xdl",
+      "bytes": 6897,
+      "sha256": "90961e47b583fdd7142c946ef9f2e064214c4ec546d8e9c9ea7fca2582e675a6"
+    },
+    {
+      "path": "raw/case_4a/XDL_2_5bx_Synthesis.xdl",
+      "bytes": 6955,
+      "sha256": "ba58dd56a79cf3748547061efd56f8c9e91aaf1116fe2656a6750a66f667fdab"
+    },
+    {
+      "path": "raw/case_4a/case_4a_reagent_catalog.json",
+      "bytes": 11510,
+      "sha256": "226c705c84ffad2120a2d08bb093ee50f6b9bf9d9471683c1b26274d8aeb333d"
+    }
+  ],
+  "tracked_bytes": 137670,
+  "transformations": {
+    "xml": "UTF-8 U+00B0 replaced by XML decimal character reference &#176; only. Reverse this change to recover source bytes. Parsed trees and inverse bytes compared.",
+    "graphs": "Connection addresses, login fields, node ports and connection modes omitted, including login metadata. Graph topology and link ports retained. Reserialized as ASCII JSON.",
+    "cache": "Original files retained separately in ignored cache. Do not execute or connect to hardware."
+  },
+  "xml_tag_census": {
+    "XDL": 4,
+    "Blueprint": 8,
+    "Hardware": 12,
+    "Component": 44,
+    "Reagents": 12,
+    "Reagent": 84,
+    "Procedure": 12,
+    "Add": 46,
+    "Stir": 12,
+    "Transfer": 16,
+    "Separate": 6,
+    "Evaporate": 12,
+    "CleanVessel": 14,
+    "ResetHandling": 10,
+    "Synthesis": 4,
+    "Freebase": 2,
+    "SeparateEvaporate": 6,
+    "Dissolve": 4,
+    "RedAmination": 2,
+    "Reagnet": 2,
+    "Parameters": 2,
+    "Parameter": 2,
+    "PreparativeChromatography": 6,
+    "FlowCellSampling": 4,
+    "DetermineNMRRatio": 2,
+    "Repeat": 2,
+    "ThreadAndCap": 2
+  },
+  "synthesis_top_level_tags": {
+    "Add": 10,
+    "Freebase": 2,
+    "SeparateEvaporate": 6,
+    "Dissolve": 4,
+    "Transfer": 6,
+    "RedAmination": 2,
+    "CleanVessel": 8,
+    "Stir": 4,
+    "PreparativeChromatography": 6,
+    "Evaporate": 8,
+    "ResetHandling": 8,
+    "FlowCellSampling": 4,
+    "DetermineNMRRatio": 2,
+    "Repeat": 2
+  },
+  "absent_requested_tags": [
+    "Filter",
+    "HeatChill",
+    "Purge",
+    "WashSolid"
+  ],
+  "procedures": {
+    "XDL_1_4a_Synthesis.xdl": {
+      "root": "XDL",
+      "doctype_count": 0,
+      "entity_count": 0,
+      "degree_references": 1,
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 3,
+        "Hardware": 4,
+        "Component": 17,
+        "Reagents": 4,
+        "Reagent": 31,
+        "Procedure": 4,
+        "Add": 18,
+        "Stir": 4,
+        "Transfer": 8,
+        "Separate": 3,
+        "Evaporate": 1,
+        "CleanVessel": 7,
+        "ResetHandling": 1,
+        "Synthesis": 1,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "RedAmination": 1
+      },
+      "synthesis_step_count": 19,
+      "synthesis_steps": [
+        "Add",
+        "Add",
+        "Freebase",
+        "SeparateEvaporate",
+        "Dissolve",
+        "Transfer",
+        "RedAmination",
+        "CleanVessel",
+        "SeparateEvaporate",
+        "Add",
+        "Add",
+        "Dissolve",
+        "Transfer",
+        "Stir",
+        "CleanVessel",
+        "CleanVessel",
+        "Transfer",
+        "SeparateEvaporate",
+        "CleanVessel"
+      ],
+      "blueprint_step_counts": {
+        "Freebase": 4,
+        "RedAmination": 4,
+        "SeparateEvaporate": 22
+      },
+      "reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "component_coverage": {
+        "Graph_1_No_NMR_No_Chromatography.json": [],
+        "Graph_2_No_NMR_No_Chromatography.json": [],
+        "Graph_3_Full_Platform.json": [
+          "reactor1",
+          "reactor2",
+          "reactor3"
+        ]
+      },
+      "compile_verdict": "not_run",
+      "xml_parse": "ok",
+      "projection_status": "missing_input",
+      "projection_detail": "missing density or stock concentration for 3,5-Dimethylbenzaldehyde"
+    },
+    "XDL_1_4b_Synthesis.xdl": {
+      "root": "XDL",
+      "doctype_count": 0,
+      "entity_count": 0,
+      "degree_references": 1,
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 3,
+        "Hardware": 4,
+        "Component": 17,
+        "Reagents": 4,
+        "Reagent": 31,
+        "Procedure": 4,
+        "Add": 18,
+        "Stir": 4,
+        "Transfer": 8,
+        "Separate": 3,
+        "Evaporate": 1,
+        "CleanVessel": 7,
+        "ResetHandling": 1,
+        "Synthesis": 1,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "RedAmination": 1
+      },
+      "synthesis_step_count": 19,
+      "synthesis_steps": [
+        "Add",
+        "Add",
+        "Freebase",
+        "SeparateEvaporate",
+        "Dissolve",
+        "Transfer",
+        "RedAmination",
+        "CleanVessel",
+        "SeparateEvaporate",
+        "Add",
+        "Add",
+        "Dissolve",
+        "Transfer",
+        "Stir",
+        "CleanVessel",
+        "CleanVessel",
+        "Transfer",
+        "SeparateEvaporate",
+        "CleanVessel"
+      ],
+      "blueprint_step_counts": {
+        "Freebase": 4,
+        "RedAmination": 4,
+        "SeparateEvaporate": 22
+      },
+      "reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "component_coverage": {
+        "Graph_1_No_NMR_No_Chromatography.json": [],
+        "Graph_2_No_NMR_No_Chromatography.json": [],
+        "Graph_3_Full_Platform.json": [
+          "reactor1",
+          "reactor2",
+          "reactor3"
+        ]
+      },
+      "compile_verdict": "not_run",
+      "xml_parse": "ok",
+      "projection_status": "missing_input",
+      "projection_detail": "missing density or stock concentration for 9-Anthracenecarboxaldehyde"
+    },
+    "XDL_2_5ax_Synthesis.xdl": {
+      "root": "XDL",
+      "doctype_count": 0,
+      "entity_count": 0,
+      "degree_references": 5,
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 1,
+        "Hardware": 2,
+        "Component": 5,
+        "Reagents": 2,
+        "Reagent": 11,
+        "Reagnet": 1,
+        "Procedure": 2,
+        "Add": 5,
+        "Evaporate": 5,
+        "Stir": 2,
+        "Synthesis": 1,
+        "Parameters": 1,
+        "Parameter": 1,
+        "PreparativeChromatography": 3,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1,
+        "ThreadAndCap": 1
+      },
+      "synthesis_step_count": 17,
+      "synthesis_steps": [
+        "PreparativeChromatography",
+        "Evaporate",
+        "ResetHandling",
+        "ResetHandling",
+        "ResetHandling",
+        "ResetHandling",
+        "FlowCellSampling",
+        "Add",
+        "Stir",
+        "FlowCellSampling",
+        "DetermineNMRRatio",
+        "Repeat",
+        "Evaporate",
+        "Evaporate",
+        "PreparativeChromatography",
+        "Evaporate",
+        "PreparativeChromatography"
+      ],
+      "blueprint_step_counts": {
+        "ThreadAndCap": 6
+      },
+      "reagents": [
+        "CHCl3",
+        "TFA",
+        "crown_ether",
+        "dcm",
+        "isocyanate",
+        "methanol",
+        "nmr_standard",
+        "water"
+      ],
+      "graph": "Graph_3_Full_Platform.json",
+      "component_coverage": {
+        "Graph_1_No_NMR_No_Chromatography.json": [
+          "C815",
+          "flask_CHCl3",
+          "flask_dcm"
+        ],
+        "Graph_2_No_NMR_No_Chromatography.json": [
+          "C815",
+          "flask_CHCl3",
+          "flask_dcm"
+        ],
+        "Graph_3_Full_Platform.json": []
+      },
+      "compile_verdict": "not_run",
+      "xml_parse": "ok",
+      "projection_status": "missing_input",
+      "projection_detail": "unknown reagent 'nmr_standard'"
+    },
+    "XDL_2_5bx_Synthesis.xdl": {
+      "root": "XDL",
+      "doctype_count": 0,
+      "entity_count": 0,
+      "degree_references": 5,
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 1,
+        "Hardware": 2,
+        "Component": 5,
+        "Reagents": 2,
+        "Reagent": 11,
+        "Reagnet": 1,
+        "Procedure": 2,
+        "Add": 5,
+        "Evaporate": 5,
+        "Stir": 2,
+        "Synthesis": 1,
+        "Parameters": 1,
+        "Parameter": 1,
+        "PreparativeChromatography": 3,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1,
+        "ThreadAndCap": 1
+      },
+      "synthesis_step_count": 17,
+      "synthesis_steps": [
+        "PreparativeChromatography",
+        "Evaporate",
+        "ResetHandling",
+        "ResetHandling",
+        "ResetHandling",
+        "ResetHandling",
+        "FlowCellSampling",
+        "Add",
+        "Stir",
+        "FlowCellSampling",
+        "DetermineNMRRatio",
+        "Repeat",
+        "Evaporate",
+        "Evaporate",
+        "PreparativeChromatography",
+        "Evaporate",
+        "PreparativeChromatography"
+      ],
+      "blueprint_step_counts": {
+        "ThreadAndCap": 6
+      },
+      "reagents": [
+        "CHCl3",
+        "TFA",
+        "crown_ether",
+        "dcm",
+        "isocyanate",
+        "methanol",
+        "nmr_standard",
+        "water"
+      ],
+      "graph": "Graph_3_Full_Platform.json",
+      "component_coverage": {
+        "Graph_1_No_NMR_No_Chromatography.json": [
+          "C815",
+          "flask_CHCl3",
+          "flask_dcm"
+        ],
+        "Graph_2_No_NMR_No_Chromatography.json": [
+          "C815",
+          "flask_CHCl3",
+          "flask_dcm"
+        ],
+        "Graph_3_Full_Platform.json": []
+      },
+      "compile_verdict": "not_run",
+      "xml_parse": "ok",
+      "projection_status": "missing_input",
+      "projection_detail": "unknown reagent 'nmr_standard'"
+    }
+  },
+  "archive_cross_checks": {
+    "XDL-Blueprints-Procedures.zip": {
+      "members": [
+        {
+          "name": "TuringData/Blueprint_read_vial.xdl",
+          "bytes": 807,
+          "sha256": "93acf13c81b673acb7720a83fd1a9177fb4fbd1a2acefb2f5f9075826655d850"
+        },
+        {
+          "name": "TuringData/Blueprint_write_zero.xdl",
+          "bytes": 930,
+          "sha256": "607fd7e551cabefdbfe1e4243a35978ddb1f9e4b0bdabd764a211ab4c49ffab9"
+        },
+        {
+          "name": "TuringData/Blueprint_turing.xdl",
+          "bytes": 4081,
+          "sha256": "6af04addef41eef6d5ae09e765122f8791c3e688d3c88435a6b46d3d87dcb595"
+        },
+        {
+          "name": "TuringData/main.xdl",
+          "bytes": 2626,
+          "sha256": "ef3186244fa3b6729357f133866cffe5658570111b8c1295d1af496e44d97b21"
+        },
+        {
+          "name": "TuringData/Blueprint_transition_BinAdd.xdl",
+          "bytes": 22102,
+          "sha256": "f564ab8bd8a3a3ad45e2f362583bf7c34767d4cb4462cab638556722629dba66"
+        },
+        {
+          "name": "TuringData/Blueprint_move_right.xdl",
+          "bytes": 2458,
+          "sha256": "13b2fefdbd273facfb5eaa74885f3300188abc12bebf5e42dceb70a5af7487e1"
+        },
+        {
+          "name": "TuringData/Blueprint_clean.xdl",
+          "bytes": 732,
+          "sha256": "33c48d1a7389a047936d80f3e528c5519176ce88587490047210f365eeaac0cf"
+        },
+        {
+          "name": "TuringData/Blueprint_write_to_tape.xdl",
+          "bytes": 2055,
+          "sha256": "2dd32c6e5ec0a617012d2679b94db40728ab45c978684f624982007300456ee1"
+        },
+        {
+          "name": "TuringData/Blueprint_write_one.xdl",
+          "bytes": 1046,
+          "sha256": "6a4e9a1dc9924989e5e8b3ced98d50f332855d105a7206f3c215cb021f35e7cd"
+        },
+        {
+          "name": "TuringData/Blueprint_empty.xdl",
+          "bytes": 376,
+          "sha256": "83f4fb7f053a55048e37bb62581eebf001dd4fd07c6f3200e926174571c5e41e"
+        },
+        {
+          "name": "TuringData/Blueprint_move_head.xdl",
+          "bytes": 1567,
+          "sha256": "5a0744d33a89382f117e93475606f520e53a7decf579874f3e9eb8a01f98d688"
+        },
+        {
+          "name": "TuringData/Blueprint_read_state.xdl",
+          "bytes": 4752,
+          "sha256": "bfc5e2c5a380259742ca9b1b783a2b402c9d664a58bf32d8fcf8175e4d6232ee"
+        },
+        {
+          "name": "TuringData/Blueprint_write_three.xdl",
+          "bytes": 1105,
+          "sha256": "c0264ee32c5a6c8fd19471d2dde8c939acfca764e2d8d5d6a103ce5801d05a2f"
+        },
+        {
+          "name": "TuringData/Blueprint_move_left.xdl",
+          "bytes": 2371,
+          "sha256": "0063121f9c308c5bf50b597343b511443820bca262b05f706e697f10ae3cb0a1"
+        },
+        {
+          "name": "TuringData/Blueprint_read_tape.xdl",
+          "bytes": 1791,
+          "sha256": "29c406afa81ea6365d8cac1de41b370ee05bb2a058a12bb315d9a4c76654355b"
+        },
+        {
+          "name": "TuringData/Blueprint_reset_all_variables.xdl",
+          "bytes": 7527,
+          "sha256": "daa4949c832a51b1d63ec1d81e72c22a4fc253360b8bd992e7dfeb65a1229d74"
+        },
+        {
+          "name": "TuringData/Blueprint_write_two.xdl",
+          "bytes": 967,
+          "sha256": "5f37458822159dc8cdfdd4b1c4630e7447ad587ce26ab51745b8ab0a471c7254"
+        },
+        {
+          "name": "TuringData/Blueprint_transition_BB6.xdl",
+          "bytes": 5887,
+          "sha256": "77b5ec28c7f4042cbca2cc7ecb795738d993ddaf4d7907f1fbfddeea6673c89e"
+        },
+        {
+          "name": "TuringData/Blueprint_update_state.xdl",
+          "bytes": 2927,
+          "sha256": "10643ccfc144cc4ed61eb26ad6774d639c6c77a8fce02e250b421ef2910e6b77"
+        }
+      ],
+      "roots": {
+        "Blueprint": 18,
+        "XDL": 1
+      },
+      "xdl_tag_census": {
+        "Blueprint": 18,
+        "Hardware": 19,
+        "Component": 143,
+        "Reagents": 19,
+        "Procedure": 19,
+        "Measure": 256,
+        "Reagent": 22,
+        "Wait": 2,
+        "Clean": 6,
+        "ResetHandling": 4,
+        "WriteTwo": 4,
+        "MoveLeft": 2,
+        "Repeat": 51,
+        "TransitionBinAdd": 1,
+        "Monitor": 1,
+        "Confirm": 1,
+        "XDL": 1,
+        "Synthesis": 1,
+        "TuringMachine": 1,
+        "ResetAllVariables": 2,
+        "ReadState": 2,
+        "ReadTape": 2,
+        "WriteToTape": 2,
+        "MoveHead": 2,
+        "UpdateState": 2,
+        "WriteOne": 5,
+        "Empty": 3,
+        "Add": 6,
+        "WriteZero": 3,
+        "WriteThree": 3,
+        "Transfer": 1,
+        "MoveRight": 1,
+        "ReadVial": 1
+      },
+      "xsd_declared_element_names": []
+    },
+    "misc-data.zip": {
+      "members": [
+        {
+          "name": "misc-data/xdl-schema.xsd",
+          "bytes": 123930,
+          "sha256": "89e46abc95257d493b4b96cae140f5da013e7fdcc308e8e72cf7463ec25aef7e"
+        }
+      ],
+      "roots": {
+        "{http://www.w3.org/2001/XMLSchema}schema": 1
+      },
+      "xdl_tag_census": {},
+      "xsd_declared_element_names": [
+        "AbstractAsyncStep",
+        "AbstractBaseStep",
+        "AbstractDynamicStep",
+        "AbstractStep",
+        "Add",
+        "AddCorrosive",
+        "AddFilterDeadVolume",
+        "ApplyVacuum",
+        "Async",
+        "Await",
+        "CBreakpoint",
+        "CChillerSetTemp",
+        "CChillerWaitForTemp",
+        "CConnect",
+        "CGetEndVacuumSetPoint",
+        "CGetRuntimeSetPoint",
+        "CGetVacuumSetPoint",
+        "CHomeMotor",
+        "CMove",
+        "CMoveMotor",
+        "CMoveMotorToPosition",
+        "CRampChiller",
+        "CReadPin",
+        "CReadPinPWM",
+        "CRotavapAutoEvaporation",
+        "CRotavapLiftDown",
+        "CRotavapLiftUp",
+        "CRotavapReset",
+        "CRotavapSetInterval",
+        "CRotavapSetRotationSpeed",
+        "CRotavapSetTemp",
+        "CRotavapStartHeater",
+        "CRotavapStartRotation",
+        "CRotavapStopHeater",
+        "CRotavapStopRotation",
+        "CRunMotor",
+        "CSeparatePhases",
+        "CSetCoolingPower",
+        "CSetEndVacuumSetPoint",
+        "CSetPin",
+        "CSetPinPWM",
+        "CSetRecordingSpeed",
+        "CSetRuntimeSetPoint",
+        "CSetSpeedSetPoint",
+        "CSetStirRate",
+        "CSetVacuumSetPoint",
+        "CStartChiller",
+        "CStartVacuum",
+        "CStir",
+        "CStirrerHeat",
+        "CStirrerSetTemp",
+        "CStirrerWaitForTemp",
+        "CStopChiller",
+        "CStopHeat",
+        "CStopStir",
+        "CStopVacuum",
+        "CSwitchArgon",
+        "CSwitchVacuum",
+        "CTurnMotor",
+        "CValveMoveToPosition",
+        "CVentVacuum",
+        "CWait",
+        "CWaitUntil",
+        "Callback",
+        "ChillerReturnToRT",
+        "CleanBackbone",
+        "CleanBackboneDeprecated",
+        "CleanVessel",
+        "Component",
+        "Confirm",
+        "Dissolve",
+        "Distill",
+        "Dry",
+        "Evacuate",
+        "Evaporate",
+        "Filter",
+        "FilterThrough",
+        "FilterTo",
+        "FlushTubing",
+        "Hardware",
+        "HeatChill",
+        "HeatChillReturnToRT",
+        "HeatChillSetTemp",
+        "HeatChillToTemp",
+        "Hydrogenate",
+        "Irradiate",
+        "Loop",
+        "MWAddAndTurn",
+        "Precipitate",
+        "PrimePumpForAdd",
+        "Procedure",
+        "Purge",
+        "PurgeBackbone",
+        "ReadConductivitySensor",
+        "Reagent",
+        "Reagents",
+        "Recrystallize",
+        "Recurse",
+        "RemoveFilterDeadVolume",
+        "Repeat",
+        "RotavapHeatToTemp",
+        "RotavapStartRotation",
+        "RotavapStartVacuum",
+        "RotavapStir",
+        "RotavapStopEverything",
+        "RotavapStopRotation",
+        "RunColumn",
+        "Separate",
+        "SeparatePhases",
+        "SetStirRate",
+        "Shutdown",
+        "Sonicate",
+        "Standby",
+        "StartHeatChill",
+        "StartPurge",
+        "StartStir",
+        "StartVacuum",
+        "Step",
+        "Stir",
+        "StirrerReturnToRT",
+        "StopHeatChill",
+        "StopPurge",
+        "StopStir",
+        "StopVacuum",
+        "Sublimate",
+        "SwitchArgon",
+        "SwitchVacuum",
+        "Synthesis",
+        "Transfer",
+        "UnimplementedStep",
+        "Wait",
+        "WaitUntil",
+        "WashSolid"
+      ]
+    }
+  },
+  "hardware_graphs": {
+    "Graph_1_No_NMR_No_Chromatography.json": {
+      "node_count": 36,
+      "link_count": 52,
+      "explicit_field_counts": {
+        "max_volume": 25,
+        "min_temp": 0,
+        "max_temp": 0,
+        "p_max": 0,
+        "u_min": 0,
+        "u_max": 0,
+        "has_vent": 0,
+        "has_jacket": 0,
+        "has_inert_purge": 0
+      },
+      "max_volume": {
+        "Pump_36": 10,
+        "Pump_37": 10,
+        "Waste_5": 1000,
+        "solvent_waste": 1000,
+        "rotavap": 250,
+        "separator": 250,
+        "TFA": 10,
+        "brine": 250,
+        "water": 500,
+        "dcm": 500,
+        "buffer_flask": 250,
+        "thf": 250,
+        "isocyanate": 10,
+        "collector": 1000,
+        "Pump_38": 10,
+        "reactor2": 100,
+        "reactor3": 100,
+        "reactor1": 100,
+        "methanol": 250,
+        "flask_air_5": 100,
+        "HCl_aq": 100,
+        "flask_air_4": 100,
+        "flask_air_3": 100,
+        "crown_ether": 100,
+        "NaOH_aq": 100
+      },
+      "nodes_without_max_volume": [
+        "Valve_23",
+        "Valve_24",
+        "Valve_25",
+        "Valve_26",
+        "Valve_27",
+        "Valve_28",
+        "conductivity_sensor",
+        "hotplate_10",
+        "hotplate_11",
+        "mgso4",
+        "stirrer_separator"
+      ]
+    },
+    "Graph_2_No_NMR_No_Chromatography.json": {
+      "node_count": 34,
+      "link_count": 52,
+      "explicit_field_counts": {
+        "max_volume": 25,
+        "min_temp": 0,
+        "max_temp": 0,
+        "p_max": 0,
+        "u_min": 0,
+        "u_max": 0,
+        "has_vent": 0,
+        "has_jacket": 0,
+        "has_inert_purge": 0
+      },
+      "max_volume": {
+        "pump_30": 10,
+        "pump_50": 10,
+        "waste_30": 1000,
+        "solvent_waste": 1000,
+        "rotavap": 220,
+        "separator": 220,
+        "TFA": 14,
+        "brine": 1000,
+        "water": 1000,
+        "dcm": 1000,
+        "buffer_flask": 250,
+        "thf": 1000,
+        "isocyanate": 10,
+        "waste_60": 1000,
+        "pump_60": 10,
+        "mgso4": 100,
+        "reactor2": 100,
+        "reactor1": 100,
+        "reactor3": 100,
+        "methanol": 1000,
+        "flask_air_30": 100,
+        "HCl_aq": 100,
+        "flask_air_50": 100,
+        "crown_ether": 100,
+        "NaOH_aq": 100
+      },
+      "nodes_without_max_volume": [
+        "conductivity_sensor",
+        "hotplate_11",
+        "stirrer_separator",
+        "valve_15",
+        "valve_25",
+        "valve_35",
+        "valve_45",
+        "valve_55",
+        "valve_65"
+      ]
+    },
+    "Graph_3_Full_Platform.json": {
+      "node_count": 60,
+      "link_count": 100,
+      "explicit_field_counts": {
+        "max_volume": 46,
+        "min_temp": 0,
+        "max_temp": 0,
+        "p_max": 0,
+        "u_min": 0,
+        "u_max": 0,
+        "has_vent": 0,
+        "has_jacket": 0,
+        "has_inert_purge": 0
+      },
+      "max_volume": {
+        "pump_30": 10,
+        "pump_50": 10,
+        "waste_30": 1000,
+        "solvent_waste": 1000,
+        "rotavap": 220,
+        "separator": 220,
+        "TFA": 14,
+        "brine": 1000,
+        "water": 1000,
+        "flask_dcm": 1000,
+        "buffer_flask": 250,
+        "thf": 1000,
+        "isocyanate": 10,
+        "waste_60": 1000,
+        "pump_60": 10,
+        "mgso4": 100,
+        "reactor_2": 100,
+        "reactor_3": 100,
+        "reactor_1": 100,
+        "methanol": 1000,
+        "flask_air_30": 100,
+        "pump_40": 10,
+        "nmr_standard": 100,
+        "waste_40": 1000,
+        "bypass": 100,
+        "column_SEC": 100,
+        "HCl_aq": 100,
+        "column_NP": 100,
+        "fraction_3": 250,
+        "fraction_2": 250,
+        "fraction_1": 250,
+        "fraction_4": 250,
+        "fraction_5": 250,
+        "fraction_6": 250,
+        "flask_air_50": 100,
+        "flask_air_40": 100,
+        "crown_ether": 100,
+        "NaOH_aq": 100,
+        "column_NP2": 100,
+        "_ethyl_acetate": 100,
+        "_pet_ether": 100,
+        "_dcm": 100,
+        "_methanol": 100,
+        "nmr": 5,
+        "buchi_65_vial_tray": 2,
+        "flask_CHCl3": 100
+      },
+      "nodes_without_max_volume": [
+        "C815",
+        "conductivity_sensor",
+        "hotplate_11",
+        "stirrer_separator",
+        "valve_15",
+        "valve_25",
+        "valve_35",
+        "valve_38",
+        "valve_45",
+        "valve_51",
+        "valve_55",
+        "valve_65",
+        "valve_85",
+        "valve_96"
+      ]
+    }
+  },
+  "assumed_hardware_limits": [
+    {
+      "vessel_id": "C815",
+      "field": "max_volume_mL",
+      "value": {
+        "num": 100,
+        "den": 1
+      },
+      "basis": "Simulation default for non-vessel instrument component only."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "C815",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "buffer_flask",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_CHCl3",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "flask_dcm",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "mgso4",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor1",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor2",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "reactor3",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "rotavap",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "separator",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "t_min_K",
+      "value": {
+        "num": 250,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "t_max_K",
+      "value": {
+        "num": 450,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "p_max_kPa",
+      "value": {
+        "num": 150,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "u_min_K",
+      "value": {
+        "num": 280,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "u_max_K",
+      "value": {
+        "num": 370,
+        "den": 1
+      },
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "has_vent",
+      "value": true,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "has_jacket",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    },
+    {
+      "vessel_id": "solvent_waste",
+      "field": "has_inert_purge",
+      "value": false,
+      "basis": "Synthetic equipment bound or flag. Use only for modeled vessels with this id."
+    }
+  ],
+  "hardware_scope": "Assume mL for graph max_volume. Selected graphs cover declared component ids. C815 has no rated capacity. Its placeholder is for parser compatibility only. Filter assumptions to vessel ids in selected graph. No equipment ratings inferred from links.",
+  "candidate_mutations": {
+    "source": "XDL_1_4a_Synthesis.xdl",
+    "graph": "Graph_2_No_NMR_No_Chromatography.json",
+    "vessel_id": "reactor1",
+    "basis": "Zero-based synthetic prefix replacing the first two Synthesis Add instructions. Water is declared in the same synthesis. Start empty at 298 K and ambient pressure. Stop at first rejection.",
+    "k_overfill": 1,
+    "k_overpressure": 1,
+    "FI-4A-1": {
+      "invariant_code": "vessel_overfill",
+      "first_failing_step": 1,
+      "initial_vented": true,
+      "steps": [
+        {
+          "op": "Add",
+          "reagent_id": "water",
+          "vol_mL": "50",
+          "rate_mL_per_min": "1"
+        },
+        {
+          "op": "Add",
+          "reagent_id": "water",
+          "vol_mL": "51",
+          "rate_mL_per_min": "1"
+        }
+      ],
+      "post_volume_mL": "101",
+      "observed_prefix_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "vessel_overfill",
+        "summary": "vessel overfill",
+        "rational_witnesses": {
+          "volume": {
+            "num": 101,
+            "den": 1
+          },
+          "capacity": {
+            "num": 100,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      }
+    },
+    "FI-4A-2": {
+      "invariant_code": "pressure_limit_violation",
+      "first_failing_step": 1,
+      "initial_vented": true,
+      "steps": [
+        {
+          "op": "SetVent",
+          "open": false
+        },
+        {
+          "op": "Add",
+          "reagent_id": "water",
+          "vol_mL": "50",
+          "rate_mL_per_min": "1"
+        }
+      ],
+      "post_headspace_mL": "50",
+      "post_pressure_kPa": "4053/20",
+      "p_max_kPa": "150",
+      "boiling_point_K": "93281/250",
+      "observed_prefix_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "pressure_limit_violation",
+        "summary": "pressure limit violation",
+        "rational_witnesses": {
+          "pressure": {
+            "num": 4053,
+            "den": 20
+          },
+          "maximum": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      }
+    },
+    "scope": "Two synthetic prefixes checked via chemsop_ir.check_trace. Full unmodified procedure lowering remains blocked at the documented missing inputs."
+  },
+  "lookup_names": {
+    "4-Nitrobenzylamine hydrochloride": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-Nitrobenzylamine%20hydrochloride/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:44+00:00",
+      "http_status": 200,
+      "bytes": 64,
+      "sha256": "98c02757aa55183e3262cf5ce8ea5f67bad915d2715f1f05ce061a031319b538"
+    },
+    "4-Nitrobenyzlamine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-Nitrobenzylamine/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:45+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "ce6458aa8b9ce88bf8c927784eba7894802ce3009330d0c9f762b57ac3cba452"
+    },
+    "9-Anthracenecarboxaldehyde": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/9-Anthracenecarboxaldehyde/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:47+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "1b09d9309b07ce72ffc311ab8fb28ac1d3d16d9d8e4496a017d53c080665f5a8"
+    },
+    "3,5-Dimethylbenzaldehyde": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/3%2C5-Dimethylbenzaldehyde/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:48+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "82abedf96423f36d2c5c5193c1511459735edf7ff2aebf0611642cbcd1546b22"
+    },
+    "NaBH4": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20borohydride/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:50+00:00",
+      "http_status": 200,
+      "bytes": 63,
+      "sha256": "f40e2ccaa3e43162839cc840ce10b1577c94fac6df81e13ba917c425a26572d0"
+    },
+    "Zinc": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/zinc/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:51+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "81365fe643c156061b9a7e7864ca6067dafd13dfa659c45e5b6b9a5a64133308"
+    },
+    "NH4Cl": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ammonium%20chloride/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:53+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "407d8f574c115fc02809711b0d200dc9b0e1e2746f670f6d705cfaccc1d67acf"
+    },
+    "NaOH_aq": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20hydroxide/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:54+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "afccc3c161b77195202a1ac7df2c9170fb1786208fe7b77d73165e4a3bd6ded6"
+    },
+    "CHCl3": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chloroform/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:56+00:00",
+      "http_status": 200,
+      "bytes": 60,
+      "sha256": "85193b4928fc621e490312720fdc58d1bd28b70ea53d8886e3cb9014b9dd57f7"
+    },
+    "TFA": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trifluoroacetic%20acid/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:57+00:00",
+      "http_status": 200,
+      "bytes": 60,
+      "sha256": "482ae43279dc35545a961afdf2c9a2242ae07b1a3b94ad53f8454ba14c6b4f02"
+    },
+    "brine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20chloride/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:19:59+00:00",
+      "http_status": 200,
+      "bytes": 60,
+      "sha256": "17e6c669d7dc8761406df278844035b4548c363c3d69c00298e5aa7d5ea60566"
+    },
+    "mgso4": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/magnesium%20sulfate/cids/JSON",
+      "retrieved_utc": "2026-12-13T00:20:00+00:00",
+      "http_status": 200,
+      "bytes": 61,
+      "sha256": "a4bfb6fe5e638c09de618748f664f57eaa7b8be3bf431c50e8e92dbe039550ce"
+    }
+  },
+  "field_sources": "manifest_4b_rulebase.json#pubchem_records",
+  "xdl_reported_molar_mass_g_mol": {
+    "4-Nitrobenzylamine hydrochloride": "188.61",
+    "4-Nitrobenyzlamine": "152.15",
+    "9-Anthracenecarboxaldehyde": "206.24",
+    "3,5-Dimethylbenzaldehyde": "134.18",
+    "NaBH4": "37.83",
+    "Zinc": "65.38",
+    "NH4Cl": "53.49"
+  },
+  "compiler": "partial",
+  "original_bytes": 129410
+}

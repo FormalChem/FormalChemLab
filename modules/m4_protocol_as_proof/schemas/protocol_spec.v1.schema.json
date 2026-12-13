@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_spec@1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "den"],
+      "properties": {
+        "num": { "type": "integer" },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "spec_id",
+    "benchmark_case",
+    "protocol_domain",
+    "source_format",
+    "source_manifest_sha256",
+    "rulebase_sha256",
+    "vessel_count",
+    "reagent_count",
+    "step_count",
+    "max_quench_rate_mL_per_min",
+    "assumed_hardware_limits",
+    "safety_policy",
+    "mechanism_ref_id",
+    "graph_sha256"
+  ],
+  "properties": {
+    "schema": { "const": "protocol_spec@1" },
+    "spec_id": { "type": "string", "minLength": 1 },
+    "benchmark_case": { "type": "string", "enum": ["4A", "4B", "4C"] },
+    "protocol_domain": {
+      "type": "string",
+      "enum": ["xdl_synthesis", "incompatibility_quench", "reactor_ag_handoff"]
+    },
+    "source_format": {
+      "type": "string",
+      "enum": [
+        "xdl_xml",
+        "clean_room_json",
+        "reactor_sop_json",
+        "synthetic_fault_mutation"
+      ]
+    },
+    "source_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "rulebase_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "vessel_count": { "type": "integer", "minimum": 1 },
+    "reagent_count": { "type": "integer", "minimum": 1 },
+    "step_count": { "type": "integer", "minimum": 1 },
+    "max_quench_rate_mL_per_min": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/exact_rational" }
+      ]
+    },
+    "assumed_hardware_limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vessel_id", "field", "value", "basis"],
+        "properties": {
+          "vessel_id": { "type": "string", "minLength": 1 },
+          "field": {
+            "type": "string",
+            "enum": [
+              "max_volume_mL",
+              "t_min_K",
+              "t_max_K",
+              "p_max_kPa",
+              "u_min_K",
+              "u_max_K",
+              "has_vent",
+              "has_jacket",
+              "has_inert_purge"
+            ]
+          },
+          "value": {
+            "oneOf": [
+              { "$ref": "#/$defs/exact_rational" },
+              { "type": "boolean" }
+            ]
+          },
+          "basis": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "safety_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enforce_capacity",
+        "enforce_stoichiometry",
+        "enforce_thermal_boiling",
+        "enforce_atmosphere_moisture",
+        "enforce_incompatibility_taint",
+        "enforce_reactor_ag"
+      ],
+      "properties": {
+        "enforce_capacity": { "type": "boolean" },
+        "enforce_stoichiometry": { "type": "boolean" },
+        "enforce_thermal_boiling": { "type": "boolean" },
+        "enforce_atmosphere_moisture": { "type": "boolean" },
+        "enforce_incompatibility_taint": { "type": "boolean" },
+        "enforce_reactor_ag": { "type": "boolean" }
+      }
+    },
+    "mechanism_ref_id": { "type": ["string", "null"], "minLength": 1 },
+    "graph_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+  }
+}

@@ -1,0 +1,22 @@
+name = "FormalChemLabM4"
+version = "0.1.0"
+defaultTargets = ["ProtocolFoundations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "FormalChemLabM3"
+path = "../../m3_physics_guardrails/lean"
+
+[[lean_lib]]
+name = "ProtocolFoundations"
+
+[[lean_lib]]
+name = "GeneratedProtoCertA"
+
+[[lean_lib]]
+name = "GeneratedProtoCertB"
+
+[[lean_lib]]
+name = "GeneratedProtoCertC"
