@@ -1,0 +1,22 @@
+name = "FormalChemLabM5"
+version = "0.1.0"
+defaultTargets = ["SafetyFilterFoundations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "FormalChemLabM4"
+path = "../../m4_protocol_as_proof/lean"
+
+[[lean_lib]]
+name = "SafetyFilterFoundations"
+
+[[lean_lib]]
+name = "GeneratedFilterCertA"
+
+[[lean_lib]]
+name = "GeneratedFilterCertB"
+
+[[lean_lib]]
+name = "GeneratedFilterCertC"

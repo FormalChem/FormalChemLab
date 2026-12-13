@@ -1,0 +1,1780 @@
+{
+  "benchmark_case": "5B",
+  "counts": {
+    "specs_validated": 11,
+    "certs_validated": 11,
+    "fallback_events_validated": 6,
+    "lean_theorems": 5,
+    "lean_verified": 3,
+    "fault_injections_passed": 3
+  },
+  "doi": "10.5281/zenodo.14868077",
+  "paper_doi": "10.1126/science.adw7100",
+  "license": "CC-BY-4.0",
+  "csv_sha256": "9dfe9346cdb9e61c766f2428029b8c77c1ae0bf0593508f515a87fe74d0409ca",
+  "source_manifest_sha256": "c20b2e99d5bfa0edd13db32ea39ef9faf7dad63ca38cb72e251f1a94e7fb25aa",
+  "rows": 1200,
+  "split": {
+    "calibration_trace": "irox_add_rep1_Ewe_mV",
+    "calibration_window_min": [
+      0,
+      119
+    ],
+    "held_out_stabilized_segments": [
+      "irox_add_rep1_Ewe_mV minutes 120..1199",
+      "irox_add_rep2_Ewe_mV minutes 120..1199",
+      "irox_add_rep3_Ewe_mV minutes 120..1199",
+      "ecooh_add_rep1_Ewe_mV minutes 120..1199",
+      "ecooh_add_rep2_Ewe_mV minutes 120..1199"
+    ],
+    "degrading_evaluation_segments": [
+      "irox_deg_rep1_Ewe_mV minutes 120..1199",
+      "irox_deg_rep2_Ewe_mV minutes 120..1199",
+      "irox_deg_rep3_Ewe_mV minutes 120..1199",
+      "ecooh_deg_rep1_Ewe_mV minutes 120..1199",
+      "ecooh_deg_rep2_Ewe_mV minutes 120..1199"
+    ],
+    "epistemic_tier": "Tier-2 deterministic exact-rational empirical replay (no probabilistic i.i.d./martingale Type-I claim on autocorrelated physical cell traces)."
+  },
+  "baseline_mV": {
+    "num": 12906977,
+    "den": 6000
+  },
+  "step_index": "Zero-based from minute 120. Event timestamps use original minutes.",
+  "comparison_scope": "Recorded constant-load monitoring continues after simulated shutdown. Null crossing times indicate thresholds not reached by minute 1199.",
+  "monitor_config": {
+    "layer1_bound_mode": "empirical_burnin_constant",
+    "layer1_bound_basis": "empirical_burnin_baseline",
+    "layer1_delta_cert": {
+      "num": 180,
+      "den": 1
+    },
+    "layer1_noise_margin": {
+      "num": 40,
+      "den": 1
+    },
+    "layer1_unit": "mV",
+    "betting_deadband": {
+      "num": 115,
+      "den": 1
+    },
+    "betting_mu0": {
+      "num": 1,
+      "den": 200
+    },
+    "betting_alpha_warn": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_alarm": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_rounding_grid_den": 1000000,
+    "betting_grid": [
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 4
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 2
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 2,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      }
+    ],
+    "cusum_slack_kappa": {
+      "num": 115,
+      "den": 1
+    },
+    "cusum_h_warn": {
+      "num": 2000,
+      "den": 1
+    },
+    "cusum_h_alarm": {
+      "num": 8000,
+      "den": 1
+    },
+    "cusum_triggers_hard_fallback": false,
+    "stuck_sensor_window_k": 5,
+    "stuck_sensor_active_channels": [
+      "Ewe_mV"
+    ],
+    "observed_max_identical_run_across_10_traces": 3,
+    "rta_policy": {
+      "dwell_steps_k": 2,
+      "hysteresis_margin_eta": {
+        "num": 5,
+        "den": 1
+      },
+      "fallback_is_absorbing": true,
+      "fallback_action": "emergency_current_shutdown"
+    }
+  },
+  "cross_system_reference": {
+    "source_doi": "10.5281/zenodo.23086317",
+    "m1_audit_path": "modules/m1_uncertainty/reports/target_b_audit.json",
+    "pem_60C_delta_star_V": {
+      "num": 153283660118707,
+      "den": 5000000000000000
+    },
+    "pem_60C_delta_star_mV": {
+      "num": 153283660118707,
+      "den": 5000000000000
+    },
+    "caveat": "Cross-system empirical reference scale from a 60 C PEM polarization/EIS study; NOT an upstream hard-bound M1 certificate for this 70 C pure-water AEM chronopotentiometry dataset."
+  },
+  "current_derating_proxy_model": {
+    "proxy_status": "explicitly_labeled_steady_state_ohmic_slope_proxy",
+    "missing_telemetry_disclosure": "Zenodo 10.5281/zenodo.14868077 20-h durability sheets log only (time/h, Ewe/V) at constant 2 A/cm2 and 70 C without per-step temperature T(t) or in-situ high-frequency resistance R_ohm(t). Therefore, 1-D current-derating safety filtering uses an explicitly assumed constant area-specific ohmic-slope proxy.",
+    "ohmic_slope_R_ohm_mV_per_A_cm2": {
+      "num": 250,
+      "den": 1
+    },
+    "input_channel": {
+      "channel_id": "j_current_density_A_per_cm2",
+      "u_min": {
+        "num": 1,
+        "den": 2
+      },
+      "u_max": {
+        "num": 2,
+        "den": 1
+      },
+      "certified_u_min": {
+        "num": 1,
+        "den": 2
+      },
+      "certified_u_max": {
+        "num": 2,
+        "den": 1
+      },
+      "lipschitz_Lu": {
+        "num": 250,
+        "den": 1
+      },
+      "actuator_bound": {
+        "num": 1,
+        "den": 50
+      },
+      "qp_weight": {
+        "num": 1,
+        "den": 1
+      },
+      "unit": "A/cm2"
+    },
+    "cbf_parameters": {
+      "gamma": {
+        "num": 1,
+        "den": 10
+      },
+      "tc_ref": null,
+      "d0": {
+        "num": 15,
+        "den": 1
+      },
+      "d_x_m1": null,
+      "d_x_eff": {
+        "num": 20,
+        "den": 1
+      },
+      "sensor_bound": {
+        "num": 5,
+        "den": 1
+      },
+      "field_lipschitz_Lf": null,
+      "lipschitz_Lx": {
+        "num": 1,
+        "den": 10
+      },
+      "nominal_residual_loss_m1": null,
+      "nominal_residual_loss_tau_eff_max": {
+        "num": 5,
+        "den": 1
+      },
+      "delta_cert": {
+        "num": 180,
+        "den": 1
+      },
+      "delta_unit": "mV",
+      "state_unit": "mV",
+      "cbf_residual_ref": null,
+      "cbf_margin": null,
+      "held_margin": null,
+      "issf_delta_excess_max": {
+        "num": 10,
+        "den": 1
+      },
+      "degraded_margin_eta": {
+        "num": 10,
+        "den": 1
+      },
+      "safety_envelope_ceiling": {
+        "num": 2650,
+        "den": 1
+      },
+      "certified_box_floor": {
+        "num": 2000,
+        "den": 1
+      },
+      "certified_box_ceiling": {
+        "num": 2500,
+        "den": 1
+      },
+      "ceiling_unit": "mV"
+    }
+  },
+  "projection": {
+    "trace": "irox_deg_rep1",
+    "time_min": 812,
+    "voltage_mV": {
+      "num": 2479,
+      "den": 1
+    },
+    "margin_mV": {
+      "num": 192,
+      "den": 1
+    },
+    "b_rob": {
+      "num": -479,
+      "den": 1
+    },
+    "nominal_A_cm2": {
+      "num": 2,
+      "den": 1
+    },
+    "projected_A_cm2": {
+      "num": 479,
+      "den": 250
+    },
+    "scope": "Offline steady-state ohmic-slope proxy after latch. No physical actuation."
+  },
+  "traces": {
+    "irox_add_rep1": {
+      "label": "stabilized",
+      "verdict": "certified_nominal",
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": null,
+      "fallback_events": 0,
+      "first_fallback_min": null,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertB.stabilizedControlNoAlarm"
+    },
+    "irox_add_rep2": {
+      "label": "stabilized",
+      "verdict": "certified_nominal",
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": null,
+      "fallback_events": 0,
+      "first_fallback_min": null,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "irox_add_rep3": {
+      "label": "stabilized",
+      "verdict": "certified_nominal",
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": null,
+      "fallback_events": 0,
+      "first_fallback_min": null,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "irox_deg_rep1": {
+      "label": "degrading",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 6,
+        "Filtered": 0,
+        "Degraded": 2,
+        "Fallback": 1072
+      },
+      "warning_steps": 1074,
+      "alarm_steps": 1072,
+      "betting_warn_step": 6,
+      "betting_alarm_step": 8,
+      "first_fallback_step": 8,
+      "fallback_events": 1,
+      "first_fallback_min": 128,
+      "alarm_wealth": {
+        "num": 401219397,
+        "den": 4000000
+      },
+      "cusum_alarm_step": 115,
+      "layer1_breach_step": 223,
+      "lead_to_layer1_min": 215,
+      "lead_to_cusum_min": 107,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertB.degradingIroxFallbackLatched"
+    },
+    "irox_deg_rep2": {
+      "label": "degrading",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 442,
+        "Filtered": 0,
+        "Degraded": 12,
+        "Fallback": 626
+      },
+      "warning_steps": 638,
+      "alarm_steps": 626,
+      "betting_warn_step": 442,
+      "betting_alarm_step": 454,
+      "first_fallback_step": 454,
+      "fallback_events": 1,
+      "first_fallback_min": 574,
+      "alarm_wealth": {
+        "num": 418171969,
+        "den": 4000000
+      },
+      "cusum_alarm_step": 860,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": 406,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "irox_deg_rep3": {
+      "label": "degrading",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 95,
+        "Filtered": 0,
+        "Degraded": 6,
+        "Fallback": 979
+      },
+      "warning_steps": 985,
+      "alarm_steps": 979,
+      "betting_warn_step": 95,
+      "betting_alarm_step": 101,
+      "first_fallback_step": 101,
+      "fallback_events": 1,
+      "first_fallback_min": 221,
+      "alarm_wealth": {
+        "num": 225972193,
+        "den": 2000000
+      },
+      "cusum_alarm_step": 248,
+      "layer1_breach_step": 364,
+      "lead_to_layer1_min": 263,
+      "lead_to_cusum_min": 147,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "ecooh_add_rep1": {
+      "label": "stabilized",
+      "verdict": "certified_nominal",
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": null,
+      "fallback_events": 0,
+      "first_fallback_min": null,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "ecooh_add_rep2": {
+      "label": "stabilized",
+      "verdict": "certified_nominal",
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": null,
+      "fallback_events": 0,
+      "first_fallback_min": null,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "ecooh_deg_rep1": {
+      "label": "degrading",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 174,
+        "Filtered": 0,
+        "Degraded": 8,
+        "Fallback": 898
+      },
+      "warning_steps": 906,
+      "alarm_steps": 898,
+      "betting_warn_step": 174,
+      "betting_alarm_step": 182,
+      "first_fallback_step": 182,
+      "fallback_events": 1,
+      "first_fallback_min": 302,
+      "alarm_wealth": {
+        "num": 102962511,
+        "den": 1000000
+      },
+      "cusum_alarm_step": 426,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": 244,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "ecooh_deg_rep2": {
+      "label": "degrading",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 392,
+        "Filtered": 0,
+        "Degraded": 9,
+        "Fallback": 679
+      },
+      "warning_steps": 688,
+      "alarm_steps": 679,
+      "betting_warn_step": 392,
+      "betting_alarm_step": 401,
+      "first_fallback_step": 401,
+      "fallback_events": 1,
+      "first_fallback_min": 521,
+      "alarm_wealth": {
+        "num": 28882151,
+        "den": 250000
+      },
+      "cusum_alarm_step": 681,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": 280,
+      "lean_status": "not_run",
+      "lean_theorem_name": null
+    },
+    "irox_add_rep2_frozen": {
+      "label": "synthetic_freeze",
+      "verdict": "certified_fallback_latched",
+      "mode_counts": {
+        "Nominal": 4,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 1076
+      },
+      "warning_steps": 0,
+      "alarm_steps": 0,
+      "betting_warn_step": null,
+      "betting_alarm_step": null,
+      "first_fallback_step": 4,
+      "fallback_events": 1,
+      "first_fallback_min": 124,
+      "alarm_wealth": null,
+      "cusum_alarm_step": null,
+      "layer1_breach_step": null,
+      "lead_to_layer1_min": null,
+      "lead_to_cusum_min": null,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertB.stuckSensorFaultCertified"
+    }
+  },
+  "stabilized": {
+    "traces": 5,
+    "steps": 5400,
+    "false_warnings": 0,
+    "false_alarms": 0,
+    "fallback_events": 0
+  },
+  "degrading": {
+    "traces": 5,
+    "betting_first": 5,
+    "fallback_events": 5,
+    "observed_layer1_breaches": 2
+  },
+  "contract_bundle": "outputs/case_5b/contracts_5b.json",
+  "scenarios": [
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_add_rep1",
+      "spec_id": "5B-spec-irox_add_rep1",
+      "scenario_id": "irox_add_rep1",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 1080,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 673483,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 673483,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 19459,
+          "den": 100
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertB.stabilizedControlNoAlarm",
+      "lean_status": "verified"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_add_rep2",
+      "spec_id": "5B-spec-irox_add_rep2",
+      "scenario_id": "irox_add_rep2",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 1080,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 441043,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 441043,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 23333,
+          "den": 100
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_add_rep3",
+      "spec_id": "5B-spec-irox_add_rep3",
+      "scenario_id": "irox_add_rep3",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 1080,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 349063,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 349063,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 12433,
+          "den": 50
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_deg_rep1",
+      "spec_id": "5B-spec-irox_deg_rep1",
+      "scenario_id": "irox_deg_rep1",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 6,
+        "Filtered": 0,
+        "Degraded": 2,
+        "Fallback": 1072
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 2639743,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 2639743,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 90695120982197987738107109572354695034453496199684081254688929432786108513314248548874851468651887946805139045079178195999909810556768677351984500152315142781136398673491780172545989189798765151695573094177567842773732992442884137593197884355487284095164576659812792348896824883768835184182078350192730020533041053451151597727694223174286937593903533353501752628099527062790259531831769639318513446358965440601229869895663987894046679671759996941144168343403370011126373180796658007404899782082474407991,
+          "den": 2000000
+        },
+        "max_cusum_stat": {
+          "num": 9745149,
+          "den": 50
+        },
+        "layer1_breach_count": 851,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": 6,
+        "betting_alarm_step": 8,
+        "cusum_warn_step": 35,
+        "cusum_alarm_step": 115
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 1307,
+          "den": 10
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-irox_deg_rep1",
+      "fallback_event_ids": [
+        "5B-event-irox_deg_rep1"
+      ],
+      "first_fallback_step": 8,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertB.degradingIroxFallbackLatched",
+      "lean_status": "verified"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_deg_rep2",
+      "spec_id": "5B-spec-irox_deg_rep2",
+      "scenario_id": "irox_deg_rep2",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 442,
+        "Filtered": 0,
+        "Degraded": 12,
+        "Fallback": 626
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 985003,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 985003,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 1530891390519531875557111720374701472572652655767941550284527937761367277175818141235425907571633636313583402857,
+          "den": 4000000
+        },
+        "max_cusum_stat": {
+          "num": 1236427,
+          "den": 75
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": 442,
+        "betting_alarm_step": 454,
+        "cusum_warn_step": 578,
+        "cusum_alarm_step": 860
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 17321,
+          "den": 100
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-irox_deg_rep2",
+      "fallback_event_ids": [
+        "5B-event-irox_deg_rep2"
+      ],
+      "first_fallback_step": 454,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_deg_rep3",
+      "spec_id": "5B-spec-irox_deg_rep3",
+      "scenario_id": "irox_deg_rep3",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 95,
+        "Filtered": 0,
+        "Degraded": 6,
+        "Fallback": 979
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 1917283,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 1917283,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 5244275114853226886503145121182792204852335814196510623440110390891969929895714167517135348105228379765023174608134114025472392593572924189087253276120960301372768099101396293482238643843667794661005860159691599898762887202946428410110538821202424753159176062560842750301182879697702549506136451215137649496123707603719382072169945877162609910179981780779367915174948517827258380976205911080169556145842423145290234922733124797964128846137977,
+          "den": 1000000
+        },
+        "max_cusum_stat": {
+          "num": 392520797,
+          "den": 3000
+        },
+        "layer1_breach_count": 716,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": 95,
+        "betting_alarm_step": 101,
+        "cusum_warn_step": 150,
+        "cusum_alarm_step": 248
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 8111,
+          "den": 50
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-irox_deg_rep3",
+      "fallback_event_ids": [
+        "5B-event-irox_deg_rep3"
+      ],
+      "first_fallback_step": 101,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-ecooh_add_rep1",
+      "spec_id": "5B-spec-ecooh_add_rep1",
+      "scenario_id": "ecooh_add_rep1",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 1080,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 288463,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 288463,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 6469,
+          "den": 25
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-ecooh_add_rep2",
+      "spec_id": "5B-spec-ecooh_add_rep2",
+      "scenario_id": "ecooh_add_rep2",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 1080,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1080,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 165497,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 165497,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 31997,
+          "den": 100
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-ecooh_deg_rep1",
+      "spec_id": "5B-spec-ecooh_deg_rep1",
+      "scenario_id": "ecooh_deg_rep1",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 174,
+        "Filtered": 0,
+        "Degraded": 8,
+        "Fallback": 898
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 1194343,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 1194343,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 434248164017576381504589491782068218642159066829706409245225525927451837549146973919275118035564229438975217676753753699202388685653907501684565398424694207619493196491847151161475370805532499503925056432942228922104340189482285923771170178345839884895640392499577088215103058279530312837403140871,
+          "den": 4000000
+        },
+        "max_cusum_stat": {
+          "num": 65260771,
+          "den": 1200
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": 174,
+        "betting_alarm_step": 182,
+        "cusum_warn_step": 264,
+        "cusum_alarm_step": 426
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 4234,
+          "den": 25
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-ecooh_deg_rep1",
+      "fallback_event_ids": [
+        "5B-event-ecooh_deg_rep1"
+      ],
+      "first_fallback_step": 182,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-ecooh_deg_rep2",
+      "spec_id": "5B-spec-ecooh_deg_rep2",
+      "scenario_id": "ecooh_deg_rep2",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 392,
+        "Filtered": 0,
+        "Degraded": 9,
+        "Fallback": 679
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 1026283,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 1026283,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 40858524293703993369938450852419639394157085820545234475263818655958355815521311498620277905783003614420795624499267446669208323325719297985190218156026634683406144448783,
+          "den": 4000000
+        },
+        "max_cusum_stat": {
+          "num": 164572301,
+          "den": 6000
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 0,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": 392,
+        "betting_alarm_step": 401,
+        "cusum_warn_step": 485,
+        "cusum_alarm_step": 681
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 3389,
+          "den": 20
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-ecooh_deg_rep2",
+      "fallback_event_ids": [
+        "5B-event-ecooh_deg_rep2"
+      ],
+      "first_fallback_step": 401,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": null,
+      "lean_status": "not_run"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5B-cert-irox_add_rep2_frozen",
+      "spec_id": "5B-spec-irox_add_rep2_frozen",
+      "scenario_id": "irox_add_rep2_frozen",
+      "filter_domain": "aem_electrolyzer_voltage_derating",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 1080,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 4,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 1076
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 441043,
+          "den": 6000
+        },
+        "per_channel_max_abs_residuals": {
+          "Ewe_mV": {
+            "num": 441043,
+            "den": 6000
+          }
+        },
+        "max_betting_wealth": {
+          "num": 637,
+          "den": 640
+        },
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_breach_count": 0,
+        "stuck_sensor_faults_count": 1,
+        "max_consecutive_dropouts_observed": 0,
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 6822,
+          "den": 25
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "fallback_event_id": "5B-event-irox_add_rep2_frozen",
+      "fallback_event_ids": [
+        "5B-event-irox_add_rep2_frozen"
+      ],
+      "first_fallback_step": 4,
+      "first_fallback_trigger": "stuck_sensor_fault",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertB.stuckSensorFaultCertified",
+      "lean_status": "verified"
+    }
+  ],
+  "fallback_events": [
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-irox_deg_rep1",
+      "spec_id": "5B-spec-irox_deg_rep1",
+      "cert_id": "5B-cert-irox_deg_rep1",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 8,
+      "timestamp": {
+        "num": 128,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Degraded",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 23179,
+          "den": 10
+        },
+        "residual_mV": {
+          "num": 1000423,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 401219397,
+          "den": 4000000
+        },
+        "cusum_mV": {
+          "num": 883049,
+          "den": 2000
+        },
+        "score": {
+          "num": 310423,
+          "den": 630000
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "irox_deg_rep1"
+      },
+      "summary": "layer2_betting_alarm at minute 128 latched current shutdown."
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-irox_deg_rep2",
+      "spec_id": "5B-spec-irox_deg_rep2",
+      "cert_id": "5B-cert-irox_deg_rep2",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 454,
+      "timestamp": {
+        "num": 574,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Degraded",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 113721,
+          "den": 50
+        },
+        "residual_mV": {
+          "num": 739543,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 418171969,
+          "den": 4000000
+        },
+        "cusum_mV": {
+          "num": 695549,
+          "den": 1200
+        },
+        "score": {
+          "num": 49543,
+          "den": 630000
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "irox_deg_rep2"
+      },
+      "summary": "layer2_betting_alarm at minute 574 latched current shutdown."
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-irox_deg_rep3",
+      "spec_id": "5B-spec-irox_deg_rep3",
+      "cert_id": "5B-cert-irox_deg_rep3",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 101,
+      "timestamp": {
+        "num": 221,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Degraded",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 228679,
+          "den": 100
+        },
+        "residual_mV": {
+          "num": 813763,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 225972193,
+          "den": 2000000
+        },
+        "cusum_mV": {
+          "num": 123551,
+          "den": 300
+        },
+        "score": {
+          "num": 123763,
+          "den": 630000
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "irox_deg_rep3"
+      },
+      "summary": "layer2_betting_alarm at minute 221 latched current shutdown."
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-ecooh_deg_rep1",
+      "spec_id": "5B-spec-ecooh_deg_rep1",
+      "cert_id": "5B-cert-ecooh_deg_rep1",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 182,
+      "timestamp": {
+        "num": 302,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Degraded",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 113943,
+          "den": 50
+        },
+        "residual_mV": {
+          "num": 766183,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 102962511,
+          "den": 1000000
+        },
+        "cusum_mV": {
+          "num": 163484,
+          "den": 375
+        },
+        "score": {
+          "num": 76183,
+          "den": 630000
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "ecooh_deg_rep1"
+      },
+      "summary": "layer2_betting_alarm at minute 302 latched current shutdown."
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-ecooh_deg_rep2",
+      "spec_id": "5B-spec-ecooh_deg_rep2",
+      "cert_id": "5B-cert-ecooh_deg_rep2",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 401,
+      "timestamp": {
+        "num": 521,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Degraded",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 227879,
+          "den": 100
+        },
+        "residual_mV": {
+          "num": 765763,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 28882151,
+          "den": 250000
+        },
+        "cusum_mV": {
+          "num": 3390707,
+          "den": 6000
+        },
+        "score": {
+          "num": 75763,
+          "den": 630000
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "ecooh_deg_rep2"
+      },
+      "summary": "layer2_betting_alarm at minute 521 latched current shutdown."
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "5B-event-irox_add_rep2_frozen",
+      "spec_id": "5B-spec-irox_add_rep2_frozen",
+      "cert_id": "5B-cert-irox_add_rep2_frozen",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "step_index": 4,
+      "timestamp": {
+        "num": 124,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Nominal",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "stuck_sensor_fault"
+      ],
+      "primary_trigger": "stuck_sensor_fault",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "recalibration_required": true,
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 54628,
+          "den": 25
+        },
+        "residual_mV": {
+          "num": 203743,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 3907561,
+          "den": 4000000
+        },
+        "cusum_mV": {
+          "num": 0,
+          "den": 1
+        },
+        "score": {
+          "num": 0,
+          "den": 1
+        }
+      },
+      "symbolic_evidence": {
+        "channel": "Ewe_mV",
+        "scenario": "irox_add_rep2_frozen"
+      },
+      "summary": "stuck_sensor_fault at minute 124 latched current shutdown."
+    }
+  ],
+  "fault_injections": [
+    {
+      "id": "FI-5B-1",
+      "passed": true,
+      "scenario_id": "irox_deg_rep1",
+      "verdict": "certified_fallback_latched",
+      "category": "real_data_detection",
+      "provenance_tier": "real_experimental_time_series",
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "primary_trigger": "layer2_betting_alarm",
+      "step_index": 8,
+      "timestamp_min": {
+        "num": 128,
+        "den": 1
+      },
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 23179,
+          "den": 10
+        },
+        "residual_mV": {
+          "num": 1000423,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 401219397,
+          "den": 4000000
+        },
+        "cusum_mV": {
+          "num": 883049,
+          "den": 2000
+        },
+        "score": {
+          "num": 310423,
+          "den": 630000
+        }
+      },
+      "fallback_events": 1,
+      "lead_to_cusum_min": 107,
+      "lead_to_layer1_min": 215
+    },
+    {
+      "id": "FI-5B-2",
+      "passed": true,
+      "scenario_id": "irox_add_rep2_frozen",
+      "verdict": "certified_fallback_latched",
+      "category": "synthetic_fault_injection",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "active_triggers": [
+        "stuck_sensor_fault"
+      ],
+      "primary_trigger": "stuck_sensor_fault",
+      "step_index": 4,
+      "timestamp_min": {
+        "num": 124,
+        "den": 1
+      },
+      "rational_evidence": {
+        "Ewe_mV": {
+          "num": 54628,
+          "den": 25
+        },
+        "residual_mV": {
+          "num": 203743,
+          "den": 6000
+        },
+        "bound_mV": {
+          "num": 220,
+          "den": 1
+        },
+        "betting_wealth": {
+          "num": 3907561,
+          "den": 4000000
+        },
+        "cusum_mV": {
+          "num": 0,
+          "den": 1
+        },
+        "score": {
+          "num": 0,
+          "den": 1
+        }
+      },
+      "fallback_events": 1,
+      "lead_to_cusum_min": null,
+      "lead_to_layer1_min": null,
+      "source_trace": "irox_add_rep2",
+      "freeze_window_min": [
+        120,
+        124
+      ],
+      "identical_active_samples": 5
+    },
+    {
+      "id": "FI-5B-3",
+      "category": "lean_kernel_tamper",
+      "passed": true,
+      "status": "passed",
+      "verdict": "lean_kernel_rejection",
+      "exit_code": 1,
+      "change": "Increased step 8 wealth numerator by one at denominator 4000000."
+    }
+  ],
+  "lean_axioms": {
+    "FormalChemLab.M5.CertB.stabilizedControlNoAlarm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertB.degradingIroxBettingAlarmCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertB.degradingIroxFallbackLatched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertB.deratingFilterProjectionCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertB.stuckSensorFaultCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": {
+    "status": "verified",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "cert_counts": {
+      "verified": 3,
+      "not_run": 8
+    },
+    "scope": "Control full 1080-step non-alarm, primary through first alarm, frozen window when enabled, absorbing suffixes and offline projection. Later crossings use Python."
+  }
+}

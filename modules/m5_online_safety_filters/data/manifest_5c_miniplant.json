@@ -1,0 +1,326 @@
+{
+  "benchmark_case": "5C",
+  "filter_domain": "miniplant_multisensor_monitoring",
+  "monitor_only": true,
+  "input_dimension": 0,
+  "input_channels": [],
+  "cbf_parameters": null,
+  "dataset_provenance": {
+    "doi": "10.5281/zenodo.17628963",
+    "preprint_doi": "10.31224/5631",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_archive": {
+      "filename": "ContinuousDistillationData.zip",
+      "url": "https://zenodo.org/api/records/17628963/files/ContinuousDistillationData.zip/content",
+      "bytes": 3563071,
+      "md5": "9d57e894374486e130ff9885cd741f7e",
+      "sha256": "8076e5cec0c1137ab0902c305a2603a4c4ec672308db563ff9749a9b9a7a34ec"
+    },
+    "operating_point_prefix": "ContinuousDistillationData/ScenarioB_BinaryComponent_n-butanolwater/operating_point_001/",
+    "downsampling": "none (verbatim extraction, zero downsampling)",
+    "extracted_files": {
+      "train_normal_experiment_001.csv": {
+        "path": "raw/case_5c/train_normal_experiment_001.csv",
+        "bytes": 81068,
+        "sha256": "64874c7fe478a390bb98c18c7079231a1a5718195157c72750dbb2a94db85428"
+      },
+      "test_anormal_experiment_001.csv": {
+        "path": "raw/case_5c/test_anormal_experiment_001.csv",
+        "bytes": 112143,
+        "sha256": "ca3564176319f2096aa40377709bb913524460dfad57deb35013ec83fbc1a37a"
+      },
+      "train_normal_experiment_001.yaml": {
+        "path": "raw/case_5c/train_normal_experiment_001.yaml",
+        "bytes": 225,
+        "sha256": "b8f34472d9167d5c354048cf42afc364d3393e5c78eda0f61f55e0d136509a6e"
+      },
+      "test_anormal_experiment_001.yaml": {
+        "path": "raw/case_5c/test_anormal_experiment_001.yaml",
+        "bytes": 3762,
+        "sha256": "95fdce1d09afb1030db7031cb739bd86e3889e662b67b80b11c480497102e583"
+      }
+    },
+    "row_and_column_counts": {
+      "train_normal_rows": 158,
+      "train_normal_columns": 85,
+      "train_normal_anomalous_rows": 0,
+      "test_anormal_rows": 216,
+      "test_anormal_columns": 87,
+      "test_anormal_anomalous_rows": 89,
+      "test_anormal_contiguous_runs_0idx": [
+        [
+          68,
+          148
+        ],
+        [
+          205,
+          212
+        ]
+      ],
+      "columns_present_only_in_test_anormal": [
+        "A203",
+        "M203"
+      ],
+      "sampling_period_s": {
+        "num": 30,
+        "den": 1
+      }
+    }
+  },
+  "physical_unit_provenance": {
+    "disclosure": "Raw CSV headers in 10.5281/zenodo.17628963 omit physical engineering units. Units below are sourced from the paired operating_point_001 YAML metadata and companion preprint 10.31224/5631.",
+    "unit_map": {
+      "T101..T116, T201..T215, TH*_Temperature, TH*_SetPoint": "C",
+      "PIC101, PIC201": "mbar",
+      "PDIC101, PDIC102, PDIC201, PDIC202": "mbar",
+      "M101, M103, M104, M106, M107, M203": "kg/h",
+      "A101, A103, A104, A106, A107, A203": "kg",
+      "AV*, TV*": "%"
+    },
+    "nominal_operating_point_from_yaml": {
+      "head_pressure_C1_mbar": {
+        "num": 960,
+        "den": 1
+      },
+      "head_pressure_C2_mbar": {
+        "num": 960,
+        "den": 1
+      },
+      "feed_flow_rate_to_C1_kg_per_h": {
+        "num": 21,
+        "den": 5
+      },
+      "documented_recovery_action": "Reduce feed flow rate"
+    }
+  },
+  "chronological_holdout_split": {
+    "source_file": "raw/case_5c/train_normal_experiment_001.csv",
+    "calibration_rows_inclusive_0idx": [
+      0,
+      94
+    ],
+    "calibration_row_count": 95,
+    "held_out_validation_rows_inclusive_0idx": [
+      95,
+      157
+    ],
+    "held_out_validation_row_count": 63,
+    "held_out_normal_false_fallbacks": 0,
+    "epistemic_tier": "Tier-2 deterministic exact-rational empirical replay (no probabilistic i.i.d./martingale Type-I claim on autocorrelated mini-plant time series)."
+  },
+  "sensor_residual_banks": {
+    "heater_tracking": {
+      "formula": "max(|TH101_Temperature - TH101_SetPoint|, |TH201_Temperature - TH201_SetPoint|)",
+      "physical_unit": "C",
+      "sigma_cal": {
+        "num": 4,
+        "den": 5
+      },
+      "cal_max_raw": {
+        "num": 18,
+        "den": 5
+      }
+    },
+    "column_thermal_parity": {
+      "formula": "|(T212 - T210) - ref_diff_C|",
+      "physical_unit": "C",
+      "ref_diff_C": {
+        "num": 781,
+        "den": 100
+      },
+      "sigma_cal": {
+        "num": 5,
+        "den": 1
+      },
+      "cal_max_raw": {
+        "num": 1149,
+        "den": 50
+      }
+    },
+    "mass_balance_parity": {
+      "formula": "|120 * (A103[k] - A103[k-1]) - M103[k]| (0 at k = 0; dt = 30 s = 1/120 h)",
+      "physical_unit": "kg/h",
+      "dt_h": {
+        "num": 1,
+        "den": 120
+      },
+      "sigma_cal": {
+        "num": 250,
+        "den": 1
+      },
+      "cal_max_raw": {
+        "num": 62059,
+        "den": 50
+      }
+    },
+    "pressure_margin": {
+      "formula": "|PIC101 - 960|",
+      "physical_unit": "mbar",
+      "nominal_pressure_mbar": {
+        "num": 960,
+        "den": 1
+      },
+      "hard_pressure_ceiling_mbar": {
+        "num": 1050,
+        "den": 1
+      },
+      "sigma_cal": {
+        "num": 1,
+        "den": 2
+      },
+      "cal_max_raw": {
+        "num": 2,
+        "den": 1
+      }
+    }
+  },
+  "sampling_and_timing": {
+    "tau_min": {
+      "num": 1,
+      "den": 2
+    },
+    "delay_max_min": {
+      "num": 0,
+      "den": 1
+    },
+    "max_consecutive_dropouts": 0,
+    "max_age_min": {
+      "num": 1,
+      "den": 2
+    },
+    "tau_eff_max_min": {
+      "num": 1,
+      "den": 2
+    },
+    "time_unit": "min"
+  },
+  "residual_monitor_and_rta_config": {
+    "layer1_bound_mode": "empirical_burnin_constant",
+    "layer1_bound_basis": "empirical_burnin_baseline",
+    "layer1_delta_cert": {
+      "num": 5,
+      "den": 1
+    },
+    "layer1_noise_margin": {
+      "num": 1,
+      "den": 1
+    },
+    "layer1_unit": "dimensionless",
+    "betting_deadband": {
+      "num": 4,
+      "den": 1
+    },
+    "betting_mu0": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_alpha_warn": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_alarm": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_rounding_grid_den": 1000000,
+    "betting_grid": [
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 2
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 2,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 4,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      }
+    ],
+    "cusum_slack_kappa": {
+      "num": 4,
+      "den": 1
+    },
+    "cusum_h_warn": {
+      "num": 150,
+      "den": 1
+    },
+    "cusum_h_alarm": {
+      "num": 250,
+      "den": 1
+    },
+    "cusum_triggers_hard_fallback": false,
+    "stuck_sensor_window_k": 4,
+    "stuck_sensor_active_channels": [
+      "T210_C",
+      "T212_C",
+      "PIC101_mbar",
+      "M203_kg_per_h"
+    ],
+    "stuck_sensor_empirical_disclosure": "In raw operating_point_001 CSVs, 0.01 C ADC quantization on T210/T212 occasionally produces 4+ identical readings at steady state (max run 7 on T210, 4 on T212 in train_normal), M203 is absent in train_normal and intermittently zero (max run 26) in test_anormal, whereas PIC101 never repeats more than twice (max run 2 in train_normal, 1 in test_anormal).",
+    "rta_policy": {
+      "dwell_steps_k": 2,
+      "hysteresis_margin_eta": {
+        "num": 1,
+        "den": 2
+      },
+      "fallback_is_absorbing": true,
+      "fallback_action": "emergency_feed_reduction_shutdown"
+    },
+    "verified_first_layer1_crossing_test_anormal": {
+      "row_index_0idx": 103,
+      "timestamp": "16:23:30",
+      "ground_truth_label": 1,
+      "dominant_bank": "mass_balance_parity",
+      "pic101_below_hard_ceiling": true,
+      "layer2_triggers_inactive_at_crossing": true
+    }
+  },
+  "explicitly_excluded_datasets": [
+    {
+      "name": "Tennessee Eastman Process (Harvard Dataverse)",
+      "identifier": "10.7910/DVN/6C3JR1",
+      "exclusion_reasons": [
+        "Missing SPDX CC0 license tag and mutable Dataverse TermsOfUse.",
+        "1.40 GB binary .RData archive incompatible with lightweight transparent repository traceability.",
+        "Opaque 50-state Fortran 77 DAE simulator rather than physical mini-plant telemetry."
+      ]
+    },
+    {
+      "name": "UCI Gas Sensor Drift Dataset",
+      "identifier": "UCI ML Repository ID 224 / 270",
+      "exclusion_reasons": [
+        "Null API license metadata (unverifiable Apache-2.0 redistribution compatibility)."
+      ]
+    }
+  ]
+}

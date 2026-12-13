@@ -1,0 +1,356 @@
+{
+  "categories": {
+    "lean_kernel_tamper": 3,
+    "real_data_detection": 2,
+    "synthetic_fault_injection": 4
+  },
+  "passed": 9,
+  "records": {
+    "FI-5A-1": {
+      "active_triggers": [
+        "layer1_discrepancy_breach"
+      ],
+      "category": "synthetic_fault_injection",
+      "fallback_action_commanded": "emergency_shutdown",
+      "fallback_events": 1,
+      "id": "FI-5A-1",
+      "passed": true,
+      "primary_trigger": "layer1_discrepancy_breach",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "rational_evidence": {
+        "T_K": {
+          "den": 10000000000,
+          "num": 3562820558033
+        },
+        "c_a_mol_per_L": {
+          "den": 2000000000,
+          "num": 973796597
+        },
+        "consecutive_dropouts": {
+          "den": 1,
+          "num": 0
+        },
+        "cusum": {
+          "den": 2500000000,
+          "num": 1943610989
+        },
+        "layer1_bound": {
+          "den": 1638449602706909179687500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "num": 1192449049020034528612848524811458706903558340750370053400595341303485841518133989573635164711008475000789055764821677411655647442405311669473919764770050870115530034861311632277181051348275355766191429816148570532363989649066994503829349560084346687118728743102100105903748066182481564368411
+        },
+        "measurement": {
+          "den": 10000000000,
+          "num": 3562820558033
+        },
+        "prediction": {
+          "den": 10000000000,
+          "num": 3553046114077
+        },
+        "residual": {
+          "den": 2500000000,
+          "num": 2443610989
+        },
+        "wealth": {
+          "den": 40000,
+          "num": 98087
+        }
+      },
+      "scenario_id": "5A-04",
+      "status": "passed",
+      "step_index": 2,
+      "verdict": "rejected_assumption_violation"
+    },
+    "FI-5A-2": {
+      "active_triggers": [
+        "filter_box_infeasible"
+      ],
+      "category": "synthetic_fault_injection",
+      "fallback_action_commanded": "emergency_shutdown",
+      "fallback_events": 1,
+      "id": "FI-5A-2",
+      "passed": true,
+      "primary_trigger": "filter_box_infeasible",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "rational_evidence": {
+        "T_K": {
+          "den": 10000000000,
+          "num": 3551537935783
+        },
+        "b_rob": {
+          "den": 1195000000000000000,
+          "num": -723651123904785404779
+        },
+        "c_a_mol_per_L": {
+          "den": 10000000000,
+          "num": 4958060923
+        },
+        "consecutive_dropouts": {
+          "den": 1,
+          "num": 0
+        },
+        "cusum": {
+          "den": 1,
+          "num": 0
+        },
+        "deficit": {
+          "den": 5000000000000000,
+          "num": 413707511358139
+        },
+        "layer1_bound": {
+          "den": 29326171875000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "num": 17519705556078500889639773563167217231278772100962950906638128672700616968375295336879578254179215500412835394112462256779396395049263
+        },
+        "measurement": {
+          "den": 10000000000,
+          "num": 3551537935783
+        },
+        "phi_max": {
+          "den": 239,
+          "num": -144750
+        },
+        "prediction": {
+          "den": 10000000000,
+          "num": 3551537935783
+        },
+        "residual": {
+          "den": 1,
+          "num": 0
+        },
+        "wealth": {
+          "den": 2000,
+          "num": 1149
+        }
+      },
+      "scenario_id": "5A-06",
+      "status": "passed",
+      "step_index": 1,
+      "verdict": "certified_fallback_latched"
+    },
+    "FI-5A-3": {
+      "category": "lean_kernel_tamper",
+      "change": "Replaced the positive 5A-06 Farkas deficit with zero.",
+      "exit_code": 1,
+      "id": "FI-5A-3",
+      "passed": true,
+      "status": "passed",
+      "verdict": "lean_kernel_rejection"
+    },
+    "FI-5B-1": {
+      "active_triggers": [
+        "layer2_betting_alarm",
+        "layer2_drift_warning"
+      ],
+      "category": "real_data_detection",
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "fallback_events": 1,
+      "id": "FI-5B-1",
+      "lead_to_cusum_min": 107,
+      "lead_to_layer1_min": 215,
+      "passed": true,
+      "primary_trigger": "layer2_betting_alarm",
+      "provenance_tier": "real_experimental_time_series",
+      "rational_evidence": {
+        "Ewe_mV": {
+          "den": 10,
+          "num": 23179
+        },
+        "betting_wealth": {
+          "den": 4000000,
+          "num": 401219397
+        },
+        "bound_mV": {
+          "den": 1,
+          "num": 220
+        },
+        "cusum_mV": {
+          "den": 2000,
+          "num": 883049
+        },
+        "residual_mV": {
+          "den": 6000,
+          "num": 1000423
+        },
+        "score": {
+          "den": 630000,
+          "num": 310423
+        }
+      },
+      "scenario_id": "irox_deg_rep1",
+      "step_index": 8,
+      "timestamp_min": {
+        "den": 1,
+        "num": 128
+      },
+      "verdict": "certified_fallback_latched"
+    },
+    "FI-5B-2": {
+      "active_triggers": [
+        "stuck_sensor_fault"
+      ],
+      "category": "synthetic_fault_injection",
+      "fallback_action_commanded": "emergency_current_shutdown",
+      "fallback_events": 1,
+      "freeze_window_min": [
+        120,
+        124
+      ],
+      "id": "FI-5B-2",
+      "identical_active_samples": 5,
+      "lead_to_cusum_min": null,
+      "lead_to_layer1_min": null,
+      "passed": true,
+      "primary_trigger": "stuck_sensor_fault",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "rational_evidence": {
+        "Ewe_mV": {
+          "den": 25,
+          "num": 54628
+        },
+        "betting_wealth": {
+          "den": 4000000,
+          "num": 3907561
+        },
+        "bound_mV": {
+          "den": 1,
+          "num": 220
+        },
+        "cusum_mV": {
+          "den": 1,
+          "num": 0
+        },
+        "residual_mV": {
+          "den": 6000,
+          "num": 203743
+        },
+        "score": {
+          "den": 1,
+          "num": 0
+        }
+      },
+      "scenario_id": "irox_add_rep2_frozen",
+      "source_trace": "irox_add_rep2",
+      "step_index": 4,
+      "timestamp_min": {
+        "den": 1,
+        "num": 124
+      },
+      "verdict": "certified_fallback_latched"
+    },
+    "FI-5B-3": {
+      "category": "lean_kernel_tamper",
+      "change": "Increased step 8 wealth numerator by one at denominator 4000000.",
+      "exit_code": 1,
+      "id": "FI-5B-3",
+      "passed": true,
+      "status": "passed",
+      "verdict": "lean_kernel_rejection"
+    },
+    "FI-5C-1": {
+      "active_triggers": [
+        "layer1_discrepancy_breach"
+      ],
+      "category": "real_data_detection",
+      "csv_label_latency_s": 1050,
+      "csv_row": 103,
+      "dominant_bank": "mass_balance_parity",
+      "evidence": {
+        "PIC101_mbar": {
+          "den": 1000000,
+          "num": 960428833
+        },
+        "age_min": {
+          "den": 1,
+          "num": 0
+        },
+        "bound": {
+          "den": 1,
+          "num": 6
+        },
+        "column_thermal_parity": {
+          "den": 250,
+          "num": 3
+        },
+        "csv_row": {
+          "den": 1,
+          "num": 103
+        },
+        "cusum": {
+          "den": 125000000,
+          "num": 17482153339
+        },
+        "dropouts": {
+          "den": 1,
+          "num": 0
+        },
+        "heater_tracking": {
+          "den": 400000,
+          "num": 49999
+        },
+        "mass_balance_parity": {
+          "den": 125000000,
+          "num": 17982153339
+        },
+        "pressure_margin": {
+          "den": 500000,
+          "num": 428833
+        },
+        "residual": {
+          "den": 125000000,
+          "num": 17982153339
+        },
+        "wealth": {
+          "den": 800000,
+          "num": 834903
+        }
+      },
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "id": "FI-5C-1",
+      "passed": true,
+      "primary_trigger": "layer1_discrepancy_breach",
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 103,
+      "timestamp": "16:23:30",
+      "verdict": "rejected_assumption_violation",
+      "yaml_latency_s": 1110
+    },
+    "FI-5C-2": {
+      "active_triggers": [
+        "dropout_or_staleness_exceeded"
+      ],
+      "category": "synthetic_fault_injection",
+      "consecutive_dropouts": 2,
+      "csv_rows": [
+        105,
+        106
+      ],
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "id": "FI-5C-2",
+      "max_age_observed_min": {
+        "den": 1,
+        "num": 1
+      },
+      "passed": true,
+      "primary_trigger": "dropout_or_staleness_exceeded",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "step_index": 10,
+      "verdict": "certified_fallback_latched"
+    },
+    "FI-5C-3": {
+      "category": "lean_kernel_tamper",
+      "exit_code": 1,
+      "id": "FI-5C-3",
+      "passed": true,
+      "tampered_threshold": {
+        "den": 1,
+        "num": 144
+      },
+      "verdict": "lean_kernel_rejection"
+    }
+  },
+  "tamper_exit_codes": {
+    "FI-5A-3": 1,
+    "FI-5B-3": 1,
+    "FI-5C-3": 1
+  },
+  "total": 9
+}

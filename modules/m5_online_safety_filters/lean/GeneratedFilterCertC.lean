@@ -1,0 +1,760 @@
+module
+
+public import SafetyFilterFoundations
+import all SafetyFilterFoundations
+
+public section
+namespace FormalChemLab.M5.CertC
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4096
+attribute [local semireducible] Rat.add Rat.mul Rat.inv Rat.sub
+
+-- Normalized heater, temperature, mass, and pressure residuals in CSV order.
+structure Four where
+  a : Rat
+  b : Rat
+  c : Rat
+  d : Rat
+  deriving DecidableEq
+
+structure Reading where
+  banks : Four
+  pressure : Rat
+  stuck : Bool
+
+structure Replay where
+  n : Nat
+  balances : Four
+  cusum : Rat
+  peaks : Four
+  drops : Nat
+  first : Option (Nat × RTAInput)
+  mode : Mode
+  wealthWarn : Option Nat
+  wealthAlarm : Option Nat
+  cusumWarn : Option Nat
+  cusumAlarm : Option Nat
+  deriving DecidableEq
+
+def initial : Replay :=
+  ⟨0, ⟨1, 1, 1, 1⟩, 0, ⟨0, 0, 0, 0⟩, 0, none, .nominal, none, none, none, none⟩
+
+def crossing (old : Option Nat) (k : Nat) (level value : Rat) : Option Nat :=
+  if level ≤ value then old.or (some k) else old
+
+
+def tolerance : Rat := 6
+def ceiling : Rat := 1050
+def tau : Rat := 1/2
+def config : MonitorConfig 4 :=
+  ⟨⟨1000000, 1/100, ![1/2, 1, 2, 4], ![1/4, 1/4, 1/4, 1/4]⟩,
+   4, 4, 1/20, 1/100, 150, 250⟩
+def policy : Policy :=
+  ⟨0, 1/2, config.alphaWarn⁻¹, config.alphaAlarm⁻¹, config.cusumWarn,
+   config.cusumAlarm, false, 2, 1/2, 0, .emergencyFeedReductionShutdown⟩
+
+
+def advance (s : Replay) (packet : Option Reading) : Replay :=
+  let x := packet.getD ⟨⟨0, 0, 0, 0⟩, 0, false⟩
+  let r := x.banks
+  let e := max (max r.a r.b) (max r.c r.d)
+  let o : Observation := ⟨e, tolerance⟩
+  let z := score config.deadband o
+  let b := config.betting
+  let update := betStep b.grid b.mean
+  let w := s.balances
+  let u : Four := if packet.isNone then w else
+    ⟨update (b.bet 0) w.a z, update (b.bet 1) w.b z,
+     update (b.bet 2) w.c z, update (b.bet 3) w.d z⟩
+  let wealth := b.weight 0 * u.a + b.weight 1 * u.b + b.weight 2 * u.c + b.weight 3 * u.d
+  let c := if packet.isNone then s.cusum else cusumStep config.kappa s.cusum e
+  let drops := if packet.isNone then s.drops + 1 else 0
+  let i : RTAInput := ⟨⟨decide (ceiling ≤ x.pressure), false, o, drops, drops * tau,
+                         x.stuck, wealth, c⟩, false, false, 0, 0, false⟩
+  let out := stepRTA policy ⟨s.mode, 0⟩ i
+  let first := if out.primary.isSome then s.first.or (some (s.n, i)) else s.first
+  let p := s.peaks
+  ⟨s.n+1, u, c, ⟨max p.a r.a, max p.b r.b, max p.c r.c, max p.d r.d⟩,
+   drops, first, out.next.mode,
+   crossing s.wealthWarn s.n policy.wealthWarn wealth,
+   crossing s.wealthAlarm s.n policy.wealthAlarm wealth,
+   crossing s.cusumWarn s.n policy.cusumWarn c,
+   crossing s.cusumAlarm s.n policy.cusumAlarm c⟩
+
+def Latched (i : RTAInput) : Prop :=
+  ∀ s : State, ∀ rest : List RTAInput,
+    let next := (stepRTA policy s i).next
+    (runRTA policy next rest).mode = .fallback ∧
+    (runRTA policy next rest).latched = true ∧
+    ∀ j, (stepRTA policy (runRTA policy next rest) j).action =
+      .shutdown .emergencyFeedReductionShutdown
+
+private theorem latch {i : RTAInput} (h : Hard policy i) : Latched i := by
+  intro s rest
+  exact fallback_is_absorbing_latch policy (s := (stepRTA policy s i).next)
+    (infeasibility_or_breach_implies_fallback s h).1 rest
+
+
+def heldoutRows0 : List (Option Reading) := [
+  some ⟨⟨0, 1/250, 0, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨0, 1/250, 0, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨0, 3/250, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 3/3125, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 2599/125000000, 21759/62500⟩, 120021759/125000, false⟩,
+  some ⟨⟨49999/400000, 1/125, 33087/125000000, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 73367/250000000, 188501/200000⟩, 384188501/400000, false⟩]
+def heldoutAfter8 : Replay :=
+  ⟨8, ⟨96069/100000, 115343/125000, 850761/1000000, 180347/250000⟩, 0, ⟨50003/400000, 3/250, 3/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows0Checked :
+  heldoutRows0.foldl advance initial = heldoutAfter8 := by decide +kernel
+
+def heldoutRows8 : List (Option Reading) := [
+  some ⟨⟨0, 9/500, 16549/62500000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 0, 1027343/1000000⟩, 1921027343/2000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨0, 0, 0, 598633/500000⟩, 960598633/1000000, false⟩,
+  some ⟨⟨0, 1/125, 0, 38147/500000⟩, 959961853/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 1192871/500000⟩, 961192871/1000000, false⟩,
+  some ⟨⟨0, 0, 0, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨0, 1/250, 0, 1112183/1000000⟩, 1921112183/2000000, false⟩]
+def heldoutAfter16 : Replay :=
+  ⟨16, ⟨230731/250000, 851453/1000000, 45237/62500, 260199/500000⟩, 0, ⟨50003/400000, 9/500, 3/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows8Checked :
+  heldoutRows8.foldl advance heldoutAfter8 = heldoutAfter16 := by decide +kernel
+
+def heldoutRows16 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/500, 0, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 0, 687989/1000000⟩, 1920687989/2000000, false⟩,
+  some ⟨⟨49999/400000, 0, 0, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨49999/400000, 7/500, 0, 171997/250000⟩, 480171997/500000, false⟩,
+  some ⟨⟨49999/400000, 0, 0, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/100, 0, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 428833/500000⟩, 960428833/1000000, false⟩]
+def heldoutAfter24 : Replay :=
+  ⟨24, ⟨886643/1000000, 785669/1000000, 153943/250000, 23463/62500⟩, 0, ⟨50003/400000, 9/500, 3/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows16Checked :
+  heldoutRows16.foldl advance heldoutAfter16 = heldoutAfter24 := by decide +kernel
+
+def heldoutRows24 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 1/250, 11883/3125, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨49999/800000, 0, 11883/3125, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨0, 3/500, 131104649/125000000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 146156349/250000000, 1282349/1000000⟩, 1921282349/2000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 146150869/250000000, 188501/200000⟩, 384188501/400000, false⟩,
+  some ⟨⟨50003/400000, 0, 12/3125, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 12/3125, 895691/500000⟩, 960895691/1000000, false⟩]
+def heldoutAfter32 : Replay :=
+  ⟨32, ⟨851787/1000000, 90621/125000, 523871/1000000, 270813/1000000⟩, 0, ⟨50003/400000, 9/500, 11883/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows24Checked :
+  heldoutRows24.foldl advance heldoutAfter24 = heldoutAfter32 := by decide +kernel
+
+def heldoutRows32 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/250, 20791/250000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 0, 34626/15625⟩, 15017313/15625, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 61493/250000⟩, 479938507/500000, false⟩,
+  some ⟨⟨0, 0, 0, 726013/500000⟩, 960726013/1000000, false⟩,
+  some ⟨⟨0, 1/500, 0, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨49999/800000, 3/500, 0, 428833/500000⟩, 960428833/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 117163/200000⟩, 383882837/400000, false⟩]
+def heldoutAfter40 : Replay :=
+  ⟨40, ⟨409151/500000, 167239/250000, 445687/1000000, 97679/500000⟩, 0, ⟨50003/400000, 9/500, 11883/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows32Checked :
+  heldoutRows32.foldl advance heldoutAfter32 = heldoutAfter40 := by decide +kernel
+
+def heldoutRows40 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/500, 0, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨0, 0, 0, 69629/200000⟩, 384069629/400000, false⟩,
+  some ⟨⟨0, 1/500, 12/3125, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨49999/400000, 1/250, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/400000, 1/250, 980791/250000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 147411/250000000, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 7/500, 0, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/50, 147531/250000000, 341797/250000⟩, 480341797/500000, false⟩]
+def heldoutAfter48 : Replay :=
+  ⟨48, ⟨196533/250000, 77159/125000, 37917/100000, 140927/1000000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows40Checked :
+  heldoutRows40.foldl advance heldoutAfter40 = heldoutAfter48 := by decide +kernel
+
+def heldoutRows48 : List (Option Reading) := [
+  some ⟨⟨0, 1/500, 52957/50000000, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 443213/200000⟩, 384443213/400000, false⟩,
+  some ⟨⟨0, 1/500, 0, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 307373/200000⟩, 384307373/400000, false⟩,
+  some ⟨⟨0, 2/125, 0, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 0, 375293/200000⟩, 384375293/400000, false⟩,
+  some ⟨⟨0, 3/500, 3/3125, 1659851/500000⟩, 961659851/1000000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 428833/500000⟩, 960428833/1000000, false⟩]
+def heldoutAfter56 : Replay :=
+  ⟨56, ⟨755227/1000000, 569581/1000000, 16129/50000, 101659/1000000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows48Checked :
+  heldoutRows48.foldl advance heldoutAfter48 = heldoutAfter56 := by decide +kernel
+
+def heldoutRows56 : List (Option Reading) := [
+  some ⟨⟨0, 1/500, 33087/125000000, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨0, 1/250, 73367/250000000, 518067/1000000⟩, 1920518067/2000000, false⟩,
+  some ⟨⟨0, 3/500, 43451/62500000, 1489929/500000⟩, 961489929/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 768433/500000⟩, 960768433/1000000, false⟩,
+  some ⟨⟨0, 3/500, 33087/125000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 46633/250000000, 202713/125000⟩, 240202713/250000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 16549/62500000, 405487/250000⟩, 480405487/500000, false⟩]
+def heldoutAfter63 : Replay :=
+  ⟨63, ⟨729183/1000000, 132721/250000, 70009/250000, 76389/1000000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem heldoutRows56Checked :
+  heldoutRows56.foldl advance heldoutAfter56 = heldoutAfter63 := by decide +kernel
+
+def heldoutTrace : List (List (Option Reading)) :=
+  [heldoutRows0, heldoutRows8, heldoutRows16, heldoutRows24, heldoutRows32, heldoutRows40, heldoutRows48, heldoutRows56]
+def heldoutResult := heldoutTrace.foldl (fun s xs => xs.foldl advance s) initial
+private theorem heldoutChecked : heldoutResult = heldoutAfter63 := by
+  simp only [heldoutResult, heldoutTrace, List.foldl_cons, List.foldl_nil,
+    heldoutRows0Checked, heldoutRows8Checked, heldoutRows16Checked, heldoutRows24Checked, heldoutRows32Checked, heldoutRows40Checked, heldoutRows48Checked, heldoutRows56Checked]
+
+theorem heldoutNormalNoFallback :
+    heldoutResult.n = 63 ∧ heldoutResult.peaks = ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩ ∧
+    heldoutResult.mode = .nominal ∧ heldoutResult.first = none := by
+  rw [heldoutChecked]
+  decide +kernel
+
+def anormalInput : RTAInput :=
+  ⟨⟨false, false, ⟨17982153339/125000000, tolerance⟩, 0, 0, false,
+     834903/800000, 17482153339/125000000⟩, false, false, 0, 0, false⟩
+
+def anormalRows0 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 11/125, 0, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨49999/800000, 21/250, 17881/250000000, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 43/500, 1108672703/250000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨0, 37/500, 1108890877/250000000, 202713/125000⟩, 240202713/250000, false⟩,
+  some ⟨⟨0, 1/10, 551/2500000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨0, 39/500, 17881/250000000, 726013/500000⟩, 960726013/1000000, false⟩,
+  some ⟨⟨50003/400000, 37/500, 63639/125000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨0, 7/100, 218143/500000000, 23407/250000⟩, 480023407/500000, false⟩]
+def anormalAfter8 : Replay :=
+  ⟨8, ⟨295559/250000, 686437/500000, 443493/250000, 2622103/1000000⟩, 0, ⟨50003/400000, 1/10, 1108890877/250000000, 245163/125000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows0Checked :
+  anormalRows0.foldl advance initial = anormalAfter8 := by decide +kernel
+
+def anormalRows8 : List (Option Reading) := [
+  some ⟨⟨0, 9/125, 13919497/3125000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 37/500, 120431089/250000000, 500733/1000000⟩, 1919499267/2000000, false⟩,
+  some ⟨⟨0, 9/125, 119651089/125000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨49999/800000, 37/500, 261456953/250000000, 598633/500000⟩, 960598633/1000000, false⟩,
+  some ⟨⟨49999/400000, 39/500, 9/6250, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨0, 2/25, 3/3125, 1027343/1000000⟩, 1921027343/2000000, false⟩,
+  some ⟨⟨0, 17/250, 3/3125, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨0, 33/500, 9/6250, 10746/15625⟩, 15005373/15625, false⟩]
+def anormalAfter16 : Replay :=
+  ⟨16, ⟨316347/250000, 194679/125000, 2208769/1000000, 736319/200000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows8Checked :
+  anormalRows8.foldl advance anormalAfter8 = anormalAfter16 := by decide +kernel
+
+def anormalRows16 : List (Option Reading) := [
+  some ⟨⟨0, 8/125, 21/6250, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨49999/800000, 17/250, 93/3125, 23407/250000⟩, 480023407/500000, false⟩,
+  some ⟨⟨0, 9/125, 102/3125, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨0, 9/125, 110373/100000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨50003/400000, 33/500, 38373/50000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨0, 7/125, 1188909/250000000, 42717/31250⟩, 60042717/62500, false⟩,
+  some ⟨⟨0, 17/250, 9/6250, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 8/125, 3/3125, 245163/125000⟩, 240245163/250000, false⟩]
+def anormalAfter24 : Replay :=
+  ⟨24, ⟨607823/500000, 1437109/1000000, 58723/31250, 1327931/500000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows16Checked :
+  anormalRows16.foldl advance anormalAfter16 = anormalAfter24 := by decide +kernel
+
+def anormalRows24 : List (Option Reading) := [
+  some ⟨⟨0, 1/20, 3/3125, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨0, 6/125, 9/6250, 1112427/1000000⟩, 1921112427/2000000, false⟩,
+  some ⟨⟨0, 41/500, 9/6250, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨0, 8/125, 21/6250, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/400000, 31/500, 9/6250, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨49999/800000, 31/500, 9/6250, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨0, 33/500, 21/6250, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 7/125, 9/6250, 687989/1000000⟩, 1920687989/2000000, false⟩]
+def anormalAfter32 : Replay :=
+  ⟨32, ⟨1167859/1000000, 4144/3125, 319739/200000, 478977/250000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows24Checked :
+  anormalRows24.foldl advance anormalAfter24 = anormalAfter32 := by decide +kernel
+
+def anormalRows32 : List (Option Reading) := [
+  some ⟨⟨0, 8/125, 9/6250, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨50003/400000, 9/250, 3/3125, 772583/1000000⟩, 1920772583/2000000, false⟩,
+  some ⟨⟨0, 21/500, 3/3125, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨50003/400000, 21/500, 106903/50000000, 8789/1000000⟩, 1920008789/2000000, false⟩,
+  some ⟨⟨0, 23/500, 268471/250000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 13/250, 1819547/500000000, 428833/500000⟩, 960428833/1000000, false⟩,
+  some ⟨⟨0, 1/20, 584333/250000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨0, 19/500, 23382589/250000000, 598633/500000⟩, 960598633/1000000, false⟩]
+def anormalAfter40 : Replay :=
+  ⟨40, ⟨1121949/1000000, 1223631/1000000, 340027/250000, 1382113/1000000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows32Checked :
+  anormalRows32.foldl advance anormalAfter32 = anormalAfter40 := by decide +kernel
+
+def anormalRows40 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 21/500, 11745491/125000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨0, 27/500, 720001/500000000, 1023071/500000⟩, 961023071/1000000, false⟩,
+  some ⟨⟨50003/400000, 23/500, 9/6250, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨49999/400000, 27/500, 189/6250, 193207/250000⟩, 480193207/500000, false⟩,
+  some ⟨⟨50003/400000, 21/500, 1551/6250, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨0, 23/500, 9/6250, 1366943/1000000⟩, 1921366943/2000000, false⟩,
+  some ⟨⟨50003/400000, 23/500, 11829887/250000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨49999/800000, 6/125, 360719/3906250, 2046387/1000000⟩, 1922046387/2000000, false⟩]
+def anormalAfter48 : Replay :=
+  ⟨48, ⟨215569/200000, 225819/200000, 578563/500000, 997037/1000000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows40Checked :
+  anormalRows40.foldl advance anormalAfter40 = anormalAfter48 := by decide +kernel
+
+def anormalRows48 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 23/500, 8164687/125000000, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨0, 19/500, 3774837/500000000, 755249/1000000⟩, 1919244751/2000000, false⟩,
+  some ⟨⟨49999/400000, 9/250, 578071/62500000, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨0, 19/500, 171737/31250000, 54123/125000⟩, 240054123/250000, false⟩,
+  some ⟨⟨0, 13/250, 1128981/125000000, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨0, 6/125, 679633/250000000, 518067/1000000⟩, 1920518067/2000000, false⟩,
+  some ⟨⟨0, 17/500, 9/3125, 1489929/500000⟩, 961489929/1000000, false⟩,
+  some ⟨⟨50003/400000, 6/125, 666201/500000000, 259033/500000⟩, 960259033/1000000, false⟩]
+def anormalAfter56 : Replay :=
+  ⟨56, ⟨517737/500000, 520931/500000, 984437/1000000, 44953/62500⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows48Checked :
+  anormalRows48.foldl advance anormalAfter48 = anormalAfter56 := by decide +kernel
+
+def anormalRows56 : List (Option Reading) := [
+  some ⟨⟨0, 23/500, 851857/250000000, 61493/250000⟩, 479938507/500000, false⟩,
+  some ⟨⟨0, 21/500, 797423/500000000, 2130981/1000000⟩, 1922130981/2000000, false⟩,
+  some ⟨⟨0, 21/500, 758673/250000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 21/500, 742293/500000000, 1451783/1000000⟩, 1921451783/2000000, false⟩,
+  some ⟨⟨0, 11/500, 88291/62500000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨49999/800000, 21/500, 45491/250000000, 34626/15625⟩, 15017313/15625, false⟩,
+  some ⟨⟨49999/400000, 1/25, 119999/250000000, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨50003/400000, 19/500, 123641/31250000, 137549/200000⟩, 384137549/400000, false⟩]
+def anormalAfter64 : Replay :=
+  ⟨64, ⟨994769/1000000, 961369/1000000, 418759/500000, 103771/200000⟩, 0, ⟨50003/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows56Checked :
+  anormalRows56.foldl advance anormalAfter56 = anormalAfter64 := by decide +kernel
+
+def anormalRows64 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 1/50, 838291/62500000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨199997/400000, 1/100, 129277/20000000, 598633/500000⟩, 960598633/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/100, 427321/62500000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 229803/125000000, 1112183/1000000⟩, 1921112183/2000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 127303/250000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 3/500, 2250983/500000000, 341797/250000⟩, 480341797/500000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 1023/3125, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨0, 1/250, 85295487/250000000, 401123/250000⟩, 479598877/500000, false⟩]
+def anormalAfter72 : Replay :=
+  ⟨72, ⟨59729/62500, 443547/500000, 28501/40000, 374293/1000000⟩, 0, ⟨199997/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows64Checked :
+  anormalRows64.foldl advance anormalAfter64 = anormalAfter72 := by decide +kernel
+
+def anormalRows72 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/100, 323947/125000000, 1065491/500000⟩, 961065491/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 21/6250, 348389/1000000⟩, 1920348389/2000000, false⟩,
+  some ⟨⟨49999/400000, 3/250, 269129/250000000, 17107/15625⟩, 29982893/31250, false⟩,
+  some ⟨⟨50003/400000, 3/500, 229087/250000000, 307373/200000⟩, 384307373/400000, false⟩,
+  some ⟨⟨50003/400000, 1/100, 73331/62500000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨0, 1/125, 233951/125000000, 165527/500000⟩, 959834473/1000000, false⟩,
+  some ⟨⟨0, 3/250, 483651/125000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 173951/125000000, 942749/1000000⟩, 1920942749/2000000, false⟩]
+def anormalAfter80 : Replay :=
+  ⟨80, ⟨57381/62500, 818557/1000000, 121237/200000, 33751/125000⟩, 0, ⟨199997/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows72Checked :
+  anormalRows72.foldl advance anormalAfter72 = anormalAfter80 := by decide +kernel
+
+def anormalRows80 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 3/500, 12267/10000000, 632507/500000⟩, 959367493/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 29673/20000000, 518067/1000000⟩, 1920518067/2000000, false⟩,
+  some ⟨⟨49999/400000, 1/125, 1016387/250000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨49999/800000, 3/500, 183613/250000000, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨50003/400000, 2/125, 352699/250000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨0, 1/125, 90871/500000000, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/125, 119999/250000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨50003/400000, 2/125, 734563/250000000, 137549/200000⟩, 384137549/400000, false⟩]
+def anormalAfter88 : Replay :=
+  ⟨88, ⟨176401/200000, 151063/200000, 515717/1000000, 194777/1000000⟩, 0, ⟨199997/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows80Checked :
+  anormalRows80.foldl advance anormalAfter80 = anormalAfter88 := by decide +kernel
+
+def anormalRows88 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/125, 172697/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 3/250, 508193/125000000, 428833/500000⟩, 960428833/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 91807/125000000, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨49999/800000, 3/250, 494659/7812500, 500733/1000000⟩, 1919499267/2000000, false⟩,
+  some ⟨⟨50003/400000, 1/100, 15719999/250000000, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨49999/800000, 1/100, 719999/250000000, 307373/200000⟩, 384307373/400000, false⟩,
+  some ⟨⟨0, 2/125, 389131/250000000, 377747/500000⟩, 959622253/1000000, false⟩,
+  some ⟨⟨49999/400000, 3/250, 18327/20000000, 193207/250000⟩, 480193207/500000, false⟩]
+def anormalAfter96 : Replay :=
+  ⟨96, ⟨211833/250000, 2178/3125, 438749/1000000, 70253/500000⟩, 0, ⟨199997/400000, 1/10, 13919497/3125000, 1489929/500000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem anormalRows88Checked :
+  anormalRows88.foldl advance anormalAfter88 = anormalAfter96 := by decide +kernel
+
+def anormalRows96 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 2/125, 293327/250000000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨50003/400000, 2/125, 3479/2500000, 428833/500000⟩, 960428833/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 423651/125000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/250, 695803/500000000, 324341/200000⟩, 384324341/400000, false⟩,
+  some ⟨⟨0, 1/100, 153337/125000000, 38147/500000⟩, 959961853/1000000, false⟩,
+  some ⟨⟨0, 3/250, 7159/7812500, 768433/500000⟩, 960768433/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 210871/250000000, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/400000, 3/250, 17982153339/125000000, 428833/500000⟩, 960428833/1000000, false⟩]
+def anormalAfter104 : Replay :=
+  ⟨104, ⟨611539/500000, 1292723/1000000, 1135043/1000000, 523671/1000000⟩, 17482153339/125000000, ⟨199997/400000, 1/10, 17982153339/125000000, 1489929/500000⟩, 0, some (103, anormalInput), .fallback, none, none, none, none⟩
+private theorem anormalRows96Checked :
+  anormalRows96.foldl advance anormalAfter96 = anormalAfter104 := by decide +kernel
+
+def anormalRows104 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 1/125, 35964810871/250000000, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨49999/800000, 3/500, 11591/7812500, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 3/500, 359999/125000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨50003/400000, 1/100, 307433/125000000, 178467/1000000⟩, 1920178467/2000000, false⟩,
+  some ⟨⟨49999/400000, 3/250, 368493/250000000, 174469/50000⟩, 96174469/100000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 409237/250000000, 210083/250000⟩, 479789917/500000, false⟩,
+  some ⟨⟨0, 1/125, 375181/125000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 1631717/500000000, 188501/200000⟩, 384188501/400000, false⟩]
+def anormalAfter112 : Replay :=
+  ⟨112, ⟨1765451/1000000, 2397751/1000000, 293637/100000, 1951813/1000000⟩, 64786448049/250000000, ⟨199997/400000, 1/10, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, none, none, some 104, some 104⟩
+private theorem anormalRows104Checked :
+  anormalRows104.foldl advance anormalAfter104 = anormalAfter112 := by decide +kernel
+
+def anormalRows112 : List (Option Reading) := [
+  some ⟨⟨0, 3/250, 209131/250000000, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨49999/800000, 1/125, 423651/125000000, 443213/200000⟩, 384443213/400000, false⟩,
+  some ⟨⟨49999/400000, 3/500, 869127/250000000, 17107/15625⟩, 29982893/31250, false⟩,
+  some ⟨⟨49999/400000, 1/100, 7321/2500000, 1095093/1000000⟩, 1918904907/2000000, false⟩,
+  some ⟨⟨449997/400000, 7/500, 123651/125000000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨2300003/800000, 1/125, 741829/500000000, 69629/200000⟩, 384069629/400000, false⟩,
+  some ⟨⟨1050003/400000, 39/500, 719999/250000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨199997/800000, 199/500, 1128287/500000000, 443213/200000⟩, 384443213/400000, false⟩]
+def anormalAfter120 : Replay :=
+  ⟨120, ⟨424013/250000, 553127/250000, 312269/125000, 704007/500000⟩, 121765162223/500000000, ⟨2300003/800000, 199/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, none, none, some 104, some 104⟩
+private theorem anormalRows112Checked :
+  anormalRows112.foldl advance anormalAfter112 = anormalAfter120 := by decide +kernel
+
+def anormalRows120 : List (Option Reading) := [
+  some ⟨⟨199997/800000, 43/100, 275857/125000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 56/125, 66327/20000000, 598633/500000⟩, 960598633/1000000, false⟩,
+  some ⟨⟨50003/400000, 211/500, 389131/250000000, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/800000, 37/100, 120003/250000000, 556091/500000⟩, 960556091/1000000, false⟩,
+  some ⟨⟨49999/400000, 81/250, 120003/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 63/250, 187709/100000000, 307373/200000⟩, 384307373/400000, false⟩,
+  some ⟨⟨50003/400000, 19/100, 891513/250000000, 377747/500000⟩, 959622253/1000000, false⟩,
+  some ⟨⟨50003/400000, 13/100, 818003/500000000, 415893/1000000⟩, 1919584107/2000000, false⟩]
+def anormalAfter128 : Replay :=
+  ⟨128, ⟨1629383/1000000, 2041577/1000000, 2125331/1000000, 253931/250000⟩, 109257839223/500000000, ⟨2300003/800000, 56/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, none, none, some 104, some 104⟩
+private theorem anormalRows120Checked :
+  anormalRows120.foldl advance anormalAfter120 = anormalAfter128 := by decide +kernel
+
+def anormalRows128 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 23/250, 720003/250000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨50003/400000, 31/500, 1475759/500000000, 348389/1000000⟩, 1920348389/2000000, false⟩,
+  some ⟨⟨50003/400000, 6/125, 389131/250000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨50003/400000, 11/500, 5034992729/62500000, 1112427/1000000⟩, 1921112427/2000000, false⟩,
+  some ⟨⟨0, 1/25, 20140079997/250000000, 160437/100000⟩, 191839563/200000, false⟩,
+  some ⟨⟨50003/400000, 11/250, 53511/25000000, 772827/1000000⟩, 1920772827/2000000, false⟩,
+  some ⟨⟨49999/400000, 93/500, 810869/250000000, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨50003/400000, 7/10, 37091/25000000, 38147/500000⟩, 959961853/1000000, false⟩]
+def anormalAfter136 : Replay :=
+  ⟨136, ⟨883453/250000, 7611717/1000000, 4179797/250000, 19559877/1000000⟩, 177755588049/500000000, ⟨2300003/800000, 7/10, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, none, none, some 104, some 104⟩
+private theorem anormalRows128Checked :
+  anormalRows128.foldl advance anormalAfter128 = anormalAfter136 := by decide +kernel
+
+def anormalRows136 : List (Option Reading) := [
+  some ⟨⟨0, 1233/500, 89999/31250000, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨49999/800000, 1981/500, 960013/500000000, 137549/200000⟩, 384137549/400000, false⟩,
+  some ⟨⟨50003/400000, 2179/500, 267553/125000000, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨50003/400000, 1077/250, 57271/62500000, 137549/200000⟩, 384137549/400000, false⟩,
+  some ⟨⟨50003/400000, 2001/500, 247299/250000000, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨0, 877/250, 45433/250000000, 256421/200000⟩, 384256421/400000, false⟩,
+  some ⟨⟨0, 1473/500, 120003/250000000, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨0, 1217/500, 720003/250000000, 895813/500000⟩, 960895813/1000000, false⟩]
+def anormalAfter144 : Replay :=
+  ⟨144, ⟨3988631/1000000, 4796701/500000, 3196973/125000, 40609671/1000000⟩, 175747588049/500000000, ⟨2300003/800000, 2179/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, none, some 104, some 104⟩
+private theorem anormalRows136Checked :
+  anormalRows136.foldl advance anormalAfter136 = anormalAfter144 := by decide +kernel
+
+def anormalRows144 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 509/250, 332447/125000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨0, 577/250, 148363/100000000, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 657/250, 389123/250000000, 17107/15625⟩, 29982893/31250, false⟩,
+  some ⟨⟨0, 1421/500, 164445437/250000000, 925171/1000000⟩, 1919074829/2000000, false⟩,
+  some ⟨⟨49999/400000, 309/100, 16433511/25000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨50003/400000, 418/125, 207271/62500000, 259033/500000⟩, 960259033/1000000, false⟩,
+  some ⟨⟨50003/400000, 438/125, 98047299/250000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨0, 91/25, 98354567/250000000, 1706543/1000000⟩, 1921706543/2000000, false⟩]
+def anormalAfter152 : Replay :=
+  ⟨152, ⟨766369/200000, 4426129/500000, 1359933/62500, 2929539/100000⟩, 171443588049/500000000, ⟨2300003/800000, 2179/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, none, some 104, some 104⟩
+private theorem anormalRows144Checked :
+  anormalRows144.foldl advance anormalAfter144 = anormalAfter152 := by decide +kernel
+
+def anormalRows152 : List (Option Reading) := [
+  some ⟨⟨0, 187/50, 120003/250000000, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/800000, 967/250, 240003/250000000, 188501/200000⟩, 384188501/400000, false⟩,
+  some ⟨⟨0, 1979/500, 92447/125000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨50003/400000, 203/50, 148363/100000000, 23407/250000⟩, 480023407/500000, false⟩,
+  some ⟨⟨49999/400000, 2059/500, 810877/250000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨50003/400000, 521/125, 554563/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨0, 1063/250, 720003/250000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨50003/400000, 2141/500, 1144887/500000000, 428833/500000⟩, 960428833/1000000, false⟩]
+def anormalAfter160 : Replay :=
+  ⟨160, ⟨913183/200000, 778657/62500, 8348209/200000, 24201313/250000⟩, 171666588049/500000000, ⟨2300003/800000, 2179/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, none, some 104, some 104⟩
+private theorem anormalRows152Checked :
+  anormalRows152.foldl advance anormalAfter152 = anormalAfter160 := by decide +kernel
+
+def anormalRows160 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 2169/500, 53511/25000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨49999/800000, 437/100, 207271/62500000, 598511/500000⟩, 960598511/1000000, false⟩,
+  some ⟨⟨50003/400000, 553/125, 389131/250000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨50003/400000, 2233/500, 188879997/250000000, 603149/1000000⟩, 1920603149/2000000, false⟩,
+  some ⟨⟨0, 91/20, 94559999/125000000, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/400000, 2301/500, 4309/7812500, 1192993/500000⟩, 961192993/1000000, false⟩,
+  some ⟨⟨50003/400000, 574/125, 312007/250000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨0, 2287/500, 382491/250000000, 188501/200000⟩, 384188501/400000, false⟩]
+def anormalAfter168 : Replay :=
+  ⟨168, ⟨11073603/1000000, 16722723/250000, 445778743/500000, 3711082047/200000⟩, 173624588049/500000000, ⟨2300003/800000, 2301/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows160Checked :
+  anormalRows160.foldl advance anormalAfter160 = anormalAfter168 := by decide +kernel
+
+def anormalRows168 : List (Option Reading) := [
+  some ⟨⟨0, 1149/250, 16173/50000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨0, 1153/250, 720003/250000000, 161133/1000000⟩, 1919838867/2000000, false⟩,
+  some ⟨⟨0, 2313/500, 479997/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 2307/500, 1159739/500000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨0, 1153/250, 810869/250000000, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨0, 579/125, 25455913/31250000, 256421/200000⟩, 384256421/400000, false⟩,
+  some ⟨⟨50003/400000, 2323/500, 50797281/62500000, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨0, 2319/500, 1439987/500000000, 3771/4000⟩, 7683771/8000, false⟩]
+def anormalAfter176 : Replay :=
+  ⟨176, ⟨8497721/250000, 548939883/1000000, 604101161/15625, 258086633547/25000⟩, 176112588049/500000000, ⟨2300003/800000, 2323/500, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows168Checked :
+  anormalRows168.foldl advance anormalAfter168 = anormalAfter176 := by decide +kernel
+
+def anormalRows176 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 2321/500, 240001/125000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨1949997/400000, 587/125, 418559999/500000000, 61493/250000⟩, 479938507/500000, false⟩,
+  some ⟨⟨15/8, 509/125, 21053511/25000000, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨300003/400000, 92/125, 207271/62500000, 256897/250000⟩, 480256897/500000, false⟩,
+  some ⟨⟨199997/800000, 63/250, 430447299/250000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨50003/400000, 19/125, 430154567/250000000, 178467/1000000⟩, 1920178467/2000000, false⟩,
+  some ⟨⟨0, 47/500, 720003/250000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨50003/400000, 6/125, 240001/125000000, 1362671/500000⟩, 961362671/1000000, false⟩]
+def anormalAfter184 : Replay :=
+  ⟨184, ⟨47096191/1000000, 250591187/250000, 1106187561/10000, 56511974591319/1000000⟩, 171859923433/500000000, ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows176Checked :
+  anormalRows176.foldl advance anormalAfter176 = anormalAfter184 := by decide +kernel
+
+def anormalRows184 : List (Option Reading) := [
+  some ⟨⟨0, 3/100, 143999/50000000, 5271/20000⟩, 38405271/40000, true⟩,
+  some ⟨⟨49999/800000, 7/250, 143113/62500000, 40283/250000⟩, 479959717/500000, false⟩,
+  some ⟨⟨50003/400000, 11/500, 389127/250000000, 1065491/500000⟩, 961065491/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 113214543/125000000, 335327/500000⟩, 959664673/1000000, false⟩,
+  some ⟨⟨49999/400000, 7/500, 225989131/250000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨50003/400000, 9/500, 120003/250000000, 348389/1000000⟩, 1920348389/2000000, false⟩,
+  some ⟨⟨49999/400000, 1/125, 120003/250000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 179399997/250000000, 256421/200000⟩, 384256421/400000, false⟩]
+def anormalAfter192 : Replay :=
+  ⟨192, ⟨45244979/1000000, 3699707/4000, 9411034729/100000, 20383574778987/500000⟩, 159838490867/500000000, ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows184Checked :
+  anormalRows184.foldl advance anormalAfter184 = anormalAfter192 := by decide +kernel
+
+def anormalRows192 : List (Option Reading) := [
+  some ⟨⟨0, 1/100, 179640003/250000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨0, 1/250, 359999/125000000, 687989/1000000⟩, 1920687989/2000000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 664899/250000000, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 14607273/62500000, 341797/250000⟩, 480341797/500000, false⟩,
+  some ⟨⟨49999/400000, 3/500, 28994563/125000000, 1065491/500000⟩, 961065491/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 1109129/500000000, 161133/1000000⟩, 1919838867/2000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 240001/125000000, 61493/250000⟩, 479938507/500000, false⟩,
+  some ⟨⟨49999/400000, 0, 1439989/500000000, 52661/200000⟩, 384052661/400000, false⟩]
+def anormalAfter200 : Replay :=
+  ⟨200, ⟨43466533/1000000, 53341953/62500, 80065603513/1000000, 5881799371199/200000⟩, 147888479367/500000000, ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows192Checked :
+  anormalRows192.foldl advance anormalAfter192 = anormalAfter200 := by decide +kernel
+
+def anormalRows200 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 3/500, 240003/125000000, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 924241/500000000, 1112183/1000000⟩, 1921112183/2000000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 49764729/25000000, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨0, 1/250, 497189139/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 479997/250000000, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨0, 3/500, 720003/250000000, 40283/250000⟩, 479959717/500000, false⟩,
+  some ⟨⟨49999/400000, 1/250, 509279997/250000000, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 1/100, 509520003/250000000, 598633/500000⟩, 960598633/1000000, false⟩]
+def anormalAfter208 : Replay :=
+  ⟨208, ⟨41757993/1000000, 787536063/1000000, 68116854847/1000000, 530383596507/25000⟩, 5492999749/20000000, ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows200Checked :
+  anormalRows200.foldl advance anormalAfter200 = anormalAfter208 := by decide +kernel
+
+def anormalRows208 : List (Option Reading) := [
+  some ⟨⟨0, 3/500, 240003/125000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 359993/125000000, 259033/500000⟩, 960259033/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/250, 104256003/50000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨0, 7/100, 260631057/125000000, 375293/200000⟩, 384375293/400000, false⟩,
+  some ⟨⟨49999/400000, 52/125, 84729/25000000, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨49999/400000, 139/125, 389139/250000000, 895691/500000⟩, 960895691/1000000, false⟩,
+  some ⟨⟨50003/400000, 651/250, 431723/250000000, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/800000, 1861/500, 359997/250000000, 2640503/1000000⟩, 1922640503/2000000, false⟩]
+def anormalAfter216 : Replay :=
+  ⟨216, ⟨40116609/1000000, 726694721/1000000, 14487825329/250000, 15304527975361/1000000⟩, 128585467983/500000000, ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩, 0, some (103, anormalInput), .fallback, some 139, some 162, some 104, some 104⟩
+private theorem anormalRows208Checked :
+  anormalRows208.foldl advance anormalAfter208 = anormalAfter216 := by decide +kernel
+
+def anormalTrace : List (List (Option Reading)) :=
+  [anormalRows0, anormalRows8, anormalRows16, anormalRows24, anormalRows32, anormalRows40, anormalRows48, anormalRows56, anormalRows64, anormalRows72, anormalRows80, anormalRows88, anormalRows96, anormalRows104, anormalRows112, anormalRows120, anormalRows128, anormalRows136, anormalRows144, anormalRows152, anormalRows160, anormalRows168, anormalRows176, anormalRows184, anormalRows192, anormalRows200, anormalRows208]
+def anormalResult := anormalTrace.foldl (fun s xs => xs.foldl advance s) initial
+private theorem anormalChecked : anormalResult = anormalAfter216 := by
+  simp only [anormalResult, anormalTrace, List.foldl_cons, List.foldl_nil,
+    anormalRows0Checked, anormalRows8Checked, anormalRows16Checked, anormalRows24Checked, anormalRows32Checked, anormalRows40Checked, anormalRows48Checked, anormalRows56Checked, anormalRows64Checked, anormalRows72Checked, anormalRows80Checked, anormalRows88Checked, anormalRows96Checked, anormalRows104Checked, anormalRows112Checked, anormalRows120Checked, anormalRows128Checked, anormalRows136Checked, anormalRows144Checked, anormalRows152Checked, anormalRows160Checked, anormalRows168Checked, anormalRows176Checked, anormalRows184Checked, anormalRows192Checked, anormalRows200Checked, anormalRows208Checked]
+
+theorem anormalRunLayer1BreachCertified :
+    anormalResult.n = 216 ∧ anormalResult.peaks = ⟨1949997/400000, 587/125, 35964810871/250000000, 174469/50000⟩ ∧
+    anormalResult.mode = .fallback ∧ 
+    anormalResult.first = some (103, anormalInput) ∧
+    tolerance < anormalInput.observation.residual ∧ ¬ Warning policy anormalInput.toTelemetry ∧
+    primaryTrigger policy anormalInput = some .layer1DiscrepancyBreach ∧
+    Hard policy anormalInput := by
+  rw [anormalChecked]
+  decide +kernel
+
+theorem anormalRunFallbackLatched : Latched anormalInput :=
+  latch anormalRunLayer1BreachCertified.2.2.2.2.2.2.2
+
+def syntheticInput : RTAInput :=
+  ⟨⟨false, false, ⟨0, tolerance⟩, 1, 1/2, false,
+     1668693/2000000, 0⟩, false, false, 0, 0, false⟩
+
+def syntheticRows0 : List (Option Reading) := [
+  some ⟨⟨0, 1/250, 0, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 96573/125000⟩, 240096573/250000, false⟩,
+  some ⟨⟨0, 1/250, 0, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨0, 3/250, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 3/3125, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 2599/125000000, 21759/62500⟩, 120021759/125000, false⟩,
+  some ⟨⟨49999/400000, 1/125, 33087/125000000, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 73367/250000000, 188501/200000⟩, 384188501/400000, false⟩]
+def syntheticAfter8 : Replay :=
+  ⟨8, ⟨96069/100000, 115343/125000, 850761/1000000, 180347/250000⟩, 0, ⟨50003/400000, 3/250, 3/3125, 140509/50000⟩, 0, none, .nominal, none, none, none, none⟩
+private theorem syntheticRows0Checked :
+  syntheticRows0.foldl advance initial = syntheticAfter8 := by decide +kernel
+
+def syntheticRows8 : List (Option Reading) := [
+  some ⟨⟨0, 9/500, 16549/62500000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨49999/800000, 1/500, 0, 1027343/1000000⟩, 1921027343/2000000, false⟩,
+  none,
+  none,
+  some ⟨⟨0, 1/125, 0, 38147/500000⟩, 959961853/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 1192871/500000⟩, 961192871/1000000, false⟩,
+  some ⟨⟨0, 0, 0, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨0, 1/250, 0, 1112183/1000000⟩, 1921112183/2000000, false⟩]
+def syntheticAfter16 : Replay :=
+  ⟨16, ⟨14566/15625, 434371/500000, 753637/1000000, 564669/1000000⟩, 0, ⟨50003/400000, 9/500, 3/3125, 140509/50000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows8Checked :
+  syntheticRows8.foldl advance syntheticAfter8 = syntheticAfter16 := by decide +kernel
+
+def syntheticRows16 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/500, 0, 160263/125000⟩, 240160263/250000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 0, 687989/1000000⟩, 1920687989/2000000, false⟩,
+  some ⟨⟨49999/400000, 0, 0, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨49999/400000, 7/500, 0, 171997/250000⟩, 480171997/500000, false⟩,
+  some ⟨⟨49999/400000, 0, 0, 8313/20000⟩, 38391687/40000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/100, 0, 725891/500000⟩, 960725891/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 428833/500000⟩, 960428833/1000000, false⟩]
+def syntheticAfter24 : Replay :=
+  ⟨24, ⟨895577/1000000, 801623/1000000, 641163/1000000, 25459/62500⟩, 0, ⟨50003/400000, 9/500, 3/3125, 140509/50000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows16Checked :
+  syntheticRows16.foldl advance syntheticAfter16 = syntheticAfter24 := by decide +kernel
+
+def syntheticRows24 : List (Option Reading) := [
+  some ⟨⟨50003/400000, 1/250, 11883/3125, 3771/4000⟩, 7683771/8000, false⟩,
+  some ⟨⟨49999/800000, 0, 11883/3125, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨0, 3/500, 131104649/125000000, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 146156349/250000000, 1282349/1000000⟩, 1921282349/2000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 146150869/250000000, 188501/200000⟩, 384188501/400000, false⟩,
+  some ⟨⟨50003/400000, 0, 12/3125, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 12/3125, 895691/500000⟩, 960895691/1000000, false⟩]
+def syntheticAfter32 : Replay :=
+  ⟨32, ⟨86037/100000, 92461/125000, 545473/1000000, 73463/250000⟩, 0, ⟨50003/400000, 9/500, 11883/3125, 140509/50000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows24Checked :
+  syntheticRows24.foldl advance syntheticAfter24 = syntheticAfter32 := by decide +kernel
+
+def syntheticRows32 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/250, 20791/250000000, 556213/500000⟩, 960556213/1000000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 0, 34626/15625⟩, 15017313/15625, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 61493/250000⟩, 479938507/500000, false⟩,
+  some ⟨⟨0, 0, 0, 726013/500000⟩, 960726013/1000000, false⟩,
+  some ⟨⟨0, 1/500, 0, 301453/500000⟩, 960301453/1000000, false⟩,
+  some ⟨⟨49999/800000, 3/500, 0, 428833/500000⟩, 960428833/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/400000, 1/500, 0, 117163/200000⟩, 383882837/400000, false⟩]
+def syntheticAfter40 : Replay :=
+  ⟨40, ⟨206637/250000, 34127/50000, 92813/200000, 105989/500000⟩, 0, ⟨50003/400000, 9/500, 11883/3125, 140509/50000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows32Checked :
+  syntheticRows32.foldl advance syntheticAfter32 = syntheticAfter40 := by decide +kernel
+
+def syntheticRows40 : List (Option Reading) := [
+  some ⟨⟨49999/400000, 1/500, 0, 1320251/500000⟩, 961320251/1000000, false⟩,
+  some ⟨⟨0, 0, 0, 69629/200000⟩, 384069629/400000, false⟩,
+  some ⟨⟨0, 1/500, 12/3125, 140509/50000⟩, 96140509/100000, false⟩,
+  some ⟨⟨49999/400000, 1/250, 0, 108307/250000⟩, 480108307/500000, false⟩,
+  some ⟨⟨49999/400000, 1/250, 980791/250000000, 1235413/500000⟩, 961235413/1000000, false⟩,
+  some ⟨⟨50003/400000, 1/500, 147411/250000000, 131653/500000⟩, 960131653/1000000, false⟩,
+  some ⟨⟨49999/400000, 7/500, 0, 895813/500000⟩, 960895813/1000000, false⟩,
+  some ⟨⟨49999/400000, 1/50, 147531/250000000, 341797/250000⟩, 480341797/500000, false⟩]
+def syntheticAfter48 : Replay :=
+  ⟨48, ⟨397027/500000, 629807/1000000, 197403/500000, 38229/250000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 140509/50000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows40Checked :
+  syntheticRows40.foldl advance syntheticAfter40 = syntheticAfter48 := by decide +kernel
+
+def syntheticRows48 : List (Option Reading) := [
+  some ⟨⟨0, 1/500, 52957/50000000, 405487/250000⟩, 480405487/500000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 443213/200000⟩, 384443213/400000, false⟩,
+  some ⟨⟨0, 1/500, 0, 5271/20000⟩, 38405271/40000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 307373/200000⟩, 384307373/400000, false⟩,
+  some ⟨⟨0, 2/125, 0, 115033/50000⟩, 96115033/100000, false⟩,
+  some ⟨⟨50003/400000, 1/250, 0, 375293/200000⟩, 384375293/400000, false⟩,
+  some ⟨⟨0, 3/500, 3/3125, 1659851/500000⟩, 961659851/1000000, false⟩,
+  some ⟨⟨50003/400000, 0, 0, 428833/500000⟩, 960428833/1000000, false⟩]
+def syntheticAfter56 : Replay :=
+  ⟨56, ⟨381419/500000, 581147/1000000, 167941/500000, 27577/250000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows48Checked :
+  syntheticRows48.foldl advance syntheticAfter48 = syntheticAfter56 := by decide +kernel
+
+def syntheticRows56 : List (Option Reading) := [
+  some ⟨⟨0, 1/500, 33087/125000000, 11673/125000⟩, 240011673/250000, false⟩,
+  some ⟨⟨0, 1/250, 73367/250000000, 518067/1000000⟩, 1920518067/2000000, false⟩,
+  some ⟨⟨0, 3/500, 43451/62500000, 1489929/500000⟩, 961489929/1000000, false⟩,
+  some ⟨⟨50003/400000, 3/500, 0, 768433/500000⟩, 960768433/1000000, false⟩,
+  some ⟨⟨0, 3/500, 33087/125000000, 245163/125000⟩, 240245163/250000, false⟩,
+  some ⟨⟨49999/800000, 1/250, 46633/250000000, 202713/125000⟩, 240202713/250000, false⟩,
+  some ⟨⟨50003/400000, 1/125, 16549/62500000, 405487/250000⟩, 480405487/500000, false⟩]
+def syntheticAfter63 : Replay :=
+  ⟨63, ⟨736531/1000000, 16927/31250, 4556/15625, 10361/125000⟩, 0, ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩, 0, some (10, syntheticInput), .fallback, none, none, none, none⟩
+private theorem syntheticRows56Checked :
+  syntheticRows56.foldl advance syntheticAfter56 = syntheticAfter63 := by decide +kernel
+
+def syntheticTrace : List (List (Option Reading)) :=
+  [syntheticRows0, syntheticRows8, syntheticRows16, syntheticRows24, syntheticRows32, syntheticRows40, syntheticRows48, syntheticRows56]
+def syntheticResult := syntheticTrace.foldl (fun s xs => xs.foldl advance s) initial
+private theorem syntheticChecked : syntheticResult = syntheticAfter63 := by
+  simp only [syntheticResult, syntheticTrace, List.foldl_cons, List.foldl_nil,
+    syntheticRows0Checked, syntheticRows8Checked, syntheticRows16Checked, syntheticRows24Checked, syntheticRows32Checked, syntheticRows40Checked, syntheticRows48Checked, syntheticRows56Checked]
+
+theorem syntheticMultiSensorFaultCertified :
+    syntheticResult.n = 63 ∧ syntheticResult.peaks = ⟨50003/400000, 1/50, 11883/3125, 1659851/500000⟩ ∧
+    syntheticResult.mode = .fallback ∧ 
+    syntheticResult.first = some (10, syntheticInput) ∧
+    policy.maxDrops < syntheticInput.drops ∧ ¬ Warning policy syntheticInput.toTelemetry ∧
+    primaryTrigger policy syntheticInput = some .dropoutOrStalenessExceeded ∧
+    Hard policy syntheticInput ∧ Latched syntheticInput := by
+  rw [syntheticChecked]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, latch (by decide +kernel)⟩ <;> decide +kernel
+#print axioms heldoutNormalNoFallback
+#print axioms anormalRunLayer1BreachCertified
+#print axioms anormalRunFallbackLatched
+#print axioms syntheticMultiSensorFaultCertified
+end FormalChemLab.M5.CertC
