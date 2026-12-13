@@ -1,0 +1,214 @@
+{
+  "passed": 9,
+  "records": {
+    "FI-4A-1": {
+      "counterexample_witness": {
+        "invariant_code": "vessel_overfill",
+        "op_kind": "Add",
+        "phase_id": null,
+        "rational_witnesses": {
+          "capacity": {
+            "den": 1,
+            "num": 100
+          },
+          "volume": {
+            "den": 1,
+            "num": 101
+          }
+        },
+        "step_index": 1,
+        "summary": "vessel overfill",
+        "symbolic_witnesses": {},
+        "vessel_id": "reactor1"
+      },
+      "first_failing_step": 1,
+      "id": "FI-4A-1",
+      "invariant_code": "vessel_overfill",
+      "passed": true,
+      "verdict": "rejected_compile_error"
+    },
+    "FI-4A-2": {
+      "counterexample_witness": {
+        "invariant_code": "pressure_limit_violation",
+        "op_kind": "Add",
+        "phase_id": null,
+        "rational_witnesses": {
+          "maximum": {
+            "den": 1,
+            "num": 150
+          },
+          "pressure": {
+            "den": 20,
+            "num": 4053
+          }
+        },
+        "step_index": 1,
+        "summary": "pressure limit violation",
+        "symbolic_witnesses": {},
+        "vessel_id": "reactor1"
+      },
+      "first_failing_step": 1,
+      "id": "FI-4A-2",
+      "invariant_code": "pressure_limit_violation",
+      "passed": true,
+      "verdict": "rejected_compile_error"
+    },
+    "FI-4A-3": {
+      "exit_code": 1,
+      "field": "p_max_kPa",
+      "first_failing_step": null,
+      "id": "FI-4A-3",
+      "invariant_code": null,
+      "original": {
+        "den": 1,
+        "num": 150
+      },
+      "passed": true,
+      "tampered": {
+        "den": 1,
+        "num": 250
+      },
+      "theorem": "FormalChemLab.M4.CertA.faultOverpressureRejected",
+      "verdict": "lean_kernel_rejection",
+      "vessel_id": "reactor1"
+    },
+    "FI-4B-1": {
+      "counterexample_witness": {
+        "invariant_code": "transitive_taint_incompatibility",
+        "op_kind": "Add",
+        "phase_id": null,
+        "rational_witnesses": {
+          "incoming": {
+            "den": 1,
+            "num": 11
+          },
+          "resident": {
+            "den": 1,
+            "num": 1
+          }
+        },
+        "step_index": 3,
+        "summary": "transitive taint incompatibility",
+        "symbolic_witnesses": {
+          "incoming_group": "RG11",
+          "reagent": "NaCN",
+          "resident_group": "RG1"
+        },
+        "vessel_id": "V"
+      },
+      "first_failing_step": 3,
+      "id": "FI-4B-1",
+      "invariant_code": "transitive_taint_incompatibility",
+      "passed": true,
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        11
+      ]
+    },
+    "FI-4B-2": {
+      "counterexample_witness": {
+        "invariant_code": "incompatible_wash_solvent",
+        "op_kind": "CleanVessel",
+        "phase_id": null,
+        "rational_witnesses": {
+          "incoming": {
+            "den": 1,
+            "num": 100
+          },
+          "resident": {
+            "den": 1,
+            "num": 35
+          }
+        },
+        "step_index": 4,
+        "summary": "incompatible wash solvent",
+        "symbolic_witnesses": {
+          "incoming_group": "RG100",
+          "reagent": "H2O",
+          "resident_group": "RG35"
+        },
+        "vessel_id": "V"
+      },
+      "first_failing_step": 4,
+      "id": "FI-4B-2",
+      "invariant_code": "incompatible_wash_solvent",
+      "passed": true,
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    "FI-4B-3": {
+      "exit_code": 1,
+      "failing_line": 128,
+      "first_failing_step": null,
+      "id": "FI-4B-3",
+      "invariant_code": null,
+      "mutation": "Remove RG1/RG11 from incompatPairs",
+      "outcome": "lean_kernel_rejection",
+      "passed": true,
+      "theorem": "faultDirectPairwiseRejected"
+    },
+    "FI-4C-1": {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-03",
+      "discrepancy_cert_id": "cstr-full",
+      "first_failing_step": 7,
+      "held_margin": "-11599477016405164731/74687500000000000",
+      "id": "FI-4C-1",
+      "invariant_code": "cbf_ag_margin_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault03Rejected",
+      "mtsr_K": "86598/239",
+      "passed": true,
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-03",
+      "slack": "-6560747382673914731/74687500000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-03",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    "FI-4C-2": {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-02",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "id": "FI-4C-2",
+      "invariant_code": "stoessel_criticality_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault02Rejected",
+      "mtsr_K": "87873/239",
+      "passed": true,
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-02",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-02",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    "FI-4C-3": {
+      "exit_code": 1,
+      "first_failing_step": null,
+      "id": "FI-4C-3",
+      "invariant_code": null,
+      "mutation": "Set the single-hold CBF reference residual to zero.",
+      "passed": true,
+      "verdict": "lean_kernel_rejection"
+    }
+  },
+  "tamper_exit_codes": {
+    "FI-4A-3": 1,
+    "FI-4B-3": 1,
+    "FI-4C-3": 1
+  },
+  "total": 9
+}

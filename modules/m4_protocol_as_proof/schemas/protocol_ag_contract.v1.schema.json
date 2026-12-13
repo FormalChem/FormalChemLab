@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_ag_contract@1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "den"],
+      "properties": {
+        "num": { "type": "integer" },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "rat_interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lo", "hi", "unit"],
+      "properties": {
+        "lo": { "$ref": "#/$defs/exact_rational" },
+        "hi": { "$ref": "#/$defs/exact_rational" },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reactor_box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["c_a", "temp_K"],
+      "properties": {
+        "c_a": { "$ref": "#/$defs/rat_interval" },
+        "temp_K": { "$ref": "#/$defs/rat_interval" }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "contract_id",
+    "spec_id",
+    "cert_id",
+    "discrepancy_cert_id",
+    "linked_m1_audit_ref",
+    "target_control_benchmark",
+    "provenance_tier",
+    "min_dwell_min",
+    "phases",
+    "stoessel",
+    "cbf_budget",
+    "compile_time_guarantees",
+    "runtime_assumptions_for_m5",
+    "emergency_fallback_trigger"
+  ],
+  "properties": {
+    "schema": { "const": "protocol_ag_contract@1" },
+    "contract_id": { "type": "string", "minLength": 1 },
+    "spec_id": { "type": "string", "minLength": 1 },
+    "cert_id": { "type": "string", "minLength": 1 },
+    "discrepancy_cert_id": { "type": ["string", "null"], "minLength": 1 },
+    "linked_m1_audit_ref": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "audit_path",
+            "audit_sha256",
+            "sensor_bound_json_pointer",
+            "residual_ref_lower_json_pointer",
+            "nominal_residual_loss_json_pointer"
+          ],
+          "properties": {
+            "audit_path": { "type": "string", "minLength": 1 },
+            "audit_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "sensor_bound_json_pointer": { "type": "string", "minLength": 1 },
+            "residual_ref_lower_json_pointer": { "type": "string", "minLength": 1 },
+            "nominal_residual_loss_json_pointer": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "target_control_benchmark": {
+      "type": "string",
+      "enum": ["exothermic_cstr_henson_seborg", "cstr_example_formalcontrol"]
+    },
+    "provenance_tier": {
+      "type": "string",
+      "enum": ["simulated_benchmark"]
+    },
+    "min_dwell_min": { "$ref": "#/$defs/exact_rational" },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "phase_id",
+          "phase_kind",
+          "t_start_min",
+          "t_end_min",
+          "entry_box",
+          "exit_box",
+          "jacket_setpoint_K",
+          "vented_required"
+        ],
+        "properties": {
+          "phase_id": { "type": "string", "minLength": 1 },
+          "phase_kind": {
+            "type": "string",
+            "enum": [
+              "precheck_inertize",
+              "controlled_charge",
+              "certified_hold",
+              "controlled_quench",
+              "safe_shutdown"
+            ]
+          },
+          "t_start_min": { "$ref": "#/$defs/exact_rational" },
+          "t_end_min": { "$ref": "#/$defs/exact_rational" },
+          "entry_box": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/reactor_box" }
+            ]
+          },
+          "exit_box": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/reactor_box" }
+            ]
+          },
+          "jacket_setpoint_K": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/exact_rational" }
+            ]
+          },
+          "vented_required": { "type": "boolean" }
+        }
+      }
+    },
+    "stoessel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t_proc_K",
+        "c_a_max_mol_L",
+        "h_coeff_K_L_mol",
+        "x_accum",
+        "delta_t_ad_K",
+        "mtsr_K",
+        "mtt_K",
+        "t_d24_K",
+        "assumed_parameters"
+      ],
+      "properties": {
+        "t_proc_K": { "$ref": "#/$defs/exact_rational" },
+        "c_a_max_mol_L": { "$ref": "#/$defs/exact_rational" },
+        "h_coeff_K_L_mol": { "$ref": "#/$defs/exact_rational" },
+        "x_accum": { "$ref": "#/$defs/exact_rational" },
+        "delta_t_ad_K": { "$ref": "#/$defs/exact_rational" },
+        "mtsr_K": { "$ref": "#/$defs/exact_rational" },
+        "mtt_K": { "$ref": "#/$defs/exact_rational" },
+        "t_d24_K": { "$ref": "#/$defs/exact_rational" },
+        "assumed_parameters": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["t_d24", "x_accum", "mtt"]
+          }
+        }
+      }
+    },
+    "cbf_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t_safe_K",
+        "u_min_K",
+        "u_max_K",
+        "certified_u_min_K",
+        "certified_u_max_K",
+        "tc_ref_K",
+        "tau_min",
+        "delay_max_min",
+        "max_consecutive_dropouts",
+        "max_age_min",
+        "gamma_per_min",
+        "d0_K",
+        "sensor_bound_K",
+        "actuator_bound_K",
+        "delta_bound_K_per_min",
+        "d_x_K",
+        "lx",
+        "lu",
+        "cbf_residual_ref",
+        "cbf_margin",
+        "nominal_residual_loss_K_per_min",
+        "held_margin_K_per_min"
+      ],
+      "properties": {
+        "t_safe_K": { "$ref": "#/$defs/exact_rational" },
+        "u_min_K": { "$ref": "#/$defs/exact_rational" },
+        "u_max_K": { "$ref": "#/$defs/exact_rational" },
+        "certified_u_min_K": { "$ref": "#/$defs/exact_rational" },
+        "certified_u_max_K": { "$ref": "#/$defs/exact_rational" },
+        "tc_ref_K": { "$ref": "#/$defs/exact_rational" },
+        "tau_min": { "$ref": "#/$defs/exact_rational" },
+        "delay_max_min": { "$ref": "#/$defs/exact_rational" },
+        "max_consecutive_dropouts": { "type": "integer", "minimum": 0 },
+        "max_age_min": { "$ref": "#/$defs/exact_rational" },
+        "gamma_per_min": { "$ref": "#/$defs/exact_rational" },
+        "d0_K": { "$ref": "#/$defs/exact_rational" },
+        "sensor_bound_K": { "$ref": "#/$defs/exact_rational" },
+        "actuator_bound_K": { "$ref": "#/$defs/exact_rational" },
+        "delta_bound_K_per_min": { "$ref": "#/$defs/exact_rational" },
+        "d_x_K": { "$ref": "#/$defs/exact_rational" },
+        "lx": { "$ref": "#/$defs/exact_rational" },
+        "lu": { "$ref": "#/$defs/exact_rational" },
+        "cbf_residual_ref": { "$ref": "#/$defs/exact_rational" },
+        "cbf_margin": { "$ref": "#/$defs/exact_rational" },
+        "nominal_residual_loss_K_per_min": { "$ref": "#/$defs/exact_rational" },
+        "held_margin_K_per_min": { "$ref": "#/$defs/exact_rational" }
+      }
+    },
+    "compile_time_guarantees": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "runtime_assumptions_for_m5": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "emergency_fallback_trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_kind",
+        "condition",
+        "threshold_delta_K_per_min",
+        "action"
+      ],
+      "properties": {
+        "condition_kind": {
+          "type": "string",
+          "enum": [
+            "residual_exceeds_delta",
+            "temperature_exceeds_t_safe",
+            "dropout_limit_exceeded"
+          ]
+        },
+        "condition": { "type": "string", "minLength": 1 },
+        "threshold_delta_K_per_min": { "$ref": "#/$defs/exact_rational" },
+        "action": {
+          "type": "string",
+          "enum": ["emergency_vent_and_quench", "emergency_shutdown"]
+        }
+      }
+    }
+  }
+}

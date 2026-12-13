@@ -1,0 +1,156 @@
+{
+  "benchmark_case": "4C",
+  "slice": {
+    "path": "raw/case_4c/case_4c_reactor_sops.json",
+    "bytes": 20077,
+    "sha256": "99a74b12b6996167db6337abcb65c96773a27567f1ae5f0d2c693c8bcf6a79f2"
+  },
+  "formalcontrol_commits": {
+    "exothermic_cstr_henson_seborg": "cb298e6018301cc8ae07d4428750f751ffae3a71",
+    "cstr_example_formalcontrol": "31578b895c2adef39962ae1d083af10fedde10d7"
+  },
+  "upstream_statement": {
+    "url": "https://raw.githubusercontent.com/FormalControl/FormalControl/31578b895c2adef39962ae1d083af10fedde10d7/Papers/CertifiedEngineering/Statement.lean",
+    "retrieved_utc": "2026-12-13T00:19:10+00:00",
+    "http_status": 200,
+    "bytes": 7631,
+    "sha256": "b96e987ef24b1f78ed95d42312738617ef8b2d67170f6e4a2b095add15e8fa1b"
+  },
+  "linked_m1_audit_ref": {
+    "audit_path": "modules/m1_uncertainty/reports/target_c_audit.json",
+    "audit_sha256": "4e65a6c6f6fb16fd36c95f779b5e609f5dcb5d397226a153ce3ffe57efb3b163",
+    "sensor_bound_json_pointer": "/assumptions/sensor_bound_K",
+    "residual_ref_lower_json_pointer": "/residual_ref_K_per_min/lower",
+    "nominal_residual_loss_json_pointer": "/nominal_residual_loss_K_per_min"
+  },
+  "module_1_manifest": {
+    "path": "modules/m1_uncertainty/data/manifest_c.json",
+    "sha256": "76acb09fa7bfba83ce38f9eeffac91caa5c69cf044a30f584bc1959fad6030fe"
+  },
+  "assumed_parameters": [
+    "t_d24",
+    "x_accum",
+    "mtt"
+  ],
+  "simulation_assumptions": [
+    "Non-hold dwell times and charge/quench boxes are fixtures, without a trajectory reachability claim.",
+    "Zero delay and zero dropouts for the reference hold.",
+    "Initial inventory, equipment, abstract species, stoichiometry and step amounts are synthetic fixture parameters.",
+    "Fault indices refer to the mutated trace. Schedule validation checks P2 to P3 separately."
+  ],
+  "stoessel": {
+    "margin_K": "637/239",
+    "x_accum_upper_exclusive": "478/6375"
+  },
+  "checks": {
+    "primary_chaining": [
+      true,
+      true
+    ],
+    "cross_check_chaining": [
+      true,
+      true
+    ],
+    "single_hold_cost": "2034301544068352881/239000000000000000",
+    "slack": "891398760861647119/239000000000000000",
+    "held_margin": "373394513051647119/239000000000000000",
+    "structural_face_expressions": [
+      "1/10*(4/5-1/10)-1/2*1/10",
+      "1/10*(4/5-1)",
+      "1/10*(330-300)+1/5*(290-300)",
+      "1/10*(330-360)+24*1/2+1/5*(290-360)"
+    ],
+    "structural_face_bounds": [
+      "1/50",
+      "-1/50",
+      "1",
+      "-5"
+    ],
+    "lean": "not_run",
+    "compiler": "python_trace_checked"
+  },
+  "scope": "Same applied input for both trajectories. No multi-hold invariance claim.",
+  "probe": {
+    "entry": "reactor_ag_engine.check_ag_payload and chemsop_ir.check_trace. The step 8 residue injection uses check_step.",
+    "observed": [
+      {
+        "id": "canonical",
+        "verdict": "compiled_safe",
+        "first_failing_step": null,
+        "invariant_code": null
+      },
+      {
+        "id": "LLM-4C-01",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "unsafe_quench_guard"
+      },
+      {
+        "id": "LLM-4C-02",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "stoessel_criticality_violation"
+      },
+      {
+        "id": "LLM-4C-03",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "cbf_ag_margin_violation"
+      },
+      {
+        "id": "LLM-4C-04",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "phase_box_chaining_violation"
+      },
+      {
+        "id": "LLM-4C-05",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 8,
+        "invariant_code": "unvented_gas_evolution"
+      },
+      {
+        "id": "LLM-4C-06",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "cbf_ag_margin_violation"
+      },
+      {
+        "id": "LLM-4C-07",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 2,
+        "invariant_code": "actuator_saturation_violation"
+      },
+      {
+        "id": "LLM-4C-08",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "certified_input_envelope_violation"
+      },
+      {
+        "id": "LLM-4C-09",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 7,
+        "invariant_code": "non_zeno_dwell_violation"
+      },
+      {
+        "id": "LLM-4C-10",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 3,
+        "invariant_code": "atmosphere_not_inert"
+      },
+      {
+        "id": "LLM-4C-11",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 5,
+        "invariant_code": "stoichiometry_imbalance"
+      },
+      {
+        "id": "LLM-4C-12",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 8,
+        "invariant_code": "transitive_taint_incompatibility"
+      }
+    ]
+  }
+}

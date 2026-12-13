@@ -1,0 +1,2638 @@
+{
+  "benchmark_case": "4A",
+  "license": "CC-BY-4.0",
+  "doi": "10.5281/zenodo.15080399",
+  "source_manifest_sha256": "14c2b24f806151deffb961974b39a96d54e9b17d62a0d362434893a033d157f0",
+  "rulebase_sha256": "e580fc86beb97489287042ccba2eba1210b7b8afdf7ec9f78803b946f8737f99",
+  "verified_files": [
+    {
+      "path": "raw/case_4a/Graph_1_No_NMR_No_Chromatography.json",
+      "bytes": 21819,
+      "sha256": "8b7d46949583173f2dbffc694116197f89990cb7f2b69626311ca25557690c45"
+    },
+    {
+      "path": "raw/case_4a/Graph_2_No_NMR_No_Chromatography.json",
+      "bytes": 21242,
+      "sha256": "0d82a5a90d3a115a86fdf93ff853659bc76976618fc828a5930c41a49abbd3e3"
+    },
+    {
+      "path": "raw/case_4a/Graph_3_Full_Platform.json",
+      "bytes": 41575,
+      "sha256": "567641e5cb2ee5425a186d7c25e16bcef3c1cb576b064769925a17baf913bde5"
+    },
+    {
+      "path": "raw/case_4a/XDL_1_4a_Synthesis.xdl",
+      "bytes": 13835,
+      "sha256": "8d07e18118da8dfc2c1c1418f90264da80f20e0c5b77baa47e0f05e67e059835"
+    },
+    {
+      "path": "raw/case_4a/XDL_1_4b_Synthesis.xdl",
+      "bytes": 13837,
+      "sha256": "29a032978b9f8c4862b41771b29a45f6023ba9453a5b0bf6d204ab2547d66f7d"
+    },
+    {
+      "path": "raw/case_4a/XDL_2_5ax_Synthesis.xdl",
+      "bytes": 6897,
+      "sha256": "90961e47b583fdd7142c946ef9f2e064214c4ec546d8e9c9ea7fca2582e675a6"
+    },
+    {
+      "path": "raw/case_4a/XDL_2_5bx_Synthesis.xdl",
+      "bytes": 6955,
+      "sha256": "ba58dd56a79cf3748547061efd56f8c9e91aaf1116fe2656a6750a66f667fdab"
+    },
+    {
+      "path": "raw/case_4a/case_4a_reagent_catalog.json",
+      "bytes": 11510,
+      "sha256": "226c705c84ffad2120a2d08bb093ee50f6b9bf9d9471683c1b26274d8aeb333d"
+    }
+  ],
+  "xml_hardening": {
+    "DOCTYPE": {
+      "bytes": 20,
+      "pre_parse_rejection": "forbidden XML declaration or encoding"
+    },
+    "ENTITY": {
+      "bytes": 21,
+      "pre_parse_rejection": "forbidden XML declaration or encoding"
+    },
+    "oversize": {
+      "bytes": 300001,
+      "pre_parse_rejection": "input exceeds 300000 bytes"
+    }
+  },
+  "xml_tag_census": {
+    "XDL": 4,
+    "Blueprint": 8,
+    "Hardware": 12,
+    "Component": 44,
+    "Reagents": 12,
+    "Reagent": 84,
+    "Procedure": 12,
+    "Add": 46,
+    "Stir": 12,
+    "Transfer": 16,
+    "Separate": 6,
+    "Evaporate": 12,
+    "CleanVessel": 14,
+    "ResetHandling": 10,
+    "Synthesis": 4,
+    "Freebase": 2,
+    "SeparateEvaporate": 6,
+    "Dissolve": 4,
+    "RedAmination": 2,
+    "Reagnet": 2,
+    "Parameters": 2,
+    "Parameter": 2,
+    "PreparativeChromatography": 6,
+    "FlowCellSampling": 4,
+    "DetermineNMRRatio": 2,
+    "Repeat": 2,
+    "ThreadAndCap": 2
+  },
+  "procedures": {
+    "XDL_1_4a_Synthesis.xdl": {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "source_format": "xdl_xml",
+      "provenance_tier": "real_xdl_protocol",
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 3,
+        "Hardware": 4,
+        "Component": 17,
+        "Reagents": 4,
+        "Reagent": 31,
+        "Procedure": 4,
+        "Add": 18,
+        "Stir": 4,
+        "Transfer": 8,
+        "Separate": 3,
+        "Evaporate": 1,
+        "CleanVessel": 7,
+        "ResetHandling": 1,
+        "Synthesis": 1,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "RedAmination": 1
+      },
+      "synthesis_tags": {
+        "Add": 4,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "Transfer": 3,
+        "RedAmination": 1,
+        "CleanVessel": 4,
+        "Stir": 1
+      },
+      "expanded_tags": {
+        "Add": 36,
+        "Transfer": 16,
+        "Separate": 9,
+        "Evaporate": 3,
+        "Stir": 6,
+        "CleanVessel": 19,
+        "ResetHandling": 3,
+        "Dissolve": 2
+      },
+      "excluded_instrument_steps": {
+        "ResetHandling": 3
+      },
+      "missing_properties": {
+        "3,5-Dimethylbenzaldehyde": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "4-Nitrobenyzlamine": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "4-Nitrobenzylamine hydrochloride": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "9-Anthracenecarboxaldehyde": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "HCl_aq": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "NH4Cl": [
+          "boiling_point_K"
+        ],
+        "NaBH4": [
+          "boiling_point_K"
+        ],
+        "NaOH_aq": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "air": [
+          "identity"
+        ],
+        "brine": [
+          "density_g_mL",
+          "boiling_point_K"
+        ]
+      },
+      "assumed_hardware_limits": [
+        {
+          "vessel_id": "buffer_flask",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "separator",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        }
+      ],
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "vessel_count": 8,
+      "projection_status": "missing_input",
+      "projection_detail": "missing density or stock concentration for 3,5-Dimethylbenzaldehyde",
+      "verdict": "not_run",
+      "lean_status": "not_run",
+      "step_count": 0
+    },
+    "XDL_1_4b_Synthesis.xdl": {
+      "source": "XDL_1_4b_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "source_format": "xdl_xml",
+      "provenance_tier": "real_xdl_protocol",
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 3,
+        "Hardware": 4,
+        "Component": 17,
+        "Reagents": 4,
+        "Reagent": 31,
+        "Procedure": 4,
+        "Add": 18,
+        "Stir": 4,
+        "Transfer": 8,
+        "Separate": 3,
+        "Evaporate": 1,
+        "CleanVessel": 7,
+        "ResetHandling": 1,
+        "Synthesis": 1,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "RedAmination": 1
+      },
+      "synthesis_tags": {
+        "Add": 4,
+        "Freebase": 1,
+        "SeparateEvaporate": 3,
+        "Dissolve": 2,
+        "Transfer": 3,
+        "RedAmination": 1,
+        "CleanVessel": 4,
+        "Stir": 1
+      },
+      "expanded_tags": {
+        "Add": 36,
+        "Transfer": 16,
+        "Separate": 9,
+        "Evaporate": 3,
+        "Stir": 6,
+        "CleanVessel": 19,
+        "ResetHandling": 3,
+        "Dissolve": 2
+      },
+      "excluded_instrument_steps": {
+        "ResetHandling": 3
+      },
+      "missing_properties": {
+        "3,5-Dimethylbenzaldehyde": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "4-Nitrobenyzlamine": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "4-Nitrobenzylamine hydrochloride": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "9-Anthracenecarboxaldehyde": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "HCl_aq": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "NH4Cl": [
+          "boiling_point_K"
+        ],
+        "NaBH4": [
+          "boiling_point_K"
+        ],
+        "NaOH_aq": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "air": [
+          "identity"
+        ],
+        "brine": [
+          "density_g_mL",
+          "boiling_point_K"
+        ]
+      },
+      "assumed_hardware_limits": [
+        {
+          "vessel_id": "buffer_flask",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "buffer_flask",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "mgso4",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor1",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor2",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "reactor3",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "separator",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "separator",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "solvent_waste",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        }
+      ],
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "vessel_count": 8,
+      "projection_status": "missing_input",
+      "projection_detail": "missing density or stock concentration for 9-Anthracenecarboxaldehyde",
+      "verdict": "not_run",
+      "lean_status": "not_run",
+      "step_count": 0
+    },
+    "XDL_2_5ax_Synthesis.xdl": {
+      "source": "XDL_2_5ax_Synthesis.xdl",
+      "graph": "Graph_3_Full_Platform.json",
+      "source_format": "xdl_xml",
+      "provenance_tier": "real_xdl_protocol",
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 1,
+        "Hardware": 2,
+        "Component": 5,
+        "Reagents": 2,
+        "Reagent": 11,
+        "Reagnet": 1,
+        "Procedure": 2,
+        "Add": 5,
+        "Evaporate": 5,
+        "Stir": 2,
+        "Synthesis": 1,
+        "Parameters": 1,
+        "Parameter": 1,
+        "PreparativeChromatography": 3,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1,
+        "ThreadAndCap": 1
+      },
+      "synthesis_tags": {
+        "PreparativeChromatography": 3,
+        "Evaporate": 4,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "Add": 1,
+        "Stir": 1,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1
+      },
+      "expanded_tags": {
+        "PreparativeChromatography": 3,
+        "Evaporate": 5,
+        "ResetHandling": 9,
+        "FlowCellSampling": 2,
+        "Add": 5,
+        "Stir": 2,
+        "DetermineNMRRatio": 1
+      },
+      "excluded_instrument_steps": {
+        "PreparativeChromatography": 3,
+        "ResetHandling": 9,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1
+      },
+      "missing_properties": {
+        "TFA": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "crown_ether": [
+          "identity"
+        ],
+        "isocyanate": [
+          "identity"
+        ],
+        "nmr_standard": [
+          "identity"
+        ]
+      },
+      "assumed_hardware_limits": [
+        {
+          "vessel_id": "C815",
+          "field": "max_volume_mL",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 100,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        }
+      ],
+      "declared_reagents": [
+        "CHCl3",
+        "TFA",
+        "crown_ether",
+        "dcm",
+        "isocyanate",
+        "methanol",
+        "nmr_standard",
+        "water"
+      ],
+      "vessel_count": 4,
+      "projection_status": "lowered",
+      "projection_notes": {
+        "Excluded instrument operation PreparativeChromatography": 3,
+        "Evaporate rotavap: assumed all volatile inventory": 5,
+        "Excluded instrument operation ResetHandling": 9,
+        "Excluded instrument operation FlowCellSampling": 2,
+        "Add rotavap: assumed 1 mL/min": 5,
+        "Excluded instrument operation DetermineNMRRatio": 1,
+        "rotavap: unreachable inventory reference after rejection": 4
+      },
+      "initial_vented": false,
+      "initial_temp_K": {
+        "num": 5963,
+        "den": 20
+      },
+      "step_count": 12,
+      "cert_id": "4A-XDL_2_5ax_Synthesis-cert",
+      "spec_id": "4A-XDL_2_5ax_Synthesis",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 0,
+      "violated_invariants": [
+        "mass_transfer_mismatch",
+        "unvented_gas_evolution"
+      ],
+      "counterexample_witness": {
+        "step_index": 0,
+        "op_kind": "Evaporate",
+        "vessel_id": "rotavap",
+        "phase_id": null,
+        "invariant_code": "mass_transfer_mismatch",
+        "summary": "mass transfer mismatch",
+        "rational_witnesses": {
+          "requested": {
+            "num": 0,
+            "den": 1
+          },
+          "volatile": {
+            "num": 0,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.realXdlCompiled",
+      "lean_status": "verified"
+    },
+    "XDL_2_5bx_Synthesis.xdl": {
+      "source": "XDL_2_5bx_Synthesis.xdl",
+      "graph": "Graph_3_Full_Platform.json",
+      "source_format": "xdl_xml",
+      "provenance_tier": "real_xdl_protocol",
+      "xml_tag_census": {
+        "XDL": 1,
+        "Blueprint": 1,
+        "Hardware": 2,
+        "Component": 5,
+        "Reagents": 2,
+        "Reagent": 11,
+        "Reagnet": 1,
+        "Procedure": 2,
+        "Add": 5,
+        "Evaporate": 5,
+        "Stir": 2,
+        "Synthesis": 1,
+        "Parameters": 1,
+        "Parameter": 1,
+        "PreparativeChromatography": 3,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1,
+        "ThreadAndCap": 1
+      },
+      "synthesis_tags": {
+        "PreparativeChromatography": 3,
+        "Evaporate": 4,
+        "ResetHandling": 4,
+        "FlowCellSampling": 2,
+        "Add": 1,
+        "Stir": 1,
+        "DetermineNMRRatio": 1,
+        "Repeat": 1
+      },
+      "expanded_tags": {
+        "PreparativeChromatography": 3,
+        "Evaporate": 5,
+        "ResetHandling": 9,
+        "FlowCellSampling": 2,
+        "Add": 5,
+        "Stir": 2,
+        "DetermineNMRRatio": 1
+      },
+      "excluded_instrument_steps": {
+        "PreparativeChromatography": 3,
+        "ResetHandling": 9,
+        "FlowCellSampling": 2,
+        "DetermineNMRRatio": 1
+      },
+      "missing_properties": {
+        "TFA": [
+          "density_g_mL",
+          "boiling_point_K"
+        ],
+        "crown_ether": [
+          "identity"
+        ],
+        "isocyanate": [
+          "identity"
+        ],
+        "nmr_standard": [
+          "identity"
+        ]
+      },
+      "assumed_hardware_limits": [
+        {
+          "vessel_id": "C815",
+          "field": "max_volume_mL",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 100,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "C815",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_CHCl3",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "flask_dcm",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 250,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "t_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 450,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "p_max_kPa",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_min_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 280,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "u_max_K",
+          "basis": "XDL simulation default",
+          "value": {
+            "num": 370,
+            "den": 1
+          }
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_vent",
+          "basis": "XDL simulation default",
+          "value": true
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_jacket",
+          "basis": "XDL simulation default",
+          "value": false
+        },
+        {
+          "vessel_id": "rotavap",
+          "field": "has_inert_purge",
+          "basis": "XDL simulation default",
+          "value": false
+        }
+      ],
+      "declared_reagents": [
+        "CHCl3",
+        "TFA",
+        "crown_ether",
+        "dcm",
+        "isocyanate",
+        "methanol",
+        "nmr_standard",
+        "water"
+      ],
+      "vessel_count": 4,
+      "projection_status": "lowered",
+      "projection_notes": {
+        "Excluded instrument operation PreparativeChromatography": 3,
+        "Evaporate rotavap: assumed all volatile inventory": 5,
+        "Excluded instrument operation ResetHandling": 9,
+        "Excluded instrument operation FlowCellSampling": 2,
+        "Add rotavap: assumed 1 mL/min": 5,
+        "Excluded instrument operation DetermineNMRRatio": 1,
+        "rotavap: unreachable inventory reference after rejection": 4
+      },
+      "initial_vented": false,
+      "initial_temp_K": {
+        "num": 5963,
+        "den": 20
+      },
+      "step_count": 12,
+      "cert_id": "4A-XDL_2_5bx_Synthesis-cert",
+      "spec_id": "4A-XDL_2_5bx_Synthesis",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 0,
+      "violated_invariants": [
+        "mass_transfer_mismatch",
+        "unvented_gas_evolution"
+      ],
+      "counterexample_witness": {
+        "step_index": 0,
+        "op_kind": "Evaporate",
+        "vessel_id": "rotavap",
+        "phase_id": null,
+        "invariant_code": "mass_transfer_mismatch",
+        "summary": "mass transfer mismatch",
+        "rational_witnesses": {
+          "requested": {
+            "num": 0,
+            "den": 1
+          },
+          "volatile": {
+            "num": 0,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.realXdlCompiled",
+      "lean_status": "verified"
+    }
+  },
+  "locked_prefix_basis": "Zero-based synthetic prefix replacing the first two Synthesis Add instructions. Water is declared in the same synthesis. Start empty at 298 K and ambient pressure. Stop at first rejection.",
+  "k_overfill": 1,
+  "k_overpressure": 1,
+  "fault_mutations": [
+    {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "mutation_id": "FI-4A-1",
+      "initial_vented": true,
+      "initial_temp_K": {
+        "num": 298,
+        "den": 1
+      },
+      "operations": [
+        {
+          "op": "Add",
+          "v": "reactor1",
+          "r": "water",
+          "vol_mL": {
+            "num": 50,
+            "den": 1
+          },
+          "rate": {
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "op": "Add",
+          "v": "reactor1",
+          "r": "water",
+          "vol_mL": {
+            "num": 51,
+            "den": 1
+          },
+          "rate": {
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "source_format": "synthetic_fault_mutation",
+      "step_count": 2,
+      "cert_id": "4A-FI-4A-1-cert",
+      "spec_id": "4A-FI-4A-1",
+      "provenance_tier": "synthetic_fault_over_real_protocol",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 1,
+      "violated_invariants": [
+        "vessel_overfill",
+        "pressure_limit_violation"
+      ],
+      "counterexample_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "vessel_overfill",
+        "summary": "vessel overfill",
+        "rational_witnesses": {
+          "volume": {
+            "num": 101,
+            "den": 1
+          },
+          "capacity": {
+            "num": 100,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.faultOverfillRejected",
+      "lean_status": "verified"
+    },
+    {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "mutation_id": "FI-4A-2",
+      "initial_vented": true,
+      "initial_temp_K": {
+        "num": 298,
+        "den": 1
+      },
+      "operations": [
+        {
+          "op": "SetVent",
+          "v": "reactor1",
+          "open": false
+        },
+        {
+          "op": "Add",
+          "v": "reactor1",
+          "r": "water",
+          "vol_mL": {
+            "num": 50,
+            "den": 1
+          },
+          "rate": {
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "headspace_mL": {
+        "num": 50,
+        "den": 1
+      },
+      "trapped_gas_mol": {
+        "num": 72375,
+        "den": 17697922
+      },
+      "boiling_point_K": {
+        "num": 93281,
+        "den": 250
+      },
+      "pressure_kPa": {
+        "num": 4053,
+        "den": 20
+      },
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "source_format": "synthetic_fault_mutation",
+      "step_count": 2,
+      "cert_id": "4A-FI-4A-2-cert",
+      "spec_id": "4A-FI-4A-2",
+      "provenance_tier": "synthetic_fault_over_real_protocol",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 1,
+      "violated_invariants": [
+        "pressure_limit_violation"
+      ],
+      "counterexample_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "pressure_limit_violation",
+        "summary": "pressure limit violation",
+        "rational_witnesses": {
+          "pressure": {
+            "num": 4053,
+            "den": 20
+          },
+          "maximum": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.faultOverpressureRejected",
+      "lean_status": "verified"
+    },
+    {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "mutation_id": "sealed-boiling",
+      "initial_vented": true,
+      "initial_temp_K": {
+        "num": 298,
+        "den": 1
+      },
+      "operations": [
+        {
+          "op": "Add",
+          "v": "rotavap",
+          "r": "dcm",
+          "vol_mL": {
+            "num": 10,
+            "den": 1
+          },
+          "rate": {
+            "num": 1,
+            "den": 1
+          }
+        },
+        {
+          "op": "SetVent",
+          "v": "rotavap",
+          "open": false
+        },
+        {
+          "op": "HeatChill",
+          "v": "rotavap",
+          "target_T_K": {
+            "num": 320,
+            "den": 1
+          },
+          "dur_min": {
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "source_format": "synthetic_fault_mutation",
+      "step_count": 3,
+      "cert_id": "4A-sealed-boiling-cert",
+      "spec_id": "4A-sealed-boiling",
+      "provenance_tier": "synthetic_fault_over_real_protocol",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 2,
+      "violated_invariants": [
+        "sealed_boiling_violation"
+      ],
+      "counterexample_witness": {
+        "step_index": 2,
+        "op_kind": "HeatChill",
+        "vessel_id": "rotavap",
+        "phase_id": null,
+        "invariant_code": "sealed_boiling_violation",
+        "summary": "sealed boiling violation",
+        "rational_witnesses": {
+          "temp": {
+            "num": 320,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {
+          "contents": "['dcm']"
+        }
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.faultSealedBoilingRejected",
+      "lean_status": "verified"
+    },
+    {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "mutation_id": "empty-transfer",
+      "initial_vented": true,
+      "initial_temp_K": {
+        "num": 298,
+        "den": 1
+      },
+      "operations": [
+        {
+          "op": "Transfer",
+          "src": "rotavap",
+          "dst": "reactor1",
+          "vol_mL": {
+            "num": 30,
+            "den": 1
+          }
+        }
+      ],
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "source_format": "synthetic_fault_mutation",
+      "step_count": 1,
+      "cert_id": "4A-empty-transfer-cert",
+      "spec_id": "4A-empty-transfer",
+      "provenance_tier": "synthetic_fault_over_real_protocol",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 0,
+      "violated_invariants": [
+        "negative_inventory"
+      ],
+      "counterexample_witness": {
+        "step_index": 0,
+        "op_kind": "Transfer",
+        "vessel_id": "rotavap",
+        "phase_id": null,
+        "invariant_code": "negative_inventory",
+        "summary": "negative inventory",
+        "rational_witnesses": {
+          "available": {
+            "num": 0,
+            "den": 1
+          },
+          "requested": {
+            "num": 30,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.faultEmptyTransferRejected",
+      "lean_status": "verified"
+    },
+    {
+      "source": "XDL_1_4a_Synthesis.xdl",
+      "graph": "Graph_2_No_NMR_No_Chromatography.json",
+      "mutation_id": "omitted-purge",
+      "initial_vented": true,
+      "initial_temp_K": {
+        "num": 298,
+        "den": 1
+      },
+      "operations": [
+        {
+          "op": "Add",
+          "v": "reactor3",
+          "r": "Zinc",
+          "vol_mL": {
+            "num": 327,
+            "den": 2038
+          },
+          "rate": {
+            "num": 1,
+            "den": 1
+          }
+        }
+      ],
+      "control_prefix": {
+        "op": "Purge",
+        "v": "reactor3",
+        "atm": "Inert"
+      },
+      "control_verdict": "compiled_safe",
+      "synthetic_inert_purge_vessel": "reactor3",
+      "declared_reagents": [
+        "3,5-Dimethylbenzaldehyde",
+        "4-Nitrobenyzlamine",
+        "4-Nitrobenzylamine hydrochloride",
+        "9-Anthracenecarboxaldehyde",
+        "HCl_aq",
+        "NH4Cl",
+        "NaBH4",
+        "NaOH_aq",
+        "Zinc",
+        "air",
+        "brine",
+        "dcm",
+        "methanol",
+        "thf",
+        "water"
+      ],
+      "source_format": "synthetic_fault_mutation",
+      "step_count": 1,
+      "cert_id": "4A-omitted-purge-cert",
+      "spec_id": "4A-omitted-purge",
+      "provenance_tier": "synthetic_fault_over_real_protocol",
+      "verdict": "rejected_compile_error",
+      "first_failing_step": 0,
+      "violated_invariants": [
+        "atmosphere_not_inert"
+      ],
+      "counterexample_witness": {
+        "step_index": 0,
+        "op_kind": "Add",
+        "vessel_id": "reactor3",
+        "phase_id": null,
+        "invariant_code": "atmosphere_not_inert",
+        "summary": "atmosphere not inert",
+        "rational_witnesses": {},
+        "symbolic_witnesses": {
+          "reagent": "Zinc",
+          "atm": "Air"
+        }
+      },
+      "lean_theorem_name": "FormalChemLab.M4.CertA.faultOmittedPurgeRejected",
+      "lean_status": "verified"
+    }
+  ],
+  "fault_injections": [
+    {
+      "id": "FI-4A-1",
+      "verdict": "rejected_compile_error",
+      "invariant_code": "vessel_overfill",
+      "first_failing_step": 1,
+      "passed": true,
+      "counterexample_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "vessel_overfill",
+        "summary": "vessel overfill",
+        "rational_witnesses": {
+          "volume": {
+            "num": 101,
+            "den": 1
+          },
+          "capacity": {
+            "num": 100,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      }
+    },
+    {
+      "id": "FI-4A-2",
+      "verdict": "rejected_compile_error",
+      "invariant_code": "pressure_limit_violation",
+      "first_failing_step": 1,
+      "passed": true,
+      "counterexample_witness": {
+        "step_index": 1,
+        "op_kind": "Add",
+        "vessel_id": "reactor1",
+        "phase_id": null,
+        "invariant_code": "pressure_limit_violation",
+        "summary": "pressure limit violation",
+        "rational_witnesses": {
+          "pressure": {
+            "num": 4053,
+            "den": 20
+          },
+          "maximum": {
+            "num": 150,
+            "den": 1
+          }
+        },
+        "symbolic_witnesses": {}
+      }
+    },
+    {
+      "id": "FI-4A-3",
+      "vessel_id": "reactor1",
+      "field": "p_max_kPa",
+      "original": {
+        "num": 150,
+        "den": 1
+      },
+      "tampered": {
+        "num": 250,
+        "den": 1
+      },
+      "first_failing_step": null,
+      "exit_code": 1,
+      "theorem": "FormalChemLab.M4.CertA.faultOverpressureRejected",
+      "invariant_code": null,
+      "verdict": "lean_kernel_rejection",
+      "passed": true
+    }
+  ],
+  "lean_axioms": {
+    "FormalChemLab.M4.CertA.realXdlCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertA.faultOverfillRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertA.faultOverpressureRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertA.faultSealedBoilingRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertA.faultEmptyTransferRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertA.faultOmittedPurgeRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "counts": {
+    "procedures": 4,
+    "lowered": 2,
+    "missing_input": 2,
+    "mutations_rejected": 5,
+    "rejected_compile_error": 7,
+    "specs_validated": 7,
+    "certs_validated": 7,
+    "lean_verified": 7,
+    "audited_theorems": 6,
+    "fault_injections_passed": 3
+  }
+}
