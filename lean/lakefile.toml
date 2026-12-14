@@ -1,0 +1,41 @@
+name = "FormalChemLab"
+version = "2.0.0"
+defaultTargets = ["FormalChemLab"]
+platformIndependent = true
+allowNonModules = true
+builtinLint = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "chemlib"
+git = "https://github.com/FormalChem/chemlib.git"
+rev = "bfd1d9fcc46d67267227fca396dc75a4eaf81e15" # tag v0.5.0
+
+# Spike-gated in PR-V2-1 (after GOVERNANCE.md Tier-3 approval): kept in this
+# manifest ONLY if co-compilation stays within budget (<= 15 min first build
+# with Mathlib cache and chemlib oleans present, <= 20 s incremental rebuild,
+# < 8 GB peak RSS); otherwise isolated in lean/control_bridge/.
+[[require]]
+name = "FormalControl"
+git = "https://github.com/FormalControl/FormalControl.git"
+rev = "31578b895c2adef39962ae1d083af10fedde10d7"
+
+[[lean_lib]]
+name = "FormalChemLab"
+roots = ["FormalChemLab"]
+globs = ["FormalChemLab.*"]
+leanOptions = { weak.linter.mathlibStandardSet = true, warningAsError = true }
+
+[[lean_lib]]
+name = "FormalChemLabControl"
+roots = ["FormalChemLabControl"]
+globs = ["FormalChemLabControl.*"]
+leanOptions = { weak.linter.mathlibStandardSet = true, warningAsError = true }
