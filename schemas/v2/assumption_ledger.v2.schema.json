@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assumption_ledger@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "assumption_ledger@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "ledger_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "candidate_id",
+          "candidate_revision"
+        ]
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mechanism_ref_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "formalchemgen",
+              "standalone_literature"
+            ]
+          },
+          "graph_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "spec_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "equation_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "her_surface",
+              "oer_surface",
+              "catalytic_reactor",
+              "elementary_kinetics",
+              "electrolysis_polarization"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "module_prefix": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^M[0-9a-f]{12}$"
+          },
+          "required_theorems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sibling_repo_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "screen_status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "cert_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "failed",
+              "not_run"
+            ]
+          }
+        },
+        "required": [
+          "mechanism_ref_id",
+          "source_type",
+          "graph_sha256",
+          "spec_sha256",
+          "equation_sha256",
+          "family",
+          "name",
+          "module_prefix",
+          "required_theorems",
+          "sibling_repo_ref",
+          "screen_status",
+          "cert_status"
+        ]
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mechanism_ref_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "graph_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "parameter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lower": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "upper": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "literature",
+              "fitted",
+              "assumed"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "mechanism_ref_id",
+          "graph_sha256",
+          "parameter",
+          "lower",
+          "upper",
+          "unit",
+          "basis",
+          "provenance"
+        ]
+      }
+    },
+    "operating_windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lo": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "hi": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "channel",
+          "lo",
+          "hi",
+          "unit"
+        ]
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_theorem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "enum": [
+              "chemlib_core",
+              "formalchem_incubator",
+              "control_paper_lib"
+            ]
+          }
+        },
+        "required": [
+          "hypothesis",
+          "upstream_theorem",
+          "origin"
+        ]
+      }
+    },
+    "uncertainty": {
+      "enum": [
+        "measured",
+        "assumed"
+      ]
+    },
+    "native_uncertainty_columns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delta_bound": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "delta_space": {
+              "type": "string",
+              "minLength": 1
+            },
+            "delta_semantics": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "delta_space",
+            "delta_semantics"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "ledger_id",
+    "candidates",
+    "mechanisms",
+    "parameters",
+    "operating_windows",
+    "hypotheses"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "uncertainty": {
+            "const": "measured"
+          }
+        },
+        "required": [
+          "uncertainty"
+        ]
+      },
+      "then": {
+        "required": [
+          "native_uncertainty_columns"
+        ],
+        "properties": {
+          "native_uncertainty_columns": {
+            "minimum": 1
+          }
+        }
+      }
+    }
+  ]
+}

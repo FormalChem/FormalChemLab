@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_cert@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    },
+    "op_kind_enum": {
+      "type": "string",
+      "enum": [
+        "Purge",
+        "SetVent",
+        "EnableJacket",
+        "Add",
+        "ControlledQuench",
+        "Transfer",
+        "HeatChill",
+        "Stir",
+        "Evaporate",
+        "Separate",
+        "Filter",
+        "CleanVessel",
+        "React",
+        "EnterControlPhase",
+        "PhaseSchedule"
+      ]
+    },
+    "invariant_code": {
+      "type": "string",
+      "enum": [
+        "vessel_overfill",
+        "negative_inventory",
+        "stoichiometry_imbalance",
+        "mass_transfer_mismatch",
+        "temperature_out_of_bounds",
+        "pressure_limit_violation",
+        "sealed_boiling_violation",
+        "unvented_gas_evolution",
+        "atmosphere_not_inert",
+        "moisture_contamination",
+        "pairwise_incompatibility",
+        "transitive_taint_incompatibility",
+        "incompatible_wash_solvent",
+        "unsafe_quench_guard",
+        "phase_box_chaining_violation",
+        "certified_domain_inclusion_violation",
+        "stoessel_criticality_violation",
+        "non_zeno_dwell_violation",
+        "cbf_ag_margin_violation",
+        "actuator_saturation_violation",
+        "certified_input_envelope_violation"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "protocol_cert@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "cert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_domain": {
+      "type": "string",
+      "enum": [
+        "xdl_synthesis",
+        "incompatibility_quench",
+        "reactor_ag_handoff"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "compiled_safe",
+        "rejected_compile_error"
+      ]
+    },
+    "steps_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "first_failing_step": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "violated_invariants": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/invariant_code"
+      }
+    },
+    "counterexample_witness": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "step_index",
+            "op_kind",
+            "vessel_id",
+            "phase_id",
+            "invariant_code",
+            "summary",
+            "rational_witnesses",
+            "symbolic_witnesses"
+          ],
+          "properties": {
+            "step_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "op_kind": {
+              "$ref": "#/$defs/op_kind_enum"
+            },
+            "vessel_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "phase_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "invariant_code": {
+              "$ref": "#/$defs/invariant_code"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rational_witnesses": {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^.*$": {
+                  "$ref": "#/$defs/exact_rational"
+                }
+              }
+            },
+            "symbolic_witnesses": {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^.*$": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lean_theorem_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "lean_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "not_run"
+      ]
+    },
+    "proof_decl_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lean_file_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "cert_id",
+    "spec_id",
+    "protocol_domain",
+    "verdict",
+    "steps_total",
+    "first_failing_step",
+    "violated_invariants",
+    "counterexample_witness",
+    "lean_theorem_name",
+    "lean_status",
+    "proof_decl_ref",
+    "lean_file_sha256"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lean_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "lean_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_decl_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_file_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  ]
+}

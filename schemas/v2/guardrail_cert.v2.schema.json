@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "guardrail_cert@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "guardrail_cert@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invariant_class": {
+          "type": "string",
+          "enum": [
+            "stoichiometry_charge",
+            "barrier_enthalpy_cone",
+            "wegscheider_hess_cycle",
+            "mlip_rigid_body_momentum",
+            "mlip_path_work_conservatism"
+          ]
+        },
+        "mechanism_ref_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "graph_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "molecule_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "epistemic_mode": {
+          "type": "string",
+          "enum": [
+            "exact_integer",
+            "affine_only",
+            "nonnegative_cone",
+            "unweighted_l2",
+            "weighted_inverse_variance",
+            "rigid_body_l2",
+            "calibrated_quadrature_bound"
+          ]
+        },
+        "repair_policy": {
+          "type": "string",
+          "enum": [
+            "filter_only",
+            "certified_projection"
+          ]
+        },
+        "domain_parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          }
+        },
+        "tolerances": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "residual_sq_tolerance",
+            "quadrature_tolerance",
+            "curl_ratio_sq_tolerance"
+          ],
+          "properties": {
+            "residual_sq_tolerance": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "quadrature_tolerance": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "curl_ratio_sq_tolerance": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "input_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "spec_id",
+        "invariant_class",
+        "mechanism_ref_id",
+        "graph_sha256",
+        "molecule_id",
+        "epistemic_mode",
+        "repair_policy",
+        "domain_parameters",
+        "tolerances",
+        "input_manifest_sha256"
+      ]
+    },
+    "cert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invariant_class": {
+      "type": "string",
+      "enum": [
+        "stoichiometry_charge",
+        "barrier_enthalpy_cone",
+        "wegscheider_hess_cycle",
+        "mlip_rigid_body_momentum",
+        "mlip_path_work_conservatism"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "repaired_certified",
+        "rejected_hard_invariant",
+        "rejected_non_conservative"
+      ]
+    },
+    "raw_residual_sq": {
+      "$ref": "#/$defs/exact_rational"
+    },
+    "projected_residual_sq": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projection_displacement_sq": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "witness_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "witness_kind",
+        "summary",
+        "rational_witnesses",
+        "integer_witnesses"
+      ],
+      "properties": {
+        "witness_kind": {
+          "type": "string",
+          "enum": [
+            "pass_zero_residual",
+            "kkt_projection",
+            "violation_witness"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rational_witnesses": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/exact_rational"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "integer_witnesses": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "lean_theorem_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "lean_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "not_run"
+      ]
+    },
+    "proof_decl_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lean_file_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "lean_status",
+    "proof_decl_ref",
+    "lean_file_sha256"
+  ],
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "cert_id",
+            "spec_id",
+            "invariant_class",
+            "verdict",
+            "raw_residual_sq",
+            "projected_residual_sq",
+            "projection_displacement_sq",
+            "witness_payload",
+            "lean_theorem_name"
+          ]
+        },
+        {
+          "required": [
+            "spec"
+          ]
+        }
+      ]
+    },
+    {
+      "dependentRequired": {
+        "cert_id": [
+          "cert_id",
+          "spec_id",
+          "invariant_class",
+          "verdict",
+          "raw_residual_sq",
+          "projected_residual_sq",
+          "projection_displacement_sq",
+          "witness_payload",
+          "lean_theorem_name"
+        ],
+        "spec_id": [
+          "cert_id"
+        ],
+        "invariant_class": [
+          "cert_id"
+        ],
+        "verdict": [
+          "cert_id"
+        ],
+        "raw_residual_sq": [
+          "cert_id"
+        ],
+        "projected_residual_sq": [
+          "cert_id"
+        ],
+        "projection_displacement_sq": [
+          "cert_id"
+        ],
+        "witness_payload": [
+          "cert_id"
+        ],
+        "lean_theorem_name": [
+          "cert_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lean_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "lean_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_decl_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_file_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  ]
+}

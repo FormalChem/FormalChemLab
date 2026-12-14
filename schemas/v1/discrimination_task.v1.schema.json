@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "discrimination_task@1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "candidate_ref_ids",
+    "condition_domain",
+    "criterion"
+  ],
+  "properties": {
+    "schema": { "const": "discrimination_task@1" },
+    "candidate_ref_ids": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "condition_domain": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lower", "upper", "unit"],
+        "properties": {
+          "lower": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "upper": { "type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$" },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "criterion": {
+      "type": "string",
+      "enum": ["set_disjointness", "max_interval_separation", "cost_weighted_separation"]
+    }
+  }
+}

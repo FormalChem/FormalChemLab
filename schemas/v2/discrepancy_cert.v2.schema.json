@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "discrepancy_cert@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "discrepancy_cert@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "cert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mechanism_ref_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_digests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mechanism_ref_sha256",
+        "parameter_intervals_sha256",
+        "observations_sha256"
+      ],
+      "properties": {
+        "mechanism_ref_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "parameter_intervals_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observations_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "observation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lower",
+            "upper",
+            "unit"
+          ],
+          "properties": {
+            "lower": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "upper": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "delta_bound": {
+      "$ref": "#/$defs/exact_rational"
+    },
+    "delta_semantics": {
+      "type": "string",
+      "enum": [
+        "observable_residual",
+        "vector_field_bound"
+      ]
+    },
+    "delta_space": {
+      "type": "string",
+      "enum": [
+        "linear",
+        "log"
+      ]
+    },
+    "envelope_L": {
+      "$ref": "#/$defs/exact_rational"
+    },
+    "envelope_H": {
+      "$ref": "#/$defs/exact_rational"
+    },
+    "initial_bound_d0": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trajectory_bound_dX": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_bound_dU": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lipschitz_Lx": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lipschitz_Lu": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/exact_rational"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checker_backend": {
+      "type": "string",
+      "enum": [
+        "python_interval",
+        "lean4_rat",
+        "lean4_floatlib"
+      ]
+    },
+    "lean_certificate_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "empirical_verdict": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "inconsistent_at_coverage",
+        "falsified_hard_bound",
+        "not_evaluated"
+      ]
+    },
+    "lean_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "not_run"
+      ]
+    },
+    "proof_decl_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lean_file_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "cert_id",
+    "mechanism_ref_id",
+    "input_digests",
+    "observation_ids",
+    "domain",
+    "delta_bound",
+    "delta_semantics",
+    "delta_space",
+    "envelope_L",
+    "envelope_H",
+    "initial_bound_d0",
+    "trajectory_bound_dX",
+    "input_bound_dU",
+    "lipschitz_Lx",
+    "lipschitz_Lu",
+    "checker_backend",
+    "lean_certificate_path",
+    "empirical_verdict",
+    "lean_status",
+    "proof_decl_ref",
+    "lean_file_sha256"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lean_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "lean_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_decl_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_file_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  ]
+}

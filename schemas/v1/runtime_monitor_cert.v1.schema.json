@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runtime_monitor_cert@1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "den"],
+      "properties": {
+        "num": { "type": "integer" },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "rta_mode": {
+      "type": "string",
+      "enum": ["Nominal", "Filtered", "Degraded", "Fallback"]
+    },
+    "trigger_code": {
+      "type": "string",
+      "enum": [
+        "safety_envelope_breach",
+        "domain_box_exit",
+        "layer1_discrepancy_breach",
+        "filter_box_infeasible",
+        "dropout_or_staleness_exceeded",
+        "stuck_sensor_fault",
+        "layer2_betting_alarm",
+        "layer2_cusum_alarm",
+        "layer2_drift_warning",
+        "cbf_filter_intervention"
+      ]
+    },
+    "kkt_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "u_nom",
+        "u_star",
+        "qp_weights",
+        "lambda_star",
+        "mu_lo",
+        "mu_hi",
+        "a_vec",
+        "b_rob"
+      ],
+      "properties": {
+        "step_index": { "type": "integer", "minimum": 0 },
+        "u_nom": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "u_star": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "qp_weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "lambda_star": { "$ref": "#/$defs/exact_rational" },
+        "mu_lo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "mu_hi": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "a_vec": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "b_rob": { "$ref": "#/$defs/exact_rational" }
+      }
+    },
+    "farkas_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_index", "barrier_id", "a_vec", "b_rob", "phi_max", "deficit"],
+      "properties": {
+        "step_index": { "type": "integer", "minimum": 0 },
+        "barrier_id": { "type": "string", "minLength": 1 },
+        "a_vec": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exact_rational" }
+        },
+        "b_rob": { "$ref": "#/$defs/exact_rational" },
+        "phi_max": { "$ref": "#/$defs/exact_rational" },
+        "deficit": { "$ref": "#/$defs/exact_rational" }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "cert_id",
+    "spec_id",
+    "scenario_id",
+    "filter_domain",
+    "provenance_tier",
+    "verdict",
+    "steps_evaluated",
+    "final_mode",
+    "fallback_latched",
+    "mode_counts",
+    "filter_summary",
+    "monitor_summary",
+    "fallback_event_id",
+    "fallback_event_ids",
+    "first_fallback_step",
+    "first_fallback_trigger",
+    "absorbing_latch_preserved",
+    "hysteresis_dwell_preserved",
+    "lean_theorem_name",
+    "lean_status"
+  ],
+  "properties": {
+    "schema": { "const": "runtime_monitor_cert@1" },
+    "cert_id": { "type": "string", "minLength": 1 },
+    "spec_id": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "filter_domain": {
+      "type": "string",
+      "enum": [
+        "exothermic_cstr_closed_loop",
+        "aem_electrolyzer_voltage_derating",
+        "miniplant_multisensor_monitoring"
+      ]
+    },
+    "provenance_tier": {
+      "type": "string",
+      "enum": [
+        "simulated_benchmark",
+        "real_experimental_time_series",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "certified_nominal",
+        "certified_filtered",
+        "certified_degraded",
+        "certified_fallback_latched",
+        "rejected_assumption_violation"
+      ]
+    },
+    "steps_evaluated": { "type": "integer", "minimum": 1 },
+    "final_mode": { "$ref": "#/$defs/rta_mode" },
+    "fallback_latched": { "type": "boolean" },
+    "mode_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Nominal", "Filtered", "Degraded", "Fallback"],
+      "properties": {
+        "Nominal": { "type": "integer", "minimum": 0 },
+        "Filtered": { "type": "integer", "minimum": 0 },
+        "Degraded": { "type": "integer", "minimum": 0 },
+        "Fallback": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "filter_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interventions_count",
+        "infeasible_count",
+        "box_violation_count",
+        "min_cbf_margin_observed",
+        "kkt_witness_sample",
+        "first_farkas_witness"
+      ],
+      "properties": {
+        "interventions_count": { "type": "integer", "minimum": 0 },
+        "infeasible_count": { "type": "integer", "minimum": 0 },
+        "box_violation_count": { "type": "integer", "minimum": 0 },
+        "min_cbf_margin_observed": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/exact_rational" }
+          ]
+        },
+        "kkt_witness_sample": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/kkt_witness" }
+          ]
+        },
+        "first_farkas_witness": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/farkas_witness" }
+          ]
+        }
+      }
+    },
+    "monitor_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_abs_residual",
+        "per_channel_max_abs_residuals",
+        "layer1_breach_count",
+        "max_betting_wealth",
+        "betting_warn_step",
+        "betting_alarm_step",
+        "max_cusum_stat",
+        "cusum_warn_step",
+        "cusum_alarm_step",
+        "max_consecutive_dropouts_observed",
+        "stuck_sensor_faults_count"
+      ],
+      "properties": {
+        "max_abs_residual": { "$ref": "#/$defs/exact_rational" },
+        "per_channel_max_abs_residuals": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/exact_rational" }
+        },
+        "layer1_breach_count": { "type": "integer", "minimum": 0 },
+        "max_betting_wealth": { "$ref": "#/$defs/exact_rational" },
+        "betting_warn_step": { "type": ["integer", "null"], "minimum": 0 },
+        "betting_alarm_step": { "type": ["integer", "null"], "minimum": 0 },
+        "max_cusum_stat": { "$ref": "#/$defs/exact_rational" },
+        "cusum_warn_step": { "type": ["integer", "null"], "minimum": 0 },
+        "cusum_alarm_step": { "type": ["integer", "null"], "minimum": 0 },
+        "max_consecutive_dropouts_observed": { "type": "integer", "minimum": 0 },
+        "stuck_sensor_faults_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "fallback_event_id": { "type": ["string", "null"], "minLength": 1 },
+    "fallback_event_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "first_fallback_step": { "type": ["integer", "null"], "minimum": 0 },
+    "first_fallback_trigger": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/trigger_code" }
+      ]
+    },
+    "absorbing_latch_preserved": { "type": "boolean" },
+    "hysteresis_dwell_preserved": { "type": "boolean" },
+    "lean_theorem_name": { "type": ["string", "null"], "minLength": 1 },
+    "lean_status": { "type": "string", "enum": ["verified", "not_run", "failed"] }
+  }
+}

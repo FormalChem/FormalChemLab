@@ -1,0 +1,332 @@
+"""Repository verification entry point. Run from the source checkout."""
+
+import ast
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from copy import deepcopy
+from fractions import Fraction
+from graphlib import TopologicalSorter
+from importlib.util import resolve_name
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from ..core import obj_to_rat
+from .migrate import migrate_v1_to_v2, recover_v1
+from .provenance import sha256_anchor
+from .registry import lint_registry, registry, validate_contract
+
+ROOT = Path(__file__).resolve().parents[3]
+PACKAGE = ROOT / "src/formalchemlab"
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, text=True, stdout=subprocess.PIPE, **kwargs).stdout
+
+
+def walk(x):
+    if isinstance(x, dict):
+        yield x
+        for v in x.values():
+            yield from walk(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from walk(v)
+
+
+def frozen():
+    paths = sorted((ROOT / "schemas/v1").glob("*.json"))
+    assert len(paths) == 14
+    for p in paths:
+        source, = ROOT.glob("modules/m[2345]*/schemas/" + p.name)
+        run("cmp", "-s", source, p)
+        assert p.read_bytes() == run("git", "show", "v1.0.0:" + str(source.relative_to(ROOT)), cwd=ROOT).encode()
+    print("Frozen schemas: 14 identical to modules and v1.0.0")
+
+
+def legacy():
+    reports = {}
+    counts = Counter()
+    fixtures = {}
+    events = []
+    paths = run("git", "ls-files", "modules/*/reports/*audit.json", cwd=ROOT).splitlines()
+    for path in paths:
+        audit = json.loads((ROOT / path).read_text())
+        reports[Path(path).stem] = audit
+        assert run("git", "diff", "v1.0.0", "--", path, cwd=ROOT) == ""
+        perturbations = {id(r) for r in walk(audit.get("negative_checks", {}))}
+        for record in walk(audit):
+            if "schema" not in record:
+                continue
+            case = audit.get("benchmark_case", Path(path).stem)
+            tier = "simulated_benchmark" if case == "target_c_audit" else "wet_lab"
+            if id(record) in perturbations:
+                tier = "synthetic_perturbation_over_real_data"
+            if record.get("observation_id", "").startswith("aem-"):
+                tier = "real_experimental_time_series"
+            if case == "5B" and record["schema"] == "fallback_event@1":
+                events.append(record)
+            if case == "5A" and record["schema"] == "runtime_monitor_cert@1":
+                # Case 5A merges the replay trace into the report's certificate row.
+                extras = {"fallback_events", "mode_trace", "regime", "trace"}
+                assert record.keys() - registry().schemas[record["schema"]]["properties"].keys() == extras
+                record = {k: v for k, v in record.items() if k not in extras}
+            migrate(record, case, tier, fixtures)
+            counts[record["schema"]] += 1
+    assert len(events) == 6 and all(e["ag_contract_id"] is None for e in events)
+    print("Embedded records:", sum(counts.values()), dict(counts), "Case 5B: 6/6 null")
+
+    # The other eight types are not serialized in the tracked reports. Use
+    # extracted v1 generator fixtures and reconcile them with the audit data.
+    extra = json.loads((PACKAGE / "contracts/legacy_fixtures.json").read_text())
+    assert len(extra) == 8 and not (extra.keys() & counts.keys())
+    m2 = reports["m2_case_a_audit"]
+    comparison = m2["oed"]["comparison"]["set_disjointness"]
+    task, result = extra["discrimination_task@1"], extra["discrimination_result@1"]
+    assert task["candidate_ref_ids"] == list(comparison["empirical_verdict"])
+    # Reconstruct the complete M2 contracts from the tracked pool and selection.
+    domain, witnesses = {}, {}
+    for i, axis in enumerate(m2["axes"]):
+        vals = [Fraction(row["u"][i]) for row in m2["pool"]]
+        unit = m2["axes"][axis]
+        domain[axis] = dict(lower=str(min(vals)), upper=str(max(vals)), unit=unit)
+        witnesses[axis] = dict(lower=comparison["u"][i], upper=comparison["u"][i], unit=unit)
+    common = dict(candidate_ref_ids=list(comparison["empirical_verdict"]),
+                  condition_domain=domain, criterion="set_disjointness")
+    extra["discrimination_task@1"] = dict(schema="discrimination_task@1", **common)
+    extra["discrimination_result@1"] = dict(schema="discrimination_result@1", **common,
+        witness_conditions=witnesses, falsified_ref_ids=comparison["falsified_ref_ids"])
+    assert task == extra["discrimination_task@1"] and result == extra["discrimination_result@1"]
+    m3 = reports["m3_case3a_audit"]
+    cert = extra["guardrail_cert@1"]
+    assert extra["guardrail_spec@1"]["input_manifest_sha256"] == m3["input_manifest_sha256"]
+    witness = m3["raw_dft"]["charge_witnesses"][0]
+    assert cert["provenance_tier"] == m3["raw_dft"]["provenance_tier"] == "real_dft_benchmark"
+    for key in ("row", "row_index", "idx", "nu"):
+        assert cert["witness_payload"]["integer_witnesses"][key] == witness[key]
+    m4 = reports["m4_case4c_audit"]["primary"]
+    ag = extra["protocol_ag_contract@1"]
+    for record in (ag, extra["protocol_cert@1"], extra["protocol_spec@1"]):
+        for key in record.keys() & m4.keys() - {"phases", "stoessel"}:
+            assert record[key] == m4[key], key
+    # Restore the static certificate directly from the safe primary audit row.
+    cert = extra["protocol_cert@1"]
+    extra["protocol_cert@1"] = {k: m4.get(k, v) for k, v in cert.items()}
+    assert [p["phase_id"] for p in ag["phases"]] == m4["phases"]
+    assert obj_to_rat(ag["cbf_budget"]["held_margin_K_per_min"]) == Fraction(m4["held_margin"])
+    assert extra["safety_filter_spec@1"]["source_manifest_sha256"] == reports["m5_case5b_audit"]["source_manifest_sha256"]
+    linked = reports["target_c_audit"]["single_hold"]["contracts"]["model_discrepancy_cert"]
+    assert linked["cert_id"] == ag["discrepancy_cert_id"]
+    for name, item in extra.items():
+        if name.startswith("discrimination"):
+            case, tier = "2A", "wet_lab"
+        elif name.startswith("guardrail"):
+            case, tier = "3A", "real_dft_benchmark"
+        elif name.startswith("protocol"):
+            case, tier = "4C", "simulated_benchmark"
+        else:
+            case, tier = "5B", "real_experimental_time_series"
+        migrate(item, case, tier, fixtures, sha256_anchor(linked) if item is ag else None)
+    print("Audit-reconciled generator fixtures:", len(extra))
+    return fixtures
+
+
+def migrate(item, case, tier, fixtures, digest=None):
+    system = {"4C": "sys-cstr", "target_c_audit": "sys-cstr", "5A": "sys-cstr",
+              "5B": "sys-aem-20h-70C-2acm2"}.get(case, "sys-" + case)
+    if item.get("observation_id", "").startswith("aem-"):
+        system = "sys-aem-20h-70C-2acm2"
+    new = migrate_v1_to_v2(item, system_id=system, provenance_tier=tier,
+                           source_benchmark_id=case, discrepancy_cert_sha256=digest)
+    assert recover_v1(new) == item
+    meta = new["migration_metadata"]
+    assert meta["original_provenance_tier"] == item.get("provenance_tier")
+    assert meta["original_status"] == item.get("proof_status", item.get("lean_status", item.get("cert_status")))
+    assert meta["source_benchmark_id"] == item.get("target_control_benchmark", item.get("benchmark_case", case))
+    assert new.get("lean_status", "not_run") == "not_run"
+    if item["schema"] == "fallback_event@1":
+        assert new["ag_contract_id"] is new["ag_contract_sha256"] is None
+    fixtures.setdefault(item["schema"], item)
+    if item["schema"] in ("guardrail_cert@1", "discrimination_result@1"):
+        fixtures[new["schema"]] = new
+    else:
+        fixtures.setdefault(new["schema"], new)
+
+
+def templates(fixtures):
+    doc = (ROOT / "docs/v2_refactor_architecture_plan.md").read_text().split("### 3.4 ")[1].split("## 4.")[0]
+    ag, feedback = map(json.loads, re.findall(r"```json\s+(.*?)```", doc, re.S))
+    validate_contract(ag)
+    ledger = dict(schema="assumption_ledger@2", ledger_id=feedback["assumption_ledger_ref"]["id"],
+                  system_id=feedback["system_id"], provenance_tier="wet_lab", parameters=[], mechanisms=[],
+                  candidates=[{k: feedback[k] for k in ("candidate_id", "candidate_revision")}],
+                  operating_windows=[], hypotheses=[], delta_bound=feedback["delta_bound"])
+    manifest, = ROOT.glob("modules/m2*/data/manifest_2b_electrochem.json")
+    feedback["evidence_ref"]["manifest_sha256"] = sha256_anchor(manifest)
+    # A structural fixture, not a calibration on the experimental data.
+    request = dict(ledger=ledger, feedback=feedback, bracket=["517/500", 2],
+                   cross_system_event=fixtures["fallback_event@2"])
+    if "--lean" in sys.argv:
+        request["lean_dir"] = str(ROOT / "lean")
+    response = json.loads(run(sys.executable, "-m", "formalchemlab.bridge", input=json.dumps(request)))
+    fixtures["discovery_feedback@2"] = response.pop("feedback")
+    assert response["rejected"] == 6
+    fixtures["assumption_ledger@2"] = ledger
+    print("Bridge:", response, "proof:", fixtures["discovery_feedback@2"]["falsified_mechanisms"][0]["lean_status"])
+    return ag
+
+
+def reject(record, **kw):
+    try:
+        validate_contract(record, **kw)
+    except ValueError:
+        return
+    raise AssertionError("accepted invalid " + record["schema"])
+
+
+def matrix(fixtures, ag):
+    assert fixtures.keys() == registry().schemas.keys()
+    for schema in registry().schemas.values():
+        if schema["title"].endswith("@2"):
+            assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+            assert schema["$defs"]["exact_rational"] == registry().schemas["fallback_event@1"]["$defs"]["exact_rational"]
+            for obj in walk(schema):
+                if obj.get("type") == "object":
+                    assert obj["additionalProperties"] is False
+    counts = Counter()
+    for name, record in fixtures.items():
+        validate_contract(record)
+        counts["positive"] += 1
+        reject({**record, "unexpected": True})
+        counts["extra"] += 1
+        required = next(k for k in registry().schemas[name]["required"] if k != "schema")
+        reject({k: v for k, v in record.items() if k != required})
+        counts["missing"] += 1
+        bad = deepcopy(record)
+        rat = next((d for d in walk(bad) if d.keys() == {"num", "den"}), None)
+        if rat is not None:
+            for den in (4, 0, -1):
+                rat.update(num=2, den=den)
+                reject(bad)
+                counts["rational"] += 1
+            rat.update(num=1.25, den=2)
+        else:
+            key = next((k for k in ("lower", "value_lower", "delta_bound", "mechanism_ref_id",
+                       "steps_total", "candidate_ref_ids", "parameters", "spec_id") if k in bad), None)
+            assert key, name
+            bad[key] = 1.25
+        reject(bad)
+        counts["float"] += 1
+        if name.endswith("@2"):
+            reject({**record, "provenance_tier": "unknown"})
+            reject(record, system_id="different")
+            counts["semantic"] += 2
+            if "lean_status" in record:
+                reject({**record, "lean_status": "verified"})
+                counts["semantic"] += 1
+    event = fixtures["fallback_event@2"].copy()
+    del event["migration_metadata"]
+    reject(event)
+    reject({**event, "ag_contract_id": ag["contract_id"]})
+    reject({**ag, "discrepancy_cert_id": "unpaired"})
+    reject({**fixtures["assumption_ledger@2"], "uncertainty": "measured", "native_uncertainty_columns": 0})
+    nested = deepcopy(fixtures["discovery_feedback@2"])
+    nested["falsified_mechanisms"][0].update(lean_status="verified", proof_instance_ref=dict(
+        proof_decl_ref=None, lean_file_sha256=None))
+    reject(nested)
+    counts["semantic"] += 5
+    assert event["system_id"] == ag["system_id"]
+    validate_contract({**event, "ag_contract_id": ag["contract_id"], "ag_contract_sha256": sha256_anchor(ag)})
+    counts["positive"] += 2
+    print("Matrix:", dict(counts), "negative:", sum(counts.values()) - counts["positive"], "mapped_fields:", lint_registry(registry().schemas))
+
+
+def dag():
+    allowed = {"core": set(), "contracts": {"core"}, "assumptions": {"core", "contracts"},
+               "bridge": {"core", "contracts", "assumptions"}}
+    modules = {}
+    for path in PACKAGE.rglob("*.py"):
+        parts = list(path.relative_to(PACKAGE.parent).with_suffix("").parts)
+        if parts[-1] == "__init__":
+            parts.pop()
+        modules[".".join(parts)] = path
+    graph = TopologicalSorter()
+    for name, path in modules.items():
+        package = name if path.stem == "__init__" else name.rpartition(".")[0]
+        layer = name.split(".")[1] if "." in name else None
+        deps = set()
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.ImportFrom):
+                base = resolve_name("." * node.level + (node.module or ""), package)
+                targets = [base] + [base + "." + a.name for a in node.names if base + "." + a.name in modules]
+            elif isinstance(node, ast.Import):
+                targets = [a.name for a in node.names]
+            else:
+                continue
+            for target in targets:
+                root = target.split(".")[0]
+                if root == "formalchemlab":
+                    assert target in modules and "." in target, (name, target)
+                    dest = target.split(".")[1]
+                    assert dest == layer or dest in allowed[layer], (name, target)
+                    deps.add(target)
+                else:
+                    assert root in sys.stdlib_module_names or (layer == "contracts" and root == "jsonschema"), target
+        graph.add(name, *deps)
+    print("DAG:", len(tuple(graph.static_order())), "modules, no cycles or forbidden imports")
+
+
+def wheel():
+    with TemporaryDirectory() as tmp:
+        run("uv", "build", "--wheel", "--out-dir", tmp, cwd=ROOT)
+        path, = Path(tmp).glob("*.whl")
+        with ZipFile(path) as archive:
+            for version, expected in (("v1", 14), ("v2", 11)):
+                prefix = f"formalchemlab/schemas/{version}/"
+                entries = [n for n in archive.namelist() if n.startswith(prefix)]
+                assert len(entries) == expected
+                for entry in entries:
+                    assert archive.read(entry) == (ROOT / entry.split("/", 1)[1]).read_bytes()
+            catalog = "formalchemlab/bridge/data/v05_module_map.json"
+            assert archive.read(catalog) == (ROOT / "src" / catalog).read_bytes()
+            archive.extractall(tmp)
+        # Use the extracted wheel ahead of the editable installation.
+        run(sys.executable, "-c",
+            "from formalchemlab.contracts import SchemaRegistry; "
+            "from formalchemlab.bridge import ChemlibCatalog; "
+            "assert len(SchemaRegistry().schemas)==25 and len(ChemlibCatalog().modules)==521", cwd=tmp)
+        print("Wheel:", path.name, "14 + 11 schemas and pinned catalog, resource loads passed")
+
+
+def hygiene():
+    paths = [ROOT / "pyproject.toml", ROOT / "uv.lock", *PACKAGE.rglob("*.py"),
+             *PACKAGE.rglob("*.json"), *(ROOT / "schemas").rglob("*.json")]
+    local = ["/" + folder + "/" for folder in ("Users", "home", "mnt")]
+    for path in paths:
+        text = path.read_text()
+        assert not re.search(r"[\u3400-\u9fff\uf900-\ufaff]", text), path
+        assert not any(prefix in text for prefix in local), path
+    assert not run("git", "status", "--short", "--", "modules/", "lean/", "docs/",
+                   "GOVERNANCE.md", "DECISION_MAKING.md", "README.md", "ROADMAP.md",
+                   "roadmap/", "review/", cwd=ROOT)
+    assert not any((ROOT / name).exists() for name in ("build", "dist"))
+    assert not list(ROOT.glob("*.egg-info"))
+    print("Hygiene:", len(paths), "files, protected paths clean")
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("verification requires assertions enabled")
+    frozen()
+    fixtures = legacy()
+    matrix(fixtures, templates(fixtures))
+    dag()
+    wheel()
+    hygiene()
+
+
+if __name__ == "__main__":
+    main()

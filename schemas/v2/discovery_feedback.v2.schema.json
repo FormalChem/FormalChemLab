@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "discovery_feedback@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "discovery_feedback@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "feedback_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_consumer": {
+      "const": "FormalChemGen"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assumption_ledger_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "sha256"
+      ]
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "doi",
+        "manifest_sha256"
+      ]
+    },
+    "delta_bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delta_space": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delta_semantics": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "delta_space",
+        "delta_semantics"
+      ]
+    },
+    "falsified_mechanisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mechanism_class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_theorem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proof_instance_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proof_decl_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lean_file_sha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "proof_decl_ref",
+              "lean_file_sha256"
+            ]
+          },
+          "evidence_strength": {
+            "enum": [
+              "replicate_measured",
+              "descriptive_spread",
+              "single_trace"
+            ]
+          },
+          "lean_status": {
+            "enum": [
+              "verified",
+              "failed",
+              "not_run"
+            ]
+          }
+        },
+        "required": [
+          "mechanism_class",
+          "upstream_theorem",
+          "proof_instance_ref",
+          "evidence_strength",
+          "lean_status"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "lean_status": {
+                  "const": "verified"
+                }
+              },
+              "required": [
+                "lean_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "proof_instance_ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "proof_decl_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "lean_file_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "proof_decl_ref",
+                    "lean_file_sha256"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "non_identifiability_witnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "collision_regime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_theorem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommended_oed_observable": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "collision_regime",
+          "upstream_theorem",
+          "recommended_oed_observable"
+        ]
+      }
+    },
+    "runtime_breach_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "system_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "system_id",
+          "event_id",
+          "sha256"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "feedback_id",
+    "target_consumer",
+    "candidate_id",
+    "candidate_revision",
+    "assumption_ledger_ref",
+    "evidence_ref",
+    "delta_bound",
+    "falsified_mechanisms",
+    "non_identifiability_witnesses",
+    "runtime_breach_events"
+  ]
+}
