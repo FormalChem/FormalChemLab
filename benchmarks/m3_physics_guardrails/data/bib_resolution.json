@@ -1,0 +1,295 @@
+{
+  "scope": "Plan sections 1.1 and 1.2, deduplicated by identifier",
+  "year_rule": "First arXiv publication or Crossref published year. Print and online years are separate where available.",
+  "license_rule": "Article rights as reported by the registry or versioned abstract. Software licensing is recorded separately.",
+  "counts": {
+    "resolved": 22,
+    "not_found": 0,
+    "error": 0
+  },
+  "records": {
+    "10.1021/acs.jpclett.0c00500": {
+      "registry": "Crossref",
+      "query": "https://api.crossref.org/works/10.1021/acs.jpclett.0c00500",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Deep Learning of Activation Energies",
+      "year": 2020,
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2020,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2020-04-01T00:00:00Z",
+            "timestamp": 1585699200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 5,
+          "URL": "https://pubs.acs.org/page/policy/authorchoice_ccby_termsofuse.html"
+        }
+      ],
+      "print_year": 2020,
+      "online_year": 2020
+    },
+    "10.1021/acs.jcim.3c01250": {
+      "registry": "Crossref",
+      "query": "https://api.crossref.org/works/10.1021/acs.jcim.3c01250",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+      "year": 2023,
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                12,
+                26
+              ]
+            ],
+            "date-time": "2023-12-26T00:00:00Z",
+            "timestamp": 1703548800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "print_year": 2024,
+      "online_year": 2023
+    },
+    "2404.01475": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Are large language models superhuman chemists?",
+      "year": 2024,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2404.01475v2",
+      "license_source": "https://arxiv.org/abs/2404.01475v2"
+    },
+    "2505.21318": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Beyond Chemical QA: Evaluating LLM's Chemical Reasoning with Modular Chemical Operations",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "version_url": "http://arxiv.org/abs/2505.21318v3",
+      "license_source": "https://arxiv.org/abs/2505.21318v3"
+    },
+    "2510.16590": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Atom-anchored LLMs speak Chemistry: A Retrosynthesis Demonstration",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2510.16590v2",
+      "license_source": "https://arxiv.org/abs/2510.16590v2"
+    },
+    "2512.22396": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "HalluMat: Detecting Hallucinations in LLM-Generated Materials Science Content Through Multi-Stage Verification",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+      "version_url": "http://arxiv.org/abs/2512.22396v1",
+      "license_source": "https://arxiv.org/abs/2512.22396v1"
+    },
+    "2607.20935": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Chemical Chain-of-Thought Functions as a Hallucination-Prone Molecular Scratchpad",
+      "year": 2026,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2607.20935v2",
+      "license_source": "https://arxiv.org/abs/2607.20935v2"
+    },
+    "2407.18372": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Thermodynamics-Consistent Graph Neural Networks",
+      "year": 2024,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2407.18372v1",
+      "license_source": "https://arxiv.org/abs/2407.18372v1"
+    },
+    "2409.12284": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Best of Both Worlds: Enforcing Detailed Balance in Machine Learning Models of Transition Rates",
+      "year": 2024,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2409.12284v1",
+      "license_source": "https://arxiv.org/abs/2409.12284v1"
+    },
+    "2306.12059": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations",
+      "year": 2023,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2306.12059v3",
+      "license_source": "https://arxiv.org/abs/2306.12059v3"
+    },
+    "2410.12771": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Open Materials 2024 (OMat24) Inorganic Materials Dataset and Models",
+      "year": 2024,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2410.12771v2",
+      "license_source": "https://arxiv.org/abs/2410.12771v2"
+    },
+    "2410.22570": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Orb: A Fast, Scalable Neural Network Potential",
+      "year": 2024,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2410.22570v1",
+      "license_source": "https://arxiv.org/abs/2410.22570v1"
+    },
+    "2504.06231": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Orb-v3: atomistic simulation at scale",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2504.06231v2",
+      "license_source": "https://arxiv.org/abs/2504.06231v2"
+    },
+    "2410.24169": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "The Importance of Being Scalable: Improving the Speed and Accuracy of Neural Network Interatomic Potentials Across Chemical Domains",
+      "year": 2024,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2410.24169v1",
+      "license_source": "https://arxiv.org/abs/2410.24169v1"
+    },
+    "2405.04967": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "MatterSim: A Deep Learning Atomistic Model Across Elements, Temperatures and Pressures",
+      "year": 2024,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2405.04967v2",
+      "license_source": "https://arxiv.org/abs/2405.04967v2"
+    },
+    "2506.23971": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "UMA: A Family of Universal Models for Atoms",
+      "year": 2025,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2506.23971v2",
+      "license_source": "https://arxiv.org/abs/2506.23971v2"
+    },
+    "2502.12147": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Learning Smooth and Expressive Interatomic Potentials for Physical Property Prediction",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2502.12147v2",
+      "license_source": "https://arxiv.org/abs/2502.12147v2"
+    },
+    "2412.11569": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "The dark side of the forces: assessing non-conservative force models for atomistic machine learning",
+      "year": 2024,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2412.11569v6",
+      "license_source": "https://arxiv.org/abs/2412.11569v6"
+    },
+    "2210.07237": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Forces are not Enough: Benchmark and Critical Evaluation for Machine Learning Force Fields with Molecular Simulations",
+      "year": 2022,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2210.07237v2",
+      "license_source": "https://arxiv.org/abs/2210.07237v2"
+    },
+    "2610.00585": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Reference-free certification of machine-learning interatomic potentials",
+      "year": 2026,
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version_url": "http://arxiv.org/abs/2610.00585v1",
+      "license_source": "https://arxiv.org/abs/2610.00585v1"
+    },
+    "2610.20459": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "MolLean: A Process-Verifiable Language for Chemical Reasoning",
+      "year": 2026,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2610.20459v1",
+      "license_source": "https://arxiv.org/abs/2610.20459v1",
+      "software": {
+        "spdx": null,
+        "license_status": "unknown",
+        "source": "https://github.com/phenixace/Open-MolLean/tree/8b4bb14189a0e7554c4d880cd29802abbd475cff",
+        "repository_link_source": "https://arxiv.org/html/2610.20459v1",
+        "reason": "Preview repository only. No source release or software license. The article license covers the paper."
+      }
+    },
+    "2505.09095": {
+      "registry": "arXiv",
+      "query": "https://export.arxiv.org/api/query?id_list=2404.01475,2505.21318,2510.16590,2512.22396,2607.20935,2407.18372,2409.12284,2306.12059,2410.12771,2410.22570,2504.06231,2410.24169,2405.04967,2506.23971,2502.12147,2412.11569,2210.07237,2610.00585,2610.20459,2505.09095&max_results=20",
+      "http_status": 200,
+      "status": "resolved",
+      "title": "Benchmarking Energy Calculations Using Formal Proofs",
+      "year": 2025,
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "version_url": "http://arxiv.org/abs/2505.09095v2",
+      "license_source": "https://arxiv.org/abs/2505.09095v2"
+    }
+  }
+}

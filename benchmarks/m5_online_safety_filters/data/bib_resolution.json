@@ -1,0 +1,652 @@
+{
+  "source": "docs/m5_online_safety_filters_plan.md Section 7",
+  "summary": {
+    "total_records": 25,
+    "resolved_records": 25,
+    "unresolved_records": 0,
+    "crossref_resolved": 16,
+    "arxiv_resolved": 2,
+    "zenodo_resolved": 4,
+    "github_resolved": 2,
+    "isbn_resolved": 1
+  },
+  "crossref": [
+    {
+      "doi": "10.1109/TAC.2016.2638961",
+      "resolved_doi": "10.1109/tac.2016.2638961",
+      "status": "resolved",
+      "title": "Control Barrier Function Based Quadratic Programs for Safety Critical Systems",
+      "first_author": "Ames",
+      "type": "journal-article",
+      "published": [
+        [
+          2017,
+          8
+        ]
+      ],
+      "container": [
+        "IEEE Transactions on Automatic Control"
+      ],
+      "license_links": [
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FTAC.2016.2638961",
+        "retrieved_utc": "2026-12-13T06:32:31.225274+00:00",
+        "http_status": 200,
+        "bytes": 10001,
+        "sha256": "1038f9e126c2d5c73f1a853c3e783578b6d9fa6519498944f7881d28c577022f"
+      }
+    },
+    {
+      "doi": "10.23919/ECC.2019.8796030",
+      "resolved_doi": "10.23919/ecc.2019.8796030",
+      "status": "resolved",
+      "title": "Control Barrier Functions: Theory and Applications",
+      "first_author": "Ames",
+      "type": "proceedings-article",
+      "published": [
+        [
+          2019,
+          6
+        ]
+      ],
+      "container": [
+        "2019 18th European Control Conference (ECC)"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.23919%2FECC.2019.8796030",
+        "retrieved_utc": "2026-12-13T06:32:31.948668+00:00",
+        "http_status": 200,
+        "bytes": 8222,
+        "sha256": "438b99bf7bcf35802a0de021ffabb079dbdcd1688e07b47c29c7ce97d590cecf"
+      }
+    },
+    {
+      "doi": "10.1109/LCSYS.2018.2853698",
+      "resolved_doi": "10.1109/lcsys.2018.2853698",
+      "status": "resolved",
+      "title": "Input-to-State Safety With Control Barrier Functions",
+      "first_author": "Kolathaya",
+      "type": "journal-article",
+      "published": [
+        [
+          2019,
+          1
+        ]
+      ],
+      "container": [
+        "IEEE Control Systems Letters"
+      ],
+      "license_links": [
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FLCSYS.2018.2853698",
+        "retrieved_utc": "2026-12-13T06:32:32.667394+00:00",
+        "http_status": 200,
+        "bytes": 5250,
+        "sha256": "1a5fb2c597c418b4ba817398a7dd6efc6d3e36a45dc001a15a90f6e4e9939dd4"
+      }
+    },
+    {
+      "doi": "10.1109/TAC.2021.3105491",
+      "resolved_doi": "10.1109/tac.2021.3105491",
+      "status": "resolved",
+      "title": "High-Order Control Barrier Functions",
+      "first_author": "Xiao",
+      "type": "journal-article",
+      "published": [
+        [
+          2022,
+          7
+        ]
+      ],
+      "container": [
+        "IEEE Transactions on Automatic Control"
+      ],
+      "license_links": [
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FTAC.2021.3105491",
+        "retrieved_utc": "2026-12-13T06:32:33.399574+00:00",
+        "http_status": 200,
+        "bytes": 6059,
+        "sha256": "0edac18cbb0cd4c461e86b8a950166cba4115e236c7354ee4d2a46b64a97f2ed"
+      }
+    },
+    {
+      "doi": "10.1109/LCSYS.2021.3076127",
+      "resolved_doi": "10.1109/lcsys.2021.3076127",
+      "status": "resolved",
+      "title": "Control Barrier Functions in Sampled-Data Systems",
+      "first_author": "Breeden",
+      "type": "journal-article",
+      "published": [
+        [
+          2022
+        ]
+      ],
+      "container": [
+        "IEEE Control Systems Letters"
+      ],
+      "license_links": [
+        "http://www.ieee.org/publications_standards/publications/rights/ieeecopyrightform.pdf",
+        "http://www.ieee.org/publications_standards/publications/rights/ieeecopyrightform.pdf"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FLCSYS.2021.3076127",
+        "retrieved_utc": "2026-12-13T06:32:34.128959+00:00",
+        "http_status": 200,
+        "bytes": 5041,
+        "sha256": "7c820dfad434ca601cb1969a1d3a80033d2db2aca6cb24c9370575f08981a94a"
+      }
+    },
+    {
+      "doi": "10.1016/j.automatica.2023.111109",
+      "resolved_doi": "10.1016/j.automatica.2023.111109",
+      "status": "resolved",
+      "title": "Robust Control Barrier Functions under high relative degree and input constraints for satellite trajectories",
+      "first_author": "Breeden",
+      "type": "journal-article",
+      "published": [
+        [
+          2023,
+          9
+        ]
+      ],
+      "container": [
+        "Automatica"
+      ],
+      "license_links": [
+        "https://www.elsevier.com/tdm/userlicense/1.0/",
+        "https://www.elsevier.com/legal/tdmrep-license",
+        "http://www.elsevier.com/open-access/userlicense/1.0/",
+        "https://doi.org/10.15223/policy-017",
+        "https://doi.org/10.15223/policy-037",
+        "https://doi.org/10.15223/policy-012",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-004"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1016%2Fj.automatica.2023.111109",
+        "retrieved_utc": "2026-12-13T06:32:34.990638+00:00",
+        "http_status": 200,
+        "bytes": 15952,
+        "sha256": "d9478661dd2437084d3c84bbc8e7d2e8ff34b6894ea84665b56e453e98d464ef"
+      }
+    },
+    {
+      "doi": "10.1109/MS.2001.936213",
+      "resolved_doi": "10.1109/ms.2001.936213",
+      "status": "resolved",
+      "title": "Using simplicity to control complexity",
+      "first_author": "Lui Sha",
+      "type": "journal-article",
+      "published": [
+        [
+          2001,
+          7
+        ]
+      ],
+      "container": [
+        "IEEE Software"
+      ],
+      "license_links": [
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FMS.2001.936213",
+        "retrieved_utc": "2026-12-13T06:32:35.715771+00:00",
+        "http_status": 200,
+        "bytes": 3221,
+        "sha256": "adba116e46241270686d7d0865374ef33db8792384fc198db85b6d327556d96f"
+      }
+    },
+    {
+      "doi": "10.1007/s10703-016-0241-z",
+      "resolved_doi": "10.1007/s10703-016-0241-z",
+      "status": "resolved",
+      "title": "ModelPlex: verified runtime validation of verified cyber-physical system models",
+      "first_author": "Mitsch",
+      "type": "journal-article",
+      "published": [
+        [
+          2016,
+          10
+        ]
+      ],
+      "container": [
+        "Formal Methods in System Design"
+      ],
+      "license_links": [
+        "https://creativecommons.org/licenses/by/4.0",
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1007%2Fs10703-016-0241-z",
+        "retrieved_utc": "2026-12-13T06:32:36.599155+00:00",
+        "http_status": 200,
+        "bytes": 19191,
+        "sha256": "59fffa8ed0fae77c07bfe99a7e6d0b2c60b561951d06ec280ec0176c6f87a79b"
+      }
+    },
+    {
+      "doi": "10.1109/MCS.2023.3234380",
+      "resolved_doi": "10.1109/mcs.2023.3234380",
+      "status": "resolved",
+      "title": "Runtime Assurance for Safety-Critical Systems: An Introduction to Safety Filtering Approaches for Complex Control Systems",
+      "first_author": "Hobbs",
+      "type": "journal-article",
+      "published": [
+        [
+          2023,
+          4
+        ]
+      ],
+      "container": [
+        "IEEE Control Systems"
+      ],
+      "license_links": [
+        "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1109%2FMCS.2023.3234380",
+        "retrieved_utc": "2026-12-13T06:32:37.467163+00:00",
+        "http_status": 200,
+        "bytes": 25132,
+        "sha256": "f060d06dbad5447016666c495bb8f4def81ba5fb4b23742ad4d033beaac9a73f"
+      }
+    },
+    {
+      "doi": "10.1093/biomet/41.1-2.100",
+      "resolved_doi": "10.1093/biomet/41.1-2.100",
+      "status": "resolved",
+      "title": "CONTINUOUS INSPECTION SCHEMES",
+      "first_author": "PAGE",
+      "type": "journal-article",
+      "published": [
+        [
+          1954
+        ]
+      ],
+      "container": [
+        "Biometrika"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1093%2Fbiomet%2F41.1-2.100",
+        "retrieved_utc": "2026-12-13T06:32:38.187581+00:00",
+        "http_status": 200,
+        "bytes": 1769,
+        "sha256": "d2ffda3b12b93fe5da5cdcc994212a9643f3fcf7eee7cc5b57a27da1fdc19dfe"
+      }
+    },
+    {
+      "doi": "10.1214/aoms/1177693055",
+      "resolved_doi": "10.1214/aoms/1177693055",
+      "status": "resolved",
+      "title": "Procedures for Reacting to a Change in Distribution",
+      "first_author": "Lorden",
+      "type": "journal-article",
+      "published": [
+        [
+          1971,
+          12
+        ]
+      ],
+      "container": [
+        "The Annals of Mathematical Statistics"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1214%2Faoms%2F1177693055",
+        "retrieved_utc": "2026-12-13T06:32:38.915045+00:00",
+        "http_status": 200,
+        "bytes": 1736,
+        "sha256": "1b40326af2cd64dcaacffab67ad1d0da65d6c6989a7a3ec76d6af3d397a5efca"
+      }
+    },
+    {
+      "doi": "10.1214/20-AOS1991",
+      "resolved_doi": "10.1214/20-aos1991",
+      "status": "resolved",
+      "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+      "first_author": "Howard",
+      "type": "journal-article",
+      "published": [
+        [
+          2021,
+          4,
+          1
+        ]
+      ],
+      "container": [
+        "The Annals of Statistics"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1214%2F20-AOS1991",
+        "retrieved_utc": "2026-12-13T06:32:39.812772+00:00",
+        "http_status": 200,
+        "bytes": 25194,
+        "sha256": "32b5d28ade5688632535ea78c66068e75d44ccc7d3e67d74a5bd27a443c16e35"
+      }
+    },
+    {
+      "doi": "10.1093/jrsssb/qkad009",
+      "resolved_doi": "10.1093/jrsssb/qkad009",
+      "status": "resolved",
+      "title": "Estimating means of bounded random variables by betting",
+      "first_author": "Waudby-Smith",
+      "type": "journal-article",
+      "published": [
+        [
+          2024,
+          2,
+          8
+        ]
+      ],
+      "container": [
+        "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+      ],
+      "license_links": [
+        "https://academic.oup.com/pages/standard-publication-reuse-rights"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1093%2Fjrsssb%2Fqkad009",
+        "retrieved_utc": "2026-12-13T06:32:40.708160+00:00",
+        "http_status": 200,
+        "bytes": 19280,
+        "sha256": "1a127fc0759009c08c41d780ae177d124931a05be49d9a5e16d96d0d2a75e143"
+      }
+    },
+    {
+      "doi": "10.1016/0009-2509(74)80089-8",
+      "resolved_doi": "10.1016/0009-2509(74)80089-8",
+      "status": "resolved",
+      "title": "On the dynamic behavior of continuous stirred tank reactors",
+      "first_author": "Uppal",
+      "type": "journal-article",
+      "published": [
+        [
+          1974,
+          4
+        ]
+      ],
+      "container": [
+        "Chemical Engineering Science"
+      ],
+      "license_links": [
+        "https://www.elsevier.com/tdm/userlicense/1.0/",
+        "https://www.elsevier.com/legal/tdmrep-license"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1016%2F0009-2509%2874%2980089-8",
+        "retrieved_utc": "2026-12-13T06:32:41.448758+00:00",
+        "http_status": 200,
+        "bytes": 12376,
+        "sha256": "538bd6ec0a2bf95298e5323ae1ab0a7e044e3ccfc2f03e905de73eb1b7b6c629"
+      }
+    },
+    {
+      "doi": "10.1126/science.adw7100",
+      "resolved_doi": "10.1126/science.adw7100",
+      "status": "resolved",
+      "title": "Durable, pure water\u2013fed, anion-exchange membrane electrolyzers through interphase engineering",
+      "first_author": "Hou",
+      "type": "journal-article",
+      "published": [
+        [
+          2025,
+          10,
+          16
+        ]
+      ],
+      "container": [
+        "Science"
+      ],
+      "license_links": [
+        "https://www.science.org/content/page/science-licenses-journal-article-reuse"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1126%2Fscience.adw7100",
+        "retrieved_utc": "2026-12-13T06:32:42.341036+00:00",
+        "http_status": 200,
+        "bytes": 20190,
+        "sha256": "c7e52d9361b4a479808b9aa3b93aee7b5970ea8d30cbe736fb78f5925c0bc969"
+      }
+    },
+    {
+      "doi": "10.31224/5631",
+      "resolved_doi": "10.31224/5631",
+      "status": "resolved",
+      "title": "Experimental time series data with and without anomalies from a continuous distillation mini-plant for development of machine learning anomaly detection methods",
+      "first_author": "Muraleedharan",
+      "type": "posted-content",
+      "published": [
+        [
+          2025,
+          10,
+          20
+        ]
+      ],
+      "container": [],
+      "license_links": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.31224%2F5631",
+        "retrieved_utc": "2026-12-13T06:32:43.066852+00:00",
+        "http_status": 200,
+        "bytes": 3640,
+        "sha256": "1bf3c0eed79fc1dd577e18d2799841a7b10329bcbfdf4c3ee4abed887bad4bb8"
+      }
+    }
+  ],
+  "arxiv": [
+    {
+      "arxiv_id": "2103.03677",
+      "status": "resolved",
+      "title": "Control Barrier Functions in Sampled-Data Systems",
+      "authors": [
+        "Joseph Breeden",
+        "Kunal Garg",
+        "Dimitra Panagou"
+      ],
+      "published": "2021-03-05T13:56:19Z",
+      "response": {
+        "url": "https://export.arxiv.org/api/query?id_list=2103.03677",
+        "retrieved_utc": "2026-12-13T06:32:43.594261+00:00",
+        "http_status": 200,
+        "bytes": 2769,
+        "sha256": "ccaeda12891176e1bab1339b01425118308ed6f69566a098b2d6244d6aa52e66"
+      }
+    },
+    {
+      "arxiv_id": "2107.04094",
+      "status": "resolved",
+      "title": "Robust Control Barrier Functions under High Relative Degree and Input Constraints for Satellite Trajectories",
+      "authors": [
+        "Joseph Breeden",
+        "Dimitra Panagou"
+      ],
+      "published": "2021-07-08T20:24:16Z",
+      "response": {
+        "url": "https://export.arxiv.org/api/query?id_list=2107.04094",
+        "retrieved_utc": "2026-12-13T06:32:44.138649+00:00",
+        "http_status": 200,
+        "bytes": 2882,
+        "sha256": "ef14ae88ca50fb5372d17a61e6830f0a32d3a233b2d295cdeba1fcf9ee70e2d9"
+      }
+    }
+  ],
+  "zenodo": [
+    {
+      "doi": "10.5281/zenodo.22753301",
+      "record_id": 22753301,
+      "resolved_doi": "10.5281/zenodo.22753301",
+      "status": "resolved",
+      "title": "CSTR Open Loop Dataset for a Multilevel PRBS",
+      "creators": [
+        "Indiran, Thirunavukkarasu"
+      ],
+      "publication_date": "2026-09-14",
+      "license": "cc-by-4.0",
+      "files_count": 1,
+      "response": {
+        "url": "https://zenodo.org/api/records/22753301",
+        "retrieved_utc": "2026-12-13T06:32:44.141504+00:00",
+        "http_status": 200,
+        "bytes": 4696,
+        "sha256": "a6d35dbe8467d367a3dfd4e4cb24c4542ec79246bf082204471012b5bf2f5a0c"
+      }
+    },
+    {
+      "doi": "10.5281/zenodo.14868077",
+      "record_id": 14868077,
+      "resolved_doi": "10.5281/zenodo.14868077",
+      "status": "resolved",
+      "title": "Dataset of \"Durable, pure-water-fed, anion-exchange-membrane electrolyzers through interphase engineering\"",
+      "creators": [
+        "Hou, Shujin",
+        "Sekar, Archana",
+        "Zhao, Yang",
+        "Kwak, Minkyoung",
+        "Oh, Juhyun",
+        "Li, Kelvin Kam-Yun",
+        "Wu, Peiyao",
+        "Hannagan, Ryan T.",
+        "Cartagena, Valeria",
+        "Ekennia, Anthony C.",
+        "Duan, Hui",
+        "Zachman, Michael J.",
+        "Frechette, Joelle",
+        "Su, Gregory M.",
+        "Lakshmanan, Balsu",
+        "Yan, Yushan",
+        "Jaramillo, Thomas F.",
+        "Boettcher, Shannon W."
+      ],
+      "publication_date": "2025-07",
+      "license": "cc-by-4.0",
+      "files_count": 23,
+      "response": {
+        "url": "https://zenodo.org/api/records/14868077",
+        "retrieved_utc": "2026-12-13T06:32:44.141787+00:00",
+        "http_status": 200,
+        "bytes": 16342,
+        "sha256": "a86efc22fb233108da39911d46317fa85b0a5fbe7656526e46ce3aecce5f90ca"
+      }
+    },
+    {
+      "doi": "10.5281/zenodo.23086317",
+      "record_id": 23086317,
+      "resolved_doi": "10.5281/zenodo.23086317",
+      "status": "resolved",
+      "title": "1D PEM Water Electrolyzer Model with Joint Voltage and Area-Specific Resistance Calibration",
+      "creators": [
+        "CHEN, Zhiwen"
+      ],
+      "publication_date": "2026-10-01",
+      "license": "cc-by-4.0",
+      "files_count": 1,
+      "response": {
+        "url": "https://zenodo.org/api/records/23086317",
+        "retrieved_utc": "2026-12-13T06:32:44.142181+00:00",
+        "http_status": 200,
+        "bytes": 5155,
+        "sha256": "9f675adef45eff939b33c0aad6595dd3025f85a0d4ddf087233bb6be41a865ce"
+      }
+    },
+    {
+      "doi": "10.5281/zenodo.17628963",
+      "record_id": 17628963,
+      "resolved_doi": "10.5281/zenodo.17628963",
+      "status": "resolved",
+      "title": "Time series data from a continuous distillation plant with and without anomalies for developing machine learning anomaly detection methods",
+      "creators": [
+        "Muraleedharan, Aparna",
+        "Ferre, Alvaro",
+        "Arweiler, Justus",
+        "Jungjohann, Indra",
+        "Jirasek, Fabian",
+        "Hasse, Hans",
+        "Burger, Jakob"
+      ],
+      "publication_date": "2025-11-17",
+      "license": "cc-by-4.0",
+      "files_count": 1,
+      "response": {
+        "url": "https://zenodo.org/api/records/17628963",
+        "retrieved_utc": "2026-12-13T06:32:44.142409+00:00",
+        "http_status": 200,
+        "bytes": 6580,
+        "sha256": "5c8ef26c3f263c78e0e266a48991a1293518c9dfc73c2b117581421cbdb80985"
+      }
+    }
+  ],
+  "github": [
+    {
+      "repository": "Robby955/FormalSLT",
+      "status": "resolved",
+      "html_url": "https://github.com/Robby955/FormalSLT",
+      "license_spdx": "MIT",
+      "default_branch": "main",
+      "description": "Machine-checked statistical learning theory in Lean 4: empirical-Bernstein and time-uniform PAC-Bayes, Markov risk, Rademacher/VC, and Dudley chaining.",
+      "response": {
+        "url": "https://api.github.com/repos/Robby955/FormalSLT",
+        "retrieved_utc": "2026-12-13T06:32:44.957903+00:00",
+        "http_status": 200,
+        "bytes": 5491,
+        "sha256": "a457a09d00962ea2e4b729799d1cd99ba32fcf4e6de0303722ff92fa6b7c07d7"
+      }
+    },
+    {
+      "repository": "FormalControl/FormalControl",
+      "status": "resolved",
+      "html_url": "https://github.com/FormalControl/FormalControl",
+      "license_spdx": "Apache-2.0",
+      "default_branch": "main",
+      "description": "FormalControl & ControlPaperLib: Machine-checked formalization of control theory, compositional stability, and cyber-physical safety in Lean 4.",
+      "response": {
+        "url": "https://api.github.com/repos/FormalControl/FormalControl",
+        "retrieved_utc": "2026-12-13T06:32:45.724331+00:00",
+        "http_status": 200,
+        "bytes": 6790,
+        "sha256": "c77a28755c4bfc9ad2a2dccbaa6398235f7781db2e79197ee527eb73bac56224"
+      }
+    }
+  ],
+  "isbn": [
+    {
+      "isbn": "978-0-13-625179-8",
+      "status": "resolved",
+      "title": "Nonlinear process control",
+      "publish_date": "1997",
+      "publishers": [
+        "Prentice Hall PTR"
+      ],
+      "response": {
+        "url": "https://openlibrary.org/isbn/9780136251798.json",
+        "retrieved_utc": "2026-12-13T06:32:46.956570+00:00",
+        "http_status": 200,
+        "bytes": 1930,
+        "sha256": "1d376c9eefdb5b62f3198baa36be01f29c84fe436cde0bb63362eb1e4a7e95f6"
+      }
+    }
+  ]
+}

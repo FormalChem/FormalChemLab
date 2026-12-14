@@ -8,6 +8,12 @@ version = "2.0.0"
 requires-python = ">=3.11"
 dependencies = ["jsonschema>=4.23"]
 
+[project.optional-dependencies]
+benchmarks = ["mpmath>=1.3", "numpy>=1.26", "openpyxl>=3.1", "scipy>=1.11"]
+
+[dependency-groups]
+dev = ["mpmath>=1.3", "numpy>=1.26", "openpyxl>=3.1", "scipy>=1.11"]
+
 [tool.hatch.build.targets.sdist]
 include = ["src/formalchemlab", "schemas", "pyproject.toml", "LICENSE"]
 

@@ -222,7 +222,8 @@
       "enum": [
         "xdl_synthesis",
         "incompatibility_quench",
-        "reactor_ag_handoff"
+        "reactor_ag_handoff",
+        "electrochem_cell"
       ]
     },
     "source_format": {

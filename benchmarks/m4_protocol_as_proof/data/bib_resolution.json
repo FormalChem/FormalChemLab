@@ -1,0 +1,522 @@
+{
+  "source": "docs/m4_protocol_as_proof_plan.md sections 1.1 and 1.2",
+  "crossref": [
+    {
+      "doi": "10.1126/science.aav2211",
+      "resolved_doi": "10.1126/science.aav2211",
+      "status": "resolved",
+      "title": "Organic synthesis in a modular robotic system driven by a chemical programming language",
+      "first_author": "Steiner",
+      "type": "journal-article",
+      "published": [
+        [
+          2019,
+          1,
+          11
+        ]
+      ],
+      "container": [
+        "Science"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1126/science.aav2211",
+        "retrieved_utc": "2026-12-13T00:18:07+00:00",
+        "http_status": 200,
+        "bytes": 9441,
+        "sha256": "dd4fa0477db202e90e857757f9733a8b294a251ab2d3c42b7bac9a84fb820759"
+      }
+    },
+    {
+      "doi": "10.1126/science.abc2986",
+      "resolved_doi": "10.1126/science.abc2986",
+      "status": "resolved",
+      "title": "A universal system for digitization and automatic execution of the chemical synthesis literature",
+      "first_author": "Mehr",
+      "type": "journal-article",
+      "published": [
+        [
+          2020,
+          10,
+          2
+        ]
+      ],
+      "container": [
+        "Science"
+      ],
+      "license_links": [],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1126/science.abc2986",
+        "retrieved_utc": "2026-12-13T00:18:08+00:00",
+        "http_status": 200,
+        "bytes": 10574,
+        "sha256": "6726b5f7b822bbd9d9f6a7e9ef3901dcff50fb2223f6397cc300273acf18d65e"
+      }
+    },
+    {
+      "doi": "10.1016/j.device.2023.100111",
+      "resolved_doi": "10.1016/j.device.2023.100111",
+      "status": "resolved",
+      "title": "PyLabRobot: An open-source, hardware-agnostic interface for liquid-handling robots and accessories",
+      "first_author": "Wierenga",
+      "type": "journal-article",
+      "published": [
+        [
+          2023,
+          10
+        ]
+      ],
+      "container": [
+        "Device"
+      ],
+      "license_links": [
+        "http://www.elsevier.com/open-access/userlicense/1.0/",
+        "https://doi.org/10.15223/policy-004",
+        "https://doi.org/10.15223/policy-012",
+        "https://doi.org/10.15223/policy-017",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037",
+        "https://www.elsevier.com/legal/tdmrep-license",
+        "https://www.elsevier.com/tdm/userlicense/1.0/"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1016/j.device.2023.100111",
+        "retrieved_utc": "2026-12-13T00:18:09+00:00",
+        "http_status": 200,
+        "bytes": 13552,
+        "sha256": "230d3a9fd6c08dffbc30588d960f5a2b6b4dc15a5cf759d682790cf0186cf47d"
+      }
+    },
+    {
+      "doi": "10.1039/D4DD00129J",
+      "resolved_doi": "10.1039/d4dd00129j",
+      "status": "resolved",
+      "title": "AlabOS: a Python-based reconfigurable workflow management framework for autonomous laboratories",
+      "first_author": "Fei",
+      "type": "journal-article",
+      "published": [
+        [
+          2024
+        ]
+      ],
+      "container": [
+        "Digital Discovery"
+      ],
+      "license_links": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1039/D4DD00129J",
+        "retrieved_utc": "2026-12-13T00:18:10+00:00",
+        "http_status": 200,
+        "bytes": 20253,
+        "sha256": "0a63273bffac0c795287dfbb24aaa4224bc4e4144eb497358dff87a461ded231"
+      }
+    },
+    {
+      "doi": "10.1016/j.matt.2024.04.022",
+      "resolved_doi": "10.1016/j.matt.2024.04.022",
+      "status": "resolved",
+      "title": "ChemOS 2.0: An orchestration architecture for chemical self-driving laboratories",
+      "first_author": "Sim",
+      "type": "journal-article",
+      "published": [
+        [
+          2024,
+          9
+        ]
+      ],
+      "container": [
+        "Matter"
+      ],
+      "license_links": [
+        "http://www.elsevier.com/open-access/userlicense/1.0/",
+        "https://doi.org/10.15223/policy-004",
+        "https://doi.org/10.15223/policy-012",
+        "https://doi.org/10.15223/policy-017",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037",
+        "https://www.elsevier.com/legal/tdmrep-license",
+        "https://www.elsevier.com/tdm/userlicense/1.0/"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1016/j.matt.2024.04.022",
+        "retrieved_utc": "2026-12-13T00:18:11+00:00",
+        "http_status": 200,
+        "bytes": 25149,
+        "sha256": "09b6dd5bc63bfae29aa80235a717387c3eb1a29f492f542601ebcb9f6fa10ca5"
+      }
+    },
+    {
+      "doi": "10.1016/j.matt.2024.10.015",
+      "resolved_doi": "10.1016/j.matt.2024.10.015",
+      "status": "resolved",
+      "title": "ORGANA: A robotic assistant for automated chemistry experimentation and characterization",
+      "first_author": "Darvish",
+      "type": "journal-article",
+      "published": [
+        [
+          2025,
+          2
+        ]
+      ],
+      "container": [
+        "Matter"
+      ],
+      "license_links": [
+        "http://www.elsevier.com/open-access/userlicense/1.0/",
+        "https://doi.org/10.15223/policy-004",
+        "https://doi.org/10.15223/policy-012",
+        "https://doi.org/10.15223/policy-017",
+        "https://doi.org/10.15223/policy-029",
+        "https://doi.org/10.15223/policy-037",
+        "https://www.elsevier.com/legal/tdmrep-license",
+        "https://www.elsevier.com/tdm/userlicense/1.0/"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1016/j.matt.2024.10.015",
+        "retrieved_utc": "2026-12-13T00:18:12+00:00",
+        "http_status": 200,
+        "bytes": 26326,
+        "sha256": "0881e76169e623c33763649b1b96ee22f9b577b258aabc200945de3e83010e03"
+      }
+    },
+    {
+      "doi": "10.64898/2026.05.05.720956",
+      "resolved_doi": "10.64898/2026.05.05.720956",
+      "status": "resolved",
+      "title": "Towards autonomous biology: Compiler-Verified Protocols as a Foundation for Real-World AI Execution",
+      "first_author": "Song",
+      "type": "posted-content",
+      "published": [
+        [
+          2026,
+          5,
+          7
+        ]
+      ],
+      "container": [],
+      "license_links": [
+        "http://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.64898/2026.05.05.720956",
+        "retrieved_utc": "2026-12-13T00:18:13+00:00",
+        "http_status": 200,
+        "bytes": 10614,
+        "sha256": "96d094c3c84ae61d4a978762ee689d79a026ff21e20b22f6b71823daf4e948a4"
+      }
+    },
+    {
+      "doi": "10.1038/s42256-025-01152-1",
+      "resolved_doi": "10.1038/s42256-025-01152-1",
+      "status": "resolved",
+      "title": "Benchmarking large language models on safety risks in scientific laboratories",
+      "first_author": "Zhou",
+      "type": "journal-article",
+      "published": [
+        [
+          2026,
+          1,
+          14
+        ]
+      ],
+      "container": [
+        "Nature Machine Intelligence"
+      ],
+      "license_links": [
+        "https://www.springernature.com/gp/researchers/text-and-data-mining"
+      ],
+      "response": {
+        "url": "https://api.crossref.org/works/10.1038/s42256-025-01152-1",
+        "retrieved_utc": "2026-12-13T00:18:14+00:00",
+        "http_status": 200,
+        "bytes": 16789,
+        "sha256": "e94ad6df726f4f7509923a8f5be0f16fd19150bf06ec93b784c6a63cbc0bcf17"
+      }
+    }
+  ],
+  "arxiv_query": {
+    "url": "https://export.arxiv.org/api/query?id_list=2303.14100,2401.06949,2606.31045,2610.20459,2403.03218,2410.03769,2410.14182,2411.16736,2505.21605",
+    "retrieved_utc": "2026-12-13T00:18:06+00:00",
+    "http_status": 200,
+    "bytes": 27975,
+    "sha256": "67d24bf9bc2b385d19b5a077f1aa11867f050353b8801d274b4ad930ec7a56ff"
+  },
+  "arxiv": [
+    {
+      "arxiv_id": "2303.14100",
+      "versioned_id": "2303.14100v1",
+      "status": "resolved",
+      "title": "Errors are Useful Prompts: Instruction Guided Task Programming with Verifier-Assisted Iterative Prompting",
+      "first_author": "Marta Skreta",
+      "published": "2023-03-24T16:06:11Z",
+      "updated": "2023-03-24T16:06:11Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2303.14100",
+        "retrieved_utc": "2026-12-13T00:19:15+00:00",
+        "http_status": 200,
+        "bytes": 41469,
+        "sha256": "089616676761400a4d2054e7adfd37684120ef6b895aecc4597e3142f0bd5ed8"
+      }
+    },
+    {
+      "arxiv_id": "2401.06949",
+      "versioned_id": "2401.06949v2",
+      "status": "resolved",
+      "title": "ORGANA: A Robotic Assistant for Automated Chemistry Experimentation and Characterization",
+      "first_author": "Kourosh Darvish",
+      "published": "2024-01-13T02:03:28Z",
+      "updated": "2025-01-07T05:00:50Z",
+      "doi": null,
+      "article_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2401.06949",
+        "retrieved_utc": "2026-12-13T00:19:19+00:00",
+        "http_status": 200,
+        "bytes": 43238,
+        "sha256": "4ecb210e11a10613ac5197feda2d5bb5ec5f93a7bab5d209db25fc05fac1bbd7"
+      }
+    },
+    {
+      "arxiv_id": "2403.03218",
+      "versioned_id": "2403.03218v8",
+      "status": "resolved",
+      "title": "The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning",
+      "first_author": "Nathaniel Li",
+      "published": "2024-03-05T18:59:35Z",
+      "updated": "2026-11-25T04:25:14Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2403.03218",
+        "retrieved_utc": "2026-12-13T00:19:29+00:00",
+        "http_status": 200,
+        "bytes": 52904,
+        "sha256": "cb739706abe864b4ffe4273cffc02dafe88ca335a98381e9e30da3a453074189"
+      }
+    },
+    {
+      "arxiv_id": "2410.03769",
+      "versioned_id": "2410.03769v2",
+      "status": "resolved",
+      "title": "SciSafeEval: A Comprehensive Benchmark for Safety Alignment of Large Language Models in Scientific Tasks",
+      "first_author": "Tianhao Li",
+      "published": "2024-10-02T16:34:48Z",
+      "updated": "2024-12-16T12:57:23Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2410.03769",
+        "retrieved_utc": "2026-12-13T00:19:32+00:00",
+        "http_status": 200,
+        "bytes": 43862,
+        "sha256": "5337fe21089671ad22fcea9d41123f4f3ed51a8c713e9bce661178eaf3d19d0b"
+      }
+    },
+    {
+      "arxiv_id": "2410.14182",
+      "versioned_id": "2410.14182v4",
+      "status": "resolved",
+      "title": "LabSafety Bench: Benchmarking LLMs on Safety Issues in Scientific Labs",
+      "first_author": "Yujun Zhou",
+      "published": "2024-10-18T05:21:05Z",
+      "updated": "2026-02-12T17:29:23Z",
+      "doi": "10.1038/s42256-025-01152-1",
+      "article_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2410.14182",
+        "retrieved_utc": "2026-12-13T00:19:36+00:00",
+        "http_status": 200,
+        "bytes": 44584,
+        "sha256": "20c09e50e983a06d2bbaa6077d6216cc3d3be3b0b011e6bbd1898bd3640bba9a"
+      }
+    },
+    {
+      "arxiv_id": "2411.16736",
+      "versioned_id": "2411.16736v1",
+      "status": "resolved",
+      "title": "ChemSafetyBench: Benchmarking LLM Safety on Chemistry Domain",
+      "first_author": "Haochen Zhao",
+      "published": "2024-11-23T12:50:33Z",
+      "updated": "2024-11-23T12:50:33Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2411.16736",
+        "retrieved_utc": "2026-12-13T00:19:40+00:00",
+        "http_status": 200,
+        "bytes": 43871,
+        "sha256": "65fa82598c5b8670461ce84084ed82de826203b9ec73bd99b9a8d847aa577bdf"
+      }
+    },
+    {
+      "arxiv_id": "2505.21605",
+      "versioned_id": "2505.21605v3",
+      "status": "resolved",
+      "title": "SoSBench: Benchmarking Safety Alignment on Six Scientific Domains",
+      "first_author": "Fengqing Jiang",
+      "published": "2025-05-27T17:47:08Z",
+      "updated": "2026-04-05T01:29:06Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2505.21605",
+        "retrieved_utc": "2026-12-13T00:19:43+00:00",
+        "http_status": 200,
+        "bytes": 45235,
+        "sha256": "c0dcef359a33e20b25b7ff949a3a12ed17768022df1e2a1b9c69824455d9b145"
+      }
+    },
+    {
+      "arxiv_id": "2606.31045",
+      "versioned_id": "2606.31045v2",
+      "status": "resolved",
+      "title": "LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents",
+      "first_author": "Jingpu Yang",
+      "published": "2026-06-30T02:30:51Z",
+      "updated": "2026-07-31T02:59:04Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2606.31045",
+        "retrieved_utc": "2026-12-13T00:19:22+00:00",
+        "http_status": 200,
+        "bytes": 42934,
+        "sha256": "f6e4c5ebf4d010325a4da662ec24af8a278b33df60bc2136e0e01756c8762e46"
+      }
+    },
+    {
+      "arxiv_id": "2610.20459",
+      "versioned_id": "2610.20459v1",
+      "status": "resolved",
+      "title": "MolLean: A Process-Verifiable Language for Chemical Reasoning",
+      "first_author": "Jiatong Li",
+      "published": "2026-10-14T16:43:10Z",
+      "updated": "2026-10-14T16:43:10Z",
+      "doi": null,
+      "article_license": "http://creativecommons.org/licenses/by/4.0/",
+      "abstract_page": {
+        "url": "https://arxiv.org/abs/2610.20459",
+        "retrieved_utc": "2026-12-13T00:19:26+00:00",
+        "http_status": 200,
+        "bytes": 41153,
+        "sha256": "ee032f7e9b5359aee57483fa54e7d018e5282560c840abc38973dbb229dc21ba"
+      }
+    }
+  ],
+  "unresolved_arxiv_ids": [],
+  "repository_license_observations": [
+    {
+      "repository": "autoprotocol/autoprotocol-python",
+      "spdx": "NOASSERTION",
+      "response": {
+        "url": "https://api.github.com/repos/autoprotocol/autoprotocol-python",
+        "retrieved_utc": "2026-12-13T00:19:11+00:00",
+        "http_status": 200,
+        "bytes": 7539,
+        "sha256": "8701926dd95bf558344325677d27d063b2b2716794d54f72be2840f4b6ff2917"
+      },
+      "license_file": {
+        "url": "https://api.github.com/repos/autoprotocol/autoprotocol-python/license",
+        "retrieved_utc": "2026-12-13T00:20:02+00:00",
+        "http_status": 200,
+        "bytes": 3125,
+        "sha256": "ac1b5ab5a9f6cdf2f99dc8d006dbfb68f0eecaee5c3755f01af69bed3057cd08"
+      },
+      "manual_text_match": "BSD-3-Clause"
+    },
+    {
+      "repository": "Bioprotocols/labop",
+      "spdx": "MIT",
+      "response": {
+        "url": "https://api.github.com/repos/Bioprotocols/labop",
+        "retrieved_utc": "2026-12-13T00:19:12+00:00",
+        "http_status": 200,
+        "bytes": 6888,
+        "sha256": "b78cd686fca790c43ad41841ae2b168024b7af1fb2d9810546e87b4484924eed"
+      }
+    },
+    {
+      "repository": "PyLabRobot/pylabrobot",
+      "spdx": "MIT",
+      "response": {
+        "url": "https://api.github.com/repos/PyLabRobot/pylabrobot",
+        "retrieved_utc": "2026-12-13T00:19:12+00:00",
+        "http_status": 200,
+        "bytes": 7040,
+        "sha256": "e7bf93a646c179eb1b9a7b2816e3cd2caf97150e4d1cfa0ff09b9956378f5329"
+      }
+    },
+    {
+      "repository": "CederGroupHub/alabos",
+      "spdx": "MIT",
+      "response": {
+        "url": "https://api.github.com/repos/CederGroupHub/alabos",
+        "retrieved_utc": "2026-12-13T00:19:13+00:00",
+        "http_status": 200,
+        "bytes": 7071,
+        "sha256": "23289eea368e4ee6d782e22f7b28b2389fc2b3411cf7341aaac4412cef4c5c45"
+      }
+    },
+    {
+      "repository": "malcolmsimgithub/ChemOS2.0",
+      "spdx": null,
+      "response": {
+        "url": "https://api.github.com/repos/malcolmsimgithub/ChemOS2.0",
+        "retrieved_utc": "2026-12-13T00:20:19+00:00",
+        "http_status": 200,
+        "bytes": 5917,
+        "sha256": "ceb65c53f2be1f29aa4d466bf79dd7692362289728d9867226d6d294c9990d6e"
+      },
+      "root_license_present": false,
+      "root_query": {
+        "url": "https://api.github.com/repos/malcolmsimgithub/ChemOS2.0/contents",
+        "retrieved_utc": "2026-12-13T00:20:20+00:00",
+        "http_status": 200,
+        "bytes": 11861,
+        "sha256": "336de33e6bd1ca67fac5e72caa560b7472770f9c79a694e39f988a586a5979b9"
+      }
+    },
+    {
+      "repository": "ac-rad/xdl-generation",
+      "spdx": "MIT",
+      "response": {
+        "url": "https://api.github.com/repos/ac-rad/xdl-generation",
+        "retrieved_utc": "2026-12-13T00:19:10+00:00",
+        "http_status": 200,
+        "bytes": 7021,
+        "sha256": "ff3fed06914e3f03c52bb1095f89d740ad255854f6de09df35ce73c40671c748"
+      },
+      "license_file": {
+        "url": "https://api.github.com/repos/ac-rad/xdl-generation/license",
+        "retrieved_utc": "2026-12-13T00:20:02+00:00",
+        "http_status": 200,
+        "bytes": 2583,
+        "sha256": "aa8c7fee1924e9dda316cfe37a6ba94bd92c3aaafc234c4e50e0c73271afeb50"
+      },
+      "revision": "1d75c294bf67e14bbacb049995f7defffb13984f",
+      "verifier_header": {
+        "url": "https://raw.githubusercontent.com/ac-rad/xdl-generation/1d75c294bf67e14bbacb049995f7defffb13984f/verifier/verify.py",
+        "retrieved_utc": "2026-12-13T00:21:49+00:00",
+        "http_status": 200,
+        "bytes": 9249,
+        "sha256": "a9aa4eed9223c8ea767166b0ae07f9c9a79d0bde706aa10db13445787c625bee"
+      },
+      "included": false,
+      "reason": "Optional fixture omitted. File-level and upstream dataset rights not independently established."
+    }
+  ],
+  "repository_license_unknown": [
+    "XDL",
+    "SiLA 2",
+    "CLAIRify",
+    "ORGANA",
+    "BPL/BPL-COGEN",
+    "LabGuard",
+    "MolLean"
+  ],
+  "scope": "Registry resolution and publication license links do not establish software rights or verify research claims."
+}

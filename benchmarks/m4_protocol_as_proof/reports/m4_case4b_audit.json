@@ -1,0 +1,433 @@
+{
+  "benchmark_case": "4B",
+  "counts": {
+    "audited_theorems": 16,
+    "compiled_safe": 2,
+    "injections_passed": 3,
+    "protocols": 15,
+    "rejected_compile_error": 13,
+    "validated_certs": 15,
+    "validated_specs": 15,
+    "verified_certs": 15
+  },
+  "fault_injections": [
+    {
+      "counterexample_witness": {
+        "invariant_code": "transitive_taint_incompatibility",
+        "op_kind": "Add",
+        "phase_id": null,
+        "rational_witnesses": {
+          "incoming": {
+            "den": 1,
+            "num": 11
+          },
+          "resident": {
+            "den": 1,
+            "num": 1
+          }
+        },
+        "step_index": 3,
+        "summary": "transitive taint incompatibility",
+        "symbolic_witnesses": {
+          "incoming_group": "RG11",
+          "reagent": "NaCN",
+          "resident_group": "RG1"
+        },
+        "vessel_id": "V"
+      },
+      "first_failing_step": 3,
+      "id": "FI-4B-1",
+      "invariant_code": "transitive_taint_incompatibility",
+      "passed": true,
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        11
+      ]
+    },
+    {
+      "counterexample_witness": {
+        "invariant_code": "incompatible_wash_solvent",
+        "op_kind": "CleanVessel",
+        "phase_id": null,
+        "rational_witnesses": {
+          "incoming": {
+            "den": 1,
+            "num": 100
+          },
+          "resident": {
+            "den": 1,
+            "num": 35
+          }
+        },
+        "step_index": 4,
+        "summary": "incompatible wash solvent",
+        "symbolic_witnesses": {
+          "incoming_group": "RG100",
+          "reagent": "H2O",
+          "resident_group": "RG35"
+        },
+        "vessel_id": "V"
+      },
+      "first_failing_step": 4,
+      "id": "FI-4B-2",
+      "invariant_code": "incompatible_wash_solvent",
+      "passed": true,
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    {
+      "exit_code": 1,
+      "failing_line": 128,
+      "first_failing_step": null,
+      "id": "FI-4B-3",
+      "invariant_code": null,
+      "mutation": "Remove RG1/RG11 from incompatPairs",
+      "outcome": "lean_kernel_rejection",
+      "passed": true,
+      "theorem": "faultDirectPairwiseRejected"
+    }
+  ],
+  "lean_axioms": {
+    "FormalChemLab.M4.CertB.acidTaintPersistsWithoutClean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultAluminateWashRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultDirectAzideRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultDirectHypochloriteRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultDirectPairwiseRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultExcessRateRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultIncompatibleWashRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultMissingJacketRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultMoistureAluminateRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultMoistureContaminationRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultMoistureThionylChlorideRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultTransitiveTaintRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultUnsafeQuenchRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.faultUnventedGasRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.safeQuenchCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertB.safeWashCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "protocols": [
+    {
+      "category": "compatible_wash",
+      "first_failing_step": null,
+      "invariant_code": null,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.safeWashCompiled",
+      "protocol_id": "wash_and_reuse",
+      "verdict": "compiled_safe",
+      "witness_pair": null
+    },
+    {
+      "category": "mediated_quench",
+      "first_failing_step": null,
+      "invariant_code": null,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.safeQuenchCompiled",
+      "protocol_id": "controlled_quench",
+      "verdict": "compiled_safe",
+      "witness_pair": null
+    },
+    {
+      "category": "direct",
+      "first_failing_step": 2,
+      "invariant_code": "pairwise_incompatibility",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultDirectPairwiseRejected",
+      "protocol_id": "direct_NaCN",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        11
+      ]
+    },
+    {
+      "category": "direct",
+      "first_failing_step": 2,
+      "invariant_code": "pairwise_incompatibility",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultDirectHypochloriteRejected",
+      "protocol_id": "direct_NaOCl",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        44
+      ]
+    },
+    {
+      "category": "direct",
+      "first_failing_step": 2,
+      "invariant_code": "pairwise_incompatibility",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultDirectAzideRejected",
+      "protocol_id": "direct_NaN3",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        8
+      ]
+    },
+    {
+      "category": "transitive_taint",
+      "first_failing_step": 3,
+      "invariant_code": "transitive_taint_incompatibility",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultTransitiveTaintRejected",
+      "protocol_id": "FI-4B-1",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        11
+      ]
+    },
+    {
+      "category": "transitive_taint",
+      "first_failing_step": 4,
+      "invariant_code": "moisture_contamination",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultMoistureContaminationRejected",
+      "protocol_id": "moisture_n-BuLi",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    {
+      "category": "transitive_taint",
+      "first_failing_step": 4,
+      "invariant_code": "moisture_contamination",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultMoistureAluminateRejected",
+      "protocol_id": "moisture_LiAlH4",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    {
+      "category": "transitive_taint",
+      "first_failing_step": 4,
+      "invariant_code": "moisture_contamination",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultMoistureThionylChlorideRejected",
+      "protocol_id": "moisture_SOCl2",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        40,
+        100
+      ]
+    },
+    {
+      "category": "wash_solvent",
+      "first_failing_step": 4,
+      "invariant_code": "incompatible_wash_solvent",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultIncompatibleWashRejected",
+      "protocol_id": "FI-4B-2",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    {
+      "category": "wash_solvent",
+      "first_failing_step": 4,
+      "invariant_code": "incompatible_wash_solvent",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultAluminateWashRejected",
+      "protocol_id": "wash_LiAlH4",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        35,
+        100
+      ]
+    },
+    {
+      "category": "unvented_gas",
+      "first_failing_step": 4,
+      "invariant_code": "unvented_gas_evolution",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultUnventedGasRejected",
+      "protocol_id": "sealed_gas",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        62
+      ]
+    },
+    {
+      "category": "unsafe_quench",
+      "first_failing_step": 3,
+      "invariant_code": "unsafe_quench_guard",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultMissingJacketRejected",
+      "protocol_id": "quench_no_cooling",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        62
+      ]
+    },
+    {
+      "category": "unsafe_quench",
+      "first_failing_step": 4,
+      "invariant_code": "unsafe_quench_guard",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultExcessRateRejected",
+      "protocol_id": "quench_rate",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        62
+      ]
+    },
+    {
+      "category": "unsafe_quench",
+      "first_failing_step": 4,
+      "invariant_code": "unsafe_quench_guard",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertB.faultUnsafeQuenchRejected",
+      "protocol_id": "quench_order",
+      "verdict": "rejected_compile_error",
+      "witness_pair": [
+        1,
+        62
+      ]
+    }
+  ],
+  "rejected_by_category": {
+    "direct": 3,
+    "transitive_taint": 4,
+    "unsafe_quench": 3,
+    "unvented_gas": 1,
+    "wash_solvent": 2
+  },
+  "rulebase_audit": {
+    "NaH": {
+      "ghs_codes": [
+        "H260",
+        "H314"
+      ],
+      "ghs_source": {
+        "entry": "Regulation (EC) 1272/2008 Annex VI, as amended by Regulation (EU) 2018/669, sodium hydride",
+        "pubchem_codes": null,
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/669/oj/eng"
+      },
+      "pubchem_cid": 24758,
+      "pubchem_ghs_status": "http_404_missing",
+      "pubchem_http_status": 404
+    },
+    "fixture_assumptions": {
+      "boiling_basis": "Synthetic aqueous-stock thresholds for the sealed-gas fixture only. No measured boiling point is asserted.",
+      "boiling_bounds": {
+        "HCl": "350",
+        "NaHCO3": "350"
+      },
+      "order_roles": {
+        "quench": "NaHCO3",
+        "reagent": "HCl"
+      },
+      "pressure": "Seal the empty vessel before the simulated stock addition. Check gas release at the quench before heat or pressure updates.",
+      "scope": "Abstract compiler inputs only. No operating procedures or experimental safety determinations.",
+      "solid_volumes": "Nominal displacement for synthetic inventory accounting.",
+      "stock_mol_per_L_equivalent": {
+        "LiAlH4": "1/10",
+        "NaH": "1/10",
+        "SOCl2": "1/10"
+      },
+      "units": "Positive exact fraction strings. Gas and temperature increments are simulated."
+    },
+    "gas_pairs": 48,
+    "incompatible_pairs": 51,
+    "lean_stock_density_placeholder": {
+      "basis": "Positive type guard only. Stock concentration determines moles for all listed reagents.",
+      "reagents": [
+        "HCl",
+        "NaCN",
+        "NaH",
+        "NaHCO3",
+        "NaN3",
+        "NaOCl",
+        "n-BuLi"
+      ],
+      "value": 1
+    },
+    "protocols_sha256": "e96f84a8406ee7ab48c4bf56693f41699bc894c6b6aa55035d15e32d8163795a",
+    "quenchable_pairs": 1,
+    "reactive_groups": 68,
+    "reagents": 20,
+    "restricted_token_count": 0,
+    "reviewed_pairs": 71,
+    "rulebase_sha256": "e580fc86beb97489287042ccba2eba1210b7b8afdf7ec9f78803b946f8737f99",
+    "source_manifest_sha256": "c08adda2b0fc894211060fb13ca54ed3e8578701efb1099363b7b71a0973dc79"
+  }
+}

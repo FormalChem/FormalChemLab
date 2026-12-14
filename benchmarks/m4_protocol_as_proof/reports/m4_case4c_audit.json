@@ -1,0 +1,638 @@
+{
+  "adversarial_scenarios": [
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-01",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "unsafe_quench_guard",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault01Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": null,
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-01",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-01",
+      "steps_total": 9,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-02",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "stoessel_criticality_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault02Rejected",
+      "mtsr_K": "87873/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-02",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-02",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-03",
+      "discrepancy_cert_id": "cstr-full",
+      "first_failing_step": 7,
+      "held_margin": "-11599477016405164731/74687500000000000",
+      "invariant_code": "cbf_ag_margin_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault03Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-03",
+      "slack": "-6560747382673914731/74687500000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-03",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-04",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "phase_box_chaining_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault04Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-04",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-04",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-05",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 8,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "unvented_gas_evolution",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault05Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": null,
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-05",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-05",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-06",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "cbf_ag_margin_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault06Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-06",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-06",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-07",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 2,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "actuator_saturation_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault07Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P0_PreCheck",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-07",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-07",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-08",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "certified_input_envelope_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault08Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-08",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-08",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-09",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "non_zeno_dwell_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault09Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-09",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-09",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-10",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 3,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "atmosphere_not_inert",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault10Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": null,
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-10",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-10",
+      "steps_total": 9,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-11",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 5,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "stoichiometry_imbalance",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault11Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": null,
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-11",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-11",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-12",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 8,
+      "held_margin": "373394513051647119/239000000000000000",
+      "invariant_code": "transitive_taint_incompatibility",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault12Rejected",
+      "mtsr_K": "86598/239",
+      "phase_id": null,
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-12",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-12",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    }
+  ],
+  "benchmark_case": "4C",
+  "counts": {
+    "adversarial_rejected": 12,
+    "ag_contracts_validated": 1,
+    "certs_validated": 14,
+    "compiled_safe": 1,
+    "fault_injections_passed": 3,
+    "lean_theorems": 21,
+    "lean_verified": 14,
+    "protocols": 14,
+    "rejected_compile_error": 13,
+    "specs_validated": 14
+  },
+  "fault_injections": [
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-03",
+      "discrepancy_cert_id": "cstr-full",
+      "first_failing_step": 7,
+      "held_margin": "-11599477016405164731/74687500000000000",
+      "id": "FI-4C-1",
+      "invariant_code": "cbf_ag_margin_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault03Rejected",
+      "mtsr_K": "86598/239",
+      "passed": true,
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-03",
+      "slack": "-6560747382673914731/74687500000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-03",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "ag_contracts_emitted": 0,
+      "cert_id": "4C-cert-LLM-4C-02",
+      "discrepancy_cert_id": "cstr-single_hold",
+      "first_failing_step": 7,
+      "held_margin": "373394513051647119/239000000000000000",
+      "id": "FI-4C-2",
+      "invariant_code": "stoessel_criticality_violation",
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M4.CertC.llmFault02Rejected",
+      "mtsr_K": "87873/239",
+      "passed": true,
+      "phase_id": "P2_CertifiedHold",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "scenario_id": "LLM-4C-02",
+      "slack": "891398760861647119/239000000000000000",
+      "source_format": "synthetic_fault_mutation",
+      "spec_id": "4C-spec-LLM-4C-02",
+      "steps_total": 10,
+      "verdict": "rejected_compile_error",
+      "vessel_id": "R1"
+    },
+    {
+      "exit_code": 1,
+      "first_failing_step": null,
+      "id": "FI-4C-3",
+      "invariant_code": null,
+      "mutation": "Set the single-hold CBF reference residual to zero.",
+      "passed": true,
+      "verdict": "lean_kernel_rejection"
+    }
+  ],
+  "global_box_local_certificate": {
+    "ag_contracts_emitted": 0,
+    "cert_id": "4C-cert-global-box-local-cert",
+    "discrepancy_cert_id": "cstr-single_hold",
+    "first_failing_step": 7,
+    "held_margin": "373394513051647119/239000000000000000",
+    "invariant_code": "certified_domain_inclusion_violation",
+    "lean_status": "verified",
+    "lean_theorem_name": "FormalChemLab.M4.CertC.globalBoxLocalCertRejected",
+    "mtsr_K": "86598/239",
+    "phase_id": "P2_CertifiedHold",
+    "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+    "scenario_id": "global-box-local-cert",
+    "slack": "891398760861647119/239000000000000000",
+    "source_format": "synthetic_fault_mutation",
+    "spec_id": "4C-spec-global-box-local-cert",
+    "steps_total": 10,
+    "verdict": "rejected_compile_error",
+    "vessel_id": "R1"
+  },
+  "lean_axioms": {
+    "FormalChemLab.M4.CertC.agHandoffMarginCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.formalControlCstrExampleChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.globalBoxLocalCertRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.holdDomainAndResidualSound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault01Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault02Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault03Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault04Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault05Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault06Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault07Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault08Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault09Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault10Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault11Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.llmFault12Rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.phaseChainP1ToP2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.phaseChainP2ToP3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.safeReactorSopCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.stoesselFaultRejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M4.CertC.stoesselSafeCompiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "primary": {
+    "ag_contracts_emitted": 1,
+    "cert_id": "4C-cert-canonical",
+    "certified_jacket_K": [
+      "579/2",
+      "581/2"
+    ],
+    "discrepancy_cert_id": "cstr-single_hold",
+    "first_failing_step": null,
+    "hardware_jacket_sat_K": [
+      "280",
+      "370"
+    ],
+    "held_margin": "373394513051647119/239000000000000000",
+    "invariant_code": null,
+    "lean_status": "verified",
+    "lean_theorem_name": "FormalChemLab.M4.CertC.safeReactorSopCompiled",
+    "linked_m1_audit_ref": {
+      "audit_path": "benchmarks/m1_uncertainty/reports/target_c_audit.json",
+      "audit_sha256": "4e65a6c6f6fb16fd36c95f779b5e609f5dcb5d397226a153ce3ffe57efb3b163",
+      "nominal_residual_loss_json_pointer": "/nominal_residual_loss_K_per_min",
+      "residual_ref_lower_json_pointer": "/residual_ref_K_per_min/lower",
+      "sensor_bound_json_pointer": "/assumptions/sensor_bound_K"
+    },
+    "mtsr_K": "86598/239",
+    "nominal_jacket_K": "300",
+    "phase_id": null,
+    "phases": [
+      "P0_PreCheck",
+      "P1_ControlledCharge",
+      "P2_CertifiedHold",
+      "P3_ControlledQuench",
+      "P4_SafeShutdown"
+    ],
+    "provenance_tier": "simulated_benchmark",
+    "reference_jacket_K": "290",
+    "revision": "cb298e6018301cc8ae07d4428750f751ffae3a71",
+    "scenario_id": "canonical",
+    "scope": "Same applied input for both trajectories. No multi-hold invariance claim.",
+    "slack": "891398760861647119/239000000000000000",
+    "source_format": "reactor_sop_json",
+    "spec_id": "4C-spec-canonical",
+    "steps_total": 10,
+    "stoessel": {
+      "assumed_parameters": [
+        "t_d24",
+        "x_accum",
+        "mtt"
+      ],
+      "c_a_max_mol_L": "51/100",
+      "delta_t_ad_K": "25500/239",
+      "h_coeff_K_L_mol": "50000/239",
+      "mtsr_K": "86598/239",
+      "mtt_K": "365",
+      "t_d24_K": "385",
+      "t_proc_K": "357",
+      "x_accum": "1/20"
+    },
+    "target_control_benchmark": "exothermic_cstr_henson_seborg",
+    "verdict": "compiled_safe",
+    "vessel_id": null
+  },
+  "residue_injection": "Step 8 injection matched replay with persistent residue from the initial state.",
+  "simulation_assumptions": [
+    "Non-hold dwell times and charge/quench boxes are fixtures, without a trajectory reachability claim.",
+    "Zero delay and zero dropouts for the reference hold.",
+    "Initial inventory, equipment, abstract species, stoichiometry and step amounts are synthetic fixture parameters.",
+    "Fault indices refer to the mutated trace. Schedule validation checks P2 to P3 separately."
+  ],
+  "slice": {
+    "bytes": 20077,
+    "path": "raw/case_4c/case_4c_reactor_sops.json",
+    "sha256": "99a74b12b6996167db6337abcb65c96773a27567f1ae5f0d2c693c8bcf6a79f2"
+  },
+  "source_manifest_sha256": "9ddc391a097b2453e14a8ecf64bac7d6751a360228dc34d1f8bd8924223d6741",
+  "structural_cross_check": {
+    "A": "1/2",
+    "D": "1/10",
+    "Ea": "8000",
+    "R": "8314/1000",
+    "Tc": "290",
+    "cIn": "4/5",
+    "chaining": [
+      true,
+      true
+    ],
+    "coolCoeff": "1/5",
+    "cstrExampleBox": {
+      "c_a": {
+        "hi": "1",
+        "lo": "1/10",
+        "unit": "mol/L"
+      },
+      "temp_K": {
+        "hi": "360",
+        "lo": "300",
+        "unit": "K"
+      }
+    },
+    "cstrExampleRate": [
+      "0",
+      "1/2"
+    ],
+    "discrepancy_cert_id": null,
+    "heatCoeff": "24",
+    "jacketSat": [
+      "285",
+      "295"
+    ],
+    "phase_boxes": [
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "phase_id": "P1_ControlledCharge"
+      },
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "phase_id": "P2_CertifiedHold"
+      },
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": "1",
+            "lo": "1/10",
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": "360",
+            "lo": "300",
+            "unit": "K"
+          }
+        },
+        "phase_id": "P3_ControlledQuench"
+      }
+    ],
+    "phase_schema_validated": true,
+    "revision": "31578b895c2adef39962ae1d083af10fedde10d7",
+    "scope": "Structural compatibility only. Unit dwell is a schema fixture.",
+    "tIn": "330",
+    "tSafe": "360",
+    "target_control_benchmark": "cstr_example_formalcontrol"
+  }
+}

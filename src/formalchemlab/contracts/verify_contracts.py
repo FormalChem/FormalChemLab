@@ -246,7 +246,9 @@ def matrix(fixtures, ag):
 
 def dag():
     allowed = {"core": set(), "contracts": {"core"}, "assumptions": {"core", "contracts"},
-               "bridge": {"core", "contracts", "assumptions"}}
+               "bridge": {"core", "contracts", "assumptions"},
+               "engines": {"core", "contracts", "assumptions"},
+               "adapters": {"core", "contracts"}}
     modules = {}
     for path in PACKAGE.rglob("*.py"):
         parts = list(path.relative_to(PACKAGE.parent).with_suffix("").parts)
@@ -272,7 +274,8 @@ def dag():
                     assert target in modules and "." in target, (name, target)
                     dest = target.split(".")[1]
                     assert dest == layer or dest in allowed[layer], (name, target)
-                    deps.add(target)
+                    if target != name:
+                        deps.add(target)
                 else:
                     assert root in sys.stdlib_module_names or (layer == "contracts" and root == "jsonschema"), target
         graph.add(name, *deps)
@@ -297,8 +300,26 @@ def wheel():
         run(sys.executable, "-c",
             "from formalchemlab.contracts import SchemaRegistry; "
             "from formalchemlab.bridge import ChemlibCatalog; "
-            "assert len(SchemaRegistry().schemas)==25 and len(ChemlibCatalog().modules)==521", cwd=tmp)
-        print("Wheel:", path.name, "14 + 11 schemas and pinned catalog, resource loads passed")
+            "from formalchemlab.engines.protocols import electrochem_cell as ec; "
+            "assert len(SchemaRegistry().schemas)==25 and len(ChemlibCatalog().modules)==521; "
+            "steps=[ec.electrolyte_dosing('50'), ec.electrode_conditioning('60'), "
+            "ec.lsv_polarization('1.2', '1.8', '1/100'), ec.chronopotentiometry('1/2', '60'), "
+            "ec.eis_sweep('1/10', '10000'), ec.safe_cell_shutdown()]; "
+            "s, c, a = ec.compile_protocol(steps, system_id='cell-demo', spec_id='ec-spec-1', "
+            "cert_id='ec-cert-1', contract_id='ec-ag-1', provenance_tier='wet_lab', "
+            "operating_setpoints={'current_density_A_cm2': '1/2', 'temperature_K': '333', 'feed_electrolyte': '1M_KOH'}, "
+            "cell_voltage_V=('1.1', '1.9'), voltage_ceiling_V='2.2', horizon_s='200', dwell_s='30'); "
+            "assert c['verdict']=='compiled_safe' and a['schema']=='protocol_ag_contract@2'; "
+            "bad=False\n"
+            "try:\n"
+            "  ec.compile_protocol(steps[:-1], system_id='cell-demo', spec_id='ec-spec-2', "
+            "cert_id='ec-cert-2', contract_id='ec-ag-2', provenance_tier='wet_lab', "
+            "operating_setpoints={'current_density_A_cm2': '1/2', 'temperature_K': '333', 'feed_electrolyte': '1M_KOH'}, "
+            "cell_voltage_V=('1.1', '1.9'), voltage_ceiling_V='2.2', horizon_s='200', dwell_s='30')\n"
+            "except ValueError:\n"
+            "  bad=True\n"
+            "assert bad", cwd=tmp)
+        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, and electrochem_cell check passed")
 
 
 def hygiene():

@@ -1,0 +1,3668 @@
+{
+  "benchmark_case": "4B",
+  "files": [
+    {
+      "path": "raw/case_4b/cleanroom_cameo_rulebase.json",
+      "bytes": 53761,
+      "sha256": "e580fc86beb97489287042ccba2eba1210b7b8afdf7ec9f78803b946f8737f99"
+    },
+    {
+      "path": "raw/case_4b/case_4b_protocols.json",
+      "bytes": 16040,
+      "sha256": "e96f84a8406ee7ab48c4bf56693f41699bc894c6b6aa55035d15e32d8163795a"
+    }
+  ],
+  "query_log": {
+    "cameo": {
+      "1-10": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG10",
+        "retrieved_utc": "2026-12-13T00:18:12+00:00",
+        "http_status": 200,
+        "bytes": 7404,
+        "sha256": "5a75d3707bb216b2f5b2bb27a9d72174a46c2e7bc6eae42abbcf55341cbfdddc"
+      },
+      "1-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG100",
+        "retrieved_utc": "2026-12-13T00:18:14+00:00",
+        "http_status": 200,
+        "bytes": 6693,
+        "sha256": "940e9abf58d63ab64362e2450f04957dfa2067ad7ebb71d1c0936861c05311d1"
+      },
+      "1-11": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG11",
+        "retrieved_utc": "2026-12-13T00:18:07+00:00",
+        "http_status": 200,
+        "bytes": 7115,
+        "sha256": "cb1fcff29c0fe49b687c9a55b80d2e334b8755c1c2402fcc6f34848ad35d277e"
+      },
+      "1-14": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG14",
+        "retrieved_utc": "2026-12-13T00:20:29+00:00",
+        "http_status": 200,
+        "bytes": 6981,
+        "sha256": "93f85a400519695ca2422622a32b5a4c8ef2568df31b94b94c5f5585a7c46904"
+      },
+      "1-17": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG17",
+        "retrieved_utc": "2026-12-13T00:19:29+00:00",
+        "http_status": 200,
+        "bytes": 7164,
+        "sha256": "bb8571ba985272dbcf833ad2225138310ca9ae7a44eca59bd6b6162768e21027"
+      },
+      "1-35": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG35",
+        "retrieved_utc": "2026-12-13T00:20:31+00:00",
+        "http_status": 200,
+        "bytes": 7519,
+        "sha256": "5773976d7ae28d03630b5a4647b9cc09e3bea6e1bbe2089102a23d7ce54d606a"
+      },
+      "1-39": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG39",
+        "retrieved_utc": "2026-12-13T00:18:17+00:00",
+        "http_status": 200,
+        "bytes": 6538,
+        "sha256": "549420f641b06912a35a8aa1458918259a27b242a3c645005d65839b80a57d31"
+      },
+      "1-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG4",
+        "retrieved_utc": "2026-12-13T00:19:31+00:00",
+        "http_status": 200,
+        "bytes": 6291,
+        "sha256": "90e03f88d5871ec5b5b03fe7d5ac53b74bfb9f12f99bf1081234753c19379915"
+      },
+      "1-44": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG44",
+        "retrieved_utc": "2026-12-13T00:18:07+00:00",
+        "http_status": 200,
+        "bytes": 9797,
+        "sha256": "329160bfd13329c17900d82828440e5ecca75ad475325a1ae881003611b1450a"
+      },
+      "1-45": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG45",
+        "retrieved_utc": "2026-12-13T00:23:04+00:00",
+        "http_status": 200,
+        "bytes": 6941,
+        "sha256": "04c47bc189cbdbe5e3f36c1ce82c92cfc4c68fdc1eddfc58b5ea8169f9bf2f1c"
+      },
+      "1-46": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG46",
+        "retrieved_utc": "2026-12-13T00:20:26+00:00",
+        "http_status": 200,
+        "bytes": 6951,
+        "sha256": "ecc50c4f33559a40ffd976c53924571b7c75fb2cbb46aef2ca57552e3bd0327f"
+      },
+      "1-59": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG59",
+        "retrieved_utc": "2026-12-13T00:18:17+00:00",
+        "http_status": 200,
+        "bytes": 6892,
+        "sha256": "fff60597b0a92985f922453fdbb742f122d5aa5827288d21fea734c58b702e2a"
+      },
+      "1-61": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG61",
+        "retrieved_utc": "2026-12-13T00:23:02+00:00",
+        "http_status": 200,
+        "bytes": 6304,
+        "sha256": "f69542f1d2113be39e249662c48c7161133ecc49a05450d62b4abd55a5dc7ca9"
+      },
+      "1-62": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG62",
+        "retrieved_utc": "2026-12-13T00:18:09+00:00",
+        "http_status": 200,
+        "bytes": 6765,
+        "sha256": "240da9aa6279ed0b53bbb5a90475619f8d994277228645609c36957cebf6102f"
+      },
+      "1-8": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG1-RG8",
+        "retrieved_utc": "2026-12-13T00:18:08+00:00",
+        "http_status": 200,
+        "bytes": 7563,
+        "sha256": "0358416960a245b4c412dbc62064346c7bc7732a23f3fc58a45b21877eaffa69"
+      },
+      "1": {
+        "url": "https://cameochemicals.noaa.gov/react/1",
+        "retrieved_utc": "2026-12-13T00:18:19+00:00",
+        "http_status": 200,
+        "bytes": 14984,
+        "sha256": "bf1e8f74564798badac8f71b820f4fa330c313836b222860047306605a727479"
+      },
+      "10-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG10-RG100",
+        "retrieved_utc": "2026-12-13T00:18:13+00:00",
+        "http_status": 200,
+        "bytes": 6600,
+        "sha256": "51477ecc404feaa08756158fa577c5a8ee576fd2bbe56eb25481e5635e6542be"
+      },
+      "10-46": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG10-RG46",
+        "retrieved_utc": "2026-12-13T00:20:28+00:00",
+        "http_status": 200,
+        "bytes": 5758,
+        "sha256": "b70882d6e9c00c766e1199c7c00544e462e39d3b857eb8a761b5ab272f450cb4"
+      },
+      "10": {
+        "url": "https://cameochemicals.noaa.gov/react/10",
+        "retrieved_utc": "2026-12-13T00:18:22+00:00",
+        "http_status": 200,
+        "bytes": 14411,
+        "sha256": "1977eb01d3058392bfb90e5f9c886ae63260ebaf167622fba702021016082850"
+      },
+      "100-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG100-RG100",
+        "retrieved_utc": "2026-12-13T00:19:21+00:00",
+        "http_status": 200,
+        "bytes": 5697,
+        "sha256": "528b36e08f52327a344c5136071d6ab14d835e10ee7959d2b322dc9c338cf6ca"
+      },
+      "100-11": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG100-RG11",
+        "retrieved_utc": "2026-12-13T00:19:25+00:00",
+        "http_status": 200,
+        "bytes": 6699,
+        "sha256": "36062660c16afa7b3fa107638992744a41185d5b72b4ff84e4b73984eb46942d"
+      },
+      "100": {
+        "url": "https://cameochemicals.noaa.gov/react/100",
+        "retrieved_utc": "2026-12-13T00:18:36+00:00",
+        "http_status": 200,
+        "bytes": 14221,
+        "sha256": "26e6de3fe0bee0c0e9860cb8c763079c0dd88e988e39a6f5bb6600faa860265b"
+      },
+      "101": {
+        "url": "https://cameochemicals.noaa.gov/react/101",
+        "retrieved_utc": "2026-12-13T00:19:20+00:00",
+        "http_status": 200,
+        "bytes": 13093,
+        "sha256": "3c128fd0b9dc00eeb152b9c70a1c0577f9f5bbdcd60517221c8574680885ac5f"
+      },
+      "11-14": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG11-RG14",
+        "retrieved_utc": "2026-12-13T00:20:30+00:00",
+        "http_status": 200,
+        "bytes": 5604,
+        "sha256": "1a238f80f4ec5f79f2e689a39b5f75ccbad98b22af76e674fec971bca04758c9"
+      },
+      "11-44": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG11-RG44",
+        "retrieved_utc": "2026-12-13T00:23:05+00:00",
+        "http_status": 200,
+        "bytes": 7868,
+        "sha256": "c4e562a12614434c4390b8271b94a4ae6353a35d528b8e21a676fa2a969b3be5"
+      },
+      "11-46": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG11-RG46",
+        "retrieved_utc": "2026-12-13T00:20:27+00:00",
+        "http_status": 200,
+        "bytes": 6415,
+        "sha256": "f1c95e4678e39ff90ae8d5c89d6cdb67c38f8f6beccdd033e91434d684adf1ac"
+      },
+      "11-62": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG11-RG62",
+        "retrieved_utc": "2026-12-13T00:23:08+00:00",
+        "http_status": 200,
+        "bytes": 5631,
+        "sha256": "ec6133e2985d02cec00fa704e97b6c3fed8d0a9cca4509ed65f7873d7c6911f0"
+      },
+      "11": {
+        "url": "https://cameochemicals.noaa.gov/react/11",
+        "retrieved_utc": "2026-12-13T00:18:23+00:00",
+        "http_status": 200,
+        "bytes": 14655,
+        "sha256": "9adb30dade63fd657a636f5bdfd37e81488cbed2ab56c5dfa9969d36a15ca44a"
+      },
+      "14-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG14-RG100",
+        "retrieved_utc": "2026-12-13T00:20:23+00:00",
+        "http_status": 200,
+        "bytes": 5631,
+        "sha256": "93787efeebbbebb2d5eb68786f45f5ea151973759b55138bf77134a3dfb619bd"
+      },
+      "14-14": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG14-RG14",
+        "retrieved_utc": "2026-12-13T00:19:22+00:00",
+        "http_status": 200,
+        "bytes": 5565,
+        "sha256": "6d2dcc47091c4c6d4014d6adf02fca9cbf3af3e41e96362be5ab911167adafd0"
+      },
+      "14-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG14-RG4",
+        "retrieved_utc": "2026-12-13T00:19:23+00:00",
+        "http_status": 200,
+        "bytes": 5604,
+        "sha256": "019b47333714270b886051d0f9e6d265495cd87546d8a4f93414019717ca4655"
+      },
+      "14": {
+        "url": "https://cameochemicals.noaa.gov/react/14",
+        "retrieved_utc": "2026-12-13T00:18:24+00:00",
+        "http_status": 200,
+        "bytes": 15004,
+        "sha256": "e137e9cddd6e14b79a5885df6f22b75f9ff70f3f03cdeb457b93a4553150a0b3"
+      },
+      "16-16": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG16-RG16",
+        "retrieved_utc": "2026-12-13T00:20:24+00:00",
+        "http_status": 200,
+        "bytes": 5661,
+        "sha256": "419c3333279e6255d85b92c080de8561609a2f8869b46f1f3c29ddae4c2bd50e"
+      },
+      "16-29": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG16-RG29",
+        "retrieved_utc": "2026-12-13T00:19:24+00:00",
+        "http_status": 200,
+        "bytes": 5694,
+        "sha256": "f8d485b203e86491104684c975565885a6a77c2495a83fad63b27443ddcc58bc"
+      },
+      "16": {
+        "url": "https://cameochemicals.noaa.gov/react/16",
+        "retrieved_utc": "2026-12-13T00:18:25+00:00",
+        "http_status": 200,
+        "bytes": 14339,
+        "sha256": "87689bfbc02e156b53a3979ca730d109078a0c2457cd8473cbd728fd723839c7"
+      },
+      "17-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG17-RG100",
+        "retrieved_utc": "2026-12-13T00:20:28+00:00",
+        "http_status": 200,
+        "bytes": 6925,
+        "sha256": "8f7b37101ecc68066af3339efb467d191e25859b23c651b1b3b2588087d2099e"
+      },
+      "17-17": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG17-RG17",
+        "retrieved_utc": "2026-12-13T00:19:24+00:00",
+        "http_status": 200,
+        "bytes": 5703,
+        "sha256": "c4ffd34162f9b68ef2c5a7cc79794b75162ecb7341d55792ba12f80f074129f5"
+      },
+      "17-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG17-RG4",
+        "retrieved_utc": "2026-12-13T00:19:29+00:00",
+        "http_status": 200,
+        "bytes": 5673,
+        "sha256": "50610355080169b238ce51708e971bad58ade471eca3cf72d2b5759adf8b9f2f"
+      },
+      "17": {
+        "url": "https://cameochemicals.noaa.gov/react/17",
+        "retrieved_utc": "2026-12-13T00:18:25+00:00",
+        "http_status": 200,
+        "bytes": 15127,
+        "sha256": "046559b61887f54b756361ba77ed11d9688ae48f4fd1a024e5156e196f20be16"
+      },
+      "18-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG18-RG100",
+        "retrieved_utc": "2026-12-13T00:23:15+00:00",
+        "http_status": 200,
+        "bytes": 8641,
+        "sha256": "9a0bf08002b66f3b92ace868fc179cec7162807605cc56a89cf08710bb40530d"
+      },
+      "18": {
+        "url": "https://cameochemicals.noaa.gov/react/18",
+        "retrieved_utc": "2026-12-13T00:19:12+00:00",
+        "http_status": 200,
+        "bytes": 14665,
+        "sha256": "2e3120cdf0441dfbf0a38d4fa3c42bac4644d5f10f3630d7adde3422b2dfc702"
+      },
+      "2-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG2-RG4",
+        "retrieved_utc": "2026-12-13T00:18:18+00:00",
+        "http_status": 200,
+        "bytes": 8526,
+        "sha256": "80bdf6f0b97569059c0bc6ee313414b1f5997deb7dd82e1dc9912dd1306966f4"
+      },
+      "2": {
+        "url": "https://cameochemicals.noaa.gov/react/2",
+        "retrieved_utc": "2026-12-13T00:18:20+00:00",
+        "http_status": 200,
+        "bytes": 15559,
+        "sha256": "0851e46de7bc744c1c7f8e567f6bc41979189430c7b290c7f83508ba2b1c634c"
+      },
+      "21": {
+        "url": "https://cameochemicals.noaa.gov/react/21",
+        "retrieved_utc": "2026-12-13T00:19:17+00:00",
+        "http_status": 200,
+        "bytes": 14481,
+        "sha256": "b09b057f81713c1d3832d571eb60b81d000de026b01a6d8cc75d8a443240a1f7"
+      },
+      "22-1": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG22-RG1",
+        "retrieved_utc": "2026-12-13T00:23:10+00:00",
+        "http_status": 200,
+        "bytes": 8567,
+        "sha256": "9a94111064965ea5488e83f6fa36f3f018837ab21372b9cd76b31733318af27f"
+      },
+      "22-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG22-RG100",
+        "retrieved_utc": "2026-12-13T00:23:11+00:00",
+        "http_status": 200,
+        "bytes": 7307,
+        "sha256": "46631af51b62a2562d7dd463f96886f667659d15be7ff6b680406f01539ed320"
+      },
+      "22": {
+        "url": "https://cameochemicals.noaa.gov/react/22",
+        "retrieved_utc": "2026-12-13T00:19:13+00:00",
+        "http_status": 200,
+        "bytes": 15501,
+        "sha256": "89d474c3ee247b36e8659f6a4bbe907518549c6ff5ba5fa8b9984a1279b110d1"
+      },
+      "24": {
+        "url": "https://cameochemicals.noaa.gov/react/24",
+        "retrieved_utc": "2026-12-13T00:19:18+00:00",
+        "http_status": 404,
+        "bytes": 152,
+        "sha256": "b2d8ed80e73d618b01dd4470f0786bc05ab45dacb7525a8f66524ecafe0ea5b4"
+      },
+      "27-35": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG27-RG35",
+        "retrieved_utc": "2026-12-13T00:23:14+00:00",
+        "http_status": 200,
+        "bytes": 7847,
+        "sha256": "b480784f07f0f44c31a5ec819b338d416853bc9046783a65876f5413d532223d"
+      },
+      "27": {
+        "url": "https://cameochemicals.noaa.gov/react/27",
+        "retrieved_utc": "2026-12-13T00:19:13+00:00",
+        "http_status": 200,
+        "bytes": 15550,
+        "sha256": "2a7c1c9c99b064082753b4d3ede97d3fecf075a878d83e60f6b1fd4c958d367f"
+      },
+      "29-29": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG29-RG29",
+        "retrieved_utc": "2026-12-13T00:20:25+00:00",
+        "http_status": 200,
+        "bytes": 5727,
+        "sha256": "b72b9b2ec355d4cdfb4c0e7446ddf48a5336a49233768775ce2ea09ad097aace"
+      },
+      "29": {
+        "url": "https://cameochemicals.noaa.gov/react/29",
+        "retrieved_utc": "2026-12-13T00:18:26+00:00",
+        "http_status": 200,
+        "bytes": 14726,
+        "sha256": "a6bd2f5062a14599ba92b7147d993b41a52e145483c06c2eba5356bdb0d772e6"
+      },
+      "3-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG3-RG100",
+        "retrieved_utc": "2026-12-13T00:23:12+00:00",
+        "http_status": 200,
+        "bytes": 5861,
+        "sha256": "3c34cf54552b2062b6f87a680c796dc35c4b1b8b8d91b837a8094dc5c16b2c13"
+      },
+      "3": {
+        "url": "https://cameochemicals.noaa.gov/react/3",
+        "retrieved_utc": "2026-12-13T00:19:10+00:00",
+        "http_status": 200,
+        "bytes": 16238,
+        "sha256": "36a2a6196e5a1384e6f872cb1620af747bb61bc574e0922d78050c03996c6ab6"
+      },
+      "30": {
+        "url": "https://cameochemicals.noaa.gov/react/30",
+        "retrieved_utc": "2026-12-13T00:18:27+00:00",
+        "http_status": 200,
+        "bytes": 16175,
+        "sha256": "d272fb76f2a6192bb66bf40c4606f2af5202e78510a98012a496ffed89674b3d"
+      },
+      "35-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG100",
+        "retrieved_utc": "2026-12-13T00:18:09+00:00",
+        "http_status": 200,
+        "bytes": 9956,
+        "sha256": "18d549b8e55d5f7013e1e7d8631283c0132924251015296066b0270e2c1fc669"
+      },
+      "35-14": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG14",
+        "retrieved_utc": "2026-12-13T00:19:26+00:00",
+        "http_status": 200,
+        "bytes": 10069,
+        "sha256": "1d542d2e3b17854c9321fd84b9b27f7c95e97dacb9e78108d975c17174a7c012"
+      },
+      "35-29": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG29",
+        "retrieved_utc": "2026-12-13T00:19:27+00:00",
+        "http_status": 200,
+        "bytes": 6167,
+        "sha256": "ad6f2d0a23c03ce6458d1b1561c96442d5f67740ead2945dc210e418c8b7968d"
+      },
+      "35-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG4",
+        "retrieved_utc": "2026-12-13T00:18:10+00:00",
+        "http_status": 200,
+        "bytes": 9211,
+        "sha256": "d280cdb1dcfec302b5fe4e31522351ccd6c07ce420677e54ea6e6b8d66cc665c"
+      },
+      "35-44": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG44",
+        "retrieved_utc": "2026-12-13T00:23:06+00:00",
+        "http_status": 200,
+        "bytes": 10119,
+        "sha256": "245beeeff07ad0532ebb573f690faeb8f32ee5810acd5472fa2342c2299619b3"
+      },
+      "35-61": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG35-RG61",
+        "retrieved_utc": "2026-12-13T00:23:04+00:00",
+        "http_status": 200,
+        "bytes": 8897,
+        "sha256": "9631aafdaa3ef04d490c9374d0e37db1b2faf0302f73795f5923eb51a810487c"
+      },
+      "35": {
+        "url": "https://cameochemicals.noaa.gov/react/35",
+        "retrieved_utc": "2026-12-13T00:18:28+00:00",
+        "http_status": 200,
+        "bytes": 14925,
+        "sha256": "8370636da8649a07d81d6746cef1caeeb31888aacd8d2cf6721e9211e32be5db"
+      },
+      "38-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG38-RG100",
+        "retrieved_utc": "2026-12-13T00:23:10+00:00",
+        "http_status": 200,
+        "bytes": 12896,
+        "sha256": "67213d2646e60fe0eef365aaea9fd0c39eb381842423e0c1218b27680414aec8"
+      },
+      "38": {
+        "url": "https://cameochemicals.noaa.gov/react/38",
+        "retrieved_utc": "2026-12-13T00:19:14+00:00",
+        "http_status": 200,
+        "bytes": 13875,
+        "sha256": "aad8ec82858d758b19160732a73f014cd89e899e66b533379ac66b81e0186f83"
+      },
+      "39-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG39-RG100",
+        "retrieved_utc": "2026-12-13T00:19:28+00:00",
+        "http_status": 200,
+        "bytes": 6687,
+        "sha256": "3da9ebc561972121ec8e19191cd03bd1a68db2fd1d911a67d61cc812c98b54a8"
+      },
+      "39": {
+        "url": "https://cameochemicals.noaa.gov/react/39",
+        "retrieved_utc": "2026-12-13T00:18:28+00:00",
+        "http_status": 200,
+        "bytes": 13794,
+        "sha256": "51fbd4cf205d558deaaf86c7bbffb064e532990cfaf07a745b4e97e9219df498"
+      },
+      "4-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG100",
+        "retrieved_utc": "2026-12-13T00:19:21+00:00",
+        "http_status": 200,
+        "bytes": 5670,
+        "sha256": "e1678f685af78fe4664614b0a1f1b76c23c63e406b0cf47944e09a881869d1eb"
+      },
+      "4-11": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG11",
+        "retrieved_utc": "2026-12-13T00:19:30+00:00",
+        "http_status": 200,
+        "bytes": 5643,
+        "sha256": "5b52d4597fb9ff2a1666cda277d262d09f47949c48600d7ff234fcf08977a3fe"
+      },
+      "4-29": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG29",
+        "retrieved_utc": "2026-12-13T00:20:26+00:00",
+        "http_status": 200,
+        "bytes": 5685,
+        "sha256": "1f18a8ecef792f4a1d0ec13c5150e7d7033f738983d6e0a7b0e7a97e6a4a4c59"
+      },
+      "4-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG4",
+        "retrieved_utc": "2026-12-13T00:19:22+00:00",
+        "http_status": 200,
+        "bytes": 5643,
+        "sha256": "aee141722956a1e8b4b0037f5c553479d4d0012c3b5e091bdf74bd5b998d0e4b"
+      },
+      "4-40": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG40",
+        "retrieved_utc": "2026-12-13T00:23:07+00:00",
+        "http_status": 200,
+        "bytes": 8039,
+        "sha256": "b2465af6ee9c3cd5b47fd909f5cced71991abbbc580be58e5aba0b205b4a15fc"
+      },
+      "4-62": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG4-RG62",
+        "retrieved_utc": "2026-12-13T00:20:31+00:00",
+        "http_status": 200,
+        "bytes": 5631,
+        "sha256": "da9061ef80aa7b39b02076a3229dbeb8bb602046bd3addb1dcd458561902e285"
+      },
+      "4": {
+        "url": "https://cameochemicals.noaa.gov/react/4",
+        "retrieved_utc": "2026-12-13T00:18:21+00:00",
+        "http_status": 200,
+        "bytes": 14393,
+        "sha256": "d934a408fe7fc838d702cec85e5021a7d69bed65c6c61698aa4e2aeb46b486f7"
+      },
+      "40-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG40-RG100",
+        "retrieved_utc": "2026-12-13T00:18:11+00:00",
+        "http_status": 200,
+        "bytes": 16239,
+        "sha256": "e715de579f2c93c5082890abb21c325f5281fc8e945a5db29cd203eb2c5b8ff2"
+      },
+      "40": {
+        "url": "https://cameochemicals.noaa.gov/react/40",
+        "retrieved_utc": "2026-12-13T00:18:29+00:00",
+        "http_status": 200,
+        "bytes": 14491,
+        "sha256": "fc2ca2e114209d6ad2588c47ab131628d19716cd4136436380dd22c86b481550"
+      },
+      "42-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG42-RG100",
+        "retrieved_utc": "2026-12-13T00:18:10+00:00",
+        "http_status": 200,
+        "bytes": 7277,
+        "sha256": "421419162a21f6efa786fd4be3ceb1d32d8325efff903a6bc87e870cc1b4c1de"
+      },
+      "42-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG42-RG4",
+        "retrieved_utc": "2026-12-13T00:18:19+00:00",
+        "http_status": 200,
+        "bytes": 6944,
+        "sha256": "eb7915dee8aef1a3d506932a897e64134601ac3f486a7d21e5b293bd1b411d67"
+      },
+      "42": {
+        "url": "https://cameochemicals.noaa.gov/react/42",
+        "retrieved_utc": "2026-12-13T00:18:30+00:00",
+        "http_status": 200,
+        "bytes": 14415,
+        "sha256": "9329da579a137446d2f49d94f3b988220c98ba9b21d3696dd066df7f1a52024e"
+      },
+      "44-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG100",
+        "retrieved_utc": "2026-12-13T00:23:03+00:00",
+        "http_status": 200,
+        "bytes": 9930,
+        "sha256": "b2385ea829589bd92d1b50f47d3f4086e3db5b2eceba5fb4ba62a88d8cc86d04"
+      },
+      "44-14": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG14",
+        "retrieved_utc": "2026-12-13T00:18:15+00:00",
+        "http_status": 200,
+        "bytes": 9831,
+        "sha256": "ad398bf011e27a64c697659c1d4bd89d9fc412d8e01f8b2386dceb5e70519395"
+      },
+      "44-16": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG16",
+        "retrieved_utc": "2026-12-13T00:18:16+00:00",
+        "http_status": 200,
+        "bytes": 9024,
+        "sha256": "88505351388e6ab40a815105c7617b3679b5a6ca708f72cd16924f581961526e"
+      },
+      "44-29": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG29",
+        "retrieved_utc": "2026-12-13T00:18:16+00:00",
+        "http_status": 200,
+        "bytes": 8517,
+        "sha256": "185c369261fbdd46c74d4c4236535fc1b45977058062e6ef149dad2a74167b98"
+      },
+      "44-4": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG4",
+        "retrieved_utc": "2026-12-13T00:18:14+00:00",
+        "http_status": 200,
+        "bytes": 13132,
+        "sha256": "fb91af40c46b8aba15e6a080f7cef8ec568b5b7bd75882ef1df31230200c5490"
+      },
+      "44-62": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG44-RG62",
+        "retrieved_utc": "2026-12-13T00:23:08+00:00",
+        "http_status": 200,
+        "bytes": 6649,
+        "sha256": "86a89980b7b80c48526efadb0b2b020449d7dffc2616fd84758ab324bcfd33e0"
+      },
+      "44": {
+        "url": "https://cameochemicals.noaa.gov/react/44",
+        "retrieved_utc": "2026-12-13T00:18:31+00:00",
+        "http_status": 200,
+        "bytes": 16487,
+        "sha256": "24743881ff529baa23b577fc566887db26ae965845abd59cfa0c6aab14bb859b"
+      },
+      "45-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG45-RG100",
+        "retrieved_utc": "2026-12-13T00:23:13+00:00",
+        "http_status": 200,
+        "bytes": 9153,
+        "sha256": "7860fddcb68156aa7d6367c88c645ae523ba3efa239a4a8e136f9024061d4223"
+      },
+      "45": {
+        "url": "https://cameochemicals.noaa.gov/react/45",
+        "retrieved_utc": "2026-12-13T00:18:31+00:00",
+        "http_status": 200,
+        "bytes": 16183,
+        "sha256": "adca7c15beaa80ffec60b859ca9113689ed82b6b61580c1bbd242dc0d5a6892b"
+      },
+      "46-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG46-RG100",
+        "retrieved_utc": "2026-12-13T00:19:28+00:00",
+        "http_status": 200,
+        "bytes": 6028,
+        "sha256": "db4921efda2f2f8ecda1db3f47ccb5bff0e265b790cc5c97499f9648a81bbc4c"
+      },
+      "46": {
+        "url": "https://cameochemicals.noaa.gov/react/46",
+        "retrieved_utc": "2026-12-13T00:18:32+00:00",
+        "http_status": 200,
+        "bytes": 14515,
+        "sha256": "b33feec68f8eb45aa62af7512a2a33b928c63f77caeaa16dc08926db792995a0"
+      },
+      "47": {
+        "url": "https://cameochemicals.noaa.gov/react/47",
+        "retrieved_utc": "2026-12-13T00:19:15+00:00",
+        "http_status": 200,
+        "bytes": 13931,
+        "sha256": "6bd8a63ec01e3b5668c190d050ec886adb6482b2772074a48a3e050efea437fd"
+      },
+      "5-35": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG5-RG35",
+        "retrieved_utc": "2026-12-13T00:23:12+00:00",
+        "http_status": 200,
+        "bytes": 7378,
+        "sha256": "62ec6db058daf725978e36fdf56bc644fa5a85bce898d032e02455970c86f32c"
+      },
+      "5": {
+        "url": "https://cameochemicals.noaa.gov/react/5",
+        "retrieved_utc": "2026-12-13T00:19:10+00:00",
+        "http_status": 200,
+        "bytes": 15153,
+        "sha256": "dae1a0e95bdd0d2afca35f43dd5d65c6550e67c686df9282a8473f817f87f5c4"
+      },
+      "59-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG59-RG100",
+        "retrieved_utc": "2026-12-13T00:18:12+00:00",
+        "http_status": 200,
+        "bytes": 11489,
+        "sha256": "1f7f4ade4b0cd1c2be965073e03d4fc6ab05a55c3e75588ff4e14bf34bbc0939"
+      },
+      "59": {
+        "url": "https://cameochemicals.noaa.gov/react/59",
+        "retrieved_utc": "2026-12-13T00:18:33+00:00",
+        "http_status": 200,
+        "bytes": 14013,
+        "sha256": "620ad010112b8b49ee72f0857e51d08e51daac983c14c8b9c0f957a824f1dba6"
+      },
+      "61-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG61-RG100",
+        "retrieved_utc": "2026-12-13T00:23:03+00:00",
+        "http_status": 200,
+        "bytes": 5969,
+        "sha256": "d68764390cb60afa0ebc7d55c575cf73f403e7fe9f803895aa04d8514dfe097a"
+      },
+      "61": {
+        "url": "https://cameochemicals.noaa.gov/react/61",
+        "retrieved_utc": "2026-12-13T00:19:15+00:00",
+        "http_status": 200,
+        "bytes": 14384,
+        "sha256": "ef80009fb430b02041324ab5dfd84df82d0a738a4bf8aba6d13115377971f39b"
+      },
+      "62-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG62-RG100",
+        "retrieved_utc": "2026-12-13T00:19:26+00:00",
+        "http_status": 200,
+        "bytes": 6311,
+        "sha256": "e10d1acd96cd7ef78d8b71034dc3f3e51a00fc771e150d90c9d7b8a6b42eb3cf"
+      },
+      "62": {
+        "url": "https://cameochemicals.noaa.gov/react/62",
+        "retrieved_utc": "2026-12-13T00:18:34+00:00",
+        "http_status": 200,
+        "bytes": 13889,
+        "sha256": "e5b07a297b9badff0b6a6eee9b8de743783d50762fa84d2c2f0bb7014665ed46"
+      },
+      "63": {
+        "url": "https://cameochemicals.noaa.gov/react/63",
+        "retrieved_utc": "2026-12-13T00:19:18+00:00",
+        "http_status": 200,
+        "bytes": 14434,
+        "sha256": "529b13f400336c2bb79d22e7b6947776ae31a869efa04bd4a0437f1070f817b5"
+      },
+      "64": {
+        "url": "https://cameochemicals.noaa.gov/react/64",
+        "retrieved_utc": "2026-12-13T00:19:19+00:00",
+        "http_status": 200,
+        "bytes": 13976,
+        "sha256": "02302a8338331c1fffa6b78617c1c7f89ced737e51caa316dc497db52c253b39"
+      },
+      "7-1": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG7-RG1",
+        "retrieved_utc": "2026-12-13T00:23:14+00:00",
+        "http_status": 200,
+        "bytes": 6963,
+        "sha256": "7be407dd3de955f4f837407ddec56aca9ef6575e58d5e64f91e977039575bdc1"
+      },
+      "7": {
+        "url": "https://cameochemicals.noaa.gov/react/7",
+        "retrieved_utc": "2026-12-13T00:19:11+00:00",
+        "http_status": 200,
+        "bytes": 15049,
+        "sha256": "dead0b5ce0a39b00398cf582ba8cba189adcbe15512681ed92e5d21137aa653d"
+      },
+      "75": {
+        "url": "https://cameochemicals.noaa.gov/react/75",
+        "retrieved_utc": "2026-12-13T00:19:16+00:00",
+        "http_status": 200,
+        "bytes": 14609,
+        "sha256": "096d73b50823d4adb9537ef94f1148f346e22d7f1b54242f37e3f975ee4c7a15"
+      },
+      "8-100": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG8-RG100",
+        "retrieved_utc": "2026-12-13T00:20:30+00:00",
+        "http_status": 200,
+        "bytes": 6889,
+        "sha256": "2a0f205649f3b891e2f935c7f456b8617fe8340872807c1d144c7112c13018c1"
+      },
+      "8-44": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG8-RG44",
+        "retrieved_utc": "2026-12-13T00:23:06+00:00",
+        "http_status": 200,
+        "bytes": 6980,
+        "sha256": "7c143a95721d3b3d868c93c51d4f75f58b3b0c530d76c3b50b5288821c946854"
+      },
+      "8-62": {
+        "url": "https://cameochemicals.noaa.gov/reactivity/documentation/RG8-RG62",
+        "retrieved_utc": "2026-12-13T00:23:09+00:00",
+        "http_status": 200,
+        "bytes": 6830,
+        "sha256": "96c6cfb1a92ab5d146dc68970b8719edc7d70cc141b859026f9825ed2fc9c21e"
+      },
+      "8": {
+        "url": "https://cameochemicals.noaa.gov/react/8",
+        "retrieved_utc": "2026-12-13T00:18:22+00:00",
+        "http_status": 200,
+        "bytes": 15614,
+        "sha256": "c1957412e007cae1f8d9ab6f13513de83e3db40dd18700391cabe49127e48c75"
+      },
+      "98": {
+        "url": "https://cameochemicals.noaa.gov/react/98",
+        "retrieved_utc": "2026-12-13T00:18:35+00:00",
+        "http_status": 200,
+        "bytes": 13714,
+        "sha256": "dbfd2f2b4d1e416d77ba7fc0e6c672609b053aa07c7eefd393128e1c934cca4e"
+      },
+      "chemical_1474": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1474",
+        "retrieved_utc": "2026-12-13T00:22:33+00:00",
+        "http_status": 200,
+        "bytes": 33823,
+        "sha256": "90e736256d35d278f66467b919026349a076c610769c4fd59b078c43c014f4b2"
+      },
+      "chemical_1476": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1476",
+        "retrieved_utc": "2026-12-13T00:21:52+00:00",
+        "http_status": 404,
+        "bytes": 152,
+        "sha256": "b2d8ed80e73d618b01dd4470f0786bc05ab45dacb7525a8f66524ecafe0ea5b4"
+      },
+      "chemical_1485": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1485",
+        "retrieved_utc": "2026-12-13T00:21:51+00:00",
+        "http_status": 404,
+        "bytes": 152,
+        "sha256": "b2d8ed80e73d618b01dd4470f0786bc05ab45dacb7525a8f66524ecafe0ea5b4"
+      },
+      "chemical_1489": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1489",
+        "retrieved_utc": "2026-12-13T00:22:31+00:00",
+        "http_status": 200,
+        "bytes": 26646,
+        "sha256": "a5c0be657c745d55ae5328757fca0529446b2a83124b2d584d1daf7d276adb11"
+      },
+      "chemical_1522": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1522",
+        "retrieved_utc": "2026-12-13T00:21:50+00:00",
+        "http_status": 200,
+        "bytes": 24775,
+        "sha256": "c283ef136e7c4f47a8e5c1eb0f8224449b6a8cc2b717385c4b901cbc3adf1266"
+      },
+      "chemical_1600": {
+        "url": "https://cameochemicals.noaa.gov/chemical/1600",
+        "retrieved_utc": "2026-12-13T00:22:30+00:00",
+        "http_status": 200,
+        "bytes": 43015,
+        "sha256": "1a415205b3152a46c4be71488141efd25079d18d55c2c06fa7cee7cdfc179015"
+      },
+      "chemical_3598": {
+        "url": "https://cameochemicals.noaa.gov/chemical/3598",
+        "retrieved_utc": "2026-12-13T00:22:35+00:00",
+        "http_status": 200,
+        "bytes": 44506,
+        "sha256": "a811d5510907e72c6cd03641bae01f8b07bdd47c2f246b1af36fb544a038c068"
+      },
+      "chemical_4477": {
+        "url": "https://cameochemicals.noaa.gov/chemical/4477",
+        "retrieved_utc": "2026-12-13T00:22:34+00:00",
+        "http_status": 200,
+        "bytes": 46370,
+        "sha256": "1085a6a064505408469d8ffb38dc92f49c5a823093d3021cb53ee856b398a867"
+      },
+      "chemical_4503": {
+        "url": "https://cameochemicals.noaa.gov/chemical/4503",
+        "retrieved_utc": "2026-12-13T00:22:30+00:00",
+        "http_status": 200,
+        "bytes": 33783,
+        "sha256": "854858723e017ec8272b07167645af31fdd58bc80cf0900905505d0e89fb7bdd"
+      },
+      "chemical_4505": {
+        "url": "https://cameochemicals.noaa.gov/chemical/4505",
+        "retrieved_utc": "2026-12-13T00:21:49+00:00",
+        "http_status": 200,
+        "bytes": 34979,
+        "sha256": "d2a2c1b9f2be74057a72c3fa63834d9f4aef7785a634b37c153b3bf4c98db774"
+      },
+      "chemical_7770": {
+        "url": "https://cameochemicals.noaa.gov/chemical/7770",
+        "retrieved_utc": "2026-12-13T00:22:34+00:00",
+        "http_status": 200,
+        "bytes": 41041,
+        "sha256": "0301b840295c6e8531113ce7da361334fca967b8768fc64b1060e5e9db27f634"
+      },
+      "chemical_907": {
+        "url": "https://cameochemicals.noaa.gov/chemical/907",
+        "retrieved_utc": "2026-12-13T00:21:51+00:00",
+        "http_status": 200,
+        "bytes": 27571,
+        "sha256": "95f62a5d12b6f0fcc4568ce85d29c02e880e7cbb6cd6dd0c3140ad2cf2df885a"
+      },
+      "chemical_989": {
+        "url": "https://cameochemicals.noaa.gov/chemical/989",
+        "retrieved_utc": "2026-12-13T00:22:32+00:00",
+        "http_status": 200,
+        "bytes": 27456,
+        "sha256": "299bf7cba70a90d7f72764aa2e5e6220f090ba13aae52bd41bc2e03d96bf25ff"
+      },
+      "groups": {
+        "url": "https://cameochemicals.noaa.gov/browse/react",
+        "retrieved_utc": "2026-12-13T00:18:06+00:00",
+        "http_status": 200,
+        "bytes": 9225,
+        "sha256": "79a7abcd2d7142e49c55561a040287d94598890adf327fbc0ff44eded461f492"
+      },
+      "members_1": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/1",
+        "retrieved_utc": "2026-12-13T00:22:08+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_10": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/10",
+        "retrieved_utc": "2026-12-13T00:22:16+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_100": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/100",
+        "retrieved_utc": "2026-12-13T00:22:15+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_11": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/11",
+        "retrieved_utc": "2026-12-13T00:22:01+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_14": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/14",
+        "retrieved_utc": "2026-12-13T00:22:09+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_16": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/16",
+        "retrieved_utc": "2026-12-13T00:22:12+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_17": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/17",
+        "retrieved_utc": "2026-12-13T00:22:11+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_18": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/18",
+        "retrieved_utc": "2026-12-13T00:22:22+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_22": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/22",
+        "retrieved_utc": "2026-12-13T00:22:17+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_29": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/29",
+        "retrieved_utc": "2026-12-13T00:22:13+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_3": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/3",
+        "retrieved_utc": "2026-12-13T00:22:21+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_35": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/35",
+        "retrieved_utc": "2026-12-13T00:21:59+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_38": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/38",
+        "retrieved_utc": "2026-12-13T00:22:18+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_4": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/4",
+        "retrieved_utc": "2026-12-13T00:22:10+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_40": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/40",
+        "retrieved_utc": "2026-12-13T00:22:04+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_42": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/42",
+        "retrieved_utc": "2026-12-13T00:22:05+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_44": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/44",
+        "retrieved_utc": "2026-12-13T00:22:00+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_45": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/45",
+        "retrieved_utc": "2026-12-13T00:22:23+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_46": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/46",
+        "retrieved_utc": "2026-12-13T00:22:19+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_59": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/59",
+        "retrieved_utc": "2026-12-13T00:22:03+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_62": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/62",
+        "retrieved_utc": "2026-12-13T00:22:06+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_8": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/8",
+        "retrieved_utc": "2026-12-13T00:22:02+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      },
+      "members_98": {
+        "url": "https://cameochemicals.noaa.gov/search/chemicals_for_react/98",
+        "retrieved_utc": "2026-12-13T00:22:14+00:00",
+        "http_status": 200,
+        "bytes": 7988,
+        "sha256": "7a5218dd4b98883421d5473d27ea9470009bcb621f63849c8ffb7e7732274d62"
+      }
+    },
+    "pubchem": {
+      "11252467_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11252467/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:05+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "11252467_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11252467/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:43+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "11252467_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11252467/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:07+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "11252467_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11252467/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:04+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "1140_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1140/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:32+00:00",
+        "http_status": 200,
+        "bytes": 12941,
+        "sha256": "487b67324b3c236113af6a80093f348e3584ae8501e11eb99d98b9fd7af3f1ce"
+      },
+      "1140_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1140/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:09+00:00",
+        "http_status": 200,
+        "bytes": 11145,
+        "sha256": "a80bcaed8bf1b263e566ae86177f3295cce63d24a7536f9692e3fa828f97a70a"
+      },
+      "1140_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1140/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:33+00:00",
+        "http_status": 200,
+        "bytes": 12934,
+        "sha256": "2f4fad57ed616f867c85afd3518609b7116f3341a3304130d0d2f62cfd5cf91e"
+      },
+      "1140_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1140/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:30+00:00",
+        "http_status": 200,
+        "bytes": 121703,
+        "sha256": "76484e98af14a76c0b5bd2a0363c025f2e57057fba977380d8ac2c0f368e39a8"
+      },
+      "14798_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:37+00:00",
+        "http_status": 200,
+        "bytes": 13803,
+        "sha256": "e1a277497d8b6af070fcd7069e2f2a6cfdf533f6f197790d10b15d72d46a69a9"
+      },
+      "14798_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:23+00:00",
+        "http_status": 200,
+        "bytes": 14790,
+        "sha256": "15afeea0cc16a0394480d5e4d1ce3c268c6a1a8f1cd3ebfba9dabee13cbaca98"
+      },
+      "14798_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:38+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "14798_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:35+00:00",
+        "http_status": 200,
+        "bytes": 64692,
+        "sha256": "e4f4e8b453a7c830b740ce3d9d963aa5aa31e681ec39cfb1c5e64eb4a741983f"
+      },
+      "23665760_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23665760/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:19+00:00",
+        "http_status": 200,
+        "bytes": 3149,
+        "sha256": "2a999ffc4d484aaf22c25aa645fb7bfd7bdce0a071e7e4c2c33c3ab3e4e0151d"
+      },
+      "23665760_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23665760/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:45+00:00",
+        "http_status": 200,
+        "bytes": 12932,
+        "sha256": "ece0c8c849489869415b9689952fc15ce5cf48f16800ca27e78e55b1994fbc37"
+      },
+      "23665760_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23665760/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:21+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "23665760_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23665760/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:17+00:00",
+        "http_status": 200,
+        "bytes": 76734,
+        "sha256": "d197e48aa77261c530efc1d404f67cb6e5072e3a34e129c339d2182120c14b6d"
+      },
+      "23994_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23994/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:27+00:00",
+        "http_status": 200,
+        "bytes": 6283,
+        "sha256": "88d36449aa229ae628788180f1c15635c840c1ba832d108b305f6bb5f2f4de4f"
+      },
+      "23994_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23994/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:25+00:00",
+        "http_status": 200,
+        "bytes": 5492,
+        "sha256": "cdd10062a85fa4fa0211085eb0ea3b91a8731083366a591a5d09e0ea5fc9b9d5"
+      },
+      "23994_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23994/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:29+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "23994_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/23994/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:26+00:00",
+        "http_status": 200,
+        "bytes": 51657,
+        "sha256": "f8e59a39ddcbfba8ce743eb788d25171fe71c26d26b2f372346b843a06ad8743"
+      },
+      "24083_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24083/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:56+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24083_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24083/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:26+00:00",
+        "http_status": 200,
+        "bytes": 7944,
+        "sha256": "ec09d57596ef070756f60903e3e010c2ad4a2f84973f70eace4d7bf67141eeac"
+      },
+      "24083_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24083/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:57+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24083_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24083/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:54+00:00",
+        "http_status": 200,
+        "bytes": 18898,
+        "sha256": "3c69517009c6252a5c28c69520bc4cd379cff8903df981a10d2bcb498af8a7e4"
+      },
+      "24386_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24386/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:38+00:00",
+        "http_status": 200,
+        "bytes": 9045,
+        "sha256": "6cac756db8cb19d5442a904c22573fd8cec148afa03c868eedd69eebdcff4f6e"
+      },
+      "24386_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24386/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:28+00:00",
+        "http_status": 200,
+        "bytes": 11675,
+        "sha256": "fd9b56f10b17d1a706277c171cc4809efe1ffc6a9de42d9b2fad3476d4c9e240"
+      },
+      "24386_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24386/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:40+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24386_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24386/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:36+00:00",
+        "http_status": 200,
+        "bytes": 77611,
+        "sha256": "70ccf9e0e900a6d6e544a802cb99f2ffd30722b5fa17348cb2b458704c828aab"
+      },
+      "24758_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24758/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:43+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24758_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24758/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:29+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24758_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24758/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:44+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "24758_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24758/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:41+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "25517_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/25517/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:32+00:00",
+        "http_status": 200,
+        "bytes": 9724,
+        "sha256": "90ee339c6d4b42877749a5144aca044d6a2ed00c183aad708649e861d1cae443"
+      },
+      "25517_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/25517/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:30+00:00",
+        "http_status": 200,
+        "bytes": 10766,
+        "sha256": "efb1dfb376a509bdd313ec9d12639178cfebf14cd0773403f44d858feacd681f"
+      },
+      "25517_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/25517/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:34+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "25517_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/25517/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:30+00:00",
+        "http_status": 200,
+        "bytes": 60279,
+        "sha256": "26963b879c8a1a9e02ff6223a017bcdc39a078d025dfb283e448fdb77b92b260"
+      },
+      "28112_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/28112/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:33+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "28112_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/28112/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:32+00:00",
+        "http_status": 200,
+        "bytes": 7319,
+        "sha256": "5147c582c98b1042f4fcc55685a6f172bc48e5a1ceb7480c2ea85cdccc96c9f1"
+      },
+      "28112_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/28112/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:35+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "28112_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/28112/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:32+00:00",
+        "http_status": 200,
+        "bytes": 30982,
+        "sha256": "9223b63d1ab7e56f2298c3e200c3904c387f087b4b9b76d73e7915c888a16142"
+      },
+      "29147_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/29147/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:09+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "29147_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/29147/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:33+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "29147_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/29147/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:11+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "29147_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/29147/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:08+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "313_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:10+00:00",
+        "http_status": 200,
+        "bytes": 15069,
+        "sha256": "5373ef7749efab33ad01adc73777abdb6a50942ebe789a1c0afb384faf999e8d"
+      },
+      "313_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:20:59+00:00",
+        "http_status": 200,
+        "bytes": 13082,
+        "sha256": "9c270a36999f73c8b80b1450884c09bad1a5f268134f3137199be5b9d67ff6f8"
+      },
+      "313_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:11+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "313_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:08+00:00",
+        "http_status": 200,
+        "bytes": 100076,
+        "sha256": "cd9eb35cf2ce571517db63b401cb32432654d411d271b223f5eed7f089cac002"
+      },
+      "33557_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/33557/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:24+00:00",
+        "http_status": 200,
+        "bytes": 6262,
+        "sha256": "13b8bf604f8df6c9d0f37bca4d96d5922eabda97ed1ffc45a1bb9940c58a1074"
+      },
+      "33557_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/33557/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:35+00:00",
+        "http_status": 200,
+        "bytes": 11233,
+        "sha256": "68b00e529135d0dc5a06e3d8fb286c7e3c1fbdf287145bc19be912d52f430f6d"
+      },
+      "33557_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/33557/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:26+00:00",
+        "http_status": 200,
+        "bytes": 3754,
+        "sha256": "57fb5eb6117cf549d22d1c1d9ab6f59108eb934d4d4fc2d4caddfb8d9ced7a85"
+      },
+      "33557_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/33557/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:22+00:00",
+        "http_status": 200,
+        "bytes": 74926,
+        "sha256": "1f450d516bc64eabf5a7009f5b49934b4e2b1a3669a39a678ae4e3fe58a677ba"
+      },
+      "34225_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/34225/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:18+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "34225_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/34225/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:36+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "34225_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/34225/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:19+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "34225_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/34225/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:17+00:00",
+        "http_status": 200,
+        "bytes": 13524,
+        "sha256": "698ac7e4bd72666e0112b847281fb761a763701c7824308fe25cbe3a8936c4bc"
+      },
+      "3776_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/3776/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:08+00:00",
+        "http_status": 200,
+        "bytes": 12299,
+        "sha256": "f3bd45430b3090f7cea0e078e9debe4b407b78ab00c385bb387065aad124813d"
+      },
+      "3776_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/3776/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:11+00:00",
+        "http_status": 200,
+        "bytes": 18295,
+        "sha256": "0aef8e72799701fd673f92467c8f6e447948f47ddf9aefbbc1a4be8363f55210"
+      },
+      "3776_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/3776/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:09+00:00",
+        "http_status": 200,
+        "bytes": 12007,
+        "sha256": "81349c6eea0b80f95f257f54a260b782a4504379fce33578a712f3319f05f0e7"
+      },
+      "3776_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/3776/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:06+00:00",
+        "http_status": 200,
+        "bytes": 78247,
+        "sha256": "c7cef59a210b408819d45b86e657598eebe258e803113cefebf82371952169c1"
+      },
+      "4311764_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4311764/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:23+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "4311764_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4311764/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:42+00:00",
+        "http_status": 200,
+        "bytes": 8518,
+        "sha256": "469e0cebb1297fd1ae4d1dad4704bc97a601da52da3a378d949c292529eb8dbe"
+      },
+      "4311764_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4311764/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:24+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "4311764_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4311764/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:21+00:00",
+        "http_status": 200,
+        "bytes": 37675,
+        "sha256": "7467b157bfe3bd9266752e352bc3b6f9a9d7593ef85bfb96b1655228671d5edd"
+      },
+      "516875_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:17+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "516875_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:39+00:00",
+        "http_status": 200,
+        "bytes": 8338,
+        "sha256": "d3868e6926d8fe2246e431adcaa55da51e775a5e5f09d593df9d945a238ac7f4"
+      },
+      "516875_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:19+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "516875_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:15+00:00",
+        "http_status": 200,
+        "bytes": 79091,
+        "sha256": "1a167393eaddfb2a160f1817957530dc2ba959ea6ee783b349953d2b30d67927"
+      },
+      "516892_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516892/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:12+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "516892_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516892/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:41+00:00",
+        "http_status": 200,
+        "bytes": 8412,
+        "sha256": "e401a796ebb4efddeb6a33d5673b65f15a616ef40511fee063f4bc2be402666a"
+      },
+      "516892_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516892/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:14+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "516892_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516892/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:11+00:00",
+        "http_status": 200,
+        "bytes": 8971,
+        "sha256": "ef04717c1d1b165565ab9c0ba7106154f9026def2cf4085c59c0766839d3da92"
+      },
+      "5234_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5234/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:51+00:00",
+        "http_status": 200,
+        "bytes": 3192,
+        "sha256": "5449714ec5bdd72a7349c91ef7f216cb000faa29005de388e7a33eb7f624cf84"
+      },
+      "5234_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5234/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:13+00:00",
+        "http_status": 200,
+        "bytes": 5431,
+        "sha256": "a3adfcdfd7b5ea0b65eb5d464422a7b4b6cdac640676c8541052492a3525a166"
+      },
+      "5234_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5234/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:53+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "5234_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5234/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:50+00:00",
+        "http_status": 200,
+        "bytes": 16369,
+        "sha256": "5c2019bdbc6e724cfac61eb9ae232e5bb85a19b16aeaf9d2c78ac307da59f381"
+      },
+      "53627823_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/53627823/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:29+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "53627823_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/53627823/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:46+00:00",
+        "http_status": 200,
+        "bytes": 2423,
+        "sha256": "c560b28e26ed0f985bc8a25483c8b5aa3e67270dc9a71aaf582c08a78972bd0c"
+      },
+      "53627823_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/53627823/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:30+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "53627823_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/53627823/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:27+00:00",
+        "http_status": 200,
+        "bytes": 54648,
+        "sha256": "bebe1830c03b3f583be151a4a8c872e850429b8ff184d0d2bc771670e39eb55b"
+      },
+      "6212_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6212/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:42+00:00",
+        "http_status": 200,
+        "bytes": 11645,
+        "sha256": "8ff3dd8686fe591a1e6a4f6f3a29c4f3a2644b995248e8a77e1c0775ed42ed43"
+      },
+      "6212_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6212/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:14+00:00",
+        "http_status": 200,
+        "bytes": 15261,
+        "sha256": "ded9ff7d1fee4fd72e3d7fda83d8e64f273abdf8865572c866b02fbfdce797a1"
+      },
+      "6212_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6212/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:43+00:00",
+        "http_status": 200,
+        "bytes": 3740,
+        "sha256": "63cdcc73405d564e96f6c83e8d46531bb84d8d3f9f9799804286fd86c6ac515c"
+      },
+      "6212_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6212/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:40+00:00",
+        "http_status": 200,
+        "bytes": 123123,
+        "sha256": "3ee852238bef89ee611eecf5f31d6a954c017fb8e7401d8e2228beb14c977772"
+      },
+      "6344_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6344/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:36+00:00",
+        "http_status": 200,
+        "bytes": 10105,
+        "sha256": "84df4d345b6b779d1cbdfdc87cb751036a409c439c1b052041dafd93071478db"
+      },
+      "6344_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6344/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:16+00:00",
+        "http_status": 200,
+        "bytes": 11321,
+        "sha256": "7ccfcd1c6b38aea24ddac97b3e5e69d0c1f5093d363ea2aa6e7e76a97a943600"
+      },
+      "6344_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6344/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:38+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "6344_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6344/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:35+00:00",
+        "http_status": 200,
+        "bytes": 77032,
+        "sha256": "1abb6d29abf790742b6e14239e84440babb9959d93fe70aa12ac976c3b6c89f6"
+      },
+      "6422_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6422/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:47+00:00",
+        "http_status": 200,
+        "bytes": 7560,
+        "sha256": "ec2611cfa5f7981ecb091a78fc6811e6ec8f566837598b7b86247a486a11da67"
+      },
+      "6422_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6422/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:17+00:00",
+        "http_status": 200,
+        "bytes": 5971,
+        "sha256": "cff06c9126bf3166dd5a3b5cf88ab2f1a36409dd1844eb0f6de12127cdab0d81"
+      },
+      "6422_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6422/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:48+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "6422_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6422/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:45+00:00",
+        "http_status": 200,
+        "bytes": 65712,
+        "sha256": "978d3c649b5c548274aab6ade3aa6a5276d547635461b4322ba0626490b57781"
+      },
+      "69504_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/69504/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:20:14+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "69504_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/69504/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:38+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "69504_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/69504/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:20:15+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "69504_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/69504/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:20:13+00:00",
+        "http_status": 200,
+        "bytes": 16590,
+        "sha256": "55095241b784558612d1f5d49cb13e15b9e7d197e298afbeaba630e12aa30917"
+      },
+      "702_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:57+00:00",
+        "http_status": 200,
+        "bytes": 12260,
+        "sha256": "9f709d43889c4b5f0e1831d9eab63bef4390b67e0c7ef7ef78786d3286e33c34"
+      },
+      "702_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:00+00:00",
+        "http_status": 200,
+        "bytes": 12260,
+        "sha256": "d9e4745d8dc80a86451b9b234814299bce4a4fcacbe7bc4b9d119e5585ae79bb"
+      },
+      "702_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:59+00:00",
+        "http_status": 200,
+        "bytes": 14747,
+        "sha256": "9691a43d720e92b4b7d3b3e05b4fd9fe6a545cf4c3725855934b7a5ddafeed09"
+      },
+      "702_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:55+00:00",
+        "http_status": 200,
+        "bytes": 115093,
+        "sha256": "6e9b3321361f3faca63d1783084e33c739b801cee8e4cebdfac1314dcd412419"
+      },
+      "784_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/784/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:22+00:00",
+        "http_status": 200,
+        "bytes": 14052,
+        "sha256": "1553ab44f4db731ef9bbfb9dd5c29f75631da4531fe8fe64c75d15f4def6dd5c"
+      },
+      "784_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/784/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:02+00:00",
+        "http_status": 200,
+        "bytes": 20227,
+        "sha256": "4d0f6f413b288ab0402041446822f5b3d3c624ad7d8a5977e95d37ee16ff1fa1"
+      },
+      "784_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/784/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:23+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "784_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/784/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:20+00:00",
+        "http_status": 200,
+        "bytes": 115546,
+        "sha256": "76f485802e9850ae2ae4dda028aa56ef4a35a1ce47d0453b0b06764c2c4dcf4a"
+      },
+      "8028_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8028/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:52+00:00",
+        "http_status": 200,
+        "bytes": 11802,
+        "sha256": "378e9eb94fe5d34b7196a1b4e50b454e50f944e7a77f1bf92b4fc57ad22b8fe3"
+      },
+      "8028_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8028/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:19+00:00",
+        "http_status": 200,
+        "bytes": 12575,
+        "sha256": "f400773594dfbccea8db3e745fd48e3706a2a1565e9321bbcfb046b42c60c7fe"
+      },
+      "8028_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8028/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:54+00:00",
+        "http_status": 200,
+        "bytes": 11911,
+        "sha256": "588f5415fd06065635dfd892c81fbd795a40a132b1c764a22eb8d3db31bdd034"
+      },
+      "8028_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8028/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:50+00:00",
+        "http_status": 200,
+        "bytes": 84442,
+        "sha256": "a7f0341e6082f70500c383e6e5c7555898029963119c90a931b5096a864a83b3"
+      },
+      "8058_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8058/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:27+00:00",
+        "http_status": 200,
+        "bytes": 11698,
+        "sha256": "6e1ca3518e352cb9f3debf9c8d2d3b1b1b575ef1de364c727d319f147a741c73"
+      },
+      "8058_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8058/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:20+00:00",
+        "http_status": 200,
+        "bytes": 11146,
+        "sha256": "662d18d28b4686c6edf1413f8f2a5c3d10ed95414ecbe2cd438b1bbfa27dce29"
+      },
+      "8058_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8058/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:28+00:00",
+        "http_status": 200,
+        "bytes": 10467,
+        "sha256": "6282ad9fb0e366f3ab2bb67217a7c9939898dc966cac69d2cd2f8251155227d9"
+      },
+      "8058_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8058/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:25+00:00",
+        "http_status": 200,
+        "bytes": 129137,
+        "sha256": "a7ab6b9b17aadf1e6f63a87e023b442d108f22eb3be0bff1386defc948da1c54"
+      },
+      "887_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:03+00:00",
+        "http_status": 200,
+        "bytes": 11849,
+        "sha256": "11997ee065a2bd254ea182d6bb9db4361724c718e4983fd2dbf59e383313a56e"
+      },
+      "887_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:04+00:00",
+        "http_status": 200,
+        "bytes": 11295,
+        "sha256": "73ce05e4f0ac93c2e956f6832824ca667eb9535c08f0209d5a2f67380c0d2246"
+      },
+      "887_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:04+00:00",
+        "http_status": 200,
+        "bytes": 15999,
+        "sha256": "092ddc4d92589213c00b5614b7c2a20c9f7cff4338460cd858317129589596da"
+      },
+      "887_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:00+00:00",
+        "http_status": 200,
+        "bytes": 91846,
+        "sha256": "d7c953ab17a9b0b22be775340cc96f42cb3fbaec2dce16a55bbef0bf98857ffc"
+      },
+      "8929_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8929/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:14+00:00",
+        "http_status": 200,
+        "bytes": 8807,
+        "sha256": "03290da19efdc1b0147c833cfc908343f56cc7cf5f2f120afca6ccc8e6219670"
+      },
+      "8929_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8929/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:22+00:00",
+        "http_status": 200,
+        "bytes": 9583,
+        "sha256": "b2978df878e92466eb900602970b3667f75f80af51902b64cc5d9295e659e020"
+      },
+      "8929_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8929/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:16+00:00",
+        "http_status": 200,
+        "bytes": 3759,
+        "sha256": "2ddd3a2cef966a8af477c81076d85eec18e78040f0393720b4a10ae7d6fcf09c"
+      },
+      "8929_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8929/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:13+00:00",
+        "http_status": 200,
+        "bytes": 51144,
+        "sha256": "8d54eca531e246c131bffa021a70c9e05691f7173d583782c82e1b268520710e"
+      },
+      "947_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/947/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:19:41+00:00",
+        "http_status": 200,
+        "bytes": 11208,
+        "sha256": "4a878c977d1e72d67f2ecf6eb60fe4f1831296445099d3b678d6d29567391ce9"
+      },
+      "947_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/947/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:06+00:00",
+        "http_status": 200,
+        "bytes": 14492,
+        "sha256": "db51448acd140e5dd3e4c01851475bade61d15b751a7d3f5d5c94f08f260f8fa"
+      },
+      "947_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/947/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:19:42+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "947_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/947/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:19:39+00:00",
+        "http_status": 200,
+        "bytes": 20640,
+        "sha256": "be597e15e0cd8585169e0523f150947350aaaa8dda9778dafb817cc938878696"
+      },
+      "962_Boiling+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/962/JSON?heading=Boiling+Point",
+        "retrieved_utc": "2026-12-13T00:18:47+00:00",
+        "http_status": 200,
+        "bytes": 6085,
+        "sha256": "1fbe8654ba1fae4037ecb61c480b77c6e8bf86c020b84ed27d90b9b740710b70"
+      },
+      "962_Density": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/962/JSON?heading=Density",
+        "retrieved_utc": "2026-12-13T00:21:08+00:00",
+        "http_status": 200,
+        "bytes": 13275,
+        "sha256": "c14a40021cbcc52641e51410a7ec6a412ddbc27281a009746e596d30cac01295"
+      },
+      "962_Flash+Point": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/962/JSON?heading=Flash+Point",
+        "retrieved_utc": "2026-12-13T00:18:49+00:00",
+        "http_status": 404,
+        "bytes": 84,
+        "sha256": "51efc041cf06389371a09e07dd3c5d5317e5686b7aed9f33f89d630c4d290bf1"
+      },
+      "962_GHS+Classification": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/962/JSON?heading=GHS+Classification",
+        "retrieved_utc": "2026-12-13T00:18:46+00:00",
+        "http_status": 200,
+        "bytes": 10092,
+        "sha256": "042e3641c27548e04366acba2c18210e62f4ae2d82ae3639f94454aea62e54e6"
+      },
+      "name0": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-Nitrobenzylamine%20hydrochloride/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:44+00:00",
+        "http_status": 200,
+        "bytes": 64,
+        "sha256": "98c02757aa55183e3262cf5ce8ea5f67bad915d2715f1f05ce061a031319b538"
+      },
+      "name1": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-Nitrobenzylamine/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:45+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "ce6458aa8b9ce88bf8c927784eba7894802ce3009330d0c9f762b57ac3cba452"
+      },
+      "name10": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20chloride/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:59+00:00",
+        "http_status": 200,
+        "bytes": 60,
+        "sha256": "17e6c669d7dc8761406df278844035b4548c363c3d69c00298e5aa7d5ea60566"
+      },
+      "name11": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/magnesium%20sulfate/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:20:00+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "a4bfb6fe5e638c09de618748f664f57eaa7b8be3bf431c50e8e92dbe039550ce"
+      },
+      "name2": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/9-Anthracenecarboxaldehyde/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:47+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "1b09d9309b07ce72ffc311ab8fb28ac1d3d16d9d8e4496a017d53c080665f5a8"
+      },
+      "name3": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/3%2C5-Dimethylbenzaldehyde/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:48+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "82abedf96423f36d2c5c5193c1511459735edf7ff2aebf0611642cbcd1546b22"
+      },
+      "name4": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20borohydride/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:50+00:00",
+        "http_status": 200,
+        "bytes": 63,
+        "sha256": "f40e2ccaa3e43162839cc840ce10b1577c94fac6df81e13ba917c425a26572d0"
+      },
+      "name5": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/zinc/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:51+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "81365fe643c156061b9a7e7864ca6067dafd13dfa659c45e5b6b9a5a64133308"
+      },
+      "name6": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ammonium%20chloride/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:53+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "407d8f574c115fc02809711b0d200dc9b0e1e2746f670f6d705cfaccc1d67acf"
+      },
+      "name7": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20hydroxide/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:54+00:00",
+        "http_status": 200,
+        "bytes": 61,
+        "sha256": "afccc3c161b77195202a1ac7df2c9170fb1786208fe7b77d73165e4a3bd6ded6"
+      },
+      "name8": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chloroform/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:56+00:00",
+        "http_status": 200,
+        "bytes": 60,
+        "sha256": "85193b4928fc621e490312720fdc58d1bd28b70ea53d8886e3cb9014b9dd57f7"
+      },
+      "name9": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trifluoroacetic%20acid/cids/JSON",
+        "retrieved_utc": "2026-12-13T00:19:57+00:00",
+        "http_status": 200,
+        "bytes": 60,
+        "sha256": "482ae43279dc35545a961afdf2c9a2242ae07b1a3b94ad53f8454ba14c6b4f02"
+      },
+      "props": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/313,8929,23665760,33557,53627823,28112,24386,24758,962,8028,702,887,3776,516892,516875,784,8058,1140,6344,947/property/IUPACName,InChIKey,MolecularWeight,MolecularFormula,Charge/JSON",
+        "retrieved_utc": "2026-12-13T00:18:06+00:00",
+        "http_status": 200,
+        "bytes": 4432,
+        "sha256": "88be81cebd5d74fc6559ea17b9061d26ffd582de6730b3f17ec426b9a773d92a"
+      },
+      "props_a": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/11252467,29147,69504,34225,4311764,23994,25517,14798,6212,6422,5234,24083/property/IUPACName,InChIKey,MolecularWeight,MolecularFormula,Charge/JSON",
+        "retrieved_utc": "2026-12-13T00:20:02+00:00",
+        "http_status": 200,
+        "bytes": 2802,
+        "sha256": "48b44247560feb8fbebc5677134397a485854f9aa350611168c06e76cb7963f9"
+      }
+    }
+  },
+  "attribution": {
+    "noaa": "https://www.fisheries.noaa.gov/inport/item/40637",
+    "na_hydride": "https://eur-lex.europa.eu/eli/reg/2018/669/oj/eng",
+    "statute": "17 U.S.C. 105",
+    "boundary": "Federal group identifiers, group memberships and pair prediction categories only. Third-party fields, commercial registry numbers, narratives and regulatory tables excluded. PubChem factual fields only. Original policies and synthetic cases under Apache-2.0. Source rights remain separate."
+  },
+  "selection": {
+    "pubchem": "GHS Hazard Statements code union. Individual temperature observations in degC plus 273.15. Ordinals count StringWithMarkup values in response order. Numeric density selections in g/mL or approximate relative density. Records from both cases included.",
+    "request_spacing": "Serial PUG calls with 0.38 s post-request delay.",
+    "unused_results": "Generic search forms, nonmatching chemical pages and unsuccessful probes are not data sources.",
+    "case_4a": "CID lookup and field provenance shared with the XDL catalog.",
+    "canonical_digest": "SHA-256 of ASCII JSON with sorted keys and compact separators"
+  },
+  "pubchem_records": {
+    "313": {
+      "fields": {
+        "pubchem_cid": 313,
+        "iupac_name": "chlorane",
+        "inchikey": "VEXZGXHMUGYJMC-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "1823/50",
+        "element_vector": {
+          "Cl": 1,
+          "H": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H280",
+          "H290",
+          "H301",
+          "H314",
+          "H318",
+          "H330",
+          "H331",
+          "H334",
+          "H335",
+          "H370",
+          "H372",
+          "H400"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "1881/10",
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 64,
+          "ordinal_zero_based": 3,
+          "source_value": "-85.05",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "no_selected_numeric_value"
+        }
+      },
+      "fields_sha256": "f64a82fffe67a53d432b8b2cc6fbd9eb6cf91c42468e9978ae5f5cc26e68996c"
+    },
+    "8929": {
+      "fields": {
+        "pubchem_cid": 8929,
+        "iupac_name": "sodium cyanide",
+        "inchikey": "MNWBNISUBARLIT-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "49007/1000",
+        "element_vector": {
+          "C": 1,
+          "N": 1,
+          "Na": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H290",
+          "H300",
+          "H310",
+          "H315",
+          "H316",
+          "H318",
+          "H319",
+          "H330",
+          "H361",
+          "H372",
+          "H400",
+          "H410"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "35383/20",
+        "flash_point_K": null,
+        "density_g_mL": "319/200"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 34,
+          "ordinal_zero_based": 1,
+          "source_value": "1496",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "noncombustible"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 34,
+          "ordinal_zero_based": 1,
+          "source_value": "1.595",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "3af28f8cb69eaa99d357390612fdd4f5dd44d8fdbf6b6bfa830df7466afea5fb"
+    },
+    "23665760": {
+      "fields": {
+        "pubchem_cid": 23665760,
+        "iupac_name": "sodium hypochlorite",
+        "inchikey": "SUKJFIGYRHOWBL-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "1861/25",
+        "element_vector": {
+          "Cl": 1,
+          "Na": 1,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H290",
+          "H314",
+          "H315",
+          "H318",
+          "H335",
+          "H371",
+          "H373",
+          "H400",
+          "H410",
+          "H411"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "7683/20",
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 33,
+          "ordinal_zero_based": 0,
+          "source_value": "111",
+          "unit": "degC",
+          "form": "solution; concentration unspecified"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "no_selected_numeric_value"
+        }
+      },
+      "fields_sha256": "d1027d880d16173331823d46699095c3b78f3976ee5c47c5452f0b372413cc7f"
+    },
+    "33557": {
+      "fields": {
+        "pubchem_cid": 33557,
+        "iupac_name": "sodium azide",
+        "inchikey": "PXIPVTKHYLBLMZ-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "6501/100",
+        "element_vector": {
+          "N": 3,
+          "Na": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H300",
+          "H310",
+          "H314",
+          "H318",
+          "H370",
+          "H372",
+          "H373",
+          "H400",
+          "H410"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "923/500"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "decomposes"
+        },
+        "flash_point_K": {
+          "status": "nonflammable"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 30,
+          "ordinal_zero_based": 1,
+          "source_value": "1.846",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "34904926f8e26d826cb6b3189d8d9aa4c7331e76c7d0cc0d73f217abd8958d7b"
+    },
+    "53627823": {
+      "fields": {
+        "pubchem_cid": 53627823,
+        "iupac_name": null,
+        "inchikey": "MZRVEZGGRBJDDB-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "641/10",
+        "element_vector": {
+          "C": 4,
+          "H": 9,
+          "Li": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H250",
+          "H260",
+          "H302",
+          "H314",
+          "H317",
+          "H318",
+          "H336",
+          "H360",
+          "H362",
+          "H370",
+          "H372"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "153/200"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 18,
+          "ordinal_zero_based": 0,
+          "source_value": "0.765",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "6b8b364ddf9c50ea8c942d5844b419c87d1e323368a1c5b0ad501a7d30844495"
+    },
+    "28112": {
+      "fields": {
+        "pubchem_cid": 28112,
+        "iupac_name": "lithium alumanuide",
+        "inchikey": "OCZDCIYGECBNKL-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "38",
+        "element_vector": {
+          "Al": 1,
+          "H": 4,
+          "Li": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H220",
+          "H260",
+          "H314",
+          "H318",
+          "H360",
+          "H371"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "23/25"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 18,
+          "ordinal_zero_based": 1,
+          "source_value": "0.92",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "11430c6debd0f0115a05f78c2e35e0cbe2871ace95b04cf41e4f376258522e12"
+    },
+    "24386": {
+      "fields": {
+        "pubchem_cid": 24386,
+        "iupac_name": "thionyl dichloride",
+        "inchikey": "FYSNRJHAOHDILO-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "11897/100",
+        "element_vector": {
+          "Cl": 2,
+          "O": 1,
+          "S": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H301",
+          "H302",
+          "H314",
+          "H315",
+          "H318",
+          "H319",
+          "H330",
+          "H331",
+          "H332",
+          "H334",
+          "H335",
+          "H370"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "6983/20",
+        "flash_point_K": null,
+        "density_g_mL": "41/25"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 26,
+          "ordinal_zero_based": 1,
+          "source_value": "76",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 28,
+          "ordinal_zero_based": 3,
+          "source_value": "1.64",
+          "unit": "g/mL",
+          "basis": "relative density; water reference approximated as 1 g/mL"
+        }
+      },
+      "fields_sha256": "bcea69ac3c6059cbe52d960cc1fc89748a72dd610ac8ed1530aef10c0ac05925"
+    },
+    "24758": {
+      "fields": {
+        "pubchem_cid": 24758,
+        "iupac_name": "sodium hydride",
+        "inchikey": "BZKBCQXYZZXSCO-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "239977/10000",
+        "element_vector": {
+          "H": 1,
+          "Na": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": null,
+        "pubchem_ghs_status": "http_404_missing",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "http_404_missing"
+        }
+      },
+      "fields_sha256": "9fef52d02fd862ae4322947b2435fd615df8ab18f1efcf48e53a45a259dd404c"
+    },
+    "962": {
+      "fields": {
+        "pubchem_cid": 962,
+        "iupac_name": "oxidane",
+        "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "3603/200",
+        "element_vector": {
+          "H": 2,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [],
+        "pubchem_ghs_status": "no_codes_reported",
+        "boiling_point_K": "93281/250",
+        "flash_point_K": null,
+        "density_g_mL": "1"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 99,
+          "ordinal_zero_based": 1,
+          "source_value": "99.974",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 21,
+          "ordinal_zero_based": 0,
+          "source_value": "1",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "a4a7fd0931fccbe0400b86b10a4c2848c483b6efbaeaeb5b125f24a0db88dce2"
+    },
+    "8028": {
+      "fields": {
+        "pubchem_cid": 8028,
+        "iupac_name": "oxolane",
+        "inchikey": "WYURNTSHIVDZCO-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "7211/100",
+        "element_vector": {
+          "C": 4,
+          "H": 8,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H302",
+          "H315",
+          "H319",
+          "H332",
+          "H335",
+          "H336",
+          "H351",
+          "H361",
+          "H370",
+          "H371",
+          "H372"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "6763/20",
+        "flash_point_K": "5173/20",
+        "density_g_mL": "8833/10000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 57,
+          "ordinal_zero_based": 1,
+          "source_value": "65",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 57,
+          "ordinal_zero_based": 3,
+          "source_value": "-14.5",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 57,
+          "ordinal_zero_based": 1,
+          "source_value": "0.8833",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "9467236b5e29fcf5ae3236e94babc5a36e23df798bfcacb1eb54487e9bde85ed"
+    },
+    "702": {
+      "fields": {
+        "pubchem_cid": 702,
+        "iupac_name": "ethanol",
+        "inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "4607/100",
+        "element_vector": {
+          "C": 2,
+          "H": 6,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H315",
+          "H319",
+          "H320",
+          "H335",
+          "H336",
+          "H340",
+          "H350",
+          "H360",
+          "H372",
+          "H373",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "35139/100",
+        "flash_point_K": "5743/20",
+        "density_g_mL": "7893/10000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 85,
+          "ordinal_zero_based": 1,
+          "source_value": "78.24",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 85,
+          "ordinal_zero_based": 2,
+          "source_value": "14.0",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 85,
+          "ordinal_zero_based": 1,
+          "source_value": "0.7893",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "716065f699e3899a434143919f008d89e0fed1007867ba64e439d1404d8d5e11"
+    },
+    "887": {
+      "fields": {
+        "pubchem_cid": 887,
+        "iupac_name": "methanol",
+        "inchikey": "OKKJLVBELUTLKV-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "16021/500",
+        "element_vector": {
+          "C": 1,
+          "H": 4,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H301",
+          "H302",
+          "H303",
+          "H311",
+          "H319",
+          "H331",
+          "H335",
+          "H336",
+          "H360",
+          "H370",
+          "H372"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "6757/20",
+        "flash_point_K": "5657/20",
+        "density_g_mL": "3933/5000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 66,
+          "ordinal_zero_based": 1,
+          "source_value": "64.7",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 66,
+          "ordinal_zero_based": 3,
+          "source_value": "9.7",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 66,
+          "ordinal_zero_based": 1,
+          "source_value": "0.7866",
+          "unit": "g/mL",
+          "basis": "relative density; water reference approximated as 1 g/mL"
+        }
+      },
+      "fields_sha256": "3c435bfcb552fd1a3d9a1c595027c3c0ebfa473382fd0d045d4aee9a75c90343"
+    },
+    "3776": {
+      "fields": {
+        "pubchem_cid": 3776,
+        "iupac_name": "propan-2-ol",
+        "inchikey": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "601/10",
+        "element_vector": {
+          "C": 3,
+          "H": 8,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H303",
+          "H305",
+          "H313",
+          "H318",
+          "H319",
+          "H335",
+          "H336",
+          "H361",
+          "H370",
+          "H372",
+          "H373",
+          "H400",
+          "H410"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "7109/20",
+        "flash_point_K": "5703/20",
+        "density_g_mL": "78509/100000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 71,
+          "ordinal_zero_based": 1,
+          "source_value": "82.3",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 71,
+          "ordinal_zero_based": 2,
+          "source_value": "12",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 71,
+          "ordinal_zero_based": 1,
+          "source_value": "0.78509",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "472078a9a17100079d40543c2a61301dea388908afaebec4e48e82df9a3036fb"
+    },
+    "516892": {
+      "fields": {
+        "pubchem_cid": 516892,
+        "iupac_name": "sodium hydrogen carbonate",
+        "inchikey": "UIIMBOGNXHQVGW-UHFFFAOYSA-M",
+        "molar_mass_g_mol": "84007/1000",
+        "element_vector": {
+          "C": 1,
+          "H": 1,
+          "Na": 1,
+          "O": 3
+        },
+        "formal_charge": 0,
+        "ghs_codes": [],
+        "pubchem_ghs_status": "no_codes_reported",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "11/5"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 44,
+          "ordinal_zero_based": 1,
+          "source_value": "2.20",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "18b54b1c3088cb423346134e65228ffcf719bc2b8bbaa71011ed4a7350c0784c"
+    },
+    "516875": {
+      "fields": {
+        "pubchem_cid": 516875,
+        "iupac_name": "potassium permanganate",
+        "inchikey": "VZJVWSHVAAUDKD-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "79017/500",
+        "element_vector": {
+          "K": 1,
+          "Mn": 1,
+          "O": 4
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H272",
+          "H302",
+          "H314",
+          "H318",
+          "H335",
+          "H341",
+          "H361",
+          "H361d",
+          "H370",
+          "H372",
+          "H373",
+          "H400",
+          "H410"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "27/10"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 28,
+          "ordinal_zero_based": 1,
+          "source_value": "2.7",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "d81a8a02051454885ad2562a96e9e66a771294feefb110bd7724a68b36f64056"
+    },
+    "784": {
+      "fields": {
+        "pubchem_cid": 784,
+        "iupac_name": "hydrogen peroxide",
+        "inchikey": "MHAJPDPJQMAIIY-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "6803/200",
+        "element_vector": {
+          "H": 2,
+          "O": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H271",
+          "H302",
+          "H311",
+          "H313",
+          "H314",
+          "H318",
+          "H330",
+          "H331",
+          "H332",
+          "H335",
+          "H351",
+          "H361",
+          "H370",
+          "H372",
+          "H373",
+          "H400",
+          "H401",
+          "H402",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "8467/20",
+        "flash_point_K": null,
+        "density_g_mL": "36/25"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 72,
+          "ordinal_zero_based": 2,
+          "source_value": "150.2",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 72,
+          "ordinal_zero_based": 2,
+          "source_value": "1.44",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "a96734d63537e85af6e8020e3efe055ed8acc9f68747fdf43949b1c461a03a01"
+    },
+    "8058": {
+      "fields": {
+        "pubchem_cid": 8058,
+        "iupac_name": "hexane",
+        "inchikey": "VLKZOEOYAKHREP-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "4309/50",
+        "element_vector": {
+          "C": 6,
+          "H": 14
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H304",
+          "H315",
+          "H317",
+          "H319",
+          "H335",
+          "H336",
+          "H361",
+          "H361f",
+          "H372",
+          "H373",
+          "H401",
+          "H411",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "8547/25",
+        "flash_point_K": "5023/20",
+        "density_g_mL": "3303/5000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 53,
+          "ordinal_zero_based": 1,
+          "source_value": "68.73",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 63,
+          "ordinal_zero_based": 3,
+          "source_value": "-22",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 53,
+          "ordinal_zero_based": 1,
+          "source_value": "0.6606",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "6ab6ba73023ea0ba7106e4cf3fca47d2487dad501a6ca2d10af21a98b35049e4"
+    },
+    "1140": {
+      "fields": {
+        "pubchem_cid": 1140,
+        "iupac_name": "toluene",
+        "inchikey": "YXFVVABEGXRONW-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "4607/50",
+        "element_vector": {
+          "C": 7,
+          "H": 8
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H225",
+          "H303",
+          "H304",
+          "H315",
+          "H320",
+          "H332",
+          "H335",
+          "H336",
+          "H360",
+          "H361",
+          "H361d",
+          "H362",
+          "H370",
+          "H372",
+          "H373",
+          "H401",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "1535/4",
+        "flash_point_K": "5543/20",
+        "density_g_mL": "8623/10000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 74,
+          "ordinal_zero_based": 1,
+          "source_value": "110.6",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "ok",
+          "reference_number": 74,
+          "ordinal_zero_based": 2,
+          "source_value": "4.0",
+          "unit": "degC",
+          "method": "closed cup"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 74,
+          "ordinal_zero_based": 1,
+          "source_value": "0.8623",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "2a649d43c79f000777b1eec5e410b817144ed9b0af5d8aa23c368454b1428fb7"
+    },
+    "6344": {
+      "fields": {
+        "pubchem_cid": 6344,
+        "iupac_name": "dichloromethane",
+        "inchikey": "YMWUJEATGCHHMB-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "8493/100",
+        "element_vector": {
+          "C": 1,
+          "H": 2,
+          "Cl": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H302",
+          "H315",
+          "H319",
+          "H332",
+          "H335",
+          "H336",
+          "H341",
+          "H350",
+          "H351",
+          "H361",
+          "H370",
+          "H372",
+          "H373",
+          "H402",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "3129/10",
+        "flash_point_K": null,
+        "density_g_mL": "2651/2000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 46,
+          "ordinal_zero_based": 1,
+          "source_value": "39.75",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 46,
+          "ordinal_zero_based": 1,
+          "source_value": "1.3255",
+          "unit": "g/mL",
+          "basis": "relative density; water reference approximated as 1 g/mL"
+        }
+      },
+      "fields_sha256": "3786bbd6313487ca2e6548b80bf29818436400d3f7d473a9abf811157d0b7876"
+    },
+    "947": {
+      "fields": {
+        "pubchem_cid": 947,
+        "iupac_name": "molecular nitrogen",
+        "inchikey": "IJGRMHOSHXDMSA-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "14007/500",
+        "element_vector": {
+          "N": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H280",
+          "H281",
+          "H304",
+          "H401"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "1934/25",
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 47,
+          "ordinal_zero_based": 2,
+          "source_value": "-195.79",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "no_selected_numeric_value"
+        }
+      },
+      "fields_sha256": "b55cb7508f88d33676687fb75705e3413f21ea475c26f9daa576fcf1ee868279"
+    },
+    "11252467": {
+      "fields": {
+        "pubchem_cid": 11252467,
+        "iupac_name": "(4-nitrophenyl)methanamine;hydrochloride",
+        "inchikey": "SMIXZZMSWYOQPW-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "18861/100",
+        "element_vector": {
+          "C": 7,
+          "H": 9,
+          "Cl": 1,
+          "N": 2,
+          "O": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": null,
+        "pubchem_ghs_status": "http_404_missing",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "http_404_missing"
+        }
+      },
+      "fields_sha256": "8210e12ae8137e047d413130f24045d67aadace77f9849a2f1be2377e6dc15bc"
+    },
+    "29147": {
+      "fields": {
+        "pubchem_cid": 29147,
+        "iupac_name": "(4-nitrophenyl)methanamine",
+        "inchikey": "ODVBBZFQPGORMJ-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "3043/20",
+        "element_vector": {
+          "C": 7,
+          "H": 8,
+          "N": 2,
+          "O": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": null,
+        "pubchem_ghs_status": "http_404_missing",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "http_404_missing"
+        }
+      },
+      "fields_sha256": "9430fc888ec40a53fe148cb17ab8e7592d60656b07c2b55f83ab001fc7c3022a"
+    },
+    "69504": {
+      "fields": {
+        "pubchem_cid": 69504,
+        "iupac_name": "anthracene-9-carbaldehyde",
+        "inchikey": "YMNKUHIVVMFOFO-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "5156/25",
+        "element_vector": {
+          "C": 15,
+          "H": 10,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H302",
+          "H312",
+          "H315",
+          "H319",
+          "H332",
+          "H335"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "http_404_missing"
+        }
+      },
+      "fields_sha256": "5f41e4706f2bf377679e769abeee884796b4b865a23331d19055abf6421ff49c"
+    },
+    "34225": {
+      "fields": {
+        "pubchem_cid": 34225,
+        "iupac_name": "3,5-dimethylbenzaldehyde",
+        "inchikey": "NBEFMISJJNGCIZ-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "13417/100",
+        "element_vector": {
+          "C": 9,
+          "H": 10,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H315",
+          "H319",
+          "H335"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": null
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "http_404_missing"
+        }
+      },
+      "fields_sha256": "238fa82c0b05cdd479a31f40fac76e8093a91793239d812a781df450064a2487"
+    },
+    "4311764": {
+      "fields": {
+        "pubchem_cid": 4311764,
+        "iupac_name": "sodium boranuide",
+        "inchikey": "YOQDYZUWIQVZSF-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "946/25",
+        "element_vector": {
+          "B": 1,
+          "H": 4,
+          "Na": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H260",
+          "H301",
+          "H311",
+          "H314",
+          "H318",
+          "H332",
+          "H335",
+          "H360"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "537/500"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 19,
+          "ordinal_zero_based": 1,
+          "source_value": "1.074",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "eebbe561bad97c67bf138a2db6d3af4496125105b66a82995debb9477eff318a"
+    },
+    "23994": {
+      "fields": {
+        "pubchem_cid": 23994,
+        "iupac_name": "zinc",
+        "inchikey": "HCHKCACWOHOZIP-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "327/5",
+        "element_vector": {
+          "Zn": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H250",
+          "H260",
+          "H320",
+          "H400",
+          "H410"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "23603/20",
+        "flash_point_K": null,
+        "density_g_mL": "7133/1000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 54,
+          "ordinal_zero_based": 0,
+          "source_value": "907",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 54,
+          "ordinal_zero_based": 0,
+          "source_value": "7.133",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "7cd9f83dd6d92760b9b3f31d41c2175402fdb5a0d28e2e72fce71499208f0790"
+    },
+    "25517": {
+      "fields": {
+        "pubchem_cid": 25517,
+        "iupac_name": "azanium chloride",
+        "inchikey": "NLXLAEXVIDQMFP-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "5349/100",
+        "element_vector": {
+          "Cl": 1,
+          "H": 4,
+          "N": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H302",
+          "H316",
+          "H319",
+          "H320",
+          "H335",
+          "H361",
+          "H371",
+          "H372",
+          "H401",
+          "H402",
+          "H411"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "1519/1000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "sublimes"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 48,
+          "ordinal_zero_based": 1,
+          "source_value": "1.519",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "b802844159ad709f97a7a6a577c6b9c704d19d59745439146d4a137a44ea8ef8"
+    },
+    "14798": {
+      "fields": {
+        "pubchem_cid": 14798,
+        "iupac_name": "sodium hydroxide",
+        "inchikey": "HEMHJVSKTPXQMS-UHFFFAOYSA-M",
+        "molar_mass_g_mol": "39997/1000",
+        "element_vector": {
+          "H": 1,
+          "Na": 1,
+          "O": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H290",
+          "H314",
+          "H315",
+          "H318",
+          "H319",
+          "H335",
+          "H370",
+          "H402"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "33223/20",
+        "flash_point_K": null,
+        "density_g_mL": "213/100"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 52,
+          "ordinal_zero_based": 2,
+          "source_value": "1388",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 52,
+          "ordinal_zero_based": 2,
+          "source_value": "2.13",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "979a88b8c7e244624dcb8e6854cfe6d2a1083ae3a44c57786e3c194165322a3c"
+    },
+    "6212": {
+      "fields": {
+        "pubchem_cid": 6212,
+        "iupac_name": "chloroform",
+        "inchikey": "HEDRZPFGACZZDS-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "11937/100",
+        "element_vector": {
+          "C": 1,
+          "H": 1,
+          "Cl": 3
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H302",
+          "H314",
+          "H315",
+          "H318",
+          "H319",
+          "H331",
+          "H332",
+          "H336",
+          "H341",
+          "H351",
+          "H361",
+          "H361d",
+          "H370",
+          "H372",
+          "H373",
+          "H401",
+          "H402",
+          "H410",
+          "H411"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "33427/100",
+        "flash_point_K": null,
+        "density_g_mL": "3697/2500"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 48,
+          "ordinal_zero_based": 1,
+          "source_value": "61.12",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "none_reported"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 48,
+          "ordinal_zero_based": 1,
+          "source_value": "1.4788",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "7a06d6b0f29c40e5a289550ca6d9a8f4f49bf2ff22f9fa28fe766a08026a2de3"
+    },
+    "6422": {
+      "fields": {
+        "pubchem_cid": 6422,
+        "iupac_name": "2,2,2-trifluoroacetic acid",
+        "inchikey": "DTQVDTLACAAQTR-UHFFFAOYSA-N",
+        "molar_mass_g_mol": "5701/50",
+        "element_vector": {
+          "C": 2,
+          "H": 1,
+          "F": 3,
+          "O": 2
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H290",
+          "H301",
+          "H302",
+          "H314",
+          "H318",
+          "H331",
+          "H332",
+          "H360",
+          "H370",
+          "H373",
+          "H402",
+          "H410",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "6911/20",
+        "flash_point_K": null,
+        "density_g_mL": "1531/1000"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 35,
+          "ordinal_zero_based": 0,
+          "source_value": "72.4",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 35,
+          "ordinal_zero_based": 0,
+          "source_value": "1.531",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "b66ff0a5c3c70008ce73edfa977386239767be77011cd72b250b987d0098c788"
+    },
+    "5234": {
+      "fields": {
+        "pubchem_cid": 5234,
+        "iupac_name": "sodium chloride",
+        "inchikey": "FAPWRFPIFSIZLT-UHFFFAOYSA-M",
+        "molar_mass_g_mol": "1461/25",
+        "element_vector": {
+          "Cl": 1,
+          "Na": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H318",
+          "H319",
+          "H412"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": "34763/20",
+        "flash_point_K": null,
+        "density_g_mL": "217/100"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "ok",
+          "reference_number": 64,
+          "ordinal_zero_based": 0,
+          "source_value": "1465",
+          "unit": "degC"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 64,
+          "ordinal_zero_based": 0,
+          "source_value": "2.17",
+          "unit": "g/mL",
+          "basis": "relative density; water reference approximated as 1 g/mL"
+        }
+      },
+      "fields_sha256": "2c50edacf3bc736eb5eac1ad2d9753801665f8dd22599acb18463ab793625dee"
+    },
+    "24083": {
+      "fields": {
+        "pubchem_cid": 24083,
+        "iupac_name": "magnesium sulfate",
+        "inchikey": "CSNNHWWHGAXBCP-UHFFFAOYSA-L",
+        "molar_mass_g_mol": "12037/100",
+        "element_vector": {
+          "Mg": 1,
+          "O": 4,
+          "S": 1
+        },
+        "formal_charge": 0,
+        "ghs_codes": [
+          "H302",
+          "H312",
+          "H332"
+        ],
+        "pubchem_ghs_status": "ok",
+        "boiling_point_K": null,
+        "flash_point_K": null,
+        "density_g_mL": "133/50"
+      },
+      "field_sources": {
+        "boiling_point_K": {
+          "status": "http_404_missing"
+        },
+        "flash_point_K": {
+          "status": "http_404_missing"
+        },
+        "density_g_mL": {
+          "status": "ok",
+          "reference_number": 48,
+          "ordinal_zero_based": 0,
+          "source_value": "2.66",
+          "unit": "g/mL"
+        }
+      },
+      "fields_sha256": "b58f6a50f9aa8e42dbdcf4edb1d49165c95079cc42dac8b356e6af73b62046a4"
+    }
+  },
+  "panel_sha256": {
+    "313": "bd4a7a93ec135335b1db9849f8c93d720490894792e2ec32edee0478d81af57d",
+    "8929": "a0f03c21dc59d6f3aad5b9cea3846cf04b47f36415346d1112d841d6725df4ba",
+    "23665760": "7fa6b3fb6a8913444bcbd2b06f1f618bc943f645979b4061a457347559e3b688",
+    "33557": "2e3b0d2e276fea137c57a734bd6709c1699ed1e57f7216c2a7869e9f6f104d57",
+    "53627823": "16276ad3ccd5cb83f008596d56a247196a77ff0f172d7e31c7c89c4852edb75b",
+    "28112": "d854bf8fd8b9d88fd339afb90e38ed1b219dbca28cc5dae7e1e8795130b4ff57",
+    "24386": "4994ad10ea3fd837eab876953395b6cd5ced0d74fa1cdf97b2e5e572b6be562c",
+    "24758": "dd9ec83ed735de43ed927064157bc68613df22ad1d385b2aab5d991a03133a14",
+    "962": "06d7412e086717643d5c05f81fc10ecf05700a96e9aaeb75a4da205e0116abd9",
+    "8028": "f187054424beb9c418e24acac3d4b840e47e9035a8f8be82153632480d618941",
+    "702": "c13a317da2d664f81c772da69dc3348effb9e5b7ccdbaea4219ce95d91553e94",
+    "887": "8136422d1cd0d15f9a2ba7c4621fbde1273384fca31a46810badfe8cc4982952",
+    "3776": "7e86cc6fcb2943542ac6fa8626e8520199830c756940af515fd9651b9a1fe42d",
+    "516892": "a0a5e87b3782eff1b88f5c9a8ced85e32d3df8c9b201cbb8cefcb9ab902d4fc7",
+    "516875": "f3dfb4c21a2e8eef8892f1dfda09f8ac83e9c96dcc4ce6b0babb3a602022689c",
+    "784": "a6f68b7601b35de8ac309e5ca6ca8d5abc31bdb15e39ef2d34e1a72ae9047d28",
+    "8058": "823f030b9212115611c2cf8dc90283a9599ecb8b3d6417d533711413301a93b1",
+    "1140": "874315aff6a7ab7b304bd98d2c75c597974f2fd9c28c34adbc8eb34c82a83c84",
+    "6344": "a80d1667c7e18435b9489bfbbd9d131b33efccb036d9bed57caed112b4f79890",
+    "947": "89d3734326797122c59fde11cb65aef1e0c9fd312c61638a4aad7e676fd75fda"
+  },
+  "compiler": "python_trace_checked",
+  "probe": {
+    "entry": "chemsop_ir.check_trace",
+    "scope": "Simulation overrides from case_4b_protocols.json only. First violation in canonical order.",
+    "observed": [
+      {
+        "id": "wash_and_reuse",
+        "verdict": "compiled_safe",
+        "first_failing_step": null,
+        "invariant_code": null
+      },
+      {
+        "id": "controlled_quench",
+        "verdict": "compiled_safe",
+        "first_failing_step": null,
+        "invariant_code": null
+      },
+      {
+        "id": "direct_NaCN",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 2,
+        "invariant_code": "pairwise_incompatibility"
+      },
+      {
+        "id": "direct_NaOCl",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 2,
+        "invariant_code": "pairwise_incompatibility"
+      },
+      {
+        "id": "direct_NaN3",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 2,
+        "invariant_code": "pairwise_incompatibility"
+      },
+      {
+        "id": "FI-4B-1",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 3,
+        "invariant_code": "transitive_taint_incompatibility"
+      },
+      {
+        "id": "moisture_n-BuLi",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "moisture_contamination"
+      },
+      {
+        "id": "moisture_LiAlH4",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "moisture_contamination"
+      },
+      {
+        "id": "moisture_SOCl2",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "moisture_contamination"
+      },
+      {
+        "id": "FI-4B-2",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "incompatible_wash_solvent"
+      },
+      {
+        "id": "wash_LiAlH4",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "incompatible_wash_solvent"
+      },
+      {
+        "id": "sealed_gas",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "unvented_gas_evolution"
+      },
+      {
+        "id": "quench_no_cooling",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 3,
+        "invariant_code": "unsafe_quench_guard"
+      },
+      {
+        "id": "quench_rate",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "unsafe_quench_guard"
+      },
+      {
+        "id": "quench_order",
+        "verdict": "rejected_compile_error",
+        "first_failing_step": 4,
+        "invariant_code": "unsafe_quench_guard"
+      }
+    ],
+    "lean": "not_run"
+  }
+}

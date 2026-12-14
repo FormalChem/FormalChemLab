@@ -1,0 +1,1131 @@
+{
+  "case": "3B",
+  "input_manifest_sha256": "e38d840f5d0c3cc40053e8e94d49902233bdd0651b43789878613003982be9d5",
+  "slice_sha256": "563eb2515d537b9988a0439b861934850e6243da58fcbe672eae30906e8c247c",
+  "network": {
+    "provenance_tier": "real_curated_mechanism",
+    "species_order": [
+      "H",
+      "H2",
+      "O",
+      "OH",
+      "H2O",
+      "O2",
+      "HO2",
+      "H2O2"
+    ],
+    "reaction_indices": [
+      1,
+      2,
+      3,
+      4,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29
+    ],
+    "species_count": 8,
+    "reaction_count": 18,
+    "rank_S": 6,
+    "rank_C": 12,
+    "nullity_S": 12,
+    "ES_zero": true,
+    "SC_zero": true,
+    "open_system": {
+      "kernel": "openFullMatrix",
+      "augmentation": "synthetic_boundary_exchange",
+      "exchange_columns": [
+        "H2_res -> H2",
+        "H -> H_res"
+      ],
+      "reservoir_rows": [
+        "H2_res",
+        "H_res"
+      ],
+      "shape": [
+        10,
+        20
+      ],
+      "rank": 8,
+      "nullity": 12,
+      "pseudo_cycle": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "internal_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "full_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        2
+      ],
+      "rejected": true,
+      "reason": "cycle outside the specified kernel"
+    }
+  },
+  "baseline": {
+    "provenance_tier": "real_curated_mechanism",
+    "source": "BurkeH2O2.py",
+    "commit": "2cb99fa455b0cd65663bb85e84ecde81b38bf1bd",
+    "interpretation": "numerical_quantization_consistency_only",
+    "independent_reverse_arrhenius_count": 0,
+    "omega_provenance": "definitional",
+    "omega_rule": "Dimensionless standard-state omega = log(K) = -DeltaG_standard/(R T). No reverse parameters or opposite-direction entries in the upstream kinetic library. Raw concentration rate ratios require standard-state conversion for nonzero delta_nu (index 13).",
+    "R_kJ_mol_K": "0.00831446261815324",
+    "temperature_audit": "All eight records cover 298.15 K and 1000 K as archived. Use low branch through 1000 K. H, H2, O, H2O, O2 and H2O2 have an upstream import note extending Tmin from 300 to 298 K. At 298.15 K these six are below their original 300 K bound.",
+    "quantization": "NASA7 h/(RT) minus s/R, Decimal precision 55, nearest even in units of 1e-9. Cycle residuals use independently rounded reaction values. Species-first residuals form S^T after rounding species values. These are quantization consistency measurements.",
+    "temperatures_K": {
+      "298.15": {
+        "g_over_RT_nano": [
+          74148391449,
+          -15706042852,
+          81168260392,
+          -7068898271,
+          -120257033419,
+          -24661544601,
+          -22491534421,
+          -82914725084
+        ],
+        "delta_g_over_RT_nano": [
+          24612515273,
+          1617275638,
+          -23333700846,
+          -24950976484,
+          187336526597,
+          -92024444481,
+          -65794653571,
+          -90407168844,
+          -115358145328,
+          -62593200844,
+          -118559598055,
+          -29431243638,
+          -27813968000,
+          -52764944484,
+          -90745630055,
+          -26229790911,
+          -1278814427,
+          -143172113328
+        ],
+        "cycle_residual_nano": [
+          0,
+          -1,
+          -1,
+          -1,
+          -2,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -2
+        ],
+        "max_abs_cycle_residual_nano": 2,
+        "max_abs_species_first_cycle_residual_nano": 0,
+        "g_kJ_mol": [
+          183.81067621665153,
+          -38.93460533531003,
+          201.21262968002256,
+          -17.523495060875256,
+          -298.1120183524363,
+          -61.134909349749705,
+          -55.75554735909607,
+          -205.54204060527522
+        ],
+        "delta_g_kJ_mol": [
+          61.01336775224548,
+          4.009156811063745,
+          -57.84324173959947,
+          -61.85239855066322,
+          464.3991995082125,
+          -228.1246435426152,
+          -163.10211897930597,
+          -224.11548673155144,
+          -285.96788528221464,
+          -155.16585523683278,
+          -293.90414902468785,
+          -72.9587883057824,
+          -68.94963149471866,
+          -130.80203004538188,
+          -224.95451752996917,
+          -65.02252456330923,
+          -3.170126012646009,
+          -354.9175167769333
+        ],
+        "omega": [
+          -24.61251527301855,
+          -1.617275637773678,
+          23.333700846310037,
+          24.950976484083718,
+          -187.3365265967114,
+          92.02444448147823,
+          65.79465357068601,
+          90.40716884370455,
+          115.35814532778826,
+          62.5932008437115,
+          118.55959805476277,
+          29.43124363776673,
+          27.81396799999305,
+          52.764944484076764,
+          90.74563005476972,
+          26.229790910792225,
+          1.27881442670851,
+          143.17211332778132
+        ],
+        "float_cycle_residual_kJ_mol": [
+          0.0,
+          -7.105427357601002e-15,
+          0.0,
+          1.4210854715202004e-14,
+          -2.1316282072803006e-14,
+          0.0,
+          0.0,
+          -1.4210854715202004e-14,
+          7.105427357601002e-15,
+          7.105427357601002e-15,
+          0.0,
+          -1.4210854715202004e-14
+        ],
+        "max_abs_float_cycle_residual_kJ_mol": 2.1316282072803006e-14
+      },
+      "1000": {
+        "g_over_RT_nano": [
+          11162359403,
+          -17492469820,
+          9306557958,
+          -19429677682,
+          -53940737388,
+          -26554680762,
+          -28429225686,
+          -47466397033
+        ],
+        "delta_g_over_RT_nano": [
+          5269201635,
+          -81406417,
+          -5856230483,
+          -5774824066,
+          45673419109,
+          -26780284298,
+          -21592489080,
+          -26861690715,
+          -32636514781,
+          -17162626422,
+          -37066377440,
+          -9617657876,
+          -9699064293,
+          -15473888360,
+          -27367313146,
+          -5187795218,
+          587028848,
+          -42335579075
+        ],
+        "cycle_residual_nano": [
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "max_abs_cycle_residual_nano": 1,
+        "max_abs_species_first_cycle_residual_nano": 0,
+        "g_kJ_mol": [
+          92.80901998284888,
+          -145.4404864181542,
+          77.37902824356027,
+          -161.54732876885836,
+          -448.4882446074131,
+          -220.7879005301345,
+          -236.37373423227396,
+          -394.65758374656986
+        ],
+        "delta_g_kJ_mol": [
+          43.81058002198752,
+          -0.6768506114155743,
+          -48.69140943755166,
+          -48.01455882613609,
+          379.7499358214036,
+          -222.66367269886362,
+          -179.5299432882917,
+          -223.3405233102792,
+          -271.35508213641526,
+          -142.69801581215643,
+          -308.1870096125505,
+          -79.9656568867072,
+          -80.64250749812277,
+          -128.65706632425886,
+          -227.5445021144278,
+          -43.133729410571945,
+          4.880829415564142,
+          -351.99758963453803
+        ],
+        "omega": [
+          -5.2692016350322435,
+          0.08140641704706016,
+          5.856230483403955,
+          5.774824066356895,
+          -45.67341910856428,
+          26.78028429795507,
+          21.592489079969887,
+          26.861690715002133,
+          32.636514781359026,
+          17.162626421652213,
+          37.0663774396767,
+          9.617657876302859,
+          9.699064293349918,
+          15.473888359706812,
+          27.367313146326783,
+          5.187795217985183,
+          -0.5870288483717115,
+          42.335579074708946
+        ],
+        "float_cycle_residual_kJ_mol": [
+          0.0,
+          0.0,
+          -1.4210854715202004e-14,
+          -1.4210854715202004e-14,
+          -1.4210854715202004e-14,
+          -1.4210854715202004e-14,
+          -1.4210854715202004e-14,
+          -1.4210854715202004e-14,
+          -2.842170943040401e-14,
+          0.0,
+          0.0,
+          -5.684341886080802e-14
+        ],
+        "max_abs_float_cycle_residual_kJ_mol": 5.684341886080802e-14
+      }
+    }
+  },
+  "predictions": {
+    "provenance_tier": "synthetic_perturbation_over_real_data",
+    "temperature_K": 1000,
+    "decimal_places": 4,
+    "noise": "Independent sums of 12 discrete uniforms on [0,9999], centered and scaled by sigma/10000.",
+    "uncertainty": "Fourfold sigma for reactions involving HO2 or H2O2.",
+    "hess": {
+      "units": "kJ/mol",
+      "seed": 3101,
+      "sigma": [
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 1,
+          "den": 1
+        },
+        {
+          "num": 4,
+          "den": 1
+        }
+      ],
+      "x_raw": [
+        {
+          "num": 10893,
+          "den": 250
+        },
+        {
+          "num": 1907,
+          "den": 2000
+        },
+        {
+          "num": -470687,
+          "den": 10000
+        },
+        {
+          "num": -118261,
+          "den": 2500
+        },
+        {
+          "num": 474217,
+          "den": 1250
+        },
+        {
+          "num": -450901,
+          "den": 2000
+        },
+        {
+          "num": -365639,
+          "den": 2000
+        },
+        {
+          "num": -2246361,
+          "den": 10000
+        },
+        {
+          "num": -2739703,
+          "den": 10000
+        },
+        {
+          "num": -14279,
+          "den": 100
+        },
+        {
+          "num": -302249,
+          "den": 1000
+        },
+        {
+          "num": -790281,
+          "den": 10000
+        },
+        {
+          "num": -790433,
+          "den": 10000
+        },
+        {
+          "num": -1293971,
+          "den": 10000
+        },
+        {
+          "num": -2206741,
+          "den": 10000
+        },
+        {
+          "num": -90183,
+          "den": 2000
+        },
+        {
+          "num": 40589,
+          "den": 10000
+        },
+        {
+          "num": -432121,
+          "den": 1250
+        }
+      ],
+      "unweighted_l2": {
+        "raw_residual_sq": {
+          "num": 11955399241,
+          "den": 50000000
+        },
+        "projected_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "potential_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "mu_star": [
+          {
+            "num": 9762807,
+            "den": 38500
+          },
+          {
+            "num": 1544166381,
+            "den": 8855000
+          },
+          {
+            "num": 4118021097,
+            "den": 35420000
+          },
+          {
+            "num": 37964859,
+            "den": 1012000
+          },
+          {
+            "num": -284260037,
+            "den": 3220000
+          },
+          {
+            "num": -182543457,
+            "den": 1265000
+          },
+          {
+            "num": 0,
+            "den": 1
+          },
+          {
+            "num": 0,
+            "den": 1
+          }
+        ],
+        "l2_sq": {
+          "num": 8743463639881,
+          "den": 88550000000
+        },
+        "inverse_variance_sq": {
+          "num": 55784116528598747,
+          "den": 5018305600000000
+        },
+        "high_confidence_l2_sq": {
+          "num": 1654317887742683,
+          "den": 313644100000000
+        },
+        "high_sigma_l2_sq": {
+          "num": 29315030324715819,
+          "den": 313644100000000
+        }
+      },
+      "weighted_inverse_variance": {
+        "raw_residual_sq": {
+          "num": 11955399241,
+          "den": 50000000
+        },
+        "projected_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "potential_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "mu_star": [
+          {
+            "num": 1770896204211,
+            "den": 6992254000
+          },
+          {
+            "num": 1522175593521,
+            "den": 8740317500
+          },
+          {
+            "num": 2019908754321,
+            "den": 17480635000
+          },
+          {
+            "num": 778425081,
+            "den": 20872400
+          },
+          {
+            "num": -1552519914371,
+            "den": 17480635000
+          },
+          {
+            "num": -9398549541,
+            "den": 65226250
+          },
+          {
+            "num": 0,
+            "den": 1
+          },
+          {
+            "num": 0,
+            "den": 1
+          }
+        ],
+        "l2_sq": {
+          "num": 31872830792425427985047,
+          "den": 305572600003225000000
+        },
+        "inverse_variance_sq": {
+          "num": 1333220667419237,
+          "den": 174806350000000
+        },
+        "high_confidence_l2_sq": {
+          "num": 361069292410259358383,
+          "den": 305572600003225000000
+        },
+        "high_sigma_l2_sq": {
+          "num": 3938970187501896078333,
+          "den": 38196575000403125000
+        }
+      }
+    },
+    "wegscheider": {
+      "units": "dimensionless",
+      "seed": 3102,
+      "sigma": [
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 2
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 8
+        },
+        {
+          "num": 1,
+          "den": 2
+        }
+      ],
+      "x_raw": [
+        {
+          "num": -53127,
+          "den": 10000
+        },
+        {
+          "num": 148,
+          "den": 625
+        },
+        {
+          "num": 3017,
+          "den": 500
+        },
+        {
+          "num": 11879,
+          "den": 2000
+        },
+        {
+          "num": -455807,
+          "den": 10000
+        },
+        {
+          "num": 68683,
+          "den": 2500
+        },
+        {
+          "num": 211,
+          "den": 10
+        },
+        {
+          "num": 267749,
+          "den": 10000
+        },
+        {
+          "num": 332151,
+          "den": 10000
+        },
+        {
+          "num": 163683,
+          "den": 10000
+        },
+        {
+          "num": 184327,
+          "den": 5000
+        },
+        {
+          "num": 9849,
+          "den": 1000
+        },
+        {
+          "num": 26937,
+          "den": 2500
+        },
+        {
+          "num": 31819,
+          "den": 2000
+        },
+        {
+          "num": 33219,
+          "den": 1250
+        },
+        {
+          "num": 25067,
+          "den": 5000
+        },
+        {
+          "num": -699,
+          "den": 1000
+        },
+        {
+          "num": 26028,
+          "den": 625
+        }
+      ],
+      "unweighted_l2": {
+        "raw_residual_sq": {
+          "num": 1304951063,
+          "den": 50000000
+        },
+        "projected_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "potential_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "mu_star": [
+          {
+            "num": -1041739,
+            "den": 35000
+          },
+          {
+            "num": -15968979,
+            "den": 805000
+          },
+          {
+            "num": -9217177,
+            "den": 644000
+          },
+          {
+            "num": -1965403,
+            "den": 460000
+          },
+          {
+            "num": 7434409,
+            "den": 644000
+          },
+          {
+            "num": 1911927,
+            "den": 115000
+          },
+          {
+            "num": 0,
+            "den": 1
+          },
+          {
+            "num": 0,
+            "den": 1
+          }
+        ],
+        "l2_sq": {
+          "num": 26142247753,
+          "den": 8050000000
+        },
+        "inverse_variance_sq": {
+          "num": 4515781899409,
+          "den": 162006250000
+        },
+        "high_confidence_l2_sq": {
+          "num": 321510794039,
+          "den": 1296050000000
+        },
+        "high_sigma_l2_sq": {
+          "num": 1943695547097,
+          "den": 648025000000
+        }
+      },
+      "weighted_inverse_variance": {
+        "raw_residual_sq": {
+          "num": 1304951063,
+          "den": 50000000
+        },
+        "projected_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "potential_residual_sq": {
+          "num": 0,
+          "den": 1
+        },
+        "mu_star": [
+          {
+            "num": -1039303787743,
+            "den": 34961270000
+          },
+          {
+            "num": -174137498229,
+            "den": 8740317500
+          },
+          {
+            "num": -49768264057,
+            "den": 3496127000
+          },
+          {
+            "num": -2202905483,
+            "den": 521810000
+          },
+          {
+            "num": 81332140877,
+            "den": 6992254000
+          },
+          {
+            "num": 2163788307,
+            "den": 130452500
+          },
+          {
+            "num": 0,
+            "den": 1
+          },
+          {
+            "num": 0,
+            "den": 1
+          }
+        ],
+        "l2_sq": {
+          "num": 537702538213780479773,
+          "den": 152786300001612500000
+        },
+        "inverse_variance_sq": {
+          "num": 1339399881633407,
+          "den": 87403175000000
+        },
+        "high_confidence_l2_sq": {
+          "num": 25406118951007631767,
+          "den": 1222290400012900000000
+        },
+        "high_sigma_l2_sq": {
+          "num": 4276214186759236206417,
+          "den": 1222290400012900000000
+        }
+      }
+    }
+  },
+  "contracts": {
+    "specs": 4,
+    "certs": 10,
+    "mechanism_refs": 1,
+    "validated": true,
+    "lean_status": {
+      "not_run": 4,
+      "verified": 6
+    },
+    "verdicts": {
+      "pass": 4,
+      "rejected_hard_invariant": 2,
+      "repaired_certified": 4
+    }
+  },
+  "lean": {
+    "status": "verified",
+    "exit_code": 0,
+    "axioms": {
+      "FormalChemLab.M3.CertB.integer_kernel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.stoich_orthogonality": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.hess_rejected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.hessL2_potential": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.hessL2_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.hessWeighted_potential": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.hessWeighted_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.wegscheider_rejected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.wegscheiderL2_potential": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.wegscheiderL2_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.wegscheiderWeighted_potential": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertB.wegscheiderWeighted_optimal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "fault_injections": {
+    "3B-i": {
+      "status": "rejected",
+      "kernel": "openFullMatrix",
+      "augmentation": "synthetic_boundary_exchange",
+      "exchange_columns": [
+        "H2_res -> H2",
+        "H -> H_res"
+      ],
+      "reservoir_rows": [
+        "H2_res",
+        "H_res"
+      ],
+      "shape": [
+        10,
+        20
+      ],
+      "rank": 8,
+      "nullity": 12,
+      "pseudo_cycle": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "internal_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "full_residual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        2
+      ],
+      "rejected": true,
+      "reason": "cycle outside the specified kernel"
+    },
+    "3B-ii": {
+      "status": "rejected",
+      "rejected": true,
+      "witnesses": {
+        "hess": {
+          "cycle_index_zero_based": 0,
+          "cycle": [
+            0,
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": {
+            "num": 3589,
+            "den": 5000
+          }
+        },
+        "wegscheider": {
+          "cycle_index_zero_based": 0,
+          "cycle": [
+            0,
+            1,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual": {
+            "num": 1423,
+            "den": 10000
+          }
+        }
+      }
+    },
+    "3B-iii": {
+      "status": "rejected",
+      "rejected": true,
+      "exit_code": 1,
+      "mutation": "wegscheiderWeightedLambda[0] += 1",
+      "theorem": "FormalChemLab.M3.CertB.wegscheiderWeighted_optimal"
+    }
+  }
+}

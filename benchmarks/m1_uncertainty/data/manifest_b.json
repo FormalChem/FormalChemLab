@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "doi": "10.5281/zenodo.23086317",
+      "url": "https://zenodo.org/api/records/23086317/files/Model.zip/content",
+      "sha256": "a85d97de6694c0c36a0b60b8a672330e85b9fcee16cc754a541a379dfd61725d",
+      "license": "CC-BY-4.0",
+      "attribution": "https://doi.org/10.5281/zenodo.23086317",
+      "bytes": 391821645
+    },
+    {
+      "doi": "10.5281/zenodo.14868077",
+      "url": "https://zenodo.org/api/records/14868077/files/Fig.%202%20IrOx-additives-ionomer.xlsx/content",
+      "sha256": "1868c088ddf176d16271d7758c49c74d93fc195e67b3967f6a26ea96c2e5c9c3",
+      "license": "CC-BY-4.0",
+      "attribution": "https://doi.org/10.5281/zenodo.14868077",
+      "bytes": 1162670
+    }
+  ],
+  "tables": {
+    "polarization": {
+      "path": "data/raw/target_b/polarization.csv",
+      "sha256": "7f72230a306074f642c0913673e7bd891ce9ce32e2d1c169b5c22364bf71ce8c",
+      "rows": 57,
+      "source_doi": "10.5281/zenodo.23086317",
+      "member": "Model/experiment_data/Polarization_DataPoint_End10Mean.xlsx",
+      "sheets": [
+        "LCWE_25_10_40C_1bara_1L",
+        "LCWE_25_10_50C_1bara_1L",
+        "LCWE_25_10_60C_1bara_1L"
+      ],
+      "std_column": false,
+      "transformation": "Selected columns, no scaling"
+    },
+    "hfr": {
+      "path": "data/raw/target_b/hfr.csv",
+      "sha256": "2d588c1656d5b8c8e5d0a2f33d09641bc477c3fa7fd2e8e933cf8d62e38987e8",
+      "rows": 15,
+      "source_doi": "10.5281/zenodo.23086317",
+      "member": "Model/experiment_data/EIS_Polarization_DataPoint_End10Mean.xlsx",
+      "sheets": [
+        "LCWE_25_10_40C_1bara_1L",
+        "LCWE_25_10_50C_1bara_1L",
+        "LCWE_25_10_60C_1bara_1L"
+      ],
+      "std_column": false,
+      "transformation": "Selected columns, no scaling"
+    },
+    "durability": {
+      "path": "data/raw/target_b/durability.csv",
+      "sha256": "759b33773171f032582355281be6d877802662f4a5dc2b609ed6f03bb593db5e",
+      "rows": 3,
+      "source_doi": "10.5281/zenodo.14868077",
+      "sheet": "20-h durability",
+      "columns": [
+        "time/h",
+        "<Ewe/V>",
+        "time/h",
+        "Ewe/V",
+        "time/h",
+        "Ewe/V"
+      ],
+      "protocol": "10.1126/science.adw7100 Fig. 2C-D",
+      "transformation": "Per trace, sample means within < 1/12 h of each end. EOT minus BOT."
+    }
+  },
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "pem": {
+    "stack": "LCWE_25_10",
+    "series_cells": 10,
+    "area_cm2": 25,
+    "pressure_bar_abs": 1,
+    "flow_L_min": 1
+  }
+}

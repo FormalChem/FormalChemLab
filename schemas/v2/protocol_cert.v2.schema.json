@@ -36,7 +36,13 @@
         "CleanVessel",
         "React",
         "EnterControlPhase",
-        "PhaseSchedule"
+        "PhaseSchedule",
+        "electrolyte_dosing",
+        "electrode_conditioning",
+        "lsv_polarization",
+        "chronopotentiometry",
+        "eis_sweep",
+        "safe_cell_shutdown"
       ]
     },
     "invariant_code": {
@@ -62,7 +68,12 @@
         "non_zeno_dwell_violation",
         "cbf_ag_margin_violation",
         "actuator_saturation_violation",
-        "certified_input_envelope_violation"
+        "certified_input_envelope_violation",
+        "voltage_limit_violation",
+        "current_density_limit_violation",
+        "unconditioned_cell_operation",
+        "missing_electrolyte_dosing",
+        "missing_safe_shutdown"
       ]
     }
   },
@@ -207,7 +218,8 @@
       "enum": [
         "xdl_synthesis",
         "incompatibility_quench",
-        "reactor_ag_handoff"
+        "reactor_ag_handoff",
+        "electrochem_cell"
       ]
     },
     "verdict": {

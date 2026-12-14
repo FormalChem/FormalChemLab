@@ -1,0 +1,328 @@
+{
+  "cases": {
+    "4A": {
+      "ag_contracts": 0,
+      "audit_counts": {
+        "audited_theorems": 6,
+        "certs_validated": 7,
+        "fault_injections_passed": 3,
+        "lean_verified": 7,
+        "lowered": 2,
+        "missing_input": 2,
+        "mutations_rejected": 5,
+        "procedures": 4,
+        "rejected_compile_error": 7,
+        "specs_validated": 7
+      },
+      "certs": 7,
+      "lean_status": {
+        "verified": 7
+      },
+      "mechanism_refs": 0,
+      "specs": 7,
+      "verdicts": {
+        "rejected_compile_error": 7
+      }
+    },
+    "4B": {
+      "ag_contracts": 0,
+      "audit_counts": {
+        "audited_theorems": 16,
+        "compiled_safe": 2,
+        "injections_passed": 3,
+        "protocols": 15,
+        "rejected_compile_error": 13,
+        "validated_certs": 15,
+        "validated_specs": 15,
+        "verified_certs": 15
+      },
+      "certs": 15,
+      "lean_status": {
+        "verified": 15
+      },
+      "mechanism_refs": 0,
+      "specs": 15,
+      "verdicts": {
+        "compiled_safe": 2,
+        "rejected_compile_error": 13
+      }
+    },
+    "4C": {
+      "ag_contracts": 1,
+      "audit_counts": {
+        "adversarial_rejected": 12,
+        "ag_contracts_validated": 1,
+        "certs_validated": 14,
+        "compiled_safe": 1,
+        "fault_injections_passed": 3,
+        "lean_theorems": 21,
+        "lean_verified": 14,
+        "protocols": 14,
+        "rejected_compile_error": 13,
+        "specs_validated": 14
+      },
+      "certs": 14,
+      "lean_status": {
+        "verified": 14
+      },
+      "mechanism_refs": 1,
+      "specs": 14,
+      "verdicts": {
+        "compiled_safe": 1,
+        "rejected_compile_error": 13
+      }
+    }
+  },
+  "citations": {
+    "arxiv": 9,
+    "crossref": 8,
+    "resolved": 17,
+    "source": "data/bib_resolution.json",
+    "total": 17
+  },
+  "contracts": {
+    "ag_contracts": 1,
+    "certs": 36,
+    "lean_status": {
+      "verified": 36
+    },
+    "m4_sidecars": 73,
+    "mechanism_refs": 1,
+    "reused_m0": {
+      "mechanism_ref@1": 2,
+      "model_discrepancy_cert@1": 2
+    },
+    "reused_m3": {},
+    "specs": 36,
+    "total": 74,
+    "validated_including_reused": 77,
+    "verdicts": {
+      "compiled_safe": 3,
+      "rejected_compile_error": 33
+    }
+  },
+  "differential_checks": {
+    "cases": {
+      "filter_negative_wash": "error:negative_inventory",
+      "filter_valid_with_wash": "ok",
+      "heatchill_nonpositive_dwell": "error:mass_transfer_mismatch",
+      "moisture_protic_into_watersens": "error:moisture_contamination",
+      "quench_negative_rise": "error:mass_transfer_mismatch",
+      "react_negative_heat": "error:mass_transfer_mismatch",
+      "react_post_taint": "ok",
+      "separate_bad_split": "error:mass_transfer_mismatch",
+      "separate_valid": "ok",
+      "stir_nonpositive_dwell": "error:mass_transfer_mismatch"
+    },
+    "matched": 10,
+    "total": 10
+  },
+  "fault_injections": {
+    "passed": 9,
+    "tamper_exit_codes": {
+      "FI-4A-3": 1,
+      "FI-4B-3": 1,
+      "FI-4C-3": 1
+    },
+    "total": 9
+  },
+  "foundations_build": {
+    "exit_code": 0,
+    "targets": [
+      "FormalChemLab.Protocol.ProtocolFoundations"
+    ]
+  },
+  "hygiene": {
+    "cjk": 0,
+    "lake_packages": {
+      "git": 11
+    },
+    "local_paths": 0,
+    "logs": 0,
+    "outputs": 0,
+    "restricted_identifiers_4b": 0,
+    "slice_bytes": {
+      "data/raw/case_4a/Graph_1_No_NMR_No_Chromatography.json": 21819,
+      "data/raw/case_4a/Graph_2_No_NMR_No_Chromatography.json": 21242,
+      "data/raw/case_4a/Graph_3_Full_Platform.json": 41575,
+      "data/raw/case_4a/XDL_1_4a_Synthesis.xdl": 13835,
+      "data/raw/case_4a/XDL_1_4b_Synthesis.xdl": 13837,
+      "data/raw/case_4a/XDL_2_5ax_Synthesis.xdl": 6897,
+      "data/raw/case_4a/XDL_2_5bx_Synthesis.xdl": 6955,
+      "data/raw/case_4a/case_4a_reagent_catalog.json": 11510,
+      "data/raw/case_4b/case_4b_protocols.json": 16040,
+      "data/raw/case_4b/cleanroom_cameo_rulebase.json": 53761,
+      "data/raw/case_4c/case_4c_reactor_sops.json": 20077
+    },
+    "slice_cap_bytes": 300000,
+    "tests": 0
+  },
+  "lean_audit": {
+    "axiom_counts": {
+      "Classical.choice": 59,
+      "Quot.sound": 59,
+      "propext": 59
+    },
+    "axiom_free": 0,
+    "distinct_certificate_theorems": 35,
+    "exit_code": 0,
+    "forbidden_tokens": {
+      "Lean.ofReduceBool": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "sorry": 0,
+      "sorryAx": 0
+    },
+    "lean_version": "4.36.0",
+    "theorem_counts": {
+      "GeneratedProtoCertA": 6,
+      "GeneratedProtoCertB": 16,
+      "GeneratedProtoCertC": 21,
+      "ProtocolFoundations": 16
+    },
+    "total_theorems": 59
+  },
+  "lean_build": {
+    "exit_code": 0,
+    "targets": [
+      "FormalChemLab.Protocol.ProtocolFoundations",
+      "GeneratedProtoCertA",
+      "GeneratedProtoCertB",
+      "GeneratedProtoCertC"
+    ]
+  },
+  "schema_checks": {
+    "meta_schemas": [
+      "protocol_spec@1",
+      "protocol_cert@1",
+      "protocol_ag_contract@1"
+    ],
+    "negative_checks": 106,
+    "positive_by_schema": {
+      "guardrail_cert@1": 1,
+      "guardrail_spec@1": 1,
+      "mechanism_ref@1": 2,
+      "model_discrepancy_cert@1": 2,
+      "protocol_ag_contract@1": 1,
+      "protocol_cert@1": 36,
+      "protocol_spec@1": 36
+    },
+    "positive_records": 79,
+    "rejected": [
+      "m0.extra",
+      "m0.rational_object",
+      "m3.policy",
+      "m3.foreign_key",
+      "spec.extra",
+      "spec.domain",
+      "spec.source",
+      "spec.graph_without_mechanism",
+      "spec.step_count",
+      "spec.binary_float",
+      "spec.rate.missing",
+      "spec.rate.zero",
+      "spec.rate.unreduced",
+      "spec.rate.zero_denominator",
+      "spec.4A.capacity",
+      "spec.4A.thermal_boiling",
+      "spec.4B.incompatibility_taint",
+      "spec.4C.reactor_ag",
+      "spec.4C.thermal_boiling",
+      "spec.limit_duplicate",
+      "spec.limit_missing",
+      "spec.mechanism",
+      "cert.extra",
+      "cert.foreign_key",
+      "cert.domain",
+      "cert.step_count",
+      "cert.verified_without_name",
+      "cert.unaudited",
+      "cert.unverified_with_name",
+      "cert.provenance.4A-FI-4A-1",
+      "cert.provenance.4B-wash_and_reuse",
+      "cert.provenance.4C-spec-canonical",
+      "cert.provenance.4C-spec-LLM-4C-02",
+      "cert.provenance.4A-XDL_2_5ax_Synthesis",
+      "cert.safe_step",
+      "cert.safe_codes",
+      "cert.safe_witness",
+      "cert.missing_witness",
+      "cert.empty_codes",
+      "cert.duplicate_codes",
+      "cert.out_of_range",
+      "cert.op_kind",
+      "cert.vessel_id",
+      "cert.phase_id",
+      "cert.step_index",
+      "cert.invariant_code",
+      "cert.missing_phase",
+      "cert.unreduced",
+      "cert.zero_denominator",
+      "duplicate.specs",
+      "duplicate.certs",
+      "duplicate.ag_contracts",
+      "duplicate.mechanism_refs",
+      "unresolved.specs",
+      "unresolved.certs",
+      "unresolved.mechanism_refs",
+      "ag.rejected",
+      "ag.m1_certificate",
+      "ag.extra",
+      "ag.spec_id",
+      "ag.cert_id",
+      "ag.discrepancy_cert_id",
+      "ag.linked_m1_audit_ref",
+      "ag.min_dwell_min",
+      "ag.compile_time_guarantees",
+      "ag.runtime_assumptions_for_m5",
+      "ag.reference.audit_path",
+      "ag.reference.audit_sha256",
+      "ag.reference.nominal_residual_loss_json_pointer",
+      "ag.reference.residual_ref_lower_json_pointer",
+      "ag.reference.sensor_bound_json_pointer",
+      "ag.binding.delta_bound_K_per_min",
+      "ag.binding.d_x_K",
+      "ag.binding.d0_K",
+      "ag.binding.actuator_bound_K",
+      "ag.binding.lx",
+      "ag.binding.lu",
+      "ag.binding.sensor_bound_K",
+      "ag.binding.cbf_residual_ref",
+      "ag.binding.nominal_residual_loss_K_per_min",
+      "ag.unreduced",
+      "ag.zero_denominator",
+      "ag.held_margin_K_per_min",
+      "ag.cbf_margin",
+      "ag.max_age_min",
+      "ag.delay_max_min",
+      "ag.certified_u_min_K",
+      "ag.global_budget",
+      "ag.negative_global_slack",
+      "ag.negative_held_margin",
+      "ag.threshold",
+      "ag.delta_t_ad_K",
+      "ag.mtsr_K",
+      "ag.mtt_K",
+      "ag.t_d24_K",
+      "ag.duplicate_phase",
+      "ag.start",
+      "ag.gap",
+      "ag.dwell",
+      "ag.vent",
+      "ag.actuator",
+      "ag.envelope",
+      "ag.missing_box",
+      "ag.domain",
+      "ag.chaining",
+      "ag.temperature"
+    ],
+    "xml_max_bytes": 300000,
+    "xml_rejected": [
+      "doctype",
+      "entity",
+      "external_entity",
+      "expansion",
+      "oversize"
+    ]
+  }
+}

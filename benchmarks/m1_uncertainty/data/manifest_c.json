@@ -1,0 +1,86 @@
+{
+  "target": "C",
+  "model": "ExothermicCSTR",
+  "references": [
+    {
+      "citation": "Henson & Seborg (1997), Nonlinear Process Control",
+      "isbn": "978-0-13-625179-8",
+      "url": "https://books.google.com/books?id=tZceAQAAIAAJ",
+      "role": "First-order exothermic CSTR benchmark"
+    },
+    {
+      "citation": "Seborg et al. (2016), Process Dynamics and Control, fourth edition, Table 2.3",
+      "url": "https://jckantor.github.io/CBE30338/02.06-Exothermic-CSTR.html",
+      "role": "Nominal parameters and balances. URL points to a worked example."
+    },
+    {
+      "citation": "Uppal, Ray and Poore (1974), On the dynamic behavior of continuous stirred tank reactors",
+      "doi": "10.1016/0009-2509(74)80089-8",
+      "role": "Nonlinear reactor dynamics and multiplicity"
+    },
+    {
+      "citation": "Garcia-Hernandez et al. (2019), Thermochimica Acta 682, 178409",
+      "doi": "10.1016/j.tca.2019.178409",
+      "role": "Calorimetric enthalpy uncertainty context for acetic anhydride hydrolysis. The 3 percent sensitivity scale is assumed independently."
+    }
+  ],
+  "upstream": {
+    "repository": "FormalControl/FormalControl",
+    "revision": "cb298e6018301cc8ae07d4428750f751ffae3a71",
+    "definition": "ControlPaperLib/Applications/Benchmarks.lean#ExothermicCSTR.vectorField",
+    "barrier": "ControlPaperLib/Safety/ControlBarrierFunctions.lean#cbfResidual",
+    "coordinates": ["c_A", "T"],
+    "parameter_map": {
+      "dilution": "D", "cIn": "c_in", "tIn": "T_in", "preExp": "A0",
+      "actEnergy/gasConst": "Ea_over_R", "heatCoeff": "H_coeff",
+      "coolCoeff": "U_cool", "jacketSat": "T_c"
+    }
+  },
+  "equations": {
+    "rate": "A0 * exp(-Ea_over_R / T) * c_A",
+    "dc_A_dt": "D * (c_in - c_A) - rate",
+    "dT_dt": "D * (T_in - T) + H_coeff * rate - U_cool * (T - T_c)"
+  },
+  "nominal": {
+    "D": "1", "c_in": "1", "T_in": "350", "A0": "72000000000",
+    "Ea_over_R": "8750", "H_coeff": "50000/239", "U_cool": "500/239"
+  },
+  "units": {
+    "D": "1/min", "c_in": "mol/L", "T_in": "K", "A0": "1/min",
+    "Ea_over_R": "K", "H_coeff": "K L/mol", "U_cool": "1/min"
+  },
+  "normalization": {
+    "H_coeff": "50000/(1000*0.239)",
+    "U_cool": "50000/(1000*0.239*100)"
+  },
+  "nominal_jacket_K": "300",
+  "approximate_equilibria_mol_L_K": {
+    "unstable": ["0.5000", "350.00"],
+    "ignited": ["0.2088", "369.70"]
+  },
+  "assumed_relative_half_widths": {
+    "A0": "1/50", "Ea_over_R": "1/500", "H_coeff": "3/100", "U_cool": "1/20"
+  },
+  "benchmark_assumptions": {
+    "norm_K": "max((50000/239) * abs(dc_A), abs(dT))",
+    "barrier_K": "365 - T",
+    "gamma_per_min": "2",
+    "reference": ["1/2", "355", "290"],
+    "sampling_period_min": "1/50",
+    "initial_bound_K": "1/5",
+    "sensor_bound_K": "3/10",
+    "actuator_bound_K": "1/2",
+    "operating_box": [["1/4", "9/10"], ["320", "365"], ["280", "370"]],
+    "single_hold_box": [["12/25", "51/100"], ["353", "357"], ["280", "370"]],
+    "single_hold_scale": "1/20"
+  },
+  "trajectory_source": {
+    "uncertainty_type": "simulated_benchmark",
+    "bound_interpretation": "hard_bound",
+    "coverage_factor": null,
+    "method": "Classical RK4 on parameter, initial-state and held-input corners. Sensor intervals surround simulated samples. No experimental trajectory files.",
+    "dataset_license": "Apache-2.0",
+    "dataset_doi": "none (local simulation)",
+    "external_data_files": []
+  }
+}

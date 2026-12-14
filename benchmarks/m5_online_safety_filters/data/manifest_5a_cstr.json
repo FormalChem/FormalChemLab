@@ -1,0 +1,1101 @@
+{
+  "benchmark_case": "5A",
+  "filter_domain": "exothermic_cstr_closed_loop",
+  "linked_m1_audit_ref": {
+    "audit_path": "modules/m1_uncertainty/reports/target_c_audit.json",
+    "audit_sha256": "4e65a6c6f6fb16fd36c95f779b5e609f5dcb5d397226a153ce3ffe57efb3b163",
+    "discrepancy_cert_id": "cstr-single_hold",
+    "manifest_c_path": "modules/m1_uncertainty/data/manifest_c.json",
+    "manifest_c_sha256": "76acb09fa7bfba83ce38f9eeffac91caa5c69cf044a30f584bc1959fad6030fe"
+  },
+  "linked_m4_contract_ref": {
+    "ag_contract_id": "ag-4C-cert-canonical",
+    "cert_id": "4C-cert-canonical",
+    "spec_id": "4C-spec-canonical",
+    "audit_path": "modules/m4_protocol_as_proof/reports/m4_case4c_audit.json",
+    "audit_sha256": "93bc9a2687b8db6ba6b5208dc7612064936a749e55fa8120bb20f96f426c8a64",
+    "contract_path": "modules/m4_protocol_as_proof/outputs/case_4c/contracts_4c.json",
+    "contract_canonical_sha256": "bc37b8309084b7a1ce333113a5de1a488122e50947b66ed053a56c202392b1b8",
+    "emergency_fallback_action": "emergency_shutdown"
+  },
+  "upstream_formalcontrol_audit": {
+    "repository": "FormalControl/FormalControl",
+    "license": "Apache-2.0",
+    "audited_head": "31578b895c2adef39962ae1d083af10fedde10d7",
+    "m1_m4_exothermic_cstr_pin": "cb298e6018301cc8ae07d4428750f751ffae3a71",
+    "local_lake_dependency": false,
+    "conceptual_lyapunov_iss_ref": {
+      "path": "ControlPaperLib/Stability/LyapunovAndISS.lean",
+      "sha256": "fb49fd07080291504283044733f3108daa7e666b3b97e911c4a3ab5f442892c9"
+    },
+    "audited_files": [
+      {
+        "path": "ControlPaperLib/Safety/ControlBarrierFunctions.lean",
+        "sha256": "a4a91c0d43b9ff449d329e2524d8c5d4c520a8327b1c6f03e2b7e9de7121c46b"
+      },
+      {
+        "path": "ControlPaperLib/Safety/HighOrderCBF.lean",
+        "sha256": "b50bb239ca07aa741a02f8ec901c02bc05161f3898898630587cb787cf0c59b1"
+      },
+      {
+        "path": "ControlPaperLib/DigitalImplementation/Assumptions.lean",
+        "sha256": "aee89e4e124cb48ac3f8d66a276779e89f6869c8f1f8b7351b70d8b6d06fbcf3"
+      },
+      {
+        "path": "ControlPaperLib/DigitalImplementation/EventAndQuantization.lean",
+        "sha256": "3a6280f0fb994b11266ca5f1ce3ddc6ec3a63fcc8f1662dc9a263acc5df8fa1b"
+      },
+      {
+        "path": "ControlPaperLib/Safety/StochasticBarrierCertificates.lean",
+        "sha256": "34ebd98700f3a59d3ceea9300f13c0f7fb2d8f4d38c61a5e42aa0ff569861814"
+      },
+      {
+        "path": "Papers/SampledDataCBF/Statement.lean",
+        "sha256": "5d2cbe1fadd7c90752fe5863a1bb4ff3fdd86101ada70a0d209bfd79d4a2b9eb"
+      },
+      {
+        "path": "Papers/ObserverSafetySeparation/Statement.lean",
+        "sha256": "ca0c1b6e93ea8d2d223af913f481a993d6158b1e7abfe63bed0fe159dcd0215d"
+      },
+      {
+        "path": "Papers/CertifiedEngineering/Statement.lean",
+        "sha256": "b96e987ef24b1f78ed95d42312738617ef8b2d67170f6e4a2b095add15e8fa1b"
+      }
+    ]
+  },
+  "real_plant_rtd_noise_anchor": {
+    "doi": "10.5281/zenodo.22753301",
+    "license": "CC-BY-4.0",
+    "source_filename": "CSTR_24aug_PRBS_dataset.xlsx",
+    "source_url": "https://zenodo.org/api/records/22753301/files/CSTR_24aug_PRBS_dataset.xlsx/content",
+    "source_bytes": 297991,
+    "source_md5": "524c0276a5d199cd10f341827135684e",
+    "source_sha256": "0e42ce8af6e05cdcd3c8a39eb1e0d54c9478a9623475d1bc64408e3c23d3d3bd",
+    "sheet_name": "CSTR Dataset",
+    "extracted_slice_path": "raw/case_5a/manipal_cstr_rtd_noise.csv",
+    "extracted_slice_bytes": 101890,
+    "extracted_slice_sha256": "7033dc1050f5699c39aba535695ebd93810220208e8da11a2043870ecb812602",
+    "sampling_period_s": {
+      "num": 1,
+      "den": 2
+    },
+    "time_span_s": [
+      {
+        "num": 0,
+        "den": 1
+      },
+      {
+        "num": 1565,
+        "den": 1
+      }
+    ],
+    "valid_rows": 3131,
+    "filtered_trailing_missing_rows": 222,
+    "missing_engineering_unit_source_column_indices": [
+      1,
+      4
+    ],
+    "missing_engineering_unit_source_headers": [
+      "Hot oil circulation",
+      "Hot Oil bath(for Feed A and Feed  B )"
+    ],
+    "measured_sigma_Tr_rms_K": {
+      "num": 31117,
+      "den": 1000000
+    },
+    "measured_sigma_Tr_stdev_K": {
+      "num": 1231,
+      "den": 40000
+    },
+    "grounded_sensor_bound_K": {
+      "num": 3,
+      "den": 10
+    },
+    "sensor_bound_to_sigma_ratio": {
+      "num": 300000,
+      "den": 31117
+    },
+    "scope_disclosure": "Non-exothermic pilot-plant thermal mixing benchmark with 222 trailing null rows filtered and missing physical engineering units on hot-oil actuator columns. Used strictly to ground RTD temperature measurement noise scale and never represented as exothermic reaction calorimetry."
+  },
+  "exothermic_cstr_model": {
+    "reference": "Henson & Seborg (1997), Nonlinear Process Control, ISBN 978-0-13-625179-8",
+    "nominal_parameters": {
+      "D_per_min": {
+        "num": 1,
+        "den": 1
+      },
+      "c_in_mol_per_L": {
+        "num": 1,
+        "den": 1
+      },
+      "T_in_K": {
+        "num": 350,
+        "den": 1
+      },
+      "A0_per_min": {
+        "num": 72000000000,
+        "den": 1
+      },
+      "Ea_over_R_K": {
+        "num": 8750,
+        "den": 1
+      },
+      "H_coeff_K_L_per_mol": {
+        "num": 50000,
+        "den": 239
+      },
+      "U_cool_per_min": {
+        "num": 500,
+        "den": 239
+      },
+      "reactor_volume_L": {
+        "num": 100,
+        "den": 1
+      }
+    },
+    "assumed_relative_half_widths": {
+      "A0": {
+        "num": 1,
+        "den": 50
+      },
+      "Ea_over_R": {
+        "num": 1,
+        "den": 500
+      },
+      "H_coeff": {
+        "num": 3,
+        "den": 100
+      },
+      "U_cool": {
+        "num": 1,
+        "den": 20
+      }
+    },
+    "local_uncertainty_scale": {
+      "num": 1,
+      "den": 20
+    },
+    "safety_barrier": "h(T) = 365 - T >= 0"
+  },
+  "regime_a_transient_hold": {
+    "scenarios": [
+      "5A-01",
+      "5A-02",
+      "5A-04",
+      "5A-05",
+      "5A-06"
+    ],
+    "domain_box": {
+      "c_a_mol_per_L": {
+        "lo": {
+          "num": 12,
+          "den": 25
+        },
+        "hi": {
+          "num": 51,
+          "den": 100
+        }
+      },
+      "T_K": {
+        "lo": {
+          "num": 353,
+          "den": 1
+        },
+        "hi": {
+          "num": 357,
+          "den": 1
+        }
+      },
+      "forward_invariant": false,
+      "role": "Level-2 runtime domain-box validity guard (domain_box_exit); nominal hold stays inside for k = 0..4 and exits c_A = 12/25 at k = 5."
+    },
+    "initial_state": {
+      "c_a_mol_per_L": {
+        "num": 1,
+        "den": 2
+      },
+      "T_K": {
+        "num": 355,
+        "den": 1
+      }
+    },
+    "pre_hold_input_u_prev_K": {
+      "num": 290,
+      "den": 1
+    },
+    "input_channel": {
+      "channel_id": "T_jacket_K",
+      "u_min": {
+        "num": 280,
+        "den": 1
+      },
+      "u_max": {
+        "num": 370,
+        "den": 1
+      },
+      "certified_u_min": {
+        "num": 579,
+        "den": 2
+      },
+      "certified_u_max": {
+        "num": 581,
+        "den": 2
+      },
+      "lipschitz_Lu": {
+        "num": 500,
+        "den": 239
+      },
+      "actuator_bound": {
+        "num": 1,
+        "den": 2
+      },
+      "qp_weight": {
+        "num": 1,
+        "den": 1
+      },
+      "unit": "K"
+    },
+    "cbf_parameters": {
+      "gamma": {
+        "num": 2,
+        "den": 1
+      },
+      "tc_ref": {
+        "num": 290,
+        "den": 1
+      },
+      "d0": {
+        "num": 1,
+        "den": 5
+      },
+      "d_x_m1": {
+        "num": 11946171,
+        "den": 20000000
+      },
+      "d_x_eff": {
+        "num": 11946171,
+        "den": 20000000
+      },
+      "sensor_bound": {
+        "num": 3,
+        "den": 10
+      },
+      "field_lipschitz_Lf": {
+        "num": 1459094519,
+        "den": 100000000
+      },
+      "lipschitz_Lx": {
+        "num": 624944749,
+        "den": 50000000
+      },
+      "nominal_residual_loss_m1": {
+        "num": 44778843,
+        "den": 50000000
+      },
+      "nominal_residual_loss_tau_eff_max": {
+        "num": 44778843,
+        "den": 50000000
+      },
+      "delta_cert": {
+        "num": 127180493,
+        "den": 100000000
+      },
+      "delta_unit": "K/min",
+      "state_unit": "K",
+      "cbf_residual_ref": {
+        "num": 1224142387,
+        "den": 100000000
+      },
+      "cbf_margin": {
+        "num": 891398760861647119,
+        "den": 239000000000000000
+      },
+      "held_margin": {
+        "num": 373394513051647119,
+        "den": 239000000000000000
+      },
+      "issf_delta_excess_max": {
+        "num": 1,
+        "den": 2
+      },
+      "degraded_margin_eta": {
+        "num": 1,
+        "den": 2
+      },
+      "safety_envelope_ceiling": {
+        "num": 365,
+        "den": 1
+      },
+      "certified_box_floor": {
+        "num": 353,
+        "den": 1
+      },
+      "certified_box_ceiling": {
+        "num": 357,
+        "den": 1
+      },
+      "ceiling_unit": "K"
+    },
+    "layer1_open_loop_gronwall": {
+      "layer1_bound_mode": "time_indexed_gronwall",
+      "layer1_bound_basis": "m1_hard_bound",
+      "layer1_unit": "K",
+      "horizon_steps": 5,
+      "layer1_delta_cert": {
+        "num": 83555899,
+        "den": 100000000
+      },
+      "layer1_noise_margin": {
+        "num": 751,
+        "den": 2500
+      },
+      "step_schedule": [
+        {
+          "step_index": 0,
+          "time_min": {
+            "num": 0,
+            "den": 1
+          },
+          "d_x_ode_K": {
+            "num": 1,
+            "den": 5
+          },
+          "eps_disc_K": {
+            "num": 0,
+            "den": 1
+          },
+          "delta1_k_K": {
+            "num": 1,
+            "den": 2
+          }
+        },
+        {
+          "step_index": 1,
+          "time_min": {
+            "num": 1,
+            "den": 50
+          },
+          "d_x_ode_K": {
+            "num": 5946171,
+            "den": 20000000
+          },
+          "eps_disc_K": {
+            "num": 1,
+            "den": 10000
+          },
+          "delta1_k_K": {
+            "num": 11948171,
+            "den": 20000000
+          }
+        },
+        {
+          "step_index": 2,
+          "time_min": {
+            "num": 1,
+            "den": 25
+          },
+          "d_x_ode_K": {
+            "num": 42759111,
+            "den": 100000000
+          },
+          "eps_disc_K": {
+            "num": 1,
+            "den": 5000
+          },
+          "delta1_k_K": {
+            "num": 72779111,
+            "den": 100000000
+          }
+        },
+        {
+          "step_index": 3,
+          "time_min": {
+            "num": 3,
+            "den": 50
+          },
+          "d_x_ode_K": {
+            "num": 6020213,
+            "den": 10000000
+          },
+          "eps_disc_K": {
+            "num": 3,
+            "den": 10000
+          },
+          "delta1_k_K": {
+            "num": 9023213,
+            "den": 10000000
+          }
+        },
+        {
+          "step_index": 4,
+          "time_min": {
+            "num": 2,
+            "den": 25
+          },
+          "d_x_ode_K": {
+            "num": 83555899,
+            "den": 100000000
+          },
+          "eps_disc_K": {
+            "num": 1,
+            "den": 2500
+          },
+          "delta1_k_K": {
+            "num": 113595899,
+            "den": 100000000
+          }
+        }
+      ]
+    },
+    "scenario_5a_06_delay_farkas": {
+      "tau_min": {
+        "num": 1,
+        "den": 50
+      },
+      "delay_max_min": {
+        "num": 1,
+        "den": 50
+      },
+      "max_consecutive_dropouts": 0,
+      "max_age_min": {
+        "num": 1,
+        "den": 50
+      },
+      "tau_eff_max_min": {
+        "num": 1,
+        "den": 25
+      },
+      "pre_hold_input_u_prev_K": {
+        "num": 290,
+        "den": 1
+      },
+      "exp_Lf_2tau_upper": {
+        "num": 896273763584653,
+        "den": 500000000000000
+      },
+      "d_x_eff_K": {
+        "num": 72759111,
+        "den": 100000000
+      },
+      "nominal_residual_loss_picard_3sub_K_per_min": {
+        "num": 161113009,
+        "den": 100000000
+      },
+      "nominal_residual_loss_tau_eff_max_K_per_min": {
+        "num": 44778843,
+        "den": 25000000
+      },
+      "M_total_2tau_K_per_min": {
+        "num": 15777667009114595221,
+        "den": 1195000000000000000
+      },
+      "farkas_barrier_id": "thermal_runaway_365K",
+      "step0_feasible": true,
+      "step1_farkas_infeasible": true,
+      "note": "nominal_residual_loss_tau_eff_max = 2 * nominal_residual_loss_m1 strictly encloses the exact 3-subinterval Picard bound (161113009/100000000 <= 44778843/25000000), yielding Step 0 feasible and Step 1 genuine Farkas infeasibility over [579/2, 581/2] K."
+    }
+  },
+  "regime_b_stable_equilibrium": {
+    "scenarios": [
+      "5A-03",
+      "5A-07"
+    ],
+    "equilibrium": {
+      "u_eq_K": {
+        "num": 300,
+        "den": 1
+      },
+      "c_a_eq_mol_per_L": {
+        "num": 877253,
+        "den": 1000000
+      },
+      "T_eq_K": {
+        "num": 324475443,
+        "den": 1000000
+      },
+      "rational_vector_field_offset_K_per_min": {
+        "num": 597,
+        "den": 50000000
+      },
+      "cbf_residual_eq_lower_K_per_min": {
+        "num": 10131139,
+        "den": 125000
+      }
+    },
+    "domain_box": {
+      "c_a_mol_per_L": {
+        "lo": {
+          "num": 4,
+          "den": 5
+        },
+        "hi": {
+          "num": 19,
+          "den": 20
+        }
+      },
+      "T_K": {
+        "lo": {
+          "num": 318,
+          "den": 1
+        },
+        "hi": {
+          "num": 336,
+          "den": 1
+        }
+      },
+      "role": "Freshly interval-certified Regime B operating box (distinct from Regime A cstr-single_hold)."
+    },
+    "input_channel_1d": {
+      "channel_id": "T_jacket_K",
+      "u_min": {
+        "num": 280,
+        "den": 1
+      },
+      "u_max": {
+        "num": 370,
+        "den": 1
+      },
+      "certified_u_min": {
+        "num": 599,
+        "den": 2
+      },
+      "certified_u_max": {
+        "num": 601,
+        "den": 2
+      },
+      "lipschitz_Lu": {
+        "num": 500,
+        "den": 239
+      },
+      "actuator_bound": {
+        "num": 1,
+        "den": 2
+      },
+      "qp_weight": {
+        "num": 1,
+        "den": 1
+      },
+      "unit": "K"
+    },
+    "cbf_parameters_1d": {
+      "gamma": {
+        "num": 2,
+        "den": 1
+      },
+      "tc_ref": {
+        "num": 300,
+        "den": 1
+      },
+      "d0": {
+        "num": 1,
+        "den": 5
+      },
+      "d_x_m1": null,
+      "d_x_eff": {
+        "num": 27053881,
+        "den": 50000000
+      },
+      "sensor_bound": {
+        "num": 3,
+        "den": 10
+      },
+      "field_lipschitz_Lf": {
+        "num": 10606121,
+        "den": 1562500
+      },
+      "lipschitz_Lx": {
+        "num": 469586723,
+        "den": 100000000
+      },
+      "nominal_residual_loss_m1": null,
+      "nominal_residual_loss_tau_eff_max": {
+        "num": 2458353,
+        "den": 100000000
+      },
+      "delta_cert": {
+        "num": 56003499,
+        "den": 100000000
+      },
+      "delta_unit": "K/min",
+      "state_unit": "K",
+      "cbf_residual_ref": {
+        "num": 10131139,
+        "den": 125000
+      },
+      "cbf_margin": null,
+      "held_margin": null,
+      "issf_delta_excess_max": {
+        "num": 2,
+        "den": 1
+      },
+      "degraded_margin_eta": {
+        "num": 2,
+        "den": 1
+      },
+      "safety_envelope_ceiling": {
+        "num": 365,
+        "den": 1
+      },
+      "certified_box_floor": {
+        "num": 318,
+        "den": 1
+      },
+      "certified_box_ceiling": {
+        "num": 336,
+        "den": 1
+      },
+      "ceiling_unit": "K"
+    },
+    "iss_lyapunov_certificate": {
+      "coordinates": "z = [H_coeff * (c_A - c_A_eq), T - T_eq]",
+      "contraction_sub_box": {
+        "c_a_mol_per_L": {
+          "lo": {
+            "num": 17,
+            "den": 20
+          },
+          "hi": {
+            "num": 91,
+            "den": 100
+          }
+        },
+        "T_K": {
+          "lo": {
+            "num": 322,
+            "den": 1
+          },
+          "hi": {
+            "num": 327,
+            "den": 1
+          }
+        },
+        "strictly_contained_in_regime_b_box": true
+      },
+      "jacobian_interval_bounds": {
+        "k_per_min": {
+          "lo": {
+            "num": 113723,
+            "den": 1000000
+          },
+          "hi": {
+            "num": 172307,
+            "den": 1000000
+          }
+        },
+        "r_H_c_dk_per_min": {
+          "lo": {
+            "num": 1706629,
+            "den": 1000000
+          },
+          "hi": {
+            "num": 2684287,
+            "den": 1000000
+          }
+        }
+      },
+      "lyapunov_matrix_P": [
+        [
+          {
+            "num": 1,
+            "den": 1
+          },
+          {
+            "num": 2,
+            "den": 1
+          }
+        ],
+        [
+          {
+            "num": 2,
+            "den": 1
+          },
+          {
+            "num": 20,
+            "den": 1
+          }
+        ]
+      ],
+      "sylvester_minors": {
+        "P_00": {
+          "num": 1,
+          "den": 1
+        },
+        "det_P": {
+          "num": 16,
+          "den": 1
+        }
+      },
+      "decay_rate_lambda_per_min": {
+        "num": 3,
+        "den": 5
+      },
+      "disturbance_gain_beta": {
+        "num": 5,
+        "den": 1
+      },
+      "sqrt_p11_over_detP_exact": {
+        "num": 1,
+        "den": 4
+      },
+      "sqrt_p22_over_detP_upper": {
+        "num": 9,
+        "den": 8
+      },
+      "delta_eq_total_K_per_min": {
+        "num": 56003499,
+        "den": 100000000
+      },
+      "ellipsoid_radius_R": {
+        "num": 18667833,
+        "den": 4000000
+      },
+      "d_iss_T_K": {
+        "num": 18667833,
+        "den": 16000000
+      },
+      "d_iss_c_mol_per_L": {
+        "num": 40154508783,
+        "den": 1600000000000
+      },
+      "ellipsoid_strictly_inside_contraction_sub_box": true,
+      "layer1_bound_mode": "time_uniform_iss",
+      "layer1_bound_basis": "iss_lyapunov_hard_bound",
+      "layer1_unit": "K",
+      "layer1_delta_cert": {
+        "num": 18667833,
+        "den": 16000000
+      },
+      "layer1_noise_margin": {
+        "num": 3,
+        "den": 10
+      },
+      "delta1_iss_K": {
+        "num": 23467833,
+        "den": 16000000
+      },
+      "corner_sylvester_witnesses": [
+        {
+          "corner": "k_lo_r_lo",
+          "k": {
+            "num": 113723,
+            "den": 1000000
+          },
+          "r": {
+            "num": 1706629,
+            "den": 1000000
+          },
+          "Q_00": {
+            "num": 286277,
+            "den": 500000
+          },
+          "det_Q": {
+            "num": 40609909713193591,
+            "den": 2284840000000000
+          }
+        },
+        {
+          "corner": "k_lo_r_hi",
+          "k": {
+            "num": 113723,
+            "den": 1000000
+          },
+          "r": {
+            "num": 2684287,
+            "den": 1000000
+          },
+          "Q_00": {
+            "num": 286277,
+            "den": 500000
+          },
+          "det_Q": {
+            "num": 36361668049386991,
+            "den": 57121000000000000
+          }
+        },
+        {
+          "corner": "k_hi_r_lo",
+          "k": {
+            "num": 172307,
+            "den": 1000000
+          },
+          "r": {
+            "num": 1706629,
+            "den": 1000000
+          },
+          "Q_00": {
+            "num": 227693,
+            "den": 500000
+          },
+          "det_Q": {
+            "num": 940384352003573311,
+            "den": 57121000000000000
+          }
+        },
+        {
+          "corner": "k_hi_r_hi",
+          "k": {
+            "num": 172307,
+            "den": 1000000
+          },
+          "r": {
+            "num": 2684287,
+            "den": 1000000
+          },
+          "Q_00": {
+            "num": 227693,
+            "den": 500000
+          },
+          "det_Q": {
+            "num": 79276306219745359,
+            "den": 57121000000000000
+          }
+        }
+      ]
+    },
+    "scenario_5a_03_ua_degradation_ramp": {
+      "steps": 40,
+      "tau_min": {
+        "num": 1,
+        "den": 50
+      },
+      "process_duration_min": {
+        "num": 4,
+        "den": 5
+      },
+      "u_cool_linear_decay_end_fraction": {
+        "num": 2,
+        "den": 25
+      },
+      "description": "Synthetic 40-step (0.8 min) accelerated U_cool heat-transfer degradation ramp (linearly reducing U_cool by 8% across steps 0..39) staying strictly below Delta_1^ISS while triggering Layer-2 Degraded (step 27) and Fallback (step 29)."
+    },
+    "scenario_5a_07_2d_tc_feed": {
+      "input_dimension": 2,
+      "reactor_volume_L": {
+        "num": 100,
+        "den": 1
+      },
+      "input_channels": [
+        {
+          "channel_id": "T_jacket_K",
+          "u_min": {
+            "num": 280,
+            "den": 1
+          },
+          "u_max": {
+            "num": 370,
+            "den": 1
+          },
+          "certified_u_min": {
+            "num": 290,
+            "den": 1
+          },
+          "certified_u_max": {
+            "num": 340,
+            "den": 1
+          },
+          "lipschitz_Lu": {
+            "num": 500,
+            "den": 239
+          },
+          "actuator_bound": {
+            "num": 1,
+            "den": 2
+          },
+          "qp_weight": {
+            "num": 1,
+            "den": 1
+          },
+          "unit": "K"
+        },
+        {
+          "channel_id": "F_feed_L_per_min",
+          "u_min": {
+            "num": 50,
+            "den": 1
+          },
+          "u_max": {
+            "num": 150,
+            "den": 1
+          },
+          "certified_u_min": {
+            "num": 80,
+            "den": 1
+          },
+          "certified_u_max": {
+            "num": 120,
+            "den": 1
+          },
+          "lipschitz_Lu": {
+            "num": 8,
+            "den": 25
+          },
+          "actuator_bound": {
+            "num": 1,
+            "den": 2
+          },
+          "qp_weight": {
+            "num": 1,
+            "den": 25
+          },
+          "unit": "L/min"
+        }
+      ],
+      "interval_constants_2d": {
+        "delta_2d_K_per_min": {
+          "num": 15242731,
+          "den": 25000000
+        },
+        "field_lipschitz_Lf_2d_per_min": {
+          "num": 10918621,
+          "den": 1562500
+        },
+        "lipschitz_Lx_2d_per_min": {
+          "num": 489586723,
+          "den": 100000000
+        },
+        "d_x_eff_2d_K": {
+          "num": 54308661,
+          "den": 100000000
+        },
+        "nominal_residual_loss_2d_K_per_min": {
+          "num": 715071853,
+          "den": 50000000
+        },
+        "M_total_2d_K_per_min": {
+          "num": 44874762706312388817,
+          "den": 2390000000000000000
+        },
+        "gamma_per_min": {
+          "num": 2,
+          "den": 1
+        },
+        "issf_delta_excess_max": {
+          "num": 2,
+          "den": 1
+        },
+        "degraded_margin_eta": {
+          "num": 2,
+          "den": 1
+        }
+      },
+      "reference_kkt_test_point": {
+        "c_a_mol_per_L": {
+          "num": 19,
+          "den": 20
+        },
+        "T_K": {
+          "num": 336,
+          "den": 1
+        },
+        "u_nom": [
+          {
+            "num": 340,
+            "den": 1
+          },
+          {
+            "num": 120,
+            "den": 1
+          }
+        ],
+        "note": "T = 336 K < T_in = 350 K so L_g h = [-500/239, -7/50]; adversarial u_nom = [340 K, 120 L/min] triggers genuine 2-D weighted KKT projection saturating F_feed = 80 L/min and actively filtering T_c."
+      }
+    }
+  },
+  "residual_monitor_and_rta_defaults": {
+    "betting_deadband": {
+      "num": 1,
+      "den": 10
+    },
+    "betting_mu0": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_warn": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_alarm": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_rounding_grid_den": 1000000,
+    "betting_grid": [
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 5
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 2,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 5
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 4,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 5
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 8,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 5
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 12,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 5
+        }
+      }
+    ],
+    "cusum_slack_kappa": {
+      "num": 1,
+      "den": 5
+    },
+    "cusum_h_warn": {
+      "num": 2,
+      "den": 1
+    },
+    "cusum_h_alarm": {
+      "num": 5,
+      "den": 1
+    },
+    "cusum_triggers_hard_fallback": false,
+    "stuck_sensor_window_k": 3,
+    "stuck_sensor_active_channels": [
+      "T_reactor_K"
+    ],
+    "rta_policy": {
+      "dwell_steps_k": 2,
+      "hysteresis_margin_eta": {
+        "num": 1,
+        "den": 5
+      },
+      "fallback_is_absorbing": true,
+      "fallback_action": "emergency_shutdown"
+    }
+  }
+}

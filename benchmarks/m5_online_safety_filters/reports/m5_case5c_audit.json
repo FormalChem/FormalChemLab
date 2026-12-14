@@ -1,0 +1,817 @@
+{
+  "benchmark_case": "5C",
+  "control_domain": "miniplant_multichannel_monitor",
+  "counts": {
+    "specs_validated": 3,
+    "certs_validated": 3,
+    "fallback_events_validated": 2,
+    "lean_verified": 3,
+    "lean_theorems": 4,
+    "fault_injections_passed": 3
+  },
+  "source_manifest_sha256": "c34f9451c5a1af47c0f5b9e57dae83a1eb3711178568b1bab94c5dbb46fd01ab",
+  "doi": "10.5281/zenodo.17628963",
+  "license": "CC-BY-4.0",
+  "downsampling": "none (verbatim extraction, zero downsampling)",
+  "verified_files": {
+    "train_normal_experiment_001.csv": {
+      "path": "raw/case_5c/train_normal_experiment_001.csv",
+      "bytes": 81068,
+      "sha256": "64874c7fe478a390bb98c18c7079231a1a5718195157c72750dbb2a94db85428"
+    },
+    "test_anormal_experiment_001.csv": {
+      "path": "raw/case_5c/test_anormal_experiment_001.csv",
+      "bytes": 112143,
+      "sha256": "ca3564176319f2096aa40377709bb913524460dfad57deb35013ec83fbc1a37a"
+    },
+    "train_normal_experiment_001.yaml": {
+      "path": "raw/case_5c/train_normal_experiment_001.yaml",
+      "bytes": 225,
+      "sha256": "b8f34472d9167d5c354048cf42afc364d3393e5c78eda0f61f55e0d136509a6e"
+    },
+    "test_anormal_experiment_001.yaml": {
+      "path": "raw/case_5c/test_anormal_experiment_001.yaml",
+      "bytes": 3762,
+      "sha256": "95fdce1d09afb1030db7031cb739bd86e3889e662b67b80b11c480497102e583"
+    }
+  },
+  "csv_counts": {
+    "train_normal_rows": 158,
+    "train_normal_columns": 85,
+    "train_normal_anomalous_rows": 0,
+    "test_anormal_rows": 216,
+    "test_anormal_columns": 87,
+    "test_anormal_anomalous_rows": 89,
+    "test_anormal_contiguous_runs_0idx": [
+      [
+        68,
+        148
+      ],
+      [
+        205,
+        212
+      ]
+    ],
+    "columns_present_only_in_test_anormal": [
+      "A203",
+      "M203"
+    ],
+    "sampling_period_s": {
+      "num": 30,
+      "den": 1
+    }
+  },
+  "yaml_windows": [
+    [
+      "16:05:00",
+      "16:46:00"
+    ],
+    [
+      "17:14:00",
+      "17:18:00"
+    ]
+  ],
+  "normal_duplicate_columns": "Last A103/M103 pair at zero-based columns 72/73.",
+  "calibration": {
+    "rows": [
+      0,
+      94
+    ],
+    "ref_diff_C": {
+      "num": 781,
+      "den": 100
+    },
+    "peer_motion_band_C": {
+      "num": 2,
+      "den": 25
+    },
+    "exact_max_raw": {
+      "heater_tracking": {
+        "num": 1800003,
+        "den": 500000
+      },
+      "column_thermal_parity": {
+        "num": 1149,
+        "den": 50
+      },
+      "mass_balance_parity": {
+        "num": 620587849,
+        "den": 500000
+      },
+      "pressure_margin": {
+        "num": 1999451,
+        "den": 1000000
+      }
+    },
+    "manifest_max_decimal_places": 2,
+    "banks": {
+      "heater_tracking": {
+        "formula": "max(|TH101_Temperature - TH101_SetPoint|, |TH201_Temperature - TH201_SetPoint|)",
+        "physical_unit": "C",
+        "sigma_cal": {
+          "num": 4,
+          "den": 5
+        },
+        "cal_max_raw": {
+          "num": 18,
+          "den": 5
+        }
+      },
+      "column_thermal_parity": {
+        "formula": "|(T212 - T210) - ref_diff_C|",
+        "physical_unit": "C",
+        "ref_diff_C": {
+          "num": 781,
+          "den": 100
+        },
+        "sigma_cal": {
+          "num": 5,
+          "den": 1
+        },
+        "cal_max_raw": {
+          "num": 1149,
+          "den": 50
+        }
+      },
+      "mass_balance_parity": {
+        "formula": "|120 * (A103[k] - A103[k-1]) - M103[k]| (0 at k = 0; dt = 30 s = 1/120 h)",
+        "physical_unit": "kg/h",
+        "dt_h": {
+          "num": 1,
+          "den": 120
+        },
+        "sigma_cal": {
+          "num": 250,
+          "den": 1
+        },
+        "cal_max_raw": {
+          "num": 62059,
+          "den": 50
+        }
+      },
+      "pressure_margin": {
+        "formula": "|PIC101 - 960|",
+        "physical_unit": "mbar",
+        "nominal_pressure_mbar": {
+          "num": 960,
+          "den": 1
+        },
+        "hard_pressure_ceiling_mbar": {
+          "num": 1050,
+          "den": 1
+        },
+        "sigma_cal": {
+          "num": 1,
+          "den": 2
+        },
+        "cal_max_raw": {
+          "num": 2,
+          "den": 1
+        }
+      }
+    }
+  },
+  "holdout": {
+    "source_file": "raw/case_5c/train_normal_experiment_001.csv",
+    "calibration_rows_inclusive_0idx": [
+      0,
+      94
+    ],
+    "calibration_row_count": 95,
+    "held_out_validation_rows_inclusive_0idx": [
+      95,
+      157
+    ],
+    "held_out_validation_row_count": 63,
+    "held_out_normal_false_fallbacks": 0,
+    "epistemic_tier": "Tier-2 deterministic exact-rational empirical replay (no probabilistic i.i.d./martingale Type-I claim on autocorrelated mini-plant time series)."
+  },
+  "contract_bundle": "outputs/case_5c/contracts_5c.json",
+  "physical_units": {
+    "disclosure": "Raw CSV headers in 10.5281/zenodo.17628963 omit physical engineering units. Units below are sourced from the paired operating_point_001 YAML metadata and companion preprint 10.31224/5631.",
+    "unit_map": {
+      "T101..T116, T201..T215, TH*_Temperature, TH*_SetPoint": "C",
+      "PIC101, PIC201": "mbar",
+      "PDIC101, PDIC102, PDIC201, PDIC202": "mbar",
+      "M101, M103, M104, M106, M107, M203": "kg/h",
+      "A101, A103, A104, A106, A107, A203": "kg",
+      "AV*, TV*": "%"
+    },
+    "nominal_operating_point_from_yaml": {
+      "head_pressure_C1_mbar": {
+        "num": 960,
+        "den": 1
+      },
+      "head_pressure_C2_mbar": {
+        "num": 960,
+        "den": 1
+      },
+      "feed_flow_rate_to_C1_kg_per_h": {
+        "num": 21,
+        "den": 5
+      },
+      "documented_recovery_action": "Reduce feed flow rate"
+    }
+  },
+  "monitor_config": {
+    "layer1_bound_mode": "empirical_burnin_constant",
+    "layer1_bound_basis": "empirical_burnin_baseline",
+    "layer1_delta_cert": {
+      "num": 5,
+      "den": 1
+    },
+    "layer1_noise_margin": {
+      "num": 1,
+      "den": 1
+    },
+    "layer1_unit": "dimensionless",
+    "betting_deadband": {
+      "num": 4,
+      "den": 1
+    },
+    "betting_mu0": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_alpha_warn": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_alarm": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_rounding_grid_den": 1000000,
+    "betting_grid": [
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 2
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 2,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 4,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      }
+    ],
+    "cusum_slack_kappa": {
+      "num": 4,
+      "den": 1
+    },
+    "cusum_h_warn": {
+      "num": 150,
+      "den": 1
+    },
+    "cusum_h_alarm": {
+      "num": 250,
+      "den": 1
+    },
+    "cusum_triggers_hard_fallback": false,
+    "stuck_sensor_window_k": 4,
+    "stuck_sensor_active_channels": [
+      "T210_C",
+      "T212_C",
+      "PIC101_mbar",
+      "M203_kg_per_h"
+    ]
+  },
+  "heldout_false_fallbacks": 0,
+  "comparison_scope": "Continue monitoring recorded data after simulated fallback. Event times are minutes from replay start. CSV indices are zero-based.",
+  "lean": {
+    "status": "verified",
+    "scope": "Exact normalized bank traces, detector recurrence, first trigger and latch. Python verifies the source CSVs, normalization, labels and sensor activity."
+  },
+  "watchdog_activity": [
+    {
+      "parameter": "control_domain",
+      "value": "miniplant_multichannel_monitor",
+      "unit": "identifier",
+      "basis": "Monitor-only replay"
+    },
+    {
+      "parameter": "temperature_peer_motion_band",
+      "value": {
+        "num": 2,
+        "den": 25
+      },
+      "unit": "C",
+      "basis": "Maximum peer range during a flat calibration window. Joint freezes always count."
+    },
+    {
+      "parameter": "flow_activity",
+      "value": "M203 present and nonzero",
+      "unit": "condition",
+      "basis": "In raw operating_point_001 CSVs, 0.01 C ADC quantization on T210/T212 occasionally produces 4+ identical readings at steady state (max run 7 on T210, 4 on T212 in train_normal), M203 is absent in train_normal and intermittently zero (max run 26) in test_anormal, whereas PIC101 never repeats more than twice (max run 2 in train_normal, 1 in test_anormal)."
+    }
+  ],
+  "scenarios": [
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "cert-5C-heldout",
+      "spec_id": "spec-5C-heldout",
+      "scenario_id": "5C-heldout",
+      "filter_domain": "miniplant_multisensor_monitoring",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 63,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 63,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": null,
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 11883,
+          "den": 3125
+        },
+        "per_channel_max_abs_residuals": {
+          "heater_tracking": {
+            "num": 50003,
+            "den": 400000
+          },
+          "column_thermal_parity": {
+            "num": 1,
+            "den": 50
+          },
+          "mass_balance_parity": {
+            "num": 11883,
+            "den": 3125
+          },
+          "pressure_margin": {
+            "num": 1659851,
+            "den": 500000
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 157,
+          "den": 160
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertC.heldoutNormalNoFallback",
+      "lean_status": "verified"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "cert-FI-5C-1",
+      "spec_id": "spec-FI-5C-1",
+      "scenario_id": "FI-5C-1",
+      "filter_domain": "miniplant_multisensor_monitoring",
+      "provenance_tier": "real_experimental_time_series",
+      "verdict": "rejected_assumption_violation",
+      "steps_evaluated": 216,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 103,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 113
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": null,
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 35964810871,
+          "den": 250000000
+        },
+        "per_channel_max_abs_residuals": {
+          "heater_tracking": {
+            "num": 1949997,
+            "den": 400000
+          },
+          "column_thermal_parity": {
+            "num": 587,
+            "den": 125
+          },
+          "mass_balance_parity": {
+            "num": 35964810871,
+            "den": 250000000
+          },
+          "pressure_margin": {
+            "num": 174469,
+            "den": 50000
+          }
+        },
+        "layer1_breach_count": 4,
+        "max_betting_wealth": {
+          "num": 69431630584509,
+          "den": 4000000
+        },
+        "betting_warn_step": 139,
+        "betting_alarm_step": 162,
+        "max_cusum_stat": {
+          "num": 182208200549,
+          "den": 500000000
+        },
+        "cusum_warn_step": 104,
+        "cusum_alarm_step": 104,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 1
+      },
+      "fallback_event_id": "event-FI-5C-1",
+      "fallback_event_ids": [
+        "event-FI-5C-1"
+      ],
+      "first_fallback_step": 103,
+      "first_fallback_trigger": "layer1_discrepancy_breach",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertC.anormalRunLayer1BreachCertified",
+      "lean_status": "verified"
+    },
+    {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "cert-FI-5C-2",
+      "spec_id": "spec-FI-5C-2",
+      "scenario_id": "FI-5C-2",
+      "filter_domain": "miniplant_multisensor_monitoring",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 63,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 10,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 53
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": null,
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 11883,
+          "den": 3125
+        },
+        "per_channel_max_abs_residuals": {
+          "heater_tracking": {
+            "num": 50003,
+            "den": 400000
+          },
+          "column_thermal_parity": {
+            "num": 1,
+            "den": 50
+          },
+          "mass_balance_parity": {
+            "num": 11883,
+            "den": 3125
+          },
+          "pressure_margin": {
+            "num": 1659851,
+            "den": 500000
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 157,
+          "den": 160
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 2,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "event-FI-5C-2",
+      "fallback_event_ids": [
+        "event-FI-5C-2"
+      ],
+      "first_fallback_step": 10,
+      "first_fallback_trigger": "dropout_or_staleness_exceeded",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_theorem_name": "FormalChemLab.M5.CertC.syntheticMultiSensorFaultCertified",
+      "lean_status": "verified"
+    }
+  ],
+  "fallback_events": [
+    {
+      "schema": "fallback_event@1",
+      "event_id": "event-FI-5C-1",
+      "spec_id": "spec-FI-5C-1",
+      "cert_id": "cert-FI-5C-1",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 103,
+      "timestamp": {
+        "num": 103,
+        "den": 2
+      },
+      "time_unit": "min",
+      "previous_mode": "Nominal",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "layer1_discrepancy_breach"
+      ],
+      "primary_trigger": "layer1_discrepancy_breach",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "rational_evidence": {
+        "csv_row": {
+          "num": 103,
+          "den": 1
+        },
+        "wealth": {
+          "num": 834903,
+          "den": 800000
+        },
+        "cusum": {
+          "num": 17482153339,
+          "den": 125000000
+        },
+        "dropouts": {
+          "num": 0,
+          "den": 1
+        },
+        "age_min": {
+          "num": 0,
+          "den": 1
+        },
+        "heater_tracking": {
+          "num": 49999,
+          "den": 400000
+        },
+        "column_thermal_parity": {
+          "num": 3,
+          "den": 250
+        },
+        "mass_balance_parity": {
+          "num": 17982153339,
+          "den": 125000000
+        },
+        "pressure_margin": {
+          "num": 428833,
+          "den": 500000
+        },
+        "residual": {
+          "num": 17982153339,
+          "den": 125000000
+        },
+        "bound": {
+          "num": 6,
+          "den": 1
+        },
+        "PIC101_mbar": {
+          "num": 960428833,
+          "den": 1000000
+        }
+      },
+      "symbolic_evidence": {
+        "csv_time": "16:23:30"
+      },
+      "recalibration_required": true,
+      "summary": "layer1_discrepancy_breach at row 103, 16:23:30"
+    },
+    {
+      "schema": "fallback_event@1",
+      "event_id": "event-FI-5C-2",
+      "spec_id": "spec-FI-5C-2",
+      "cert_id": "cert-FI-5C-2",
+      "ag_contract_id": null,
+      "discrepancy_cert_id": null,
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "step_index": 10,
+      "timestamp": {
+        "num": 5,
+        "den": 1
+      },
+      "time_unit": "min",
+      "previous_mode": "Nominal",
+      "new_mode": "Fallback",
+      "active_triggers": [
+        "dropout_or_staleness_exceeded"
+      ],
+      "primary_trigger": "dropout_or_staleness_exceeded",
+      "latch_engaged": true,
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "rational_evidence": {
+        "csv_row": {
+          "num": 105,
+          "den": 1
+        },
+        "wealth": {
+          "num": 1668693,
+          "den": 2000000
+        },
+        "cusum": {
+          "num": 0,
+          "den": 1
+        },
+        "dropouts": {
+          "num": 1,
+          "den": 1
+        },
+        "age_min": {
+          "num": 1,
+          "den": 2
+        }
+      },
+      "symbolic_evidence": {
+        "csv_time": "18:13:00"
+      },
+      "recalibration_required": true,
+      "summary": "dropout_or_staleness_exceeded at row 105, 18:13:00"
+    }
+  ],
+  "fault_injections": [
+    {
+      "id": "FI-5C-1",
+      "category": "real_data_detection",
+      "passed": true,
+      "verdict": "rejected_assumption_violation",
+      "active_triggers": [
+        "layer1_discrepancy_breach"
+      ],
+      "primary_trigger": "layer1_discrepancy_breach",
+      "provenance_tier": "real_experimental_time_series",
+      "step_index": 103,
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "timestamp": "16:23:30",
+      "csv_row": 103,
+      "dominant_bank": "mass_balance_parity",
+      "csv_label_latency_s": 1050,
+      "yaml_latency_s": 1110,
+      "evidence": {
+        "csv_row": {
+          "num": 103,
+          "den": 1
+        },
+        "wealth": {
+          "num": 834903,
+          "den": 800000
+        },
+        "cusum": {
+          "num": 17482153339,
+          "den": 125000000
+        },
+        "dropouts": {
+          "num": 0,
+          "den": 1
+        },
+        "age_min": {
+          "num": 0,
+          "den": 1
+        },
+        "heater_tracking": {
+          "num": 49999,
+          "den": 400000
+        },
+        "column_thermal_parity": {
+          "num": 3,
+          "den": 250
+        },
+        "mass_balance_parity": {
+          "num": 17982153339,
+          "den": 125000000
+        },
+        "pressure_margin": {
+          "num": 428833,
+          "den": 500000
+        },
+        "residual": {
+          "num": 17982153339,
+          "den": 125000000
+        },
+        "bound": {
+          "num": 6,
+          "den": 1
+        },
+        "PIC101_mbar": {
+          "num": 960428833,
+          "den": 1000000
+        }
+      }
+    },
+    {
+      "id": "FI-5C-2",
+      "category": "synthetic_fault_injection",
+      "passed": true,
+      "verdict": "certified_fallback_latched",
+      "active_triggers": [
+        "dropout_or_staleness_exceeded"
+      ],
+      "primary_trigger": "dropout_or_staleness_exceeded",
+      "provenance_tier": "synthetic_fault_over_real_data",
+      "step_index": 10,
+      "fallback_action_commanded": "emergency_feed_reduction_shutdown",
+      "csv_rows": [
+        105,
+        106
+      ],
+      "consecutive_dropouts": 2,
+      "max_age_observed_min": {
+        "num": 1,
+        "den": 1
+      }
+    },
+    {
+      "id": "FI-5C-3",
+      "category": "lean_kernel_tamper",
+      "passed": true,
+      "verdict": "lean_kernel_rejection",
+      "exit_code": 1,
+      "tampered_threshold": {
+        "num": 144,
+        "den": 1
+      }
+    }
+  ],
+  "lean_axioms": {
+    "FormalChemLab.M5.CertC.heldoutNormalNoFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertC.anormalRunLayer1BreachCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertC.anormalRunFallbackLatched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertC.syntheticMultiSensorFaultCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

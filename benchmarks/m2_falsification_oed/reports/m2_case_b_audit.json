@@ -1,0 +1,3169 @@
+{
+  "case": "2B",
+  "evidence": "wet_lab",
+  "manifest": "data/manifest_2b_electrochem.json",
+  "equations": {
+    "M1": "E_rev + b*ln(j/j0) + j*R_ohm",
+    "M2": "E_rev + b*ln(j/j0) + j*R_ohm - c_mt*ln(1-j/j_lim)",
+    "M3": "E_rev + b1*ln(j/j0) + j*R_ohm + (b2-b1)*ln(1+j/j_tr)",
+    "temkinVTIntermediate": "theta=gamma=1/2: alpha=1, rho=1",
+    "temkinVHIntermediate": "theta=gamma=beta=1/2: alpha=1, rho=3/2",
+    "ecIrrev2": "alpha=(k1m+kc*beta)/(c*k1p+k1m+kc), rho=1-c*k1p/(c*k1p+k1m+kc)"
+  },
+  "contracts": {
+    "mechanism_ref@1": 6,
+    "observable_observation@1": 21,
+    "model_discrepancy_cert@1": 63,
+    "parameter_interval@1": 16,
+    "discrimination_task@1": 5,
+    "discrimination_result@1": 5
+  },
+  "lean": {
+    "version": "4.36.0",
+    "exit_code": 0,
+    "axiom_checks": 18,
+    "axioms": "reports/m2_case_b_axioms.txt",
+    "command": "lake env lean ../benchmarks/m2_falsification_oed/outputs/case_2b/GeneratedDiscCertB.lean",
+    "scope": "Rational endpoint implications. CSV reduction and logarithm evaluation in Python."
+  },
+  "fault_injection": {
+    "overlapping_witness": {
+      "python_rejected": true,
+      "pair": [
+        "temkinVTIntermediate",
+        "temkinVHIntermediate"
+      ],
+      "gap": "0",
+      "exit_code": 1,
+      "rejected": true,
+      "theorem": "invalidSplit"
+    },
+    "swapped_observation": {
+      "rejected": true,
+      "expected": [
+        "pem60-19"
+      ],
+      "supplied": "pem60-1",
+      "error": "observation IDs must identify exactly the supplied observations"
+    },
+    "tampered_endpoint": {
+      "old": "95941323/50000000",
+      "new": "193451901/100000000",
+      "exit_code": 1,
+      "rejected": true,
+      "theorem": "pemGap"
+    }
+  },
+  "2B-1": {
+    "boxes": {
+      "M1": {
+        "E_rev": [
+          "239/200",
+          "241/200"
+        ],
+        "R_ohm": [
+          "1793/10000",
+          "113/625"
+        ],
+        "j0": [
+          "688518319/500000000000000",
+          "8606479/6250000000000"
+        ],
+        "b": [
+          "24471/1000000",
+          "3059/125000"
+        ]
+      },
+      "M2": {
+        "E_rev": [
+          "239/200",
+          "241/200"
+        ],
+        "R_ohm": [
+          "1793/10000",
+          "113/625"
+        ],
+        "c_mt": [
+          "1/100",
+          "3/100"
+        ],
+        "j_lim": [
+          "4",
+          "6"
+        ],
+        "j0": [
+          "1057773/976562500000",
+          "1083159553/1000000000000000"
+        ],
+        "b": [
+          "23901/1000000",
+          "11951/500000"
+        ]
+      },
+      "M3": {
+        "E_rev": [
+          "239/200",
+          "241/200"
+        ],
+        "R_ohm": [
+          "1793/10000",
+          "113/625"
+        ],
+        "j_tr": [
+          "3/10",
+          "3/10"
+        ],
+        "j0": [
+          "17079/1000000000000000",
+          "427/25000000000000"
+        ],
+        "b1": [
+          "11387/1000000",
+          "2847/250000"
+        ],
+        "b2": [
+          "467/8000",
+          "7297/125000"
+        ]
+      }
+    },
+    "ASR_ohm_cm2": [
+      "17997979481855507/100000000000000000",
+      "4507297875083759/25000000000000000",
+      "1125181778768297/6250000000000000",
+      "17983159661270547/100000000000000000",
+      "44972031350279/250000000000000"
+    ],
+    "delta_V": "1/200",
+    "epsilon_V": "1/1000",
+    "calibration": "Ten setpoints <=0.5 A/cm^2, OLS with intercept, HFR midpoint, nominal E_rev and nominal transport or transition parameters. Nine higher setpoints excluded from calibration. Offline selection.",
+    "priors": "Fitted b and j0 have rounding widths only. E_rev, R_ohm and assumed 5 mV discrepancy apply to all models. M2 j_lim in [4,6] is a scenario, not identified by the dataset. Sensitivity uses [2.01,6] at fixed kinetics.",
+    "cost": "1 + (j / (1 A/cm^2))^2 in relative stress units",
+    "baselines": "Point predictions at box midpoints, variance proxy bare width^2/12, noise variance (1 mV)^2, equal prior weights. Same interval verdicts.",
+    "tie_break": "Set count, maximum excess margin, minimum cost, source row order.",
+    "bv_exclusion": {
+      "j_A_cm2": "1/50",
+      "symmetric_BV_minus_forward_Tafel_mV": [
+        "5800329/50000000000000",
+        "725071/6250000000000"
+      ],
+      "formula": "1000*b*ln((1+sqrt(1+4*(j0/j)^2))/2), M1 fit, decreasing in j",
+      "exclusion": "Upper bound below 1e-6 mV throughout the grid, assumed radius 1 mV."
+    },
+    "selections": {
+      "set_disjointness": {
+        "j": "2",
+        "score": "1",
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      },
+      "max_interval_separation": {
+        "j": "2",
+        "score": "273851/20000000",
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      },
+      "cost_weighted_separation": {
+        "j": "2",
+        "score": "273851/100000000",
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      },
+      "hunter_reiner": {
+        "j": "2",
+        "score": 0.002512329695534151,
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      },
+      "box_hill": {
+        "j": "2",
+        "score": 15.82562359537754,
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      },
+      "bff83": {
+        "j": "2",
+        "score": 49.52685489919727,
+        "cumulative_cost": "5",
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "eliminated": [
+          "M1",
+          "M2"
+        ],
+        "surviving": [
+          "M3"
+        ]
+      }
+    },
+    "comparisons": {
+      "set_disjointness": {
+        "observation_id": "pem60-19",
+        "bound_interpretation": "standard_uncertainty",
+        "falsified_ref_ids": [
+          "M1",
+          "M2"
+        ],
+        "verdicts": {
+          "pem60-19-M1": "inconsistent_at_coverage",
+          "pem60-19-M2": "inconsistent_at_coverage",
+          "pem60-19-M3": "consistent"
+        },
+        "criterion": "set_disjointness"
+      },
+      "max_interval_separation": {
+        "observation_id": "pem60-19",
+        "bound_interpretation": "standard_uncertainty",
+        "falsified_ref_ids": [
+          "M1",
+          "M2"
+        ],
+        "verdicts": {
+          "pem60-19-M1": "inconsistent_at_coverage",
+          "pem60-19-M2": "inconsistent_at_coverage",
+          "pem60-19-M3": "consistent"
+        },
+        "criterion": "max_interval_separation"
+      },
+      "cost_weighted_separation": {
+        "observation_id": "pem60-19",
+        "bound_interpretation": "standard_uncertainty",
+        "falsified_ref_ids": [
+          "M1",
+          "M2"
+        ],
+        "verdicts": {
+          "pem60-19-M1": "inconsistent_at_coverage",
+          "pem60-19-M2": "inconsistent_at_coverage",
+          "pem60-19-M3": "consistent"
+        },
+        "criterion": "cost_weighted_separation"
+      }
+    },
+    "pool": [
+      {
+        "u": "1/50",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "2501/2500",
+        "observed_V": [
+          "2886779269465639/2000000000000000",
+          "2890779269465639/2000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "71655257/50000000",
+            "144314473/100000000"
+          ],
+          "M2": [
+            "143341337/100000000",
+            "144357019/100000000"
+          ],
+          "M3": [
+            "17992393/12500000",
+            "18118039/12500000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "71405257/50000000",
+            "144814473/100000000"
+          ],
+          "M2": [
+            "142841337/100000000",
+            "144857019/100000000"
+          ],
+          "M3": [
+            "17929893/12500000",
+            "18180539/12500000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "719062467/500000000",
+            "287624987/200000000"
+          ],
+          [
+            "1438480061/1000000000",
+            "719240031/500000000"
+          ],
+          [
+            "1128451/781250",
+            "1444417281/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 7.49703022345065e-05,
+          "box_hill": 0.8810199656270704,
+          "bff83": 2.103901887848598
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-1",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-1-M1": "consistent",
+            "pem60-1-M2": "consistent",
+            "pem60-1-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "1/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "626/625",
+        "observed_V": [
+          "182227742038853/125000000000000",
+          "182477742038853/125000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "72682657/50000000",
+            "146372343/100000000"
+          ],
+          "M2": [
+            "145359979/100000000",
+            "146390493/100000000"
+          ],
+          "M3": [
+            "145371887/100000000",
+            "146380137/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "72432657/50000000",
+            "146872343/100000000"
+          ],
+          "M2": [
+            "144859979/100000000",
+            "146890493/100000000"
+          ],
+          "M3": [
+            "144871887/100000000",
+            "146880137/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "729344143/500000000",
+            "1458688287/1000000000"
+          ],
+          [
+            "729364401/500000000",
+            "1458728803/1000000000"
+          ],
+          [
+            "364690031/250000000",
+            "11670081/8000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 7.783292985956822e-09,
+          "box_hill": 0.00027117011350641075,
+          "bff83": 0.00027273042626746783
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-2",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-2-M1": "consistent",
+            "pem60-2-M2": "consistent",
+            "pem60-2-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "2/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "629/625",
+        "observed_V": [
+          "14779838419259343/10000000000000000",
+          "14799838419259343/10000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "29555743/20000000",
+            "148791813/100000000"
+          ],
+          "M2": [
+            "36935151/25000000",
+            "148800911/100000000"
+          ],
+          "M3": [
+            "14740099/10000000",
+            "37103833/25000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "29455743/20000000",
+            "149291813/100000000"
+          ],
+          "M2": [
+            "36810151/25000000",
+            "149300911/100000000"
+          ],
+          "M3": [
+            "14690099/10000000",
+            "37228833/25000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1482852637/1000000000",
+            "741426319/500000000"
+          ],
+          [
+            "1482660003/1000000000",
+            "370665001/250000000"
+          ],
+          [
+            "1479081607/1000000000",
+            "184885201/125000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 2.706268963349196e-05,
+          "box_hill": 0.30927122382737143,
+          "bff83": 0.743480827073081
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-3",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-3-M1": "consistent",
+            "pem60-3-M2": "consistent",
+            "pem60-3-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "3/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "634/625",
+        "observed_V": [
+          "2989242703861181/2000000000000000",
+          "2993242703861181/2000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "583938/390625",
+            "150507267/100000000"
+          ],
+          "M2": [
+            "29886737/20000000",
+            "150524023/100000000"
+          ],
+          "M3": [
+            "29810031/20000000",
+            "150070557/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "4655879/3125000",
+            "151007267/100000000"
+          ],
+          "M2": [
+            "29786737/20000000",
+            "151024023/100000000"
+          ],
+          "M3": [
+            "29710031/20000000",
+            "150570557/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "93748561/62500000",
+            "1499976977/1000000000"
+          ],
+          [
+            "749858247/500000000",
+            "299943299/200000000"
+          ],
+          [
+            "1495603563/1000000000",
+            "373900891/250000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 3.611079833092862e-05,
+          "box_hill": 0.4055013912985292,
+          "bff83": 0.9893722315297012
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-4",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-4-M1": "consistent",
+            "pem60-4-M2": "consistent",
+            "pem60-4-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "4/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "641/625",
+        "observed_V": [
+          "1509506508810497/1000000000000000",
+          "1511506508810497/1000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "30181863/20000000",
+            "151934483/100000000"
+          ],
+          "M2": [
+            "1508453/1000000",
+            "151965929/100000000"
+          ],
+          "M3": [
+            "37630597/25000000",
+            "151548837/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "30081863/20000000",
+            "152434483/100000000"
+          ],
+          "M2": [
+            "1503453/1000000",
+            "152465929/100000000"
+          ],
+          "M3": [
+            "37505597/25000000",
+            "152048837/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "378554747/250000000",
+            "1514218989/1000000000"
+          ],
+          [
+            "1513959137/1000000000",
+            "756979569/500000000"
+          ],
+          [
+            "377589031/250000000",
+            "12082849/8000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 2.7970938985277145e-05,
+          "box_hill": 0.3099303719010633,
+          "bff83": 0.763725719275163
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-5",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-5-M1": "consistent",
+            "pem60-5-M2": "consistent",
+            "pem60-5-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "1/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "26/25",
+        "observed_V": [
+          "15226786912875559/10000000000000000",
+          "15246786912875559/10000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "15217257/10000000",
+            "153203759/100000000"
+          ],
+          "M2": [
+            "152102709/100000000",
+            "153253901/100000000"
+          ],
+          "M3": [
+            "151885467/100000000",
+            "30583591/20000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "15167257/10000000",
+            "153703759/100000000"
+          ],
+          "M2": [
+            "151602709/100000000",
+            "153753901/100000000"
+          ],
+          "M3": [
+            "151385467/100000000",
+            "30683591/20000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "763440823/500000000",
+            "1526881647/1000000000"
+          ],
+          [
+            "763330289/500000000",
+            "1526660579/1000000000"
+          ],
+          [
+            "1524017107/1000000000",
+            "381004277/250000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 1.5242398380226623e-05,
+          "box_hill": 0.16877156268582577,
+          "bff83": 0.41558094357842346
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-6",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-6-M1": "consistent",
+            "pem60-6-M2": "consistent",
+            "pem60-6-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "6/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "661/625",
+        "observed_V": [
+          "614576621837273/400000000000000",
+          "615376621837273/400000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "153335929/100000000",
+            "154373137/100000000"
+          ],
+          "M2": [
+            "38315649/25000000",
+            "19305579/12500000"
+          ],
+          "M3": [
+            "153171893/100000000",
+            "30842083/20000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "152835929/100000000",
+            "154873137/100000000"
+          ],
+          "M2": [
+            "38190649/25000000",
+            "19368079/12500000"
+          ],
+          "M3": [
+            "152671893/100000000",
+            "30942083/20000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "96159083/62500000",
+            "1538545329/1000000000"
+          ],
+          [
+            "769193851/500000000",
+            "1538387703/1000000000"
+          ],
+          [
+            "1536911539/1000000000",
+            "76845577/50000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 4.873170517796927e-06,
+          "box_hill": 0.05793842462489227,
+          "bff83": 0.1337794581841831
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-7",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-7-M1": "consistent",
+            "pem60-7-M2": "consistent",
+            "pem60-7-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "7/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "674/625",
+        "observed_V": [
+          "15479598307502533/10000000000000000",
+          "15499598307502533/10000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "154430351/100000000",
+            "77736787/50000000"
+          ],
+          "M2": [
+            "24118/15625",
+            "155568369/100000000"
+          ],
+          "M3": [
+            "154400389/100000000",
+            "7772247/5000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "153930351/100000000",
+            "77986787/50000000"
+          ],
+          "M2": [
+            "192319/125000",
+            "156068369/100000000"
+          ],
+          "M3": [
+            "153900389/100000000",
+            "7797247/5000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "774759813/500000000",
+            "1549519627/1000000000"
+          ],
+          [
+            "48420091/31250000",
+            "1549442913/1000000000"
+          ],
+          [
+            "1549226643/1000000000",
+            "387306661/250000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 1.38495969681814e-07,
+          "box_hill": 0.009880759782077576,
+          "bff83": 0.004257524230990936
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-8",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-8-M1": "consistent",
+            "pem60-8-M2": "consistent",
+            "pem60-8-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "2/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "29/25",
+        "observed_V": [
+          "791237640249779/500000000000000",
+          "792237640249779/500000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "15745477/10000000",
+            "158516029/100000000"
+          ],
+          "M2": [
+            "157380491/100000000",
+            "158688863/100000000"
+          ],
+          "M3": [
+            "31568347/20000000",
+            "3972609/2500000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "15695477/10000000",
+            "159016029/100000000"
+          ],
+          "M2": [
+            "156880491/100000000",
+            "159188863/100000000"
+          ],
+          "M3": [
+            "31468347/20000000",
+            "3985109/2500000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1579853997/1000000000",
+            "789926999/500000000"
+          ],
+          [
+            "395022257/250000000",
+            "1580089029/1000000000"
+          ],
+          [
+            "1583730477/1000000000",
+            "791865239/500000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 2.834249630140749e-05,
+          "box_hill": 0.2966912892836354,
+          "bff83": 0.7226182273001694
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-9",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-9-M1": "consistent",
+            "pem60-9-M2": "consistent",
+            "pem60-9-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "12/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "769/625",
+        "observed_V": [
+          "1002804991277613/625000000000000",
+          "1004054991277613/625000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "159335329/100000000",
+            "160408607/100000000"
+          ],
+          "M2": [
+            "159265047/100000000",
+            "80319233/50000000"
+          ],
+          "M3": [
+            "9999513/6250000",
+            "161066873/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "158835329/100000000",
+            "160908607/100000000"
+          ],
+          "M2": [
+            "158765047/100000000",
+            "80569233/50000000"
+          ],
+          "M3": [
+            "9968263/6250000",
+            "161566873/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1598719679/1000000000",
+            "4995999/3125000"
+          ],
+          [
+            "1599201673/1000000000",
+            "799600837/500000000"
+          ],
+          [
+            "401323851/250000000",
+            "321059081/200000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 8.060604232829599e-05,
+          "box_hill": 0.7956646668123125,
+          "bff83": 2.0373635268927406
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": true,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-10",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-10-M1": "consistent",
+            "pem60-10-M2": "consistent",
+            "pem60-10-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "3/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "34/25",
+        "observed_V": [
+          "8179561030619907/5000000000000000",
+          "8189561030619907/5000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "20254123/12500000",
+            "163124283/100000000"
+          ],
+          "M2": [
+            "161971961/100000000",
+            "163445481/100000000"
+          ],
+          "M3": [
+            "16307029/10000000",
+            "32832601/20000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "20191623/12500000",
+            "163624283/100000000"
+          ],
+          "M2": [
+            "161471961/100000000",
+            "163945481/100000000"
+          ],
+          "M3": [
+            "16257029/10000000",
+            "32932601/20000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "50805823/31250000",
+            "1625786337/1000000000"
+          ],
+          [
+            "203334911/125000000",
+            "1626679289/1000000000"
+          ],
+          [
+            "818083237/500000000",
+            "65446659/40000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 0.00019855131990472247,
+          "box_hill": 1.8548957637617307,
+          "bff83": 4.925664664928417
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-11",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [],
+          "verdicts": {
+            "pem60-11-M1": "consistent",
+            "pem60-11-M2": "consistent",
+            "pem60-11-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "18/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "949/625",
+        "observed_V": [
+          "8326345216518983/5000000000000000",
+          "8336345216518983/5000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "164630743/100000000",
+            "165740061/100000000"
+          ],
+          "M2": [
+            "822909/500000",
+            "83079331/50000000"
+          ],
+          "M3": [
+            "166017603/100000000",
+            "83564181/50000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "164130743/100000000",
+            "166240061/100000000"
+          ],
+          "M2": [
+            "820409/500000",
+            "83329331/50000000"
+          ],
+          "M3": [
+            "165517603/100000000",
+            "83814181/50000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "825927009/500000000",
+            "1651854019/1000000000"
+          ],
+          [
+            "1653196077/1000000000",
+            "826598039/500000000"
+          ],
+          [
+            "832864913/500000000",
+            "1665729827/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 0.00035143404454317755,
+          "box_hill": 3.13704739476592,
+          "bff83": 8.543412686583716
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-12",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1"
+          ],
+          "verdicts": {
+            "pem60-12-M1": "inconsistent_at_coverage",
+            "pem60-12-M2": "consistent",
+            "pem60-12-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "22/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "1109/625",
+        "observed_V": [
+          "852225435799393/500000000000000",
+          "853225435799393/500000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "41997651/25000000",
+            "84561971/50000000"
+          ],
+          "M2": [
+            "33592199/20000000",
+            "10605071/6250000"
+          ],
+          "M3": [
+            "169799563/100000000",
+            "170934371/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "41872651/25000000",
+            "84811971/50000000"
+          ],
+          "M2": [
+            "33492199/20000000",
+            "10636321/6250000"
+          ],
+          "M3": [
+            "169299563/100000000",
+            "171434371/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1685572731/1000000000",
+            "421393183/250000000"
+          ],
+          [
+            "421890601/250000000",
+            "337512481/200000000"
+          ],
+          [
+            "170366967/100000000",
+            "1703669671/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-1/500",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 0.0005909020274373136,
+          "box_hill": 4.9950253665893705,
+          "bff83": 13.974570554487661
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "0",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-1/500",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-13",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-13-M1": "inconsistent_at_coverage",
+            "pem60-13-M2": "inconsistent_at_coverage",
+            "pem60-13-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "26/25",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "1301/625",
+        "observed_V": [
+          "8708121925383227/5000000000000000",
+          "8718121925383227/5000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "85634101/50000000",
+            "172425557/100000000"
+          ],
+          "M2": [
+            "8563041/5000000",
+            "4328279/2500000"
+          ],
+          "M3": [
+            "43364013/25000000",
+            "87307451/50000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "85384101/50000000",
+            "172925557/100000000"
+          ],
+          "M2": [
+            "8538041/5000000",
+            "4340779/2500000"
+          ],
+          "M3": [
+            "43239013/25000000",
+            "87557451/50000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "343693759/200000000",
+            "429617199/250000000"
+          ],
+          [
+            "172115543/100000000",
+            "1721155431/1000000000"
+          ],
+          [
+            "870177383/500000000",
+            "1740354767/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "0",
+          "max_interval_separation": "-33901/20000000",
+          "cost_weighted_separation": "0",
+          "hunter_reiner": 0.0008548282298788614,
+          "box_hill": 6.8738356874307724,
+          "bff83": 19.66856354917433
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "6099/20000000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [],
+        "max_margin_V": "-33901/20000000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-14",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-14-M1": "inconsistent_at_coverage",
+            "pem60-14-M2": "inconsistent_at_coverage",
+            "pem60-14-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "6/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "61/25",
+        "observed_V": [
+          "4443450661414857/2500000000000000",
+          "4448450661414857/2500000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "10905449/6250000",
+            "175668553/100000000"
+          ],
+          "M2": [
+            "34900887/20000000",
+            "176532709/100000000"
+          ],
+          "M3": [
+            "177017793/100000000",
+            "4455017/2500000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "10874199/6250000",
+            "176168553/100000000"
+          ],
+          "M2": [
+            "34800887/20000000",
+            "177032709/100000000"
+          ],
+          "M3": [
+            "176517793/100000000",
+            "4467517/2500000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1750778687/1000000000",
+            "27355917/15625000"
+          ],
+          [
+            "877104307/500000000",
+            "350841723/200000000"
+          ],
+          [
+            "888046181/500000000",
+            "1776092363/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "1",
+          "max_interval_separation": "3731/2500000",
+          "cost_weighted_separation": "3731/6100000",
+          "hunter_reiner": 0.0011314448994866036,
+          "box_hill": 8.683903903709417,
+          "bff83": 25.33691672602424
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "8731/2500000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "max_margin_V": "3731/2500000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-15",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-15-M1": "inconsistent_at_coverage",
+            "pem60-15-M2": "inconsistent_at_coverage",
+            "pem60-15-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "7/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "74/25",
+        "observed_V": [
+          "909846350626171/500000000000000",
+          "910846350626171/500000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "178450407/100000000",
+            "179661791/100000000"
+          ],
+          "M2": [
+            "17850143/10000000",
+            "45184871/25000000"
+          ],
+          "M3": [
+            "45341857/25000000",
+            "45645089/25000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "177950407/100000000",
+            "180161791/100000000"
+          ],
+          "M2": [
+            "17800143/10000000",
+            "45309871/25000000"
+          ],
+          "M3": [
+            "45216857/25000000",
+            "45770089/25000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "895280493/500000000",
+            "1790560987/1000000000"
+          ],
+          [
+            "1794984391/1000000000",
+            "224373049/125000000"
+          ],
+          [
+            "909869459/500000000",
+            "1819738919/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "1",
+          "max_interval_separation": "505637/100000000",
+          "cost_weighted_separation": "505637/296000000",
+          "hunter_reiner": 0.00148370487113963,
+          "box_hill": 10.78457376929367,
+          "bff83": 32.14017055934485
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "705637/100000000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "max_margin_V": "505637/100000000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-16",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-16-M1": "inconsistent_at_coverage",
+            "pem60-16-M2": "inconsistent_at_coverage",
+            "pem60-16-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "8/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "89/25",
+        "observed_V": [
+          "931209307259369/500000000000000",
+          "932209307259369/500000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "182363171/100000000",
+            "183604569/100000000"
+          ],
+          "M2": [
+            "36490207/20000000",
+            "184914779/100000000"
+          ],
+          "M3": [
+            "2900439/1562500",
+            "186871059/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "181863171/100000000",
+            "184104569/100000000"
+          ],
+          "M2": [
+            "36390207/20000000",
+            "185414779/100000000"
+          ],
+          "M3": [
+            "5785253/3125000",
+            "187371059/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1829838699/1000000000",
+            "18298387/10000000"
+          ],
+          [
+            "45883229/25000000",
+            "1835329161/1000000000"
+          ],
+          [
+            "1862495777/1000000000",
+            "931247889/500000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "1",
+          "max_interval_separation": "823527/100000000",
+          "cost_weighted_separation": "823527/356000000",
+          "hunter_reiner": 0.0018346549811740131,
+          "box_hill": 12.675277510434471,
+          "bff83": 38.47780142537854
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "1023527/100000000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "max_margin_V": "823527/100000000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-17",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-17-M1": "inconsistent_at_coverage",
+            "pem60-17-M2": "inconsistent_at_coverage",
+            "pem60-17-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "9/5",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "106/25",
+        "observed_V": [
+          "1902565221500389/1000000000000000",
+          "1904565221500389/1000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "93118699/50000000",
+            "187508807/100000000"
+          ],
+          "M2": [
+            "46591267/25000000",
+            "94536669/50000000"
+          ],
+          "M3": [
+            "94909239/50000000",
+            "191091473/100000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "92868699/50000000",
+            "188008807/100000000"
+          ],
+          "M2": [
+            "46466267/25000000",
+            "94786669/50000000"
+          ],
+          "M3": [
+            "94659239/50000000",
+            "191591473/100000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1868731027/1000000000",
+            "467182757/250000000"
+          ],
+          [
+            "468841711/250000000",
+            "375073369/200000000"
+          ],
+          [
+            "1904549753/1000000000",
+            "952274877/500000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "1",
+          "max_interval_separation": "1109671/100000000",
+          "cost_weighted_separation": "1109671/424000000",
+          "hunter_reiner": 0.002178657408825177,
+          "box_hill": 14.35199080129387,
+          "bff83": 44.278937443098705
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "1309671/100000000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "max_margin_V": "1109671/100000000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-18",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-18-M1": "inconsistent_at_coverage",
+            "pem60-18-M2": "inconsistent_at_coverage",
+            "pem60-18-M3": "consistent"
+          }
+        }
+      },
+      {
+        "u": "2",
+        "o": "mean_cell_voltage",
+        "epsilon_obs": "1/1000",
+        "cost": "5",
+        "observed_V": [
+          "9722419354838707/5000000000000000",
+          "9732419354838707/5000000000000000"
+        ],
+        "bare_V": {
+          "M1": [
+            "95040613/50000000",
+            "95691323/50000000"
+          ],
+          "M2": [
+            "190251681/100000000",
+            "193227101/100000000"
+          ],
+          "M3": [
+            "193951901/100000000",
+            "7810197/4000000"
+          ]
+        },
+        "envelopes": {
+          "M1": [
+            "94790613/50000000",
+            "95941323/50000000"
+          ],
+          "M2": [
+            "189751681/100000000",
+            "193727101/100000000"
+          ],
+          "M3": [
+            "193451901/100000000",
+            "7830197/4000000"
+          ]
+        },
+        "subboxes": {
+          "M1": 4,
+          "M2": 4,
+          "M3": 4
+        },
+        "nominal_V": [
+          [
+            "1907319357/1000000000",
+            "953659679/500000000"
+          ],
+          [
+            "1915185889/1000000000",
+            "191518589/100000000"
+          ],
+          [
+            "121627133/62500000",
+            "1946034129/1000000000"
+          ]
+        ],
+        "scores": {
+          "set_disjointness": "1",
+          "max_interval_separation": "273851/20000000",
+          "cost_weighted_separation": "273851/100000000",
+          "hunter_reiner": 0.002512329695534151,
+          "box_hill": 15.82562359537754,
+          "bff83": 49.52685489919727
+        },
+        "gaps_V": {
+          "M1-M2": "0",
+          "M1-M3": "313851/20000000",
+          "M2-M3": "0"
+        },
+        "guaranteed_pairs": [
+          [
+            "M1",
+            "M3"
+          ]
+        ],
+        "max_margin_V": "273851/20000000",
+        "min_margin_V": "-1/500",
+        "calibration": false,
+        "wider_j_lim_M2_disjoint": false,
+        "evaluation": {
+          "observation_id": "pem60-19",
+          "bound_interpretation": "standard_uncertainty",
+          "falsified_ref_ids": [
+            "M1",
+            "M2"
+          ],
+          "verdicts": {
+            "pem60-19-M1": "inconsistent_at_coverage",
+            "pem60-19-M2": "inconsistent_at_coverage",
+            "pem60-19-M3": "consistent"
+          }
+        }
+      }
+    ],
+    "missed_points": {
+      "M1": 8,
+      "M2": 7,
+      "M3": 0
+    },
+    "M2_wider_prior_missed_points": 0
+  },
+  "2B-2": {
+    "tafel": {
+      "NiFeC": {
+        "M1": {
+          "steps": [
+            {
+              "applied_V": "1/2",
+              "steady_A": "5091/125000000",
+              "Rs_ohm": "42567/5000",
+              "corrected_V": "312283291403/625000000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "21/40",
+              "steady_A": "103/1000000",
+              "Rs_ohm": "27097/5000",
+              "corrected_V": "2622209009/5000000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "11/20",
+              "steady_A": "3017/12500000",
+              "Rs_ohm": "15271/2000",
+              "corrected_V": "13703927393/25000000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "23/40",
+              "steady_A": "38/78125",
+              "Rs_ohm": "10203/1250",
+              "corrected_V": "223058519/390625000",
+              "samples": 440
+            },
+            {
+              "applied_V": "3/5",
+              "steady_A": "10389/12500000",
+              "Rs_ohm": "88609/10000",
+              "corrected_V": "74079441099/125000000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "5/8",
+              "steady_A": "2997/2500000",
+              "Rs_ohm": "40319/5000",
+              "corrected_V": "7691663957/12500000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "13/20",
+              "steady_A": "1981/1250000",
+              "Rs_ohm": "2779/400",
+              "corrected_V": "319494801/500000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "27/40",
+              "steady_A": "4893/2500000",
+              "Rs_ohm": "33593/5000",
+              "corrected_V": "8273129451/12500000000",
+              "samples": 440
+            },
+            {
+              "applied_V": "7/10",
+              "steady_A": "1407/625000",
+              "Rs_ohm": "46379/10000",
+              "corrected_V": "4309744747/6250000000",
+              "samples": 440
+            }
+          ],
+          "all_nine": {
+            "slope_mV_dec": [
+              "100371414809/1000000000",
+              "10037141481/100000000"
+            ],
+            "alpha_app": [
+              "589404361/1000000000",
+              "294702181/500000000"
+            ]
+          },
+          "low_five": {
+            "slope_mV_dec": [
+              "70028052623/1000000000",
+              "4376753289/62500000"
+            ],
+            "alpha_app": [
+              "844795013/1000000000",
+              "422397507/500000000"
+            ]
+          },
+          "high_four": {
+            "slope_mV_dec": [
+              "261813132387/1000000000",
+              "65453283097/250000000"
+            ],
+            "alpha_app": [
+              "225960207/1000000000",
+              "14122513/62500000"
+            ]
+          }
+        },
+        "M2": {
+          "steps": [
+            {
+              "applied_V": "1/2",
+              "steady_A": "1257/50000000",
+              "Rs_ohm": "42567/5000",
+              "corrected_V": "124946493281/250000000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "21/40",
+              "steady_A": "13671/250000000",
+              "Rs_ohm": "27097/5000",
+              "corrected_V": "655879556913/1250000000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "11/20",
+              "steady_A": "3149/25000000",
+              "Rs_ohm": "15271/2000",
+              "corrected_V": "27451911621/50000000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "23/40",
+              "steady_A": "6489/25000000",
+              "Rs_ohm": "10203/1250",
+              "corrected_V": "17902542733/31250000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "3/5",
+              "steady_A": "5831/12500000",
+              "Rs_ohm": "88609/10000",
+              "corrected_V": "74483320921/125000000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "5/8",
+              "steady_A": "18297/25000000",
+              "Rs_ohm": "40319/5000",
+              "corrected_V": "77387283257/125000000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "13/20",
+              "steady_A": "261/250000",
+              "Rs_ohm": "2779/400",
+              "corrected_V": "64274681/100000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "27/40",
+              "steady_A": "339/250000",
+              "Rs_ohm": "33593/5000",
+              "corrected_V": "832361973/1250000000",
+              "samples": 360
+            },
+            {
+              "applied_V": "7/10",
+              "steady_A": "4083/2500000",
+              "Rs_ohm": "46379/10000",
+              "corrected_V": "17310634543/25000000000",
+              "samples": 360
+            }
+          ],
+          "all_nine": {
+            "slope_mV_dec": [
+              "19814310553/200000000",
+              "49535776383/500000000"
+            ],
+            "alpha_app": [
+              "149284401/250000000",
+              "119427521/200000000"
+            ]
+          },
+          "low_five": {
+            "slope_mV_dec": [
+              "74569224891/1000000000",
+              "18642306223/250000000"
+            ],
+            "alpha_app": [
+              "793348057/1000000000",
+              "396674029/500000000"
+            ]
+          },
+          "high_four": {
+            "slope_mV_dec": [
+              "204816222847/1000000000",
+              "1600126741/7812500"
+            ],
+            "alpha_app": [
+              "72210283/250000000",
+              "288841133/1000000000"
+            ]
+          }
+        }
+      },
+      "NiFeP": {
+        "M1": {
+          "steps": [
+            {
+              "applied_V": "1/2",
+              "steady_A": "3763/25000000",
+              "Rs_ohm": "42289/4000",
+              "corrected_V": "49840866493/100000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "21/40",
+              "steady_A": "4813/12500000",
+              "Rs_ohm": "133943/20000",
+              "corrected_V": "130605332341/250000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "11/20",
+              "steady_A": "2673/3125000",
+              "Rs_ohm": "150789/20000",
+              "corrected_V": "33971941003/62500000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "23/40",
+              "steady_A": "939/625000",
+              "Rs_ohm": "40707/5000",
+              "corrected_V": "1758651127/3125000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "3/5",
+              "steady_A": "2797/1250000",
+              "Rs_ohm": "34743/4000",
+              "corrected_V": "2902823829/5000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "5/8",
+              "steady_A": "7379/2500000",
+              "Rs_ohm": "179917/20000",
+              "corrected_V": "29922392457/50000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "13/20",
+              "steady_A": "9687/2500000",
+              "Rs_ohm": "45119/5000",
+              "corrected_V": "7687932247/12500000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "27/40",
+              "steady_A": "14/3125",
+              "Rs_ohm": "4611/500",
+              "corrected_V": "1980267/3125000",
+              "samples": 300
+            },
+            {
+              "applied_V": "7/10",
+              "steady_A": "1289/250000",
+              "Rs_ohm": "97419/10000",
+              "corrected_V": "1624426909/2500000000",
+              "samples": 300
+            }
+          ],
+          "all_nine": {
+            "slope_mV_dec": [
+              "5877708311/62500000",
+              "94043332977/1000000000"
+            ],
+            "alpha_app": [
+              "629064791/1000000000",
+              "78633099/125000000"
+            ]
+          },
+          "low_five": {
+            "slope_mV_dec": [
+              "68528665599/1000000000",
+              "5353802/78125"
+            ],
+            "alpha_app": [
+              "863278879/1000000000",
+              "5395493/6250000"
+            ]
+          },
+          "high_four": {
+            "slope_mV_dec": [
+              "10594436699/50000000",
+              "211888733981/1000000000"
+            ],
+            "alpha_app": [
+              "279200071/1000000000",
+              "34900009/125000000"
+            ]
+          }
+        }
+      },
+      "NiFeB": {
+        "M1": {
+          "steps": [
+            {
+              "applied_V": "1/2",
+              "steady_A": "2683/25000000",
+              "Rs_ohm": "13933/2500",
+              "corrected_V": "31212617761/62500000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "21/40",
+              "steady_A": "183/500000",
+              "Rs_ohm": "56339/10000",
+              "corrected_V": "2614689963/5000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "11/20",
+              "steady_A": "22517/25000000",
+              "Rs_ohm": "6153/1000",
+              "corrected_V": "13611452899/25000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "23/40",
+              "steady_A": "437/250000",
+              "Rs_ohm": "66763/10000",
+              "corrected_V": "1408324569/2500000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "3/5",
+              "steady_A": "6659/2500000",
+              "Rs_ohm": "72557/10000",
+              "corrected_V": "14516842937/25000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "5/8",
+              "steady_A": "11/3125",
+              "Rs_ohm": "37131/5000",
+              "corrected_V": "1169648/1953125",
+              "samples": 300
+            },
+            {
+              "applied_V": "13/20",
+              "steady_A": "12121/2500000",
+              "Rs_ohm": "4963/625",
+              "corrected_V": "955468477/1562500000",
+              "samples": 300
+            },
+            {
+              "applied_V": "27/40",
+              "steady_A": "1693/312500",
+              "Rs_ohm": "20691/2500",
+              "corrected_V": "492313887/781250000",
+              "samples": 300
+            },
+            {
+              "applied_V": "7/10",
+              "steady_A": "3011/500000",
+              "Rs_ohm": "12531/1000",
+              "corrected_V": "312269159/500000000",
+              "samples": 300
+            }
+          ],
+          "all_nine": {
+            "slope_mV_dec": [
+              "14965421711/200000000",
+              "18706777139/250000000"
+            ],
+            "alpha_app": [
+              "790613867/1000000000",
+              "197653467/250000000"
+            ]
+          },
+          "low_five": {
+            "slope_mV_dec": [
+              "5703297701/100000000",
+              "57032977011/1000000000"
+            ],
+            "alpha_app": [
+              "1037283213/1000000000",
+              "518641607/500000000"
+            ]
+          },
+          "high_four": {
+            "slope_mV_dec": [
+              "31692573879/250000000",
+              "126770295517/1000000000"
+            ],
+            "alpha_app": [
+              "466665707/1000000000",
+              "116666427/250000000"
+            ]
+          }
+        },
+        "M2": {
+          "steps": [
+            {
+              "applied_V": "1/2",
+              "steady_A": "6081/62500000",
+              "Rs_ohm": "13933/2500",
+              "corrected_V": "78040273427/156250000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "21/40",
+              "steady_A": "6081/62500000",
+              "Rs_ohm": "56339/10000",
+              "corrected_V": "327782402541/625000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "11/20",
+              "steady_A": "2363/3125000",
+              "Rs_ohm": "6153/1000",
+              "corrected_V": "1704210461/3125000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "23/40",
+              "steady_A": "3443/2500000",
+              "Rs_ohm": "66763/10000",
+              "corrected_V": "14145134991/25000000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "3/5",
+              "steady_A": "2623/1250000",
+              "Rs_ohm": "72557/10000",
+              "corrected_V": "7309682989/12500000000",
+              "samples": 300
+            },
+            {
+              "applied_V": "5/8",
+              "steady_A": "927/312500",
+              "Rs_ohm": "37131/5000",
+              "corrected_V": "942142063/1562500000",
+              "samples": 300
+            },
+            {
+              "applied_V": "13/20",
+              "steady_A": "1867/500000",
+              "Rs_ohm": "4963/625",
+              "corrected_V": "193859079/312500000",
+              "samples": 300
+            },
+            {
+              "applied_V": "27/40",
+              "steady_A": "329/78125",
+              "Rs_ohm": "20691/2500",
+              "corrected_V": "250057197/390625000",
+              "samples": 300
+            },
+            {
+              "applied_V": "7/10",
+              "steady_A": "6099/1250000",
+              "Rs_ohm": "12531/1000",
+              "corrected_V": "798573431/1250000000",
+              "samples": 300
+            }
+          ],
+          "all_nine": {
+            "slope_mV_dec": [
+              "17842979521/250000000",
+              "14274383617/200000000"
+            ],
+            "alpha_app": [
+              "33155533/40000000",
+              "414444163/500000000"
+            ]
+          },
+          "low_five": {
+            "slope_mV_dec": [
+              "1560206153/31250000",
+              "49926596897/1000000000"
+            ],
+            "alpha_app": [
+              "1184926539/1000000000",
+              "59246327/50000000"
+            ]
+          },
+          "high_four": {
+            "slope_mV_dec": [
+              "11388570401/62500000",
+              "182217126417/1000000000"
+            ],
+            "alpha_app": [
+              "162332023/500000000",
+              "324664047/1000000000"
+            ]
+          },
+          "identical_first_two_currents": 300,
+          "low_omit_0.500": {
+            "slope_mV_dec": [
+              "41230094747/1000000000",
+              "10307523687/250000000"
+            ],
+            "alpha_app": [
+              "717429223/500000000",
+              "1434858447/1000000000"
+            ]
+          },
+          "low_omit_0.525": {
+            "slope_mV_dec": [
+              "61342990693/1000000000",
+              "30671495347/500000000"
+            ],
+            "alpha_app": [
+              "482201381/500000000",
+              "964402763/1000000000"
+            ]
+          }
+        }
+      }
+    },
+    "sweeps": {
+      "NiFeC": {
+        "M1": {
+          "0.575": {
+            "currents_A": [
+              "4407/76250000",
+              "18911/61000000",
+              "31939/61000000",
+              "54989/122000000",
+              "13037/12200000"
+            ],
+            "reactionOrder": [
+              "424714111/200000000",
+              "530892639/250000000"
+            ]
+          },
+          "0.650": {
+            "currents_A": [
+              "6921/6100000",
+              "1071/762500",
+              "43267/24400000",
+              "35037/24400000",
+              "21223/6100000"
+            ],
+            "reactionOrder": [
+              "338928739/500000000",
+              "677857479/1000000000"
+            ]
+          },
+          "0.750": {
+            "currents_A": [
+              "63799/24400000",
+              "7043/2440000",
+              "2149/610000",
+              "32653/12200000",
+              "80233/12200000"
+            ],
+            "reactionOrder": [
+              "510962721/1000000000",
+              "255481361/500000000"
+            ]
+          }
+        },
+        "M2": {
+          "0.575": {
+            "currents_A": [
+              "25449/244000000",
+              "617/1525000",
+              "105621/122000000",
+              "189177/244000000",
+              "243869/244000000"
+            ],
+            "reactionOrder": [
+              "363354343/200000000",
+              "454192929/250000000"
+            ]
+          },
+          "0.650": {
+            "currents_A": [
+              "27229/24400000",
+              "22837/12200000",
+              "73213/24400000",
+              "18417/6100000",
+              "77849/24400000"
+            ],
+            "reactionOrder": [
+              "110973327/125000000",
+              "887786617/1000000000"
+            ]
+          },
+          "0.750": {
+            "currents_A": [
+              "7939/3050000",
+              "101533/24400000",
+              "138463/24400000",
+              "40113/6100000",
+              "72153/12200000"
+            ],
+            "reactionOrder": [
+              "364142391/500000000",
+              "728284783/1000000000"
+            ]
+          }
+        }
+      },
+      "NiFeP": {
+        "M1": {
+          "0.575": {
+            "currents_A": [
+              "108517/244000000",
+              "25621/24400000",
+              "4061/2440000",
+              "34231/24400000",
+              "9891/3050000"
+            ],
+            "reactionOrder": [
+              "701041657/500000000",
+              "280416663/200000000"
+            ]
+          },
+          "0.650": {
+            "currents_A": [
+              "11069/6100000",
+              "75653/24400000",
+              "15339/3050000",
+              "29059/6100000",
+              "99301/12200000"
+            ],
+            "reactionOrder": [
+              "1115601653/1000000000",
+              "557800827/500000000"
+            ]
+          },
+          "0.750": {
+            "currents_A": [
+              "76329/24400000",
+              "128689/24400000",
+              "489/50000",
+              "883/100000",
+              "2849/195200"
+            ],
+            "reactionOrder": [
+              "147146971/125000000",
+              "1177175769/1000000000"
+            ]
+          }
+        }
+      },
+      "NiFeB": {
+        "M1": {
+          "0.575": {
+            "currents_A": [
+              "37713/610000000",
+              "46119/122000000",
+              "27791/30500000",
+              "25961/30500000",
+              "17987/12200000"
+            ],
+            "reactionOrder": [
+              "617992623/250000000",
+              "2471970493/1000000000"
+            ]
+          },
+          "0.650": {
+            "currents_A": [
+              "4223/3050000",
+              "45219/24400000",
+              "3153/976000",
+              "45097/12200000",
+              "2287/488000"
+            ],
+            "reactionOrder": [
+              "125014313/125000000",
+              "200022901/200000000"
+            ]
+          },
+          "0.750": {
+            "currents_A": [
+              "36069/12200000",
+              "89993/24400000",
+              "77427/12200000",
+              "49019/6100000",
+              "210357/24400000"
+            ],
+            "reactionOrder": [
+              "930920313/1000000000",
+              "465460157/500000000"
+            ]
+          }
+        }
+      }
+    },
+    "concentration_grid": [
+      {
+        "KOH_M": "1/5",
+        "pH": "1313/100"
+      },
+      {
+        "KOH_M": "2/5",
+        "pH": "1337/100"
+      },
+      {
+        "KOH_M": "3/5",
+        "pH": "1351/100"
+      },
+      {
+        "KOH_M": "4/5",
+        "pH": "1359/100"
+      },
+      {
+        "KOH_M": "1",
+        "pH": "342/25"
+      }
+    ],
+    "alpha_stats": {
+      "NiFeC": {
+        "all_nine": {
+          "n": 2,
+          "replicate_spread": [
+            "589404361/1000000000",
+            "119427521/200000000"
+          ],
+          "half_range": "1933311/500000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "237308393/400000000",
+              "1186541967/2000000000"
+            ],
+            "variance_upper": "3737691422721/125000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "47179633446320232221/2305843009213693952",
+            "unclipped": [
+              "-397352669/20000000",
+              "2631771927/125000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        },
+        "low_five": {
+          "n": 2,
+          "replicate_spread": [
+            "793348057/1000000000",
+            "422397507/500000000"
+          ],
+          "half_range": "51446957/2000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "163814307/200000000",
+              "51191971/62500000"
+            ],
+            "variance_upper": "2646789384559849/2000000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "189315335321085538633/9223372036854775808",
+            "unclipped": [
+              "-19706538249/1000000000",
+              "533617033/25000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        },
+        "high_four": {
+          "n": 2,
+          "replicate_spread": [
+            "225960207/1000000000",
+            "288841133/1000000000"
+          ],
+          "half_range": "31440463/1000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "514801339/2000000000",
+              "514801341/2000000000"
+            ],
+            "variance_upper": "988502713654369/500000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "5920982425028902245/288230376151711744",
+            "unclipped": [
+              "-10142566879/500000000",
+              "10399967549/500000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        }
+      },
+      "NiFeP": {
+        "all_nine": {
+          "n": 1,
+          "numerical_only": [
+            "629064791/1000000000",
+            "78633099/125000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "low_five": {
+          "n": 1,
+          "numerical_only": [
+            "863278879/1000000000",
+            "5395493/6250000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "high_four": {
+          "n": 1,
+          "numerical_only": [
+            "279200071/1000000000",
+            "34900009/125000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        }
+      },
+      "NiFeB": {
+        "all_nine": {
+          "n": 2,
+          "replicate_spread": [
+            "790613867/1000000000",
+            "414444163/500000000"
+          ],
+          "half_range": "38274459/2000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "101218887/125000000",
+              "809751097/1000000000"
+            ],
+            "variance_upper": "1464934211742681/2000000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "5910484305353957903/288230376151711744",
+            "unclipped": [
+              "-9848180331/500000000",
+              "4263172571/200000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        },
+        "low_five": {
+          "n": 2,
+          "replicate_spread": [
+            "1037283213/1000000000",
+            "59246327/50000000"
+          ],
+          "half_range": "147643327/2000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "277776219/250000000",
+              "1111104877/1000000000"
+            ],
+            "variance_upper": "21798552007628929/2000000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "190628656414510580955/9223372036854775808",
+            "unclipped": [
+              "-19556895467/1000000000",
+              "1088955261/50000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        },
+        "high_four": {
+          "n": 2,
+          "replicate_spread": [
+            "162332023/500000000",
+            "116666427/250000000"
+          ],
+          "half_range": "71000831/1000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "0",
+              "2"
+            ],
+            "mean": [
+              "791329753/2000000000",
+              "158265951/400000000"
+            ],
+            "variance_upper": "5041118002690561/500000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "381103267148367353635/18446744073709551616",
+            "unclipped": [
+              "-20263984633/1000000000",
+              "21055314387/1000000000"
+            ],
+            "clipped": [
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "reaction_order_stats": {
+      "NiFeC": {
+        "0.575": {
+          "n": 2,
+          "replicate_spread": [
+            "363354343/200000000",
+            "530892639/250000000"
+          ],
+          "half_range": "306798841/2000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "-1",
+              "3"
+            ],
+            "mean": [
+              "394034227/200000000",
+              "7695981/3906250"
+            ],
+            "variance_upper": "94125528838943281/2000000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "762828965960458175015/18446744073709551616",
+            "unclipped": [
+              "-9845717493/250000000",
+              "43323212243/1000000000"
+            ],
+            "clipped": [
+              "-1",
+              "3"
+            ]
+          }
+        },
+        "0.650": {
+          "n": 2,
+          "replicate_spread": [
+            "338928739/500000000",
+            "887786617/1000000000"
+          ],
+          "half_range": "209929139/2000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "-1",
+              "3"
+            ],
+            "mean": [
+              "782822047/1000000000",
+              "24463189/31250000"
+            ],
+            "variance_upper": "44070243401281321/2000000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "760183938441220224371/18446744073709551616",
+            "unclipped": [
+              "-40426831831/1000000000",
+              "20996237963/500000000"
+            ],
+            "clipped": [
+              "-1",
+              "3"
+            ]
+          }
+        },
+        "0.750": {
+          "n": 2,
+          "replicate_spread": [
+            "510962721/1000000000",
+            "728284783/1000000000"
+          ],
+          "half_range": "108661031/1000000000",
+          "empirical_bernstein": {
+            "assumed_support": [
+              "-1",
+              "3"
+            ],
+            "mean": [
+              "1239247503/2000000000",
+              "247849501/400000000"
+            ],
+            "variance_upper": "11807219657982961/500000000000000000",
+            "alpha_eff": "1/40",
+            "confidence": "19/20",
+            "halfwidth_upper": "380192901113549181967/9223372036854775808",
+            "unclipped": [
+              "-317195103/7812500",
+              "2615013793/62500000"
+            ],
+            "clipped": [
+              "-1",
+              "3"
+            ]
+          }
+        }
+      },
+      "NiFeP": {
+        "0.575": {
+          "n": 1,
+          "numerical_only": [
+            "701041657/500000000",
+            "280416663/200000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "0.650": {
+          "n": 1,
+          "numerical_only": [
+            "1115601653/1000000000",
+            "557800827/500000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "0.750": {
+          "n": 1,
+          "numerical_only": [
+            "147146971/125000000",
+            "1177175769/1000000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        }
+      },
+      "NiFeB": {
+        "0.575": {
+          "n": 1,
+          "numerical_only": [
+            "617992623/250000000",
+            "2471970493/1000000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "0.650": {
+          "n": 1,
+          "numerical_only": [
+            "125014313/125000000",
+            "200022901/200000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        },
+        "0.750": {
+          "n": 1,
+          "numerical_only": [
+            "930920313/1000000000",
+            "465460157/500000000"
+          ],
+          "replicate_spread": null,
+          "empirical_bernstein": null,
+          "reason": "No second trace in this figure."
+        }
+      }
+    },
+    "channels": {
+      "alpha_app": {
+        "observation_id": "NiFeC-alpha_app",
+        "bound_interpretation": "expanded_uncertainty",
+        "falsified_ref_ids": [
+          "temkinVTIntermediate",
+          "temkinVHIntermediate"
+        ],
+        "verdicts": {
+          "NiFeC-alpha_app-temkinVTIntermediate": "inconsistent_at_coverage",
+          "NiFeC-alpha_app-temkinVHIntermediate": "inconsistent_at_coverage",
+          "NiFeC-alpha_app-ecIrrev2": "consistent"
+        },
+        "criterion": "set_disjointness",
+        "observed": [
+          "793348057/1000000000",
+          "422397507/500000000"
+        ],
+        "model_ranges": {
+          "temkinVTIntermediate": [
+            "1",
+            "1"
+          ],
+          "temkinVHIntermediate": [
+            "1",
+            "1"
+          ],
+          "ecIrrev2": [
+            "0",
+            "1"
+          ]
+        },
+        "guaranteed_pairs": [],
+        "VT_VH_gap": "0",
+        "assumed_repeat_diameter": "51446957/1000000000",
+        "eb_guaranteed_pairs": [],
+        "eb_disjoint": []
+      },
+      "reactionOrder": {
+        "observation_id": "NiFeC-reactionOrder",
+        "bound_interpretation": "expanded_uncertainty",
+        "falsified_ref_ids": [
+          "temkinVTIntermediate",
+          "temkinVHIntermediate"
+        ],
+        "verdicts": {
+          "NiFeC-reactionOrder-temkinVTIntermediate": "inconsistent_at_coverage",
+          "NiFeC-reactionOrder-temkinVHIntermediate": "inconsistent_at_coverage",
+          "NiFeC-reactionOrder-ecIrrev2": "consistent"
+        },
+        "criterion": "set_disjointness",
+        "observed": [
+          "338928739/500000000",
+          "887786617/1000000000"
+        ],
+        "model_ranges": {
+          "temkinVTIntermediate": [
+            "1",
+            "1"
+          ],
+          "temkinVHIntermediate": [
+            "3/2",
+            "3/2"
+          ],
+          "ecIrrev2": [
+            "0",
+            "1"
+          ]
+        },
+        "guaranteed_pairs": [
+          [
+            "ecIrrev2",
+            "temkinVHIntermediate"
+          ],
+          [
+            "temkinVHIntermediate",
+            "temkinVTIntermediate"
+          ]
+        ],
+        "VT_VH_gap": "1/2",
+        "assumed_repeat_diameter": "209929139/1000000000",
+        "eb_guaranteed_pairs": [],
+        "eb_disjoint": []
+      }
+    },
+    "family_alpha_NiFeB": [
+      "1037283213/1000000000",
+      "59246327/50000000"
+    ],
+    "method": "Last 25 nonempty readings per step. OLS of V-I*Rs on log10(I). Low 0.500-0.600 V, high 0.625-0.700 V and full nine-step fits. alpha=ln(10)*RT/(F*b), assumed 298.15 K, R=8.314462618, F=96485.33212. LSV current linearly interpolated at fixed Ag/AgCl potential, OLS of log10(I) on measured pH. 0.650 V is the case comparison, 0.575 and 0.750 V are additional paper-potential diagnostics.",
+    "uncertainty": "Numerical bounds enclose decimal processing. Replicate range is descriptive. Maurer-Pontil fixed-n two-sided 95% requires iid draws and assumed finite support. Neither premise is established. n=1 has no spread estimate.",
+    "bridge": {
+      "source": "FormalChem/FormalChem@93e34e5a926e40d3750dcba853da72cecb1233c1",
+      "path": "ChemPaperLib/Electrochemistry/TafelIdentifiability",
+      "references": [
+        "exact_60_three_way_collision",
+        "approx_60_ec_vs_temkinVT",
+        "reactionOrder_separates_temkinVH_from_ec_and_temkinVT",
+        "falsify_singleStepBVForward_of_alpha_ge_one",
+        "falsify_ecIrrev2_of_alpha_ge_one"
+      ],
+      "scope": "Observable signatures only. VT and VH at symmetric half coverage, EC closed outer bounds for positive rates. Zero model discrepancy is an idealization. The VT/VH collision is structural. NiFeC alpha already excludes both points. A finite OLS slope is a proxy for a local derivative, conditional on positive differentiable current, constant regime, log10(activity)=pH+constant, and matching potential coordinates. No identification of an OER pathway.",
+      "sensitivity": "NiFeB M2 currents at 0.500 and 0.525 V coincide for all 300 samples. The alpha>=1 conclusion uses both columns as supplied. Omitting 0.525 V removes the strict family exclusion."
+    }
+  }
+}
