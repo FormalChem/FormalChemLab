@@ -10,15 +10,20 @@ FormalChemLab serves as the experimental-chemistry and verification bridge insid
 
 | Repository | Primary Responsibility | Boundary with FormalChemLab |
 | :--- | :--- | :--- |
-| **[FormalChem](https://github.com/FormalChem/FormalChem)** | Pure Lean 4 chemical foundations, evolving from `v0.4` `ChemPaperLib` toward `v0.5` `Chemlib` / `ChemlibAlpha` and Reservoir `@FormalChem/chemlib` | Read-only upstream reference; integration tracked in [roadmap/chemlib-v05-integration.md](./roadmap/chemlib-v05-integration.md) |
-| **[FormalChemGen](https://github.com/FormalChem/FormalChemGen)** | Compositional mechanism synthesis, Z3 port screening, mutation, and microkinetic simulation | Consumed via sidecar contracts only; zero direct mutation |
-| **[FormalControl](https://github.com/FormalControl/FormalControl)** | Formal control theory, digital-implementation assumptions, and control safety certificates | Consumed via sidecar contracts only; zero direct mutation |
+| **[FormalChem/chemlib](https://github.com/FormalChem/chemlib)** | Audited Lean 4 chemical foundations core (`Chemlib.*`, `v0.5.0`) | Read-only pinned Lean 4 Lake import (`Chemlib.*`) and upstream reference; zero direct mutation; integration tracked in [roadmap/chemlib-v05-integration.md](./roadmap/chemlib-v05-integration.md) and [docs/v2_refactor_architecture_plan.md](./docs/v2_refactor_architecture_plan.md) |
+| **[FormalChem/FormalChem](https://github.com/FormalChem/FormalChem)** | Open Lean 4 chemical incubator (`FormalChem.*`, `v0.5.0`; preserving historical `v0.4` `ChemPaperLib` provenance for `v1.0.0`) | Read-only catalog provenance reference only (no hard Lake dependency on incubator modules until promoted to `Chemlib.*`); zero direct mutation |
+| **[FormalChemGen](https://github.com/FormalChem/FormalChemGen)** | Compositional mechanism synthesis, Z3 port screening, mutation, and microkinetic simulation | Consumed strictly via versioned JSON sidecar contracts; zero Python runtime coupling and zero direct mutation |
+| **[FormalControl](https://github.com/FormalControl/FormalControl)** | Formal control theory, digital-implementation assumptions, and control safety certificates (`ControlPaperLib.*`) | Read-only pinned optional Lean 4 Lake import (`ControlPaperLib.*`, spike-gated) alongside sidecar contracts; zero direct mutation |
 | **FormalChemLab** | Uncertainty and model-discrepancy ($\delta$) certificates, contrapositive falsification and discriminative optimal experimental design (OED), physics guardrails for chemical foundation models, formal experimental protocol compilers (Protocol-as-Proof), and online safety filters for automated laboratories | Owns experimental benchmarks, exact-rational certificate generators, Lean 4 `v4.36.0` checkers, and normative sidecar schemas |
 
-**Zero-Mutation Sidecar Architecture**: FormalChemLab never mutates sibling repositories. All inter-module and cross-repository exchange occurs exclusively through **14 versioned Draft 2020-12 JSON Schemas** enforcing `additionalProperties: false` and exact rational encodings:
+**Zero-Mutation Interoperability Architecture**: FormalChemLab never mutates sibling repositories and maintains zero Python runtime coupling to `FormalChemGen`. Cross-repository and inter-module interoperability operates through two strictly bounded channels (see [docs/v2_refactor_architecture_plan.md](./docs/v2_refactor_architecture_plan.md)):
 
-- **Module 0 Immutable Core (`6` schemas)**: Exact rational strings (`"p/q"`), specified in [docs/m0_baseline.md](./docs/m0_baseline.md).
-- **Modules 3–5 Additive Contracts (`8` schemas)**: Reduced integer pairs `{"num", "den"}` covering physics guardrails (`2`), Protocol-as-Proof and assume–guarantee handoffs (`3`), and online safety filters (`3`).
+- **Read-Only Pinned Lean 4 Lake Imports (`v2.0` Tier-3 Amendment)**: FormalChemLab is permitted to consume audited `FormalChem/chemlib` (`Chemlib.*`, pinned by exact commit/tag) and optional `FormalControl/FormalControl` (`ControlPaperLib.*`, pinned by exact commit and spike-gated) via read-only Lake dependencies inside its Lean 4 `v4.36.0` packages, while keeping `FormalChem/FormalChem` (`FormalChem.*`) incubator modules strictly catalog-referenced until promoted upstream. Any new or updated `chemlib` or `FormalControl` Lean import requires explicit human maintainer approval recorded in the pull request prior to merge.
+- **Versioned Draft 2020-12 JSON Sidecar Contracts**: All inter-module runtime exchange and all interoperability with `FormalChemGen` occurs exclusively through versioned Draft 2020-12 JSON Schemas enforcing `additionalProperties: false` and exact rational encodings:
+  - **Immutable `@1` Contracts (`14` schemas, `v1.0.0` baseline)**:
+    - **Module 0 Immutable Core (`6` schemas)**: Exact rational strings (`"p/q"`), specified in [docs/m0_baseline.md](./docs/m0_baseline.md).
+    - **Modules 3–5 Additive Contracts (`8` schemas)**: Reduced integer pairs `{"num", "den"}` covering physics guardrails (`2`), Protocol-as-Proof and assume–guarantee handoffs (`3`), and online safety filters (`3`).
+  - **Planned Unified `@2` Contracts**: Canonical reduced integer pairs `{"num", "den"}` introduced alongside the frozen `@1` baseline without mutating any `@1` schema.
 
 ---
 
@@ -88,5 +93,6 @@ Formal proof establishes logical implication ($M \implies Y$), never the empiric
 - [AI-POLICY.md](./AI-POLICY.md) — Epistemic rigor, provenance, and tamper-proof audit requirements for AI-assisted work.
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Repository scope and contribution entry points across the FormalChem ecosystem.
 - [ROADMAP.md](./ROADMAP.md) and [roadmap/README.md](./roadmap/README.md) — Completed `v1.0` modules and forward technical tracks.
+- [docs/v2_refactor_architecture_plan.md](./docs/v2_refactor_architecture_plan.md) — Tier-3 `v2.0` architecture refactoring plan, upstream Lean 4 bridge specifications, and phased migration roadmap.
 - [review/rubrics/README.md](./review/rubrics/README.md) — Short-circuiting review rubrics governing audited core promotion.
 
