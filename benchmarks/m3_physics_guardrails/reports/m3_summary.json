@@ -1,0 +1,179 @@
+{
+  "cases": {
+    "3A": {
+      "certs": 1570,
+      "lean_status": {
+        "not_run": 1559,
+        "verified": 11
+      },
+      "mechanism_refs": 1,
+      "specs": 3,
+      "verdicts": {
+        "pass": 394,
+        "rejected_hard_invariant": 782,
+        "repaired_certified": 394
+      }
+    },
+    "3B": {
+      "certs": 10,
+      "lean_status": {
+        "not_run": 4,
+        "verified": 6
+      },
+      "mechanism_refs": 1,
+      "specs": 4,
+      "verdicts": {
+        "pass": 4,
+        "rejected_hard_invariant": 2,
+        "repaired_certified": 4
+      }
+    },
+    "3C": {
+      "certs": 96,
+      "lean_status": {
+        "not_run": 93,
+        "verified": 3
+      },
+      "mechanism_refs": 0,
+      "specs": 9,
+      "verdicts": {
+        "pass": 62,
+        "rejected_hard_invariant": 1,
+        "rejected_non_conservative": 2,
+        "repaired_certified": 31
+      }
+    }
+  },
+  "citations": {
+    "error": 0,
+    "not_found": 0,
+    "resolved": 22,
+    "source": "data/bib_resolution.json",
+    "total": 22
+  },
+  "contracts": {
+    "certs": 1676,
+    "lean_status": {
+      "not_run": 1656,
+      "verified": 20
+    },
+    "mechanism_refs": 2,
+    "reused_m0": {
+      "mechanism_ref@1": 1,
+      "parameter_interval@1": 1
+    },
+    "specs": 16,
+    "total": 1694,
+    "validated_including_reused": 1696,
+    "verdicts": {
+      "pass": 460,
+      "rejected_hard_invariant": 785,
+      "rejected_non_conservative": 2,
+      "repaired_certified": 429
+    }
+  },
+  "fault_injections": {
+    "rejected": 9,
+    "total": 9
+  },
+  "foundations_build": {
+    "exit_code": 0,
+    "targets": [
+      "FormalChemLab.Guardrails.GuardrailFoundations"
+    ]
+  },
+  "hygiene": {
+    "cjk": 0,
+    "local_paths": 0,
+    "slice_bytes": {
+      "data/raw/case_3a/grambow_wb97xd3_slice200.csv": 42114,
+      "data/raw/case_3b/rmg_h2o2_subnetwork.json": 21309,
+      "data/raw/case_3c/rmd17_uracil_slice.json": 20909
+    },
+    "slice_cap_bytes": 300000
+  },
+  "lean_audit": {
+    "axiom_counts": {
+      "Classical.choice": 64,
+      "Quot.sound": 64,
+      "propext": 64
+    },
+    "axiom_free": 0,
+    "exit_code": 0,
+    "forbidden_tokens": {
+      "Lean.ofReduceBool": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "sorry": 0,
+      "sorryAx": 0
+    },
+    "lean_version": "4.36.0",
+    "theorem_counts": {
+      "GeneratedGuardCertA": 11,
+      "GeneratedGuardCertB": 12,
+      "GeneratedGuardCertC": 12,
+      "GuardrailFoundations": 29
+    },
+    "total_theorems": 64
+  },
+  "lean_build": {
+    "exit_code": 0,
+    "targets": [
+      "FormalChemLab.Guardrails.GuardrailFoundations",
+      "GeneratedGuardCertA",
+      "GeneratedGuardCertB",
+      "GeneratedGuardCertC"
+    ]
+  },
+  "schema_checks": {
+    "negative_checks": 45,
+    "positive_records": 11,
+    "rejected": [
+      "stoich.policy",
+      "barrier.policy",
+      "cycle.policy",
+      "rigid.policy",
+      "path.policy",
+      "spec.extra",
+      "spec.mode",
+      "spec.anchor",
+      "spec.duplicate",
+      "spec.unresolved",
+      "null_quadrature",
+      "null_curl",
+      "curl_above_one",
+      "quadrature_square",
+      "unexpected_curl",
+      "negative",
+      "unreduced",
+      "zero_denominator",
+      "pass.witness",
+      "repaired_certified.witness",
+      "rejected_hard_invariant.witness",
+      "rejected_hard_invariant.projected_residual_sq",
+      "rejected_hard_invariant.projection_displacement_sq",
+      "rejected_non_conservative.witness",
+      "rejected_non_conservative.projected_residual_sq",
+      "rejected_non_conservative.projection_displacement_sq",
+      "pass.extra",
+      "pass.verified_without_name",
+      "pass.foreign_key",
+      "pass.class",
+      "pass.displacement",
+      "pass.projected",
+      "pass.above_bound",
+      "pass.unreduced",
+      "pass.zero_denominator",
+      "repair.residual",
+      "repair.displacement",
+      "filter.repair",
+      "curl.false_rejection",
+      "path.missing_jacobian_flag",
+      "path.unmeasured_with_curl",
+      "path.measured_zero_total",
+      "path.synthetic_closing_leg_as_real",
+      "m0.object",
+      "m0.denominator"
+    ]
+  }
+}

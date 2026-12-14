@@ -1,0 +1,84 @@
+{
+  "files": {
+    "polarization": {
+      "path": "modules/m1_uncertainty/data/raw/target_b/polarization.csv",
+      "sha256": "7f72230a306074f642c0913673e7bd891ce9ce32e2d1c169b5c22364bf71ce8c",
+      "bytes": 2481,
+      "doi": "10.5281/zenodo.23086317",
+      "url": "https://doi.org/10.5281/zenodo.23086317",
+      "license": "CC-BY-4.0",
+      "member": "Model/experiment_data/Polarization_DataPoint_End10Mean.xlsx",
+      "sheet": "LCWE_25_10_60C_1bara_1L"
+    },
+    "hfr": {
+      "path": "modules/m1_uncertainty/data/raw/target_b/hfr.csv",
+      "sha256": "2d588c1656d5b8c8e5d0a2f33d09641bc477c3fa7fd2e8e933cf8d62e38987e8",
+      "bytes": 1363,
+      "doi": "10.5281/zenodo.23086317",
+      "url": "https://doi.org/10.5281/zenodo.23086317",
+      "license": "CC-BY-4.0",
+      "member": "Model/experiment_data/EIS_Polarization_DataPoint_End10Mean.xlsx",
+      "sheet": "LCWE_25_10_60C_1bara_1L"
+    },
+    "Material": {
+      "path": "modules/m2_falsification_oed/data/raw/case_2b/Material.csv",
+      "sha256": "cde01aa330487a7c6b70ad49b585f93eb3650711d17f85575443ccf727407a68",
+      "bytes": 3510,
+      "doi": "10.5281/zenodo.8031660",
+      "url": "https://doi.org/10.5281/zenodo.8031660",
+      "license": "CC-BY-4.0"
+    },
+    "Figure_4": {
+      "path": "modules/m2_falsification_oed/data/raw/case_2b/Figure_4.csv",
+      "sha256": "ab4cb544b23b014d97e4440446ee19d96dd6cd7c520676e8ed730c5635f58757",
+      "bytes": 265510,
+      "doi": "10.5281/zenodo.8031660",
+      "url": "https://doi.org/10.5281/zenodo.8031660",
+      "license": "CC-BY-4.0"
+    },
+    "Figure_5": {
+      "path": "modules/m2_falsification_oed/data/raw/case_2b/Figure_5.csv",
+      "sha256": "5f6319f5495c85487e990d25b7d39bae94121022fdd524d9104c05015e7eb62a",
+      "bytes": 98403,
+      "doi": "10.5281/zenodo.8031660",
+      "url": "https://doi.org/10.5281/zenodo.8031660",
+      "license": "CC-BY-4.0"
+    }
+  },
+  "2B-1": {
+    "attribution": "Chen (2026)",
+    "source": {
+      "doi": "10.5281/zenodo.23086317",
+      "url": "https://zenodo.org/api/records/23086317/files/Model.zip/content",
+      "sha256": "a85d97de6694c0c36a0b60b8a672330e85b9fcee16cc754a541a379dfd61725d",
+      "license": "CC-BY-4.0",
+      "attribution": "https://doi.org/10.5281/zenodo.23086317",
+      "bytes": 391821645
+    },
+    "temperature_C": 60,
+    "polarization_points": 19,
+    "hfr_points": 5,
+    "transformation": "Currentset_A / 25 cm^2, Voltage_V / 10 cells, ASR in ohm m^2 times 10000",
+    "delta_V": "1/200",
+    "assumed_observation_radius_V": "1/1000"
+  },
+  "2B-2": {
+    "attribution": "Berger et al. (2023)",
+    "article_doi": "10.1002/celc.202300235",
+    "raw_header_Figure_4": "1 M KOH (pH 16.67)",
+    "measured_pH_Figure_5_at_1M": "13.68",
+    "treatment": "Figure 5 records pH 13.68 at 1 M. Preserve the Figure 4 anomaly. A constant reference offset leaves its slopes unchanged.",
+    "duplicate_current": "Figure 4 NiFeB M2, 0.500 and 0.525 V, 300 identical samples.",
+    "material": "Material.csv describes NiFeC, NiFeP and NiFeB preparation.",
+    "figure_4_replicates": {
+      "NiFeC": 2,
+      "NiFeP": 1,
+      "NiFeB": 2
+    },
+    "figure_5_replicates": {
+      "NiFeC": 2,
+      "NiFeP": 1,
+      "NiFeB": 1
+    }
+  }
+}

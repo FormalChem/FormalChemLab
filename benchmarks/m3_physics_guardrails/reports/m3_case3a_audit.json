@@ -1,0 +1,755 @@
+{
+  "case": "3A",
+  "input_manifest_sha256": "819a66e5059cfa3cc01e4043af2d14db9e707aebc92a58c5445f9cbb269baff3",
+  "slice_sha256": "c85cf9ea6eda5af9dceb39212e1a3f2883581490879ad8d5b3f594af2cc61bae",
+  "raw_dft": {
+    "provenance_tier": "real_dft_benchmark",
+    "rows": 200,
+    "pass": 194,
+    "rejected_hard_invariant": 6,
+    "charge_witnesses": [
+      {
+        "idx": 412,
+        "row_label": "charge",
+        "row_index": 3,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      },
+      {
+        "idx": 1756,
+        "row_label": "charge",
+        "row_index": 3,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      },
+      {
+        "idx": 2659,
+        "row_label": "charge",
+        "row_index": 3,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      },
+      {
+        "idx": 4005,
+        "row_label": "charge",
+        "row_index": 4,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      },
+      {
+        "idx": 4615,
+        "row_label": "charge",
+        "row_index": 3,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      },
+      {
+        "idx": 7763,
+        "row_label": "charge",
+        "row_index": 4,
+        "row": [
+          0,
+          1
+        ],
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": 1,
+        "verdict": "rejected_hard_invariant"
+      }
+    ],
+    "reverse_barrier": "derived as ea - dh",
+    "affine_consistent": 200,
+    "submerged_rows": 0,
+    "submerged_indices": [],
+    "manifest_full_census": {
+      "rows": 11961,
+      "unbalanced": 6,
+      "submerged_rows": 0
+    }
+  },
+  "hallucinations": {
+    "provenance_tier": "synthetic_perturbation_over_real_data",
+    "by_variant": {
+      "atom_drop": 194,
+      "heteroatom_swap": 194,
+      "charge_shift": 194,
+      "unbalanceable": 194
+    },
+    "total": 776,
+    "rejected_hard_invariant": 776,
+    "projections": 0
+  },
+  "barrier_perturbations": {
+    "provenance_tier": "synthetic_perturbation_over_real_data",
+    "units": "kcal/mol",
+    "independent": 194,
+    "targeted": 3,
+    "seed": 3,
+    "center_rule": "round both barriers to 0.01, then take their difference",
+    "noise_rule": "signed tenths from 2 to 6, resample zero affine errors",
+    "modes": {
+      "affine_only": {
+        "repaired_certified": 197,
+        "raw_residual_sq_sum": {
+          "num": 529547,
+          "den": 50
+        },
+        "projected_residual_sq_sum": {
+          "num": 0,
+          "den": 1
+        },
+        "projection_displacement_sq_sum": {
+          "num": 529547,
+          "den": 150
+        }
+      },
+      "nonnegative_cone": {
+        "repaired_certified": 197,
+        "raw_residual_sq_sum": {
+          "num": 11035859,
+          "den": 1000
+        },
+        "projected_residual_sq_sum": {
+          "num": 0,
+          "den": 1
+        },
+        "projection_displacement_sq_sum": {
+          "num": 59300399,
+          "den": 15000
+        }
+      }
+    },
+    "regions": {
+      "1": {
+        "count": 171,
+        "naive_clip_failures": 0,
+        "example": {
+          "idx": 0,
+          "variant": "independent",
+          "center": [
+            {
+              "num": 2433,
+              "den": 50
+            },
+            {
+              "num": 2281,
+              "den": 100
+            },
+            {
+              "num": 517,
+              "den": 20
+            }
+          ],
+          "noise": [
+            {
+              "num": -57,
+              "den": 10
+            },
+            {
+              "num": -43,
+              "den": 10
+            },
+            {
+              "num": 6,
+              "den": 1
+            }
+          ],
+          "raw": [
+            {
+              "num": 1074,
+              "den": 25
+            },
+            {
+              "num": 1851,
+              "den": 100
+            },
+            {
+              "num": 637,
+              "den": 20
+            }
+          ],
+          "projected": [
+            {
+              "num": 3407,
+              "den": 75
+            },
+            {
+              "num": 4813,
+              "den": 300
+            },
+            {
+              "num": 1763,
+              "den": 60
+            }
+          ],
+          "mu_x": {
+            "num": 0,
+            "den": 1
+          },
+          "mu_y": {
+            "num": 0,
+            "den": 1
+          },
+          "affine": [
+            {
+              "num": 3407,
+              "den": 75
+            },
+            {
+              "num": 4813,
+              "den": 300
+            },
+            {
+              "num": 1763,
+              "den": 60
+            }
+          ],
+          "clipped": [
+            {
+              "num": 3407,
+              "den": 75
+            },
+            {
+              "num": 4813,
+              "den": 300
+            },
+            {
+              "num": 1763,
+              "den": 60
+            }
+          ],
+          "clipped_affine_residual": {
+            "num": 0,
+            "den": 1
+          }
+        }
+      },
+      "2": {
+        "count": 1,
+        "naive_clip_failures": 1,
+        "example": {
+          "idx": 5134,
+          "variant": "reverse_direction",
+          "center": [
+            {
+              "num": 1,
+              "den": 50
+            },
+            {
+              "num": 3257,
+              "den": 50
+            },
+            {
+              "num": -1628,
+              "den": 25
+            }
+          ],
+          "noise": [
+            {
+              "num": -5,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -4,
+              "den": 1
+            }
+          ],
+          "raw": [
+            {
+              "num": -249,
+              "den": 50
+            },
+            {
+              "num": 3357,
+              "den": 50
+            },
+            {
+              "num": -1728,
+              "den": 25
+            }
+          ],
+          "projected": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 6813,
+              "den": 100
+            },
+            {
+              "num": -6813,
+              "den": 100
+            }
+          ],
+          "mu_x": {
+            "num": 597,
+            "den": 100
+          },
+          "mu_y": {
+            "num": 0,
+            "den": 1
+          },
+          "affine": [
+            {
+              "num": -199,
+              "den": 50
+            },
+            {
+              "num": 3307,
+              "den": 50
+            },
+            {
+              "num": -1753,
+              "den": 25
+            }
+          ],
+          "clipped": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 3307,
+              "den": 50
+            },
+            {
+              "num": -1753,
+              "den": 25
+            }
+          ],
+          "clipped_affine_residual": {
+            "num": 199,
+            "den": 50
+          }
+        }
+      },
+      "3": {
+        "count": 24,
+        "naive_clip_failures": 24,
+        "example": {
+          "idx": 5134,
+          "variant": "low_reverse",
+          "center": [
+            {
+              "num": 3257,
+              "den": 50
+            },
+            {
+              "num": 1,
+              "den": 50
+            },
+            {
+              "num": 1628,
+              "den": 25
+            }
+          ],
+          "noise": [
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -5,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            }
+          ],
+          "raw": [
+            {
+              "num": 3357,
+              "den": 50
+            },
+            {
+              "num": -249,
+              "den": 50
+            },
+            {
+              "num": 1728,
+              "den": 25
+            }
+          ],
+          "projected": [
+            {
+              "num": 6813,
+              "den": 100
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 6813,
+              "den": 100
+            }
+          ],
+          "mu_x": {
+            "num": 0,
+            "den": 1
+          },
+          "mu_y": {
+            "num": 597,
+            "den": 100
+          },
+          "affine": [
+            {
+              "num": 3307,
+              "den": 50
+            },
+            {
+              "num": -199,
+              "den": 50
+            },
+            {
+              "num": 1753,
+              "den": 25
+            }
+          ],
+          "clipped": [
+            {
+              "num": 3307,
+              "den": 50
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 1753,
+              "den": 25
+            }
+          ],
+          "clipped_affine_residual": {
+            "num": -199,
+            "den": 50
+          }
+        }
+      },
+      "4": {
+        "count": 1,
+        "naive_clip_failures": 1,
+        "example": {
+          "idx": 1689,
+          "variant": "scaled_tenth",
+          "center": [
+            {
+              "num": 149,
+              "den": 100
+            },
+            {
+              "num": 197,
+              "den": 100
+            },
+            {
+              "num": -12,
+              "den": 25
+            }
+          ],
+          "noise": [
+            {
+              "num": -5,
+              "den": 1
+            },
+            {
+              "num": -6,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            }
+          ],
+          "raw": [
+            {
+              "num": -351,
+              "den": 100
+            },
+            {
+              "num": -403,
+              "den": 100
+            },
+            {
+              "num": 38,
+              "den": 25
+            }
+          ],
+          "projected": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          "mu_x": {
+            "num": 199,
+            "den": 100
+          },
+          "mu_y": {
+            "num": 111,
+            "den": 20
+          },
+          "affine": [
+            {
+              "num": -953,
+              "den": 300
+            },
+            {
+              "num": -1309,
+              "den": 300
+            },
+            {
+              "num": 89,
+              "den": 75
+            }
+          ],
+          "clipped": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 89,
+              "den": 75
+            }
+          ],
+          "clipped_affine_residual": {
+            "num": -89,
+            "den": 75
+          }
+        }
+      }
+    },
+    "naive_clip_failures": 26
+  },
+  "lean": {
+    "status": "verified",
+    "exit_code": 0,
+    "axioms": {
+      "FormalChemLab.M3.CertA.balanced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.arrhenius": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.chargeImbalance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.atom_drop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.charge_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.unbalanceable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.affine": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.coneRegion1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.coneRegion3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.coneRegion2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FormalChemLab.M3.CertA.coneRegion4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "print_axioms": [
+      "'FormalChemLab.M3.CertA.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.arrhenius' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.chargeImbalance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.atom_drop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.charge_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.unbalanceable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.affine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.coneRegion1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.coneRegion3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.coneRegion2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FormalChemLab.M3.CertA.coneRegion4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "fault_injections": {
+    "3A-i": {
+      "status": "rejected",
+      "rejected": true,
+      "verdict": "rejected_hard_invariant",
+      "witnesses": [
+        {
+          "cert_id": "m3a-0-atom_drop-exact_integer",
+          "row_index": 1,
+          "row_label": "H",
+          "row": [
+            3,
+            2
+          ],
+          "nu": [
+            -1,
+            1
+          ],
+          "residual": -1
+        },
+        {
+          "cert_id": "m3a-0-charge_shift-exact_integer",
+          "row_index": 4,
+          "row_label": "charge",
+          "row": [
+            0,
+            1
+          ],
+          "nu": [
+            -1,
+            1
+          ],
+          "residual": 1
+        }
+      ]
+    },
+    "3A-ii": {
+      "status": "rejected",
+      "rejected": true,
+      "source_cert_id": "m3a-5134-reverse_direction-nonnegative_cone",
+      "clipped": [
+        {
+          "num": 0,
+          "den": 1
+        },
+        {
+          "num": 3307,
+          "den": 50
+        },
+        {
+          "num": -1753,
+          "den": 25
+        }
+      ],
+      "affine_residual": {
+        "num": 199,
+        "den": 50
+      },
+      "affine_residual_sq": {
+        "num": 39601,
+        "den": 2500
+      }
+    },
+    "3A-iii": {
+      "status": "rejected",
+      "rejected": true,
+      "theorem": "FormalChemLab.M3.CertA.coneRegion4",
+      "mu_x": {
+        "num": 199,
+        "den": 100
+      },
+      "tampered_mu_x": {
+        "num": 299,
+        "den": 100
+      },
+      "exit_code": 1
+    }
+  },
+  "contracts": {
+    "validated": true,
+    "specs": 3,
+    "certs": 1570,
+    "mechanism_refs": 1,
+    "reused_m0": [
+      "mechanism_ref@1",
+      "parameter_interval@1"
+    ],
+    "verdicts": {
+      "pass": 394,
+      "rejected_hard_invariant": 782,
+      "repaired_certified": 394
+    },
+    "lean_status": {
+      "verified": 11,
+      "not_run": 1559
+    }
+  }
+}

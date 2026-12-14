@@ -1,0 +1,33 @@
+[
+  {
+    "schema": "mechanism_ref@1",
+    "mechanism_ref_id": "ExothermicCSTR",
+    "source_type": "standalone_literature",
+    "family": "catalytic_reactor",
+    "name": "Non-isothermal exothermic CSTR",
+    "graph_sha256": null,
+    "spec_sha256": null,
+    "module_prefix": null,
+    "equation_sha256": "923443985109a7a4a3bc67c33532391958863e7a2c098e56d9831ca73f1571c0",
+    "required_theorems": [
+      "FormalChemLab.M1.TargetC.fullTube",
+      "FormalChemLab.M1.TargetC.fullTemperatureEnvelope",
+      "FormalChemLab.M1.TargetC.fullBudgetRejected",
+      "FormalChemLab.M1.TargetC.hotCornerNegative"
+    ],
+    "sibling_repo_ref": "FormalControl/FormalControl@cb298e6018301cc8ae07d4428750f751ffae3a71/ControlPaperLib/Applications/Benchmarks.lean#ExothermicCSTR.vectorField",
+    "screen_status": "not_applicable",
+    "cert_status": "verified"
+  },
+  {
+    "schema": "parameter_interval@1",
+    "mechanism_ref_id": "ExothermicCSTR",
+    "graph_sha256": null,
+    "parameter": "Ea_over_R",
+    "lower": "17465/2",
+    "upper": "17535/2",
+    "unit": "K",
+    "basis": "assumed",
+    "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/500 times 1"
+  }
+]

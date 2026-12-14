@@ -1,0 +1,33 @@
+Co-precipitation of NiFeC LDH;;;;;;
+Chemical;Manufacturer;Purity;M[setpoint] (mol L-1);m[actual value] (g);Solution;V(solution)[actual value] (mL)
+Ni(NO3)2 * 6 H2O;Alfa Aesar;98%;0.33;4.8047;A;50
+Fe(NO3)3 * 9 H2O;Emsure ACS;99%;0.66;13.3322;A;
+Na2CO3;Emsure ACS;min. 99.9%;0.25;2.6518;B;100
+NaOH;Emsure ACS;min. 99%;3.4;6.7743;C;50
+Synthesis: Solution A was dropped into solution B with a dropping funnel. Solution C was dropped into solution B to ensure a constant pH value of 9.9-10.1. After completely adding Solution A to B, the suspension was stirred for 24 h. The product was filtered over vacuum and dried in an dyring oven at 80°C until dry. The dried product was pestled in an agate mortar. ;;;;;;
+;;;;;;
+Co-precipitation of NiFeP LDH;;;;;;
+Chemical;Manufacturer;Purity;M[setpoint] (mol L-1);m[actual value] (g);Solution;V(solution)[actual value] (mL)
+Ni(NO3)2 * 6 H2O;Alfa Aesar;98%;0.33;4.798;A;50
+Fe(NO3)3 * 9 H2O;Emsure ACS;99%;0.66;13.332;A;
+NaH2PO2 * H2O;Sigma Aldrich;min. 99%;0.25;2.6498;B;100
+NaOH;Emsure ACS;min. 99%;3.4;6.8;C;50
+Synthesis: Solution A was dropped into solution B with a dropping funnel. Solution C was dropped into solution B to ensure a constant pH value of 9.9-10.1. After completely adding Solution A to B, the suspension was stirred for 24 h. The product was filtered over vacuum and dried in an dyring oven at 80°C until dry. The dried product was pestled in an agate mortar. For all aqueous solutions, the used DI water was degassed for 1 h with N2 beforehand.;;;;;;
+;;;;;;
+Co-precipitation of NiFeB LDH;;;;;;
+Chemical;Manufacturer;Purity;M[setpoint] (mol L-1);m[actual value] (g);Solution;V(solution)[actual value] (mL)
+Ni(NO3)2 * 6 H2O;Alfa Aesar;98%;0.33;4.7981;A;50
+Fe(NO3)3 * 9 H2O;Emsure ACS;99%;0.66;13.338;A;
+Na2B4O7 * 10 H2O;Sigma Aldrich;min. 99.5%;0.1;9.5368;B;250
+NaOH;Emsure ACS;min. 99%;3.4;6.849;C;50
+Synthesis: Solution A was dropped into solution B with a dropping funnel. Solution C was dropped into solution B to ensure a constant pH value of 9.9-10.1. After completely adding Solution A to B, the suspension was stirred for 24 h. The product was washed and filtered over vacuum until the washing water was pH 7 and dried in an dyring oven at 80°C until dry. The dried product was pestled in an agate mortar. For all aqueous solutions, the used DI water was degassed for 1 h with N2 beforehand.;;;;;;
+;;;;;;
+Catalyst ink preparation;;;;;;
+Chemicals and material;Manufacturer;Purity;;;;
+abs. EtOH z.A.;Chemsolute;99.90%;;;;
+Nafion 117;Sigma Aldrich;5% in a mixture of lower aliphatic alcohols and water;;;;
+Micropolish alumina suspension 1.0 um;Buehler;;;;;
+Micropolish alumina suspension 0.05 um;Buehler;;;;;
+Microcloth;Buehler;;;;;
+Working and counter electrode were polished with 0.1 and 0.05 um Alumina suspension (20 sec respectively, in figure-eight motion) on two respective micro cloths. Alumina suspensions were not mixed! After each polishing step, the electrode was treated via ultrasonic in water and abs. EtOH respectively. The working electrode was dried with pressurised air. ;;;;;;
+3 mg of the respective catalyst powder was dispersed in 1.8 mL EtOH/Water (1:1) and mixed via ultrasonic for 30 min. 5 uL catalyst ink was dropped onto the RDE (d4mm) and dried under red light. Coating was repeated 2 times (3 Layers of catalyst, total catalyst loading: 0.2 mg cm-2). 1 Layer (5 uL) of Nafion solution (0.1% in EtOH/Water (1:1)) was added on top of the catalyst layers and dried under red light. ;;;;;;

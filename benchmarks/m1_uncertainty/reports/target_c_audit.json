@@ -1,0 +1,1112 @@
+{
+  "target": "C",
+  "manifest": "data/manifest_c.json",
+  "assumptions": {
+    "norm_K": "max((50000/239) * abs(dc_A), abs(dT))",
+    "barrier_K": "365 - T",
+    "gamma_per_min": "2",
+    "reference": [
+      "1/2",
+      "355",
+      "290"
+    ],
+    "sampling_period_min": "1/50",
+    "initial_bound_K": "1/5",
+    "sensor_bound_K": "3/10",
+    "actuator_bound_K": "1/2",
+    "operating_box": [
+      [
+        "1/4",
+        "9/10"
+      ],
+      [
+        "320",
+        "365"
+      ],
+      [
+        "280",
+        "370"
+      ]
+    ],
+    "single_hold_box": [
+      [
+        "12/25",
+        "51/100"
+      ],
+      [
+        "353",
+        "357"
+      ],
+      [
+        "280",
+        "370"
+      ]
+    ],
+    "single_hold_scale": "1/20"
+  },
+  "residual_ref_K_per_min": {
+    "lower": "1224142387/100000000",
+    "upper": "306035597/25000000"
+  },
+  "applied_jacket_K": {
+    "lower": "579/2",
+    "upper": "581/2"
+  },
+  "nominal_hold_enclosure": [
+    {
+      "lower": "24777881/50000000",
+      "upper": "1/2"
+    },
+    {
+      "lower": "355",
+      "upper": "17761133663/50000000"
+    }
+  ],
+  "nominal_residual_loss_K_per_min": "44778843/50000000",
+  "full_domain_obstruction": {
+    "corner": [
+      "9/10",
+      "365",
+      "290"
+    ],
+    "outward_dT_dt": {
+      "lower": "8852172057/25000000",
+      "upper": "35408688229/100000000"
+    },
+    "abs_temperature_partial_lower": "669083097/20000000",
+    "minimum_budget_from_temperature_alone": "669083097/40000000",
+    "hot_corner_parameters": {
+      "D": "1",
+      "c_in": "1",
+      "T_in": "350",
+      "A0": "73440000000",
+      "Ea_over_R": "17465/2",
+      "H_coeff": "51500/239",
+      "U_cool": "475/239"
+    },
+    "hot_corner_residual_at_reference": {
+      "lower": "-998046759/100000000",
+      "upper": "-499023379/50000000"
+    },
+    "forward_invariant": false,
+    "nonnegative_delta_feasible": false
+  },
+  "scope": {
+    "interval": "Jacobian, discrepancy, Picard inclusion and reference drift",
+    "kernel": "Exponential and scalar bounds, full budget rejection, hot corner, conditional envelopes and local residual",
+    "simulation": "Binary64 RK4 at corners. Coverage compares the two simulated terminal extrema.",
+    "hold": "Same applied input for both trajectories. No multi-hold invariance claim."
+  },
+  "full": {
+    "scale": 1,
+    "budget": {
+      "delta": "20802683/312500",
+      "d0": "1/5",
+      "Lf": "239623749/6250000",
+      "Lx": "906193741/25000000",
+      "Lu": "500/239",
+      "dX": "34153169/12500000",
+      "dU": "1/2",
+      "cost": "7475028727964539731/74687500000000000",
+      "slack": "-6560747382673914731/74687500000000000",
+      "passes": false
+    },
+    "exp_Lf_tau_upper": "2152857429654137/1000000000000000",
+    "true_hold_enclosure": [
+      {
+        "lower": "24625333/50000000",
+        "upper": "125239/250000"
+      },
+      {
+        "lower": "35426889041/100000000",
+        "upper": "284911461/800000"
+      }
+    ],
+    "rk4": {
+      "uncertainty_type": "simulated_benchmark",
+      "trajectories": 128,
+      "steps_per_trajectory": 100,
+      "peak_T_K": 355.90017119738496,
+      "max_norm_error_K": 0.7254606822440905,
+      "max_error_to_tube_ratio": 1.0,
+      "comparison_tolerance_K": 1e-11,
+      "terminal_extrema": [
+        {
+          "theta": {
+            "A0": "70560000000",
+            "Ea_over_R": "17535/2",
+            "H_coeff": "48500/239",
+            "U_cool": "525/239"
+          },
+          "initial": [
+            "124761/250000",
+            "1774/5"
+          ],
+          "jacket": "579/2",
+          "c_A": 0.49622325080221924,
+          "T": 354.4572844725322
+        },
+        {
+          "theta": {
+            "A0": "73440000000",
+            "Ea_over_R": "17465/2",
+            "H_coeff": "51500/239",
+            "U_cool": "475/239"
+          },
+          "initial": [
+            "125239/250000",
+            "1776/5"
+          ],
+          "jacket": "581/2",
+          "c_A": 0.4952312737609101,
+          "T": 355.90017119738496
+        }
+      ]
+    },
+    "sensitivity": {
+      "delta_max": null,
+      "first_rejected_probe": 0,
+      "criterion": "Rounded Gronwall and nominal residual budget only",
+      "by_delta": [
+        {
+          "scale": 0,
+          "delta": "0",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "73057149/100000000",
+          "dU": "1/2",
+          "cost": "16447739547025953751/597500000000000000",
+          "slack": "-9133488784700953751/597500000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "21047703/12500000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "0"
+        },
+        {
+          "scale": "1/20",
+          "delta": "80103821/25000000",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "82691867/100000000",
+          "dU": "1/2",
+          "cost": "18534429701374062833/597500000000000000",
+          "slack": "-11220178939049062833/597500000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "9382553/5000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "4817359/25000000"
+        },
+        {
+          "scale": "1/10",
+          "delta": "40131631/6250000",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "92364939/100000000",
+          "dU": "1/2",
+          "cost": "20629426576705584961/597500000000000000",
+          "slack": "-13315175814380584961/597500000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "51749301/25000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "1930779/5000000"
+        },
+        {
+          "scale": "1/4",
+          "delta": "1614885323/100000000",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "60807947/50000000",
+          "dU": "1/2",
+          "cost": "13482303652895874753/298750000000000000",
+          "slack": "-9825178271733374753/298750000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "132749557/50000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "9711749/10000000"
+        },
+        {
+          "scale": "1/2",
+          "delta": "3262198147/100000000",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "42787429/25000000",
+          "dU": "1/2",
+          "cost": "9423164384434371471/149375000000000000",
+          "slack": "-7594601693853121471/149375000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "182283379/50000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "98092567/50000000"
+        },
+        {
+          "scale": 1,
+          "delta": "20802683/312500",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "34153169/12500000",
+          "dU": "1/2",
+          "cost": "7475028727964539731/74687500000000000",
+          "slack": "-6560747382673914731/74687500000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "56871803/10000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "200168203/50000000"
+        },
+        {
+          "scale": 2,
+          "delta": "6933176507/50000000",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "30625689/6250000",
+          "dU": "1/2",
+          "cost": "6671983536861399211/37343750000000000",
+          "slack": "-6214842864216086711/37343750000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "501144687/50000000",
+          "baseline_width": "21047703/12500000",
+          "incremental_width": "3335631/400000"
+        }
+      ],
+      "by_initial_error": [
+        {
+          "delta": "20802683/312500",
+          "d0": 0,
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "57542051/25000000",
+          "dU": "1/2",
+          "cost": "12618724904060167049/149375000000000000",
+          "slack": "-10790162213478917049/149375000000000000",
+          "passes": false
+        },
+        {
+          "delta": "20802683/312500",
+          "d0": "1/10",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "125848389/50000000",
+          "dU": "1/2",
+          "cost": "27568782359989246511/298750000000000000",
+          "slack": "-23911656978826746511/298750000000000000",
+          "passes": false
+        },
+        {
+          "delta": "20802683/312500",
+          "d0": "1/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "34153169/12500000",
+          "dU": "1/2",
+          "cost": "7475028727964539731/74687500000000000",
+          "slack": "-6560747382673914731/74687500000000000",
+          "passes": false
+        },
+        {
+          "delta": "20802683/312500",
+          "d0": "2/5",
+          "Lf": "239623749/6250000",
+          "Lx": "906193741/25000000",
+          "Lu": "500/239",
+          "dX": "316282501/100000000",
+          "dU": "1/2",
+          "cost": "69125560247772271599/597500000000000000",
+          "slack": "-61811309485447271599/597500000000000000",
+          "passes": false
+        }
+      ]
+    },
+    "held_margin_with_drift_and_mismatch": "-11599477016405164731/74687500000000000",
+    "contracts": {
+      "mechanism_ref": {
+        "schema": "mechanism_ref@1",
+        "mechanism_ref_id": "ExothermicCSTR",
+        "source_type": "standalone_literature",
+        "family": "catalytic_reactor",
+        "name": "Non-isothermal exothermic CSTR",
+        "graph_sha256": null,
+        "spec_sha256": null,
+        "module_prefix": null,
+        "equation_sha256": "923443985109a7a4a3bc67c33532391958863e7a2c098e56d9831ca73f1571c0",
+        "required_theorems": [
+          "FormalChemLab.M1.TargetC.fullTube",
+          "FormalChemLab.M1.TargetC.fullTemperatureEnvelope",
+          "FormalChemLab.M1.TargetC.fullBudgetRejected",
+          "FormalChemLab.M1.TargetC.hotCornerNegative"
+        ],
+        "sibling_repo_ref": "FormalControl/FormalControl@cb298e6018301cc8ae07d4428750f751ffae3a71/ControlPaperLib/Applications/Benchmarks.lean#ExothermicCSTR.vectorField",
+        "screen_status": "not_applicable",
+        "cert_status": "verified"
+      },
+      "parameter_intervals": [
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "D",
+          "lower": "1",
+          "upper": "1",
+          "unit": "1/min",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "c_in",
+          "lower": "1",
+          "upper": "1",
+          "unit": "mol/L",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "T_in",
+          "lower": "350",
+          "upper": "350",
+          "unit": "K",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "A0",
+          "lower": "70560000000",
+          "upper": "73440000000",
+          "unit": "1/min",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/50 times 1"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "Ea_over_R",
+          "lower": "17465/2",
+          "upper": "17535/2",
+          "unit": "K",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/500 times 1"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "H_coeff",
+          "lower": "48500/239",
+          "upper": "51500/239",
+          "unit": "K L/mol",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 3/100 times 1"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "U_cool",
+          "lower": "475/239",
+          "upper": "525/239",
+          "unit": "1/min",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/20 times 1"
+        }
+      ],
+      "observations": [
+        {
+          "schema": "observable_observation@1",
+          "observation_id": "full-terminal-0",
+          "quantity": "T",
+          "operating_conditions": {
+            "c_A": {
+              "lower": "124761/250000",
+              "upper": "124761/250000",
+              "unit": "mol/L"
+            },
+            "T": {
+              "lower": "1774/5",
+              "upper": "1774/5",
+              "unit": "K"
+            },
+            "T_c": {
+              "lower": "579/2",
+              "upper": "579/2",
+              "unit": "K"
+            },
+            "time": {
+              "lower": "1/50",
+              "upper": "1/50",
+              "unit": "min"
+            }
+          },
+          "value_lower": "1770786422362661/5000000000000",
+          "value_upper": "1773786422362661/5000000000000",
+          "unit": "K",
+          "data_sha256": "6952617d5ad22a963d6c877598ffa187667ac60364e1a8cb2c87a9c65d194c35",
+          "source": "Classical RK4 on parameter, initial-state and held-input corners. Sensor intervals surround simulated samples. No experimental trajectory files.",
+          "uncertainty_type": "simulated_benchmark",
+          "bound_interpretation": "hard_bound",
+          "coverage_factor": null,
+          "dataset_doi": "none (local simulation)",
+          "dataset_license": "Apache-2.0"
+        },
+        {
+          "schema": "observable_observation@1",
+          "observation_id": "full-terminal-1",
+          "quantity": "T",
+          "operating_conditions": {
+            "c_A": {
+              "lower": "125239/250000",
+              "upper": "125239/250000",
+              "unit": "mol/L"
+            },
+            "T": {
+              "lower": "1776/5",
+              "upper": "1776/5",
+              "unit": "K"
+            },
+            "T_c": {
+              "lower": "581/2",
+              "upper": "581/2",
+              "unit": "K"
+            },
+            "time": {
+              "lower": "1/50",
+              "upper": "1/50",
+              "unit": "min"
+            }
+          },
+          "value_lower": "277812633747957/781250000000",
+          "value_upper": "278281383747957/781250000000",
+          "unit": "K",
+          "data_sha256": "7a647c40f66605ca48a1932b41725109dbbd4168554d91c5adc0fb0ceccbc24d",
+          "source": "Classical RK4 on parameter, initial-state and held-input corners. Sensor intervals surround simulated samples. No experimental trajectory files.",
+          "uncertainty_type": "simulated_benchmark",
+          "bound_interpretation": "hard_bound",
+          "coverage_factor": null,
+          "dataset_doi": "none (local simulation)",
+          "dataset_license": "Apache-2.0"
+        }
+      ],
+      "model_discrepancy_cert": {
+        "schema": "model_discrepancy_cert@1",
+        "cert_id": "cstr-full",
+        "mechanism_ref_id": "ExothermicCSTR",
+        "input_digests": {
+          "mechanism_ref_sha256": "12593ffb9b52ac53b78926beeb13bb6f269bc6393e7a271ccfd2fe2c003ad293",
+          "parameter_intervals_sha256": "c629bae92f03e3b4a5da3052e3dd649b3a1cd183c18a79cfddc750b781aa0516",
+          "observations_sha256": "05a9247fe16edb88890ef36da376fb2e60610dfb0643ddcb55506ac5b14ab778"
+        },
+        "observation_ids": [
+          "full-terminal-0",
+          "full-terminal-1"
+        ],
+        "domain": {
+          "c_A": {
+            "lower": "1/4",
+            "upper": "9/10",
+            "unit": "mol/L"
+          },
+          "T": {
+            "lower": "320",
+            "upper": "365",
+            "unit": "K"
+          },
+          "T_c": {
+            "lower": "280",
+            "upper": "370",
+            "unit": "K"
+          }
+        },
+        "delta_bound": "20802683/312500",
+        "delta_semantics": "vector_field_bound",
+        "delta_space": "linear",
+        "envelope_L": "4403346831/12500000",
+        "envelope_H": "17897746339/50000000",
+        "initial_bound_d0": "1/5",
+        "trajectory_bound_dX": "34153169/12500000",
+        "input_bound_dU": "1/2",
+        "lipschitz_Lx": "906193741/25000000",
+        "lipschitz_Lu": "500/239",
+        "checker_backend": "lean4_rat",
+        "lean_certificate_path": "lean/GeneratedCertC.lean",
+        "proof_status": "verified",
+        "empirical_verdict": "consistent"
+      }
+    }
+  },
+  "single_hold": {
+    "scale": "1/20",
+    "budget": {
+      "delta": "127180493/100000000",
+      "d0": "1/5",
+      "Lf": "1459094519/100000000",
+      "Lx": "624944749/50000000",
+      "Lu": "500/239",
+      "dX": "11946171/20000000",
+      "dU": "1/2",
+      "cost": "2034301544068352881/239000000000000000",
+      "slack": "891398760861647119/239000000000000000",
+      "passes": true
+    },
+    "exp_Lf_tau_upper": "669430266564283/500000000000000",
+    "true_hold_enclosure": [
+      {
+        "lower": "24709689/50000000",
+        "upper": "125239/250000"
+      },
+      {
+        "lower": "1774/5",
+        "upper": "7110554859/20000000"
+      }
+    ],
+    "rk4": {
+      "uncertainty_type": "simulated_benchmark",
+      "trajectories": 128,
+      "steps_per_trajectory": 100,
+      "peak_T_K": 355.4366582497111,
+      "max_norm_error_K": 0.2603813882986401,
+      "max_error_to_tube_ratio": 1.0,
+      "comparison_tolerance_K": 1e-11,
+      "terminal_extrema": [
+        {
+          "theta": {
+            "A0": "71928000000",
+            "Ea_over_R": "70007/8",
+            "H_coeff": "49925/239",
+            "U_cool": "2005/956"
+          },
+          "initial": [
+            "124761/250000",
+            "1774/5"
+          ],
+          "jacket": "579/2",
+          "c_A": 0.4951721263640384,
+          "T": 354.8724773782428
+        },
+        {
+          "theta": {
+            "A0": "72072000000",
+            "Ea_over_R": "69993/8",
+            "H_coeff": "50075/239",
+            "U_cool": "1995/956"
+          },
+          "initial": [
+            "125239/250000",
+            "1776/5"
+          ],
+          "jacket": "581/2",
+          "c_A": 0.4964331794290881,
+          "T": 355.4366582497111
+        }
+      ]
+    },
+    "sensitivity": {
+      "delta_max": "1196234896542272013535123/84715133282141500000000",
+      "first_rejected_probe": "1196243368055600227685123/84715133282141500000000",
+      "criterion": "Rounded Gronwall and nominal residual budget only",
+      "by_delta": [
+        {
+          "scale": 0,
+          "delta": "0",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "56777211/100000000",
+          "dU": "1/2",
+          "cost": "9730346150678294321/1195000000000000000",
+          "slack": "4898155373971705679/1195000000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "33955437/25000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "0"
+        },
+        {
+          "scale": "1/20",
+          "delta": "127180493/100000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "11946171/20000000",
+          "dU": "1/2",
+          "cost": "2034301544068352881/239000000000000000",
+          "slack": "891398760861647119/239000000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "35432259/25000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "738411/12500000"
+        },
+        {
+          "scale": "1/10",
+          "delta": "254737597/100000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "15673311/25000000",
+          "dU": "1/2",
+          "cost": "2653493864725651421/298750000000000000",
+          "slack": "1003631516436848579/298750000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "73826907/50000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "5916033/50000000"
+        },
+        {
+          "scale": "1/4",
+          "delta": "39980203/6250000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "71633233/100000000",
+          "dU": "1/2",
+          "cost": "11949268263321200563/1195000000000000000",
+          "slack": "2679233261328799437/1195000000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "5172931/3125000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "7428011/25000000"
+        },
+        {
+          "scale": "1/2",
+          "delta": "1288929283/100000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "43355671/50000000",
+          "dU": "1/2",
+          "cost": "7100680844466357381/597500000000000000",
+          "slack": "213569917858642619/597500000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "19569001/10000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "29934131/50000000"
+        },
+        {
+          "scale": 1,
+          "delta": "2616861279/100000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "117551273/100000000",
+          "dU": "1/2",
+          "cost": "18807669141108099003/1195000000000000000",
+          "slack": "-4179167616458099003/1195000000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "16085617/6250000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "30387031/25000000"
+        },
+        {
+          "scale": 2,
+          "delta": "674492351/12500000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "3641853/2000000",
+          "dU": "1/2",
+          "cost": "568953701246195383/23900000000000000",
+          "slack": "-276383670753195383/23900000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "193226313/50000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "125315439/50000000"
+        },
+        {
+          "scale": null,
+          "delta": "1196234896542272013535123/84715133282141500000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "22392777/25000000",
+          "dU": "1/2",
+          "cost": "3657125368001035547/298750000000000000",
+          "slack": "13161464453/298750000000000000",
+          "passes": true,
+          "observation_coverage": "1",
+          "common_width": "100704771/50000000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "32793897/50000000"
+        },
+        {
+          "scale": null,
+          "delta": "1196243368055600227685123/84715133282141500000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "89571341/100000000",
+          "dU": "1/2",
+          "cost": "14628536273302379751/1195000000000000000",
+          "slack": "-34748652379751/1195000000000000000",
+          "passes": false,
+          "observation_coverage": "1",
+          "common_width": "25176251/12500000",
+          "baseline_width": "33955437/25000000",
+          "incremental_width": "3279413/5000000"
+        }
+      ],
+      "by_initial_error": [
+        {
+          "delta": "127180493/100000000",
+          "d0": 0,
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "8238411/25000000",
+          "dU": "1/2",
+          "cost": "1543003854998367521/298750000000000000",
+          "slack": "2114121526164132479/298750000000000000",
+          "passes": true
+        },
+        {
+          "delta": "127180493/100000000",
+          "d0": "1/10",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "46342249/100000000",
+          "dU": "1/2",
+          "cost": "8171761495486719739/1195000000000000000",
+          "slack": "6456740029163280261/1195000000000000000",
+          "passes": true
+        },
+        {
+          "delta": "127180493/100000000",
+          "d0": "1/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "11946171/20000000",
+          "dU": "1/2",
+          "cost": "2034301544068352881/239000000000000000",
+          "slack": "891398760861647119/239000000000000000",
+          "passes": true
+        },
+        {
+          "delta": "127180493/100000000",
+          "d0": "2/5",
+          "Lf": "1459094519/100000000",
+          "Lx": "624944749/50000000",
+          "Lu": "500/239",
+          "dX": "17301613/20000000",
+          "dU": "1/2",
+          "cost": "2834199974265652743/239000000000000000",
+          "slack": "91500330664347257/239000000000000000",
+          "passes": true
+        }
+      ]
+    },
+    "held_margin_with_drift_and_mismatch": "373394513051647119/239000000000000000",
+    "contracts": {
+      "mechanism_ref": {
+        "schema": "mechanism_ref@1",
+        "mechanism_ref_id": "ExothermicCSTR",
+        "source_type": "standalone_literature",
+        "family": "catalytic_reactor",
+        "name": "Non-isothermal exothermic CSTR",
+        "graph_sha256": null,
+        "spec_sha256": null,
+        "module_prefix": null,
+        "equation_sha256": "923443985109a7a4a3bc67c33532391958863e7a2c098e56d9831ca73f1571c0",
+        "required_theorems": [
+          "FormalChemLab.M1.TargetC.localTube",
+          "FormalChemLab.M1.TargetC.localBudget",
+          "FormalChemLab.M1.TargetC.robustResidual",
+          "FormalChemLab.M1.TargetC.heldResidual",
+          "FormalChemLab.M1.TargetC.temperatureEnvelope"
+        ],
+        "sibling_repo_ref": "FormalControl/FormalControl@cb298e6018301cc8ae07d4428750f751ffae3a71/ControlPaperLib/Applications/Benchmarks.lean#ExothermicCSTR.vectorField",
+        "screen_status": "not_applicable",
+        "cert_status": "verified"
+      },
+      "parameter_intervals": [
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "D",
+          "lower": "1",
+          "upper": "1",
+          "unit": "1/min",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "c_in",
+          "lower": "1",
+          "upper": "1",
+          "unit": "mol/L",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "T_in",
+          "lower": "350",
+          "upper": "350",
+          "unit": "K",
+          "basis": "literature",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "A0",
+          "lower": "71928000000",
+          "upper": "72072000000",
+          "unit": "1/min",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/50 times 1/20"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "Ea_over_R",
+          "lower": "69993/8",
+          "upper": "70007/8",
+          "unit": "K",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/500 times 1/20"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "H_coeff",
+          "lower": "49925/239",
+          "upper": "50075/239",
+          "unit": "K L/mol",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 3/100 times 1/20"
+        },
+        {
+          "schema": "parameter_interval@1",
+          "mechanism_ref_id": "ExothermicCSTR",
+          "graph_sha256": null,
+          "parameter": "U_cool",
+          "lower": "1995/956",
+          "upper": "2005/956",
+          "unit": "1/min",
+          "basis": "assumed",
+          "provenance": "Nominal benchmark, references 1 and 2 in manifest_c.json. Assumed relative half-width 1/20 times 1/20"
+        }
+      ],
+      "observations": [
+        {
+          "schema": "observable_observation@1",
+          "observation_id": "single_hold-terminal-0",
+          "quantity": "T",
+          "operating_conditions": {
+            "c_A": {
+              "lower": "124761/250000",
+              "upper": "124761/250000",
+              "unit": "mol/L"
+            },
+            "T": {
+              "lower": "1774/5",
+              "upper": "1774/5",
+              "unit": "K"
+            },
+            "T_c": {
+              "lower": "579/2",
+              "upper": "579/2",
+              "unit": "K"
+            },
+            "time": {
+              "lower": "1/50",
+              "upper": "1/50",
+              "unit": "min"
+            }
+          },
+          "value_lower": "886431193445607/2500000000000",
+          "value_upper": "887931193445607/2500000000000",
+          "unit": "K",
+          "data_sha256": "971e534cf58c05f14c0475a720707886a81fcda18f2c672ffb14d32b74956d03",
+          "source": "Classical RK4 on parameter, initial-state and held-input corners. Sensor intervals surround simulated samples. No experimental trajectory files.",
+          "uncertainty_type": "simulated_benchmark",
+          "bound_interpretation": "hard_bound",
+          "coverage_factor": null,
+          "dataset_doi": "none (local simulation)",
+          "dataset_license": "Apache-2.0"
+        },
+        {
+          "schema": "observable_observation@1",
+          "observation_id": "single_hold-terminal-1",
+          "quantity": "T",
+          "operating_conditions": {
+            "c_A": {
+              "lower": "125239/250000",
+              "upper": "125239/250000",
+              "unit": "mol/L"
+            },
+            "T": {
+              "lower": "1776/5",
+              "upper": "1776/5",
+              "unit": "K"
+            },
+            "T_c": {
+              "lower": "581/2",
+              "upper": "581/2",
+              "unit": "K"
+            },
+            "time": {
+              "lower": "1/50",
+              "upper": "1/50",
+              "unit": "min"
+            }
+          },
+          "value_lower": "3551366582497111/10000000000000",
+          "value_upper": "3557366582497111/10000000000000",
+          "unit": "K",
+          "data_sha256": "114af20ff6f179ec66813bb2f41ac672564d555fbc3fa326bf189db26f81f8bf",
+          "source": "Classical RK4 on parameter, initial-state and held-input corners. Sensor intervals surround simulated samples. No experimental trajectory files.",
+          "uncertainty_type": "simulated_benchmark",
+          "bound_interpretation": "hard_bound",
+          "coverage_factor": null,
+          "dataset_doi": "none (local simulation)",
+          "dataset_license": "Apache-2.0"
+        }
+      ],
+      "model_discrepancy_cert": {
+        "schema": "model_discrepancy_cert@1",
+        "cert_id": "cstr-single_hold",
+        "mechanism_ref_id": "ExothermicCSTR",
+        "input_digests": {
+          "mechanism_ref_sha256": "c4c8f8ab635c2e09547fc8bcd82a150928f4a3729c241bfb6a192579ee2c9e4d",
+          "parameter_intervals_sha256": "36e580d60418c71707f231851eb2ac3fe74ad4da9378994b621ddf1a09500dbd",
+          "observations_sha256": "c80d9beedd0dc2994d3c79a05d8c2207857f07dc9b377c5ef731ba578fa93251"
+        },
+        "observation_ids": [
+          "single_hold-terminal-0",
+          "single_hold-terminal-1"
+        ],
+        "domain": {
+          "c_A": {
+            "lower": "12/25",
+            "upper": "51/100",
+            "unit": "mol/L"
+          },
+          "T": {
+            "lower": "353",
+            "upper": "357",
+            "unit": "K"
+          },
+          "T_c": {
+            "lower": "280",
+            "upper": "370",
+            "unit": "K"
+          }
+        },
+        "delta_bound": "127180493/100000000",
+        "delta_semantics": "vector_field_bound",
+        "delta_space": "linear",
+        "envelope_L": "7088053829/20000000",
+        "envelope_H": "35581998181/100000000",
+        "initial_bound_d0": "1/5",
+        "trajectory_bound_dX": "11946171/20000000",
+        "input_bound_dU": "1/2",
+        "lipschitz_Lx": "624944749/50000000",
+        "lipschitz_Lu": "500/239",
+        "checker_backend": "lean4_rat",
+        "lean_certificate_path": "lean/GeneratedCertC.lean",
+        "proof_status": "verified",
+        "empirical_verdict": "consistent"
+      }
+    }
+  },
+  "lean": {
+    "command": "lake env lean GeneratedCertC.lean",
+    "cwd": "lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "exit_code": 0,
+    "axioms_file": "reports/target_c_axioms.txt",
+    "audited_theorems": 10
+  },
+  "fault_injection": {
+    "translated_box": {
+      "Ea_over_R": {
+        "lower": "16465/2",
+        "upper": "16535/2"
+      },
+      "shift_K": -500,
+      "witness": "nominal center translated at reference state",
+      "mismatch_K_per_min": {
+        "lower": "9191098809/20000000",
+        "upper": "22977747023/50000000"
+      },
+      "locked_delta": "20802683/312500",
+      "rejected": true
+    },
+    "inflated_delta": {
+      "delta": "1196243368055600227685123/84715133282141500000000",
+      "d0": "1/5",
+      "Lf": "1459094519/100000000",
+      "Lx": "624944749/50000000",
+      "Lu": "500/239",
+      "dX": "89571341/100000000",
+      "dU": "1/2",
+      "cost": "14628536273302379751/1195000000000000000",
+      "slack": "-34748652379751/1195000000000000000",
+      "passes": false,
+      "rejected": true
+    },
+    "tampered_lean": {
+      "tampered_dX": "31946171/20000000",
+      "failed_theorem": "localBudget",
+      "line": 138,
+      "exit_code": 1,
+      "python_rejected": true,
+      "rejected": true
+    }
+  }
+}

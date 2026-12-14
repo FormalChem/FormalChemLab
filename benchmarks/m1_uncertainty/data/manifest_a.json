@@ -1,0 +1,35 @@
+{
+  "title": "ReSpecTh v2.1 example_files",
+  "creator": "ReSpecTh",
+  "doi": "10.5281/zenodo.2632008",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://zenodo.org/records/2632008/files/ReSpecTh_v2.1_example_files.zip?download=1",
+  "path": "data/raw/target_a/ReSpecTh_v2.1_example_files.zip",
+  "bytes": 56111,
+  "sha256": "87a8bab3f12319f8011c274aee1ec2c64698285edf9053cb40142ad34e09243e",
+  "archive_modified": false,
+  "rate_member": "k10003002.xml",
+  "fixture_members": ["x10003006.xml", "x60010002.xml"],
+  "processing": "Read dataGroup by property ID, normalize rate unit order and retain XML row order. Apply assumed expanded uncertainties only to the rate dataset.",
+  "assumptions": {
+    "source": "Target A sensitivity scenario. No native rate error column. Coverage probability unknown.",
+    "relative_rate": "0.10",
+    "temperature_K": "10",
+    "coverage_factor": "2"
+  },
+  "fit": {
+    "doi": "10.1021/jp104759d",
+    "journal": "J. Phys. Chem. A 114 (2010), 9425-9439",
+    "source": "Reaction D in the abstract, 857-1297 K",
+    "A_cm3_molecule-1_s-1": "2.5e-11",
+    "A_half_width": "0.43e-11",
+    "molecules_per_mol": "6.02214076e23",
+    "Ea_over_R_K": "911",
+    "Ea_over_R_half_width_K": "191",
+    "literature_A_molar": ["1.2466e13", "1.7645e13"],
+    "conversion": "Specified five-significant-digit molar endpoints rounded to nearest. The lower endpoint exceeds the exact converted lower endpoint.",
+    "tight_relative_A": "0.02",
+    "tight_Ea_over_R_half_width_K": "10"
+  }
+}

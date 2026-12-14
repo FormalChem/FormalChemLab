@@ -1,0 +1,648 @@
+{
+  "benchmark_case": "5B",
+  "filter_domain": "aem_electrolyzer_voltage_derating",
+  "dataset_provenance": {
+    "doi": "10.5281/zenodo.14868077",
+    "paper_doi": "10.1126/science.adw7100",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "operating_conditions": {
+      "current_density_A_per_cm2": {
+        "num": 2,
+        "den": 1
+      },
+      "temperature_C": {
+        "num": 70,
+        "den": 1
+      },
+      "feed": "pure water",
+      "duration_h": {
+        "num": 20,
+        "den": 1
+      }
+    },
+    "source_files": [
+      {
+        "filename": "Fig. 2 IrOx-additives-ionomer.xlsx",
+        "url": "https://zenodo.org/api/records/14868077/files/Fig.%202%20IrOx-additives-ionomer.xlsx/content",
+        "bytes": 1162670,
+        "md5": "0378fac918cc279e781450cccfa51eb1",
+        "sha256": "1868c088ddf176d16271d7758c49c74d93fc195e67b3967f6a26ea96c2e5c9c3",
+        "sheet": "20-h durability",
+        "header_row_0idx": 1,
+        "group": "IrOx-additives-ionomer",
+        "label": "stabilized"
+      },
+      {
+        "filename": "Fig. 2 IrOx-ionomer.xlsx",
+        "url": "https://zenodo.org/api/records/14868077/files/Fig.%202%20IrOx-ionomer.xlsx/content",
+        "bytes": 1943773,
+        "md5": "2c55e909d6f13bfb30dbc12d34dde5c4",
+        "sha256": "f9c9f4d99d956aad55331433b0e4f2f1eb44c9cf6cde6ea0bbe26b29dc8ad149",
+        "sheet": "20-h durability",
+        "header_row_0idx": 1,
+        "group": "IrOx-ionomer",
+        "label": "degrading"
+      },
+      {
+        "filename": "Fig. 2 e-CoOH-additive-ionomer.xlsx",
+        "url": "https://zenodo.org/api/records/14868077/files/Fig.%202%20e-CoOH-additive-ionomer.xlsx/content",
+        "bytes": 3419797,
+        "md5": "be61e33a75cb6f27f89a9d909668945d",
+        "sha256": "98317d7153986b6a5a7eaefa1e5bf5a911cda3511f2e7223d95962254bc58e18",
+        "sheet": "20-h durability",
+        "header_row_0idx": 0,
+        "group": "e-CoOH-additive-ionomer",
+        "label": "stabilized"
+      },
+      {
+        "filename": "Fig. 2 e-CoOH-ionomer.xlsx",
+        "url": "https://zenodo.org/api/records/14868077/files/Fig.%202%20e-CoOH-ionomer.xlsx/content",
+        "bytes": 2790943,
+        "md5": "4e6a3b0c25cbf41a49fdca50d2efc2fa",
+        "sha256": "ac4f1d06911b34a90ead83a43c13dd75d0dc58e763d56f98248de08ad1c24db7",
+        "sheet": "20-h durability",
+        "header_row_0idx": 0,
+        "group": "e-CoOH-ionomer",
+        "label": "degrading"
+      }
+    ]
+  },
+  "extracted_slice": {
+    "path": "raw/case_5b/aem_durability_1min.csv",
+    "bytes": 101113,
+    "sha256": "9dfe9346cdb9e61c766f2428029b8c77c1ae0bf0593508f515a87fe74d0409ca",
+    "rows": 1200,
+    "empty_bins_filled": 0,
+    "downsampling_method": "Deterministic 1-minute bin arithmetic mean over relative elapsed time t - t_0 in [0, 1200) minutes (0.01 mV precision).",
+    "trace_count": 10,
+    "stabilized_count": 5,
+    "degrading_count": 5,
+    "traces": [
+      {
+        "column": "irox_add_rep1_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-additives-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          0,
+          1
+        ],
+        "group": "IrOx-additives-ionomer",
+        "label": "stabilized",
+        "split_role": "burnin_calibration_rep1_and_18h_holdout",
+        "burnin_2h_mean_mV": {
+          "num": 12906977,
+          "den": 6000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 82183,
+          "den": 6000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 673483,
+          "den": 6000
+        },
+        "v_min0_mV": {
+          "num": 108243,
+          "den": 50
+        },
+        "v_min1199_mV": {
+          "num": 226341,
+          "den": 100
+        }
+      },
+      {
+        "column": "irox_add_rep2_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-additives-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          2,
+          3
+        ],
+        "group": "IrOx-additives-ionomer",
+        "label": "stabilized",
+        "split_role": "held_out_stabilized",
+        "burnin_2h_mean_mV": {
+          "num": 26220127,
+          "den": 12000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 103553,
+          "den": 12000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 475913,
+          "den": 12000
+        },
+        "v_min0_mV": {
+          "num": 54841,
+          "den": 25
+        },
+        "v_min1199_mV": {
+          "num": 111163,
+          "den": 50
+        }
+      },
+      {
+        "column": "irox_add_rep3_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-additives-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          4,
+          5
+        ],
+        "group": "IrOx-additives-ionomer",
+        "label": "stabilized",
+        "split_role": "held_out_stabilized",
+        "burnin_2h_mean_mV": {
+          "num": 25594339,
+          "den": 12000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 39221,
+          "den": 12000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 917741,
+          "den": 12000
+        },
+        "v_min0_mV": {
+          "num": 213613,
+          "den": 100
+        },
+        "v_min1199_mV": {
+          "num": 220911,
+          "den": 100
+        }
+      },
+      {
+        "column": "irox_deg_rep1_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          0,
+          1
+        ],
+        "group": "IrOx-ionomer",
+        "label": "degrading",
+        "split_role": "degrading_evaluation",
+        "burnin_2h_mean_mV": {
+          "num": 27080077,
+          "den": 12000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 761317,
+          "den": 12000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 4013363,
+          "den": 12000
+        },
+        "v_min0_mV": {
+          "num": 219323,
+          "den": 100
+        },
+        "v_min1199_mV": {
+          "num": 64778,
+          "den": 25
+        }
+      },
+      {
+        "column": "irox_deg_rep2_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          2,
+          3
+        ],
+        "group": "IrOx-ionomer",
+        "label": "degrading",
+        "split_role": "degrading_evaluation",
+        "burnin_2h_mean_mV": {
+          "num": 25601087,
+          "den": 12000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 430247,
+          "den": 12000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 2182873,
+          "den": 12000
+        },
+        "v_min0_mV": {
+          "num": 8425,
+          "den": 4
+        },
+        "v_min1199_mV": {
+          "num": 231533,
+          "den": 100
+        }
+      },
+      {
+        "column": "irox_deg_rep3_Ewe_mV",
+        "source_file": "Fig. 2 IrOx-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          4,
+          5
+        ],
+        "group": "IrOx-ionomer",
+        "label": "degrading",
+        "split_role": "degrading_evaluation",
+        "burnin_2h_mean_mV": {
+          "num": 879269,
+          "den": 400
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 14817,
+          "den": 400
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 21803,
+          "den": 80
+        },
+        "v_min0_mV": {
+          "num": 216113,
+          "den": 100
+        },
+        "v_min1199_mV": {
+          "num": 61767,
+          "den": 25
+        }
+      },
+      {
+        "column": "ecooh_add_rep1_Ewe_mV",
+        "source_file": "Fig. 2 e-CoOH-additive-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          0,
+          1
+        ],
+        "group": "e-CoOH-additive-ionomer",
+        "label": "stabilized",
+        "split_role": "held_out_stabilized",
+        "burnin_2h_mean_mV": {
+          "num": 6620467,
+          "den": 3000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 26843,
+          "den": 3000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 71887,
+          "den": 3000
+        },
+        "v_min0_mV": {
+          "num": 221571,
+          "den": 100
+        },
+        "v_min1199_mV": {
+          "num": 218523,
+          "den": 100
+        }
+      },
+      {
+        "column": "ecooh_add_rep2_Ewe_mV",
+        "source_file": "Fig. 2 e-CoOH-additive-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          2,
+          3
+        ],
+        "group": "e-CoOH-additive-ionomer",
+        "label": "stabilized",
+        "split_role": "held_out_stabilized",
+        "burnin_2h_mean_mV": {
+          "num": 5117521,
+          "den": 2400
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 23183,
+          "den": 2400
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 20929,
+          "den": 2400
+        },
+        "v_min0_mV": {
+          "num": 53549,
+          "den": 25
+        },
+        "v_min1199_mV": {
+          "num": 53444,
+          "den": 25
+        }
+      },
+      {
+        "column": "ecooh_deg_rep1_Ewe_mV",
+        "source_file": "Fig. 2 e-CoOH-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          0,
+          1
+        ],
+        "group": "e-CoOH-ionomer",
+        "label": "degrading",
+        "split_role": "degrading_evaluation",
+        "burnin_2h_mean_mV": {
+          "num": 26707483,
+          "den": 12000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 229963,
+          "den": 12000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 1495157,
+          "den": 12000
+        },
+        "v_min0_mV": {
+          "num": 220771,
+          "den": 100
+        },
+        "v_min1199_mV": {
+          "num": 4699,
+          "den": 2
+        }
+      },
+      {
+        "column": "ecooh_deg_rep2_Ewe_mV",
+        "source_file": "Fig. 2 e-CoOH-ionomer.xlsx",
+        "source_col_pair_0idx": [
+          2,
+          3
+        ],
+        "group": "e-CoOH-ionomer",
+        "label": "degrading",
+        "split_role": "degrading_evaluation",
+        "burnin_2h_mean_mV": {
+          "num": 6589721,
+          "den": 3000
+        },
+        "burnin_2h_max_abs_dev_mV": {
+          "num": 70571,
+          "den": 3000
+        },
+        "post_burnin_18h_max_abs_dev_mV": {
+          "num": 376909,
+          "den": 3000
+        },
+        "v_min0_mV": {
+          "num": 43461,
+          "den": 20
+        },
+        "v_min1199_mV": {
+          "num": 58036,
+          "den": 25
+        }
+      }
+    ]
+  },
+  "cross_system_m1_reference": {
+    "source_doi": "10.5281/zenodo.23086317",
+    "m1_audit_path": "modules/m1_uncertainty/reports/target_b_audit.json",
+    "pem_60C_delta_star_V": {
+      "num": 153283660118707,
+      "den": 5000000000000000
+    },
+    "pem_60C_delta_star_mV": {
+      "num": 153283660118707,
+      "den": 5000000000000
+    },
+    "caveat": "Cross-system empirical reference scale from a 60 C PEM polarization/EIS study; NOT an upstream hard-bound M1 certificate for this 70 C pure-water AEM chronopotentiometry dataset."
+  },
+  "out_of_sample_split": {
+    "calibration_trace": "irox_add_rep1_Ewe_mV",
+    "calibration_window_min": [
+      0,
+      119
+    ],
+    "held_out_stabilized_segments": [
+      "irox_add_rep1_Ewe_mV minutes 120..1199",
+      "irox_add_rep2_Ewe_mV minutes 120..1199",
+      "irox_add_rep3_Ewe_mV minutes 120..1199",
+      "ecooh_add_rep1_Ewe_mV minutes 120..1199",
+      "ecooh_add_rep2_Ewe_mV minutes 120..1199"
+    ],
+    "degrading_evaluation_segments": [
+      "irox_deg_rep1_Ewe_mV minutes 120..1199",
+      "irox_deg_rep2_Ewe_mV minutes 120..1199",
+      "irox_deg_rep3_Ewe_mV minutes 120..1199",
+      "ecooh_deg_rep1_Ewe_mV minutes 120..1199",
+      "ecooh_deg_rep2_Ewe_mV minutes 120..1199"
+    ],
+    "epistemic_tier": "Tier-2 deterministic exact-rational empirical replay (no probabilistic i.i.d./martingale Type-I claim on autocorrelated physical cell traces)."
+  },
+  "current_derating_proxy_model": {
+    "proxy_status": "explicitly_labeled_steady_state_ohmic_slope_proxy",
+    "missing_telemetry_disclosure": "Zenodo 10.5281/zenodo.14868077 20-h durability sheets log only (time/h, Ewe/V) at constant 2 A/cm2 and 70 C without per-step temperature T(t) or in-situ high-frequency resistance R_ohm(t). Therefore, 1-D current-derating safety filtering uses an explicitly assumed constant area-specific ohmic-slope proxy.",
+    "ohmic_slope_R_ohm_mV_per_A_cm2": {
+      "num": 250,
+      "den": 1
+    },
+    "input_channel": {
+      "channel_id": "j_current_density_A_per_cm2",
+      "u_min": {
+        "num": 1,
+        "den": 2
+      },
+      "u_max": {
+        "num": 2,
+        "den": 1
+      },
+      "certified_u_min": {
+        "num": 1,
+        "den": 2
+      },
+      "certified_u_max": {
+        "num": 2,
+        "den": 1
+      },
+      "lipschitz_Lu": {
+        "num": 250,
+        "den": 1
+      },
+      "actuator_bound": {
+        "num": 1,
+        "den": 50
+      },
+      "qp_weight": {
+        "num": 1,
+        "den": 1
+      },
+      "unit": "A/cm2"
+    },
+    "cbf_parameters": {
+      "gamma": {
+        "num": 1,
+        "den": 10
+      },
+      "tc_ref": null,
+      "d0": {
+        "num": 15,
+        "den": 1
+      },
+      "d_x_m1": null,
+      "d_x_eff": {
+        "num": 20,
+        "den": 1
+      },
+      "sensor_bound": {
+        "num": 5,
+        "den": 1
+      },
+      "field_lipschitz_Lf": null,
+      "lipschitz_Lx": {
+        "num": 1,
+        "den": 10
+      },
+      "nominal_residual_loss_m1": null,
+      "nominal_residual_loss_tau_eff_max": {
+        "num": 5,
+        "den": 1
+      },
+      "delta_cert": {
+        "num": 180,
+        "den": 1
+      },
+      "delta_unit": "mV",
+      "state_unit": "mV",
+      "cbf_residual_ref": null,
+      "cbf_margin": null,
+      "held_margin": null,
+      "issf_delta_excess_max": {
+        "num": 10,
+        "den": 1
+      },
+      "degraded_margin_eta": {
+        "num": 10,
+        "den": 1
+      },
+      "safety_envelope_ceiling": {
+        "num": 2650,
+        "den": 1
+      },
+      "certified_box_floor": {
+        "num": 2000,
+        "den": 1
+      },
+      "certified_box_ceiling": {
+        "num": 2500,
+        "den": 1
+      },
+      "ceiling_unit": "mV"
+    }
+  },
+  "sampling_and_timing": {
+    "tau_min": {
+      "num": 1,
+      "den": 1
+    },
+    "delay_max_min": {
+      "num": 0,
+      "den": 1
+    },
+    "max_consecutive_dropouts": 0,
+    "max_age_min": {
+      "num": 1,
+      "den": 1
+    },
+    "tau_eff_max_min": {
+      "num": 1,
+      "den": 1
+    },
+    "time_unit": "min"
+  },
+  "residual_monitor_and_rta_config": {
+    "layer1_bound_mode": "empirical_burnin_constant",
+    "layer1_bound_basis": "empirical_burnin_baseline",
+    "layer1_delta_cert": {
+      "num": 180,
+      "den": 1
+    },
+    "layer1_noise_margin": {
+      "num": 40,
+      "den": 1
+    },
+    "layer1_unit": "mV",
+    "betting_deadband": {
+      "num": 115,
+      "den": 1
+    },
+    "betting_mu0": {
+      "num": 1,
+      "den": 200
+    },
+    "betting_alpha_warn": {
+      "num": 1,
+      "den": 20
+    },
+    "betting_alpha_alarm": {
+      "num": 1,
+      "den": 100
+    },
+    "betting_rounding_grid_den": 1000000,
+    "betting_grid": [
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 4
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 2
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 1,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      },
+      {
+        "lambda_rat": {
+          "num": 2,
+          "den": 1
+        },
+        "weight_rat": {
+          "num": 1,
+          "den": 4
+        }
+      }
+    ],
+    "cusum_slack_kappa": {
+      "num": 115,
+      "den": 1
+    },
+    "cusum_h_warn": {
+      "num": 2000,
+      "den": 1
+    },
+    "cusum_h_alarm": {
+      "num": 8000,
+      "den": 1
+    },
+    "cusum_triggers_hard_fallback": false,
+    "stuck_sensor_window_k": 5,
+    "stuck_sensor_active_channels": [
+      "Ewe_mV"
+    ],
+    "observed_max_identical_run_across_10_traces": 3,
+    "rta_policy": {
+      "dwell_steps_k": 2,
+      "hysteresis_margin_eta": {
+        "num": 5,
+        "den": 1
+      },
+      "fallback_is_absorbing": true,
+      "fallback_action": "emergency_current_shutdown"
+    }
+  }
+}

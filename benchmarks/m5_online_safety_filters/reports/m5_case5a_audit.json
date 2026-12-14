@@ -1,0 +1,4283 @@
+{
+  "benchmark_case": "5A",
+  "counts": {
+    "specs_validated": 9,
+    "certs_validated": 9,
+    "fallback_events_validated": 6,
+    "lean_theorems": 10,
+    "lean_verified": 9,
+    "fault_injections_passed": 3
+  },
+  "source_manifest_sha256": "6d5474bc31ae12bb734fdfff2946ed1e5e5bea749047fdbda53cdc40f471b896",
+  "real_plant_rtd_noise_anchor": {
+    "doi": "10.5281/zenodo.22753301",
+    "license": "CC-BY-4.0",
+    "source_filename": "CSTR_24aug_PRBS_dataset.xlsx",
+    "source_url": "https://zenodo.org/api/records/22753301/files/CSTR_24aug_PRBS_dataset.xlsx/content",
+    "source_bytes": 297991,
+    "source_md5": "524c0276a5d199cd10f341827135684e",
+    "source_sha256": "0e42ce8af6e05cdcd3c8a39eb1e0d54c9478a9623475d1bc64408e3c23d3d3bd",
+    "sheet_name": "CSTR Dataset",
+    "extracted_slice_path": "raw/case_5a/manipal_cstr_rtd_noise.csv",
+    "extracted_slice_bytes": 101890,
+    "extracted_slice_sha256": "7033dc1050f5699c39aba535695ebd93810220208e8da11a2043870ecb812602",
+    "sampling_period_s": {
+      "num": 1,
+      "den": 2
+    },
+    "time_span_s": [
+      {
+        "num": 0,
+        "den": 1
+      },
+      {
+        "num": 1565,
+        "den": 1
+      }
+    ],
+    "valid_rows": 3131,
+    "filtered_trailing_missing_rows": 222,
+    "missing_engineering_unit_source_column_indices": [
+      1,
+      4
+    ],
+    "missing_engineering_unit_source_headers": [
+      "Hot oil circulation",
+      "Hot Oil bath(for Feed A and Feed  B )"
+    ],
+    "measured_sigma_Tr_rms_K": {
+      "num": 31117,
+      "den": 1000000
+    },
+    "measured_sigma_Tr_stdev_K": {
+      "num": 1231,
+      "den": 40000
+    },
+    "grounded_sensor_bound_K": {
+      "num": 3,
+      "den": 10
+    },
+    "sensor_bound_to_sigma_ratio": {
+      "num": 300000,
+      "den": 31117
+    },
+    "scope_disclosure": "Non-exothermic pilot-plant thermal mixing benchmark with 222 trailing null rows filtered and missing physical engineering units on hot-oil actuator columns. Used strictly to ground RTD temperature measurement noise scale and never represented as exothermic reaction calorimetry.",
+    "observed_sha256": "7033dc1050f5699c39aba535695ebd93810220208e8da11a2043870ecb812602",
+    "rows_read": 3131,
+    "first_difference_rms_over_sqrt2_K": 0.03111660025615905,
+    "sample_stdev_over_sqrt2_K": 0.03077494577342366,
+    "measured_bound_to_rms_ratio": 9.641156088079372
+  },
+  "scenarios": {
+    "5A-01": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-01-cert",
+      "spec_id": "5A-01-spec",
+      "scenario_id": "5A-01",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "simulated_benchmark",
+      "verdict": "certified_nominal",
+      "steps_evaluated": 5,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 5,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 202475156801647119,
+          "den": 239000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 435305923,
+          "den": 10000000000
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 435305923,
+            "den": 10000000000
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 73,
+          "den": 100
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.nominalHoldSafe",
+      "regime": "A",
+      "fallback_events": 0,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145366814114101647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "2981/1000000",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355002981/1000000",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145366814114101647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145304901307501647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "129094217/10000000000",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "355166703/1000000",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145304901307501647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145202475156801647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "435305923/10000000000",
+            "bound": "72779111/100000000",
+            "score": "0",
+            "components": [
+              "6859/8000",
+              "729/1000",
+              "64/125",
+              "27/125",
+              "8/125"
+            ],
+            "wealth": "19027/40000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2458323669/5000000000",
+          "temperature": "3553046114077/10000000000",
+          "reading": "177674071/500000",
+          "prediction": "3553046114077/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145202475156801647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145203765553651647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 3,
+            "residual": "30143247/1000000000",
+            "bound": "9023213/10000000",
+            "score": "0",
+            "components": [
+              "407253/500000",
+              "6561/10000",
+              "256/625",
+              "81/625",
+              "16/625"
+            ],
+            "wealth": "1017703/2500000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4875775047/10000000000",
+          "temperature": "355452094753/1000000000",
+          "reading": "177741119/500000",
+          "prediction": "355452094753/1000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145203765553651647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145251872616071647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 4,
+            "residual": "-6181359/5000000000",
+            "bound": "113595899/100000000",
+            "score": "0",
+            "components": [
+              "38689/50000",
+              "59049/100000",
+              "1024/3125",
+              "243/3125",
+              "32/3125"
+            ],
+            "wealth": "35599/100000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "604432827/1250000000",
+          "temperature": "1777979216359/5000000000",
+          "reading": "355594607/1000000",
+          "prediction": "1777979216359/5000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145251872616071647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-02": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-02-cert",
+      "spec_id": "5A-02-spec",
+      "scenario_id": "5A-02",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "certified_filtered",
+      "steps_evaluated": 5,
+      "final_mode": "Nominal",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 1,
+        "Filtered": 4,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "filter_summary": {
+        "interventions_count": 3,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 0,
+          "den": 1
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 0,
+          "den": 1
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 0,
+            "den": 1
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 73,
+          "den": 100
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.adversarialFilterClipSafe",
+      "regime": "A",
+      "fallback_events": 0,
+      "mode_trace": [
+        "Filtered",
+        "Filtered",
+        "Filtered",
+        "Filtered",
+        "Nominal"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Filtered",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "cbf_filter_intervention"
+            ],
+            "u_applied": [
+              "581/2"
+            ],
+            "fallback_action": null,
+            "b_active": "-145373394513051647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "370"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145373394513051647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "581/2",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Filtered",
+            "mode": "Filtered",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "cbf_filter_intervention"
+            ],
+            "u_applied": [
+              "581/2"
+            ],
+            "fallback_action": null,
+            "b_active": "-145284461666611647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "0",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "991590819/2000000000",
+          "temperature": "710352569579/2000000000",
+          "reading": "710352569579/2000000000",
+          "prediction": "710352569579/2000000000",
+          "nominal": [
+            "370"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145284461666611647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "581/2",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Filtered",
+            "mode": "Filtered",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "cbf_filter_intervention"
+            ],
+            "u_applied": [
+              "145194962538351647119/500000000000000000"
+            ],
+            "fallback_action": null,
+            "b_active": "-145194962538351647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "0",
+            "bound": "72779111/100000000",
+            "score": "0",
+            "components": [
+              "6859/8000",
+              "729/1000",
+              "64/125",
+              "27/125",
+              "8/125"
+            ],
+            "wealth": "19027/40000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2458102509/5000000000",
+          "temperature": "3553529758047/10000000000",
+          "reading": "3553529758047/10000000000",
+          "prediction": "3553529758047/10000000000",
+          "nominal": [
+            "370"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145194962538351647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "145194962538351647119/500000000000000000",
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Filtered",
+            "mode": "Filtered",
+            "clean_dwell_count": 1,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145115740137631647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 3,
+            "residual": "0",
+            "bound": "9023213/10000000",
+            "score": "0",
+            "components": [
+              "407253/500000",
+              "6561/10000",
+              "256/625",
+              "81/625",
+              "16/625"
+            ],
+            "wealth": "1017703/2500000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1218691959/2500000000",
+          "temperature": "888812874853/2500000000",
+          "reading": "888812874853/2500000000",
+          "prediction": "888812874853/2500000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145115740137631647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Filtered",
+            "mode": "Nominal",
+            "clean_dwell_count": 2,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145075830031921647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 4,
+            "residual": "0",
+            "bound": "113595899/100000000",
+            "score": "0",
+            "components": [
+              "38689/50000",
+              "59049/100000",
+              "1024/3125",
+              "243/3125",
+              "32/3125"
+            ],
+            "wealth": "35599/100000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2416872529/5000000000",
+          "temperature": "3556794873971/10000000000",
+          "reading": "3556794873971/10000000000",
+          "prediction": "3556794873971/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145075830031921647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-03": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-03-cert",
+      "spec_id": "5A-03-spec",
+      "scenario_id": "5A-03",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 40,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 27,
+        "Filtered": 0,
+        "Degraded": 2,
+        "Fallback": 11
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 88632111665399950843,
+          "den": 1195000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 18123,
+          "den": 25000
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 18123,
+            "den": 25000
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 843667251,
+          "den": 2500000
+        },
+        "betting_warn_step": 27,
+        "betting_alarm_step": 29,
+        "max_cusum_stat": {
+          "num": 1727443,
+          "den": 500000
+        },
+        "cusum_warn_step": 27,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "5A-03-cert-event",
+      "fallback_event_ids": [
+        "5A-03-cert-event"
+      ],
+      "first_fallback_step": 29,
+      "first_fallback_trigger": "layer2_betting_alarm",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.regimeBFoulingRampFallback",
+      "regime": "B",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Nominal",
+        "Degraded",
+        "Degraded",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841865066278649950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "2981/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "877253/1000000",
+          "temperature": "324475443/1000000",
+          "reading": "40559803/125000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841865066278649950843/1195000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841852687249749950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "12909/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8772529989/10000000000",
+          "temperature": "3244754430391/10000000000",
+          "reading": "10140261/31250",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841852687249749950843/1195000000000000000",
+          "cooling_fraction": "973/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841811780858199950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "11403/250000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "6859/8000",
+              "729/1000",
+              "64/125",
+              "27/125",
+              "8/125"
+            ],
+            "wealth": "19027/40000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1096565983/1250000000",
+          "temperature": "3244775238039/10000000000",
+          "reading": "64904211/200000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841811780858199950843/1195000000000000000",
+          "cooling_fraction": "971/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841823423946349950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 3,
+            "residual": "18173/500000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "407253/500000",
+              "6561/10000",
+              "256/625",
+              "81/625",
+              "16/625"
+            ],
+            "wealth": "1017703/2500000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1754503903/2000000000",
+          "temperature": "3244816461227/10000000000",
+          "reading": "324511789/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841823423946349950843/1195000000000000000",
+          "cooling_fraction": "323/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841855054532799950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 4,
+            "residual": "11093/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "38689/50000",
+              "59049/100000",
+              "1024/3125",
+              "243/3125",
+              "32/3125"
+            ],
+            "wealth": "35599/100000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8772500999/10000000000",
+          "temperature": "3244877719103/10000000000",
+          "reading": "40560817/125000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841855054532799950843/1195000000000000000",
+          "cooling_fraction": "967/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 5,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841845306953649950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 5,
+            "residual": "18993/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "735091/1000000",
+              "531441/1000000",
+              "4096/15625",
+              "729/15625",
+              "64/15625"
+            ],
+            "wealth": "394857/1250000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2193117133/2500000000",
+          "temperature": "811239660453/2500000000",
+          "reading": "81123609/250000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841845306953649950843/1195000000000000000",
+          "cooling_fraction": "193/195",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 6,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841840984543049950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 6,
+            "residual": "22593/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "21823/31250",
+              "59787/125000",
+              "41943/200000",
+              "27993/1000000",
+              "819/500000"
+            ],
+            "wealth": "707989/2500000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2193104621/2500000000",
+          "temperature": "1622529435301/5000000000",
+          "reading": "81124509/250000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841840984543049950843/1195000000000000000",
+          "cooling_fraction": "321/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 7,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841790008985899950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 7,
+            "residual": "63451/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "663419/1000000",
+              "215233/500000",
+              "41943/250000",
+              "3359/200000",
+              "131/200000"
+            ],
+            "wealth": "1279107/5000000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8772347367/10000000000",
+          "temperature": "1622589028949/5000000000",
+          "reading": "162269447/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841790008985899950843/1195000000000000000",
+          "cooling_fraction": "961/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 8,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841821936900299950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 8,
+            "residual": "38283/1000000",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "78781/125000",
+              "387419/1000000",
+              "134217/1000000",
+              "10077/1000000",
+              "131/500000"
+            ],
+            "wealth": "1162223/5000000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2193062959/2500000000",
+          "temperature": "811328966841/2500000000",
+          "reading": "162256863/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841821936900299950843/1195000000000000000",
+          "cooling_fraction": "959/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 9,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841814883030399950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 9,
+            "residual": "1383/31250",
+            "bound": "146673957/100000000",
+            "score": "0",
+            "components": [
+              "119747/200000",
+              "348677/1000000",
+              "107373/1000000",
+              "3023/500000",
+              "13/125000"
+            ],
+            "wealth": "212187/1000000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4386064337/5000000000",
+          "temperature": "1622735986967/5000000000",
+          "reading": "324519699/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841814883030399950843/1195000000000000000",
+          "cooling_fraction": "319/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 10,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841723241802499950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 10,
+            "residual": "58677/500000",
+            "bound": "146673957/100000000",
+            "score": "277664/21867833",
+            "components": [
+              "1441/2500",
+              "322663/1000000",
+              "91351/1000000",
+              "4241/1000000",
+              "57/1000000"
+            ],
+            "wealth": "124339/625000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8771974791/10000000000",
+          "temperature": "3245646063833/10000000000",
+          "reading": "324592797/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841723241802499950843/1195000000000000000",
+          "cooling_fraction": "191/195",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 11,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841668850278099950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 11,
+            "residual": "80309/500000",
+            "bound": "146673957/100000000",
+            "score": "969888/21867833",
+            "components": [
+              "71643/125000",
+              "159509/500000",
+              "89287/1000000",
+              "4049/1000000",
+              "53/1000000"
+            ],
+            "wealth": "985551/5000000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4385893607/5000000000",
+          "temperature": "811459458643/2500000000",
+          "reading": "324636061/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841668850278099950843/1195000000000000000",
+          "cooling_fraction": "953/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 12,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841728227163249950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 12,
+            "residual": "114569/1000000",
+            "bound": "146673957/100000000",
+            "score": "233104/21867833",
+            "components": [
+              "137649/250000",
+              "293917/1000000",
+              "18809/250000",
+              "1387/500000",
+              "27/1000000"
+            ],
+            "wealth": "18451/100000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8771563083/10000000000",
+          "temperature": "3246046994939/10000000000",
+          "reading": "81147503/250000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841728227163249950843/1195000000000000000",
+          "cooling_fraction": "317/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 13,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841599370408849950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 13,
+            "residual": "43231/200000",
+            "bound": "146673957/100000000",
+            "score": "142960/1682141",
+            "components": [
+              "569859/1000000",
+              "314483/1000000",
+              "17153/200000",
+              "71/20000",
+              "19/500000"
+            ],
+            "wealth": "194739/1000000",
+            "cusum": "3231/200000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "137051557/156250000",
+          "temperature": "3246273264973/10000000000",
+          "reading": "162345799/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841599370408849950843/1195000000000000000",
+          "cooling_fraction": "73/75",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 14,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841683993951449950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 14,
+            "residual": "3019/20000",
+            "bound": "146673957/100000000",
+            "score": "815200/21867833",
+            "components": [
+              "562609/1000000",
+              "306481/1000000",
+              "407/5000",
+              "797/250000",
+              "1/31250"
+            ],
+            "wealth": "95371/500000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "548187141/625000000",
+          "temperature": "3246516375927/10000000000",
+          "reading": "324626393/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841683993951449950843/1195000000000000000",
+          "cooling_fraction": "947/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 15,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841615547542099950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 15,
+            "residual": "102697/500000",
+            "bound": "146673957/100000000",
+            "score": "1686304/21867833",
+            "components": [
+              "577863/1000000",
+              "3231/10000",
+              "22557/250000",
+              "3879/1000000",
+              "21/500000"
+            ],
+            "wealth": "124389/625000",
+            "cusum": "2697/500000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "68520659/78125000",
+          "temperature": "1623388035111/5000000000",
+          "reading": "324680837/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841615547542099950843/1195000000000000000",
+          "cooling_fraction": "63/65",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 16,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841610426811749950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 16,
+            "residual": "8419/40000",
+            "bound": "146673957/100000000",
+            "score": "1767600/21867833",
+            "components": [
+              "595679/1000000",
+              "343023/1000000",
+              "20271/200000",
+              "967/200000",
+              "57/1000000"
+            ],
+            "wealth": "1044949/5000000",
+            "cusum": "15869/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "548140467/625000000",
+          "temperature": "1623526050699/5000000000",
+          "reading": "162342959/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841610426811749950843/1195000000000000000",
+          "cooling_fraction": "943/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 17,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841563462953249950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 17,
+            "residual": "62029/250000",
+            "bound": "146673957/100000000",
+            "score": "2369856/21867833",
+            "components": [
+              "630449/1000000",
+              "95767/250000",
+              "6251/50000",
+              "1773/250000",
+              "3/31250"
+            ],
+            "wealth": "45829/200000",
+            "cusum": "12797/200000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2192450309/2500000000",
+          "temperature": "3247344234053/10000000000",
+          "reading": "324723559/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841563462953249950843/1195000000000000000",
+          "cooling_fraction": "941/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 18,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841529890635199950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 18,
+            "residual": "68847/250000",
+            "bound": "146673957/100000000",
+            "score": "2806208/21867833",
+            "components": [
+              "679829/1000000",
+              "110769/250000",
+              "164189/1000000",
+              "2307/200000",
+              "93/500000"
+            ],
+            "wealth": "259763/1000000",
+            "cusum": "139373/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8769303347/10000000000",
+          "temperature": "162382612189/500000000",
+          "reading": "324750831/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841529890635199950843/1195000000000000000",
+          "cooling_fraction": "313/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 19,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841523871563599950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 19,
+            "residual": "14077/50000",
+            "bound": "146673957/100000000",
+            "score": "2904640/21867833",
+            "components": [
+              "736137/1000000",
+              "516473/1000000",
+              "109293/500000",
+              "9589/500000",
+              "37/100000"
+            ],
+            "wealth": "186343/625000",
+            "cusum": "220913/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "438437579/500000000",
+          "temperature": "1623987958553/5000000000",
+          "reading": "324756983/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841523871563599950843/1195000000000000000",
+          "cooling_fraction": "937/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 20,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841433305477199950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 20,
+            "residual": "176251/500000",
+            "bound": "146673957/100000000",
+            "score": "4040032/21867833",
+            "components": [
+              "835329/1000000",
+              "32783/50000",
+              "336401/1000000",
+              "39851/1000000",
+              "121/125000"
+            ],
+            "wealth": "1868209/5000000",
+            "cusum": "74683/200000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1096017973/1250000000",
+          "temperature": "1624157525709/5000000000",
+          "reading": "64965589/200000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841433305477199950843/1195000000000000000",
+          "cooling_fraction": "187/195",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 21,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841414441936149950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 21,
+            "residual": "73733/200000",
+            "bound": "146673957/100000000",
+            "score": "4298640/21867833",
+            "components": [
+              "478883/500000",
+              "105983/125000",
+              "533631/1000000",
+              "86579/1000000",
+              "267/100000"
+            ],
+            "wealth": "242851/500000",
+            "cusum": "1694/3125",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "8767477873/10000000000",
+          "temperature": "1624334727449/5000000000",
+          "reading": "81211027/250000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841414441936149950843/1195000000000000000",
+          "cooling_fraction": "311/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 22,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841376890471249950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 22,
+            "residual": "199549/500000",
+            "bound": "146673957/100000000",
+            "score": "4785568/21867833",
+            "components": [
+              "44779/40000",
+              "1134171/1000000",
+              "35761/40000",
+              "203523/1000000",
+              "8079/1000000"
+            ],
+            "wealth": "3359273/5000000",
+            "cusum": "370589/500000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4383375913/5000000000",
+          "temperature": "1624519473227/5000000000",
+          "reading": "324874541/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841376890471249950843/1195000000000000000",
+          "cooling_fraction": "931/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 23,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841316159316499950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 23,
+            "residual": "446989/1000000",
+            "bound": "146673957/100000000",
+            "score": "5551824/21867833",
+            "components": [
+              "673857/500000",
+              "798321/500000",
+              "1623123/1000000",
+              "267739/500000",
+              "6961/250000"
+            ],
+            "wealth": "5130801/5000000",
+            "cusum": "988167/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "2191490919/2500000000",
+          "temperature": "3249423355649/10000000000",
+          "reading": "5076913/15625",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841316159316499950843/1195000000000000000",
+          "cooling_fraction": "929/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 24,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841258976618649950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 24,
+            "residual": "6151/12500",
+            "bound": "146673957/100000000",
+            "score": "482560/1682141",
+            "components": [
+              "33339/20000",
+              "2353043/1000000",
+              "632203/200000",
+              "775099/500000",
+              "106989/1000000"
+            ],
+            "wealth": "1767639/1000000",
+            "cusum": "1280247/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1095638939/1250000000",
+          "temperature": "40622781533/125000000",
+          "reading": "324967523/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841258976618649950843/1195000000000000000",
+          "cooling_fraction": "309/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 25,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841265832010999950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 25,
+            "residual": "244731/500000",
+            "bound": "146673957/100000000",
+            "score": "6231392/21867833",
+            "components": [
+              "2058611/1000000",
+              "345877/100000",
+              "245273/40000",
+              "1116009/250000",
+              "204321/500000"
+            ],
+            "wealth": "4130471/1250000",
+            "cusum": "1569709/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4382096737/5000000000",
+          "temperature": "3250236298113/10000000000",
+          "reading": "64992981/200000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841265832010999950843/1195000000000000000",
+          "cooling_fraction": "37/39",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 26,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-841104498406999950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 26,
+            "residual": "61139/100000",
+            "bound": "146673957/100000000",
+            "score": "8182240/21867833",
+            "components": [
+              "1362973/500000",
+              "2850607/500000",
+              "14082787/1000000",
+              "16040811/1000000",
+              "399653/200000"
+            ],
+            "wealth": "40549023/5000000",
+            "cusum": "1981099/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1752641549/2000000000",
+          "temperature": "1625332271611/5000000000",
+          "reading": "325086833/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841104498406999950843/1195000000000000000",
+          "cooling_fraction": "71/75",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 27,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Degraded",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "layer2_drift_warning"
+            ],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-838635924755049950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 27,
+            "residual": "671537/1000000",
+            "bound": "146673957/100000000",
+            "score": "9144592/21867833",
+            "components": [
+              "932393/250000",
+              "2474827/250000",
+              "6964507/200000",
+              "63287479/1000000",
+              "10826811/1000000"
+            ],
+            "wealth": "24513141/1000000",
+            "cusum": "613159/250000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_drift_warning"
+            ]
+          },
+          "concentration": "1095269069/1250000000",
+          "temperature": "3251107129537/10000000000",
+          "reading": "16257349/50000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841025924755049950843/1195000000000000000",
+          "cooling_fraction": "307/325",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 28,
+          "decision": {
+            "previous_mode": "Degraded",
+            "mode": "Degraded",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "layer2_drift_warning"
+            ],
+            "u_applied": [
+              "300"
+            ],
+            "fallback_action": null,
+            "b_active": "-838632111665399950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 28,
+            "residual": "67733/100000",
+            "bound": "146673957/100000000",
+            "score": "710560/1682141",
+            "components": [
+              "5118517/1000000",
+              "1727259/100000",
+              "4334807/50000",
+              "62960163/250000",
+              "59211489/1000000"
+            ],
+            "wealth": "105034847/1250000",
+            "cusum": "1464983/500000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_drift_warning"
+            ]
+          },
+          "concentration": "8761026161/10000000000",
+          "temperature": "203222746187/625000000",
+          "reading": "325152773/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-841022111665399950843/1195000000000000000",
+          "cooling_fraction": "919/975",
+          "held_jacket": "300",
+          "counterfactual": false
+        },
+        {
+          "k": 29,
+          "decision": {
+            "previous_mode": "Degraded",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "layer2_betting_alarm",
+              "layer2_drift_warning"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": "-838570757676649950843/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 29,
+            "residual": "18123/25000",
+            "bound": "146673957/100000000",
+            "score": "9998720/21867833",
+            "components": [
+              "7202951/1000000",
+              "15670283/500000",
+              "113959327/500000",
+              "1072305559/1000000",
+              "87141693/250000"
+            ],
+            "wealth": "843667251/2500000",
+            "cusum": "1727443/500000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_drift_warning"
+            ]
+          },
+          "concentration": "875982687/1000000000",
+          "temperature": "813008715961/2500000000",
+          "reading": "325200363/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [
+            "300"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-840960757676649950843/1195000000000000000",
+          "cooling_fraction": "917/975",
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 30,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 30,
+            "residual": "778333/1000000",
+            "bound": "146673957/100000000",
+            "score": "10853328/21867833",
+            "components": [
+              "5208867/500000",
+              "59316079/1000000",
+              "634812479/1000000",
+              "612623979/125000",
+              "2215412659/1000000"
+            ],
+            "wealth": "7820950783/5000000",
+            "cusum": "4033219/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_drift_warning"
+            ]
+          },
+          "concentration": "8758553011/10000000000",
+          "temperature": "650503961327/2000000000",
+          "reading": "20328361/62500",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "61/65",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 31,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 31,
+            "residual": "84099/100000",
+            "bound": "146673957/100000000",
+            "score": "11855840/21867833",
+            "components": [
+              "7772457/500000",
+              "117701949/1000000",
+              "1884526891/1000000",
+              "24197525313/1000000",
+              "15299433/1000"
+            ],
+            "wealth": "41514732067/5000000",
+            "cusum": "4674209/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_drift_warning"
+            ]
+          },
+          "concentration": "8757202941/10000000000",
+          "temperature": "3253018680161/10000000000",
+          "reading": "325316433/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "913/975",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 32,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 32,
+            "residual": "416237/500000",
+            "bound": "146673957/100000000",
+            "score": "11719584/21867833",
+            "components": [
+              "11549311/500000",
+              "116045647/500000",
+              "5547504421/1000000",
+              "118263565919/1000000",
+              "13064063439/125000"
+            ],
+            "wealth": "28572345971/625000",
+            "cusum": "5306683/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "8755775043/10000000000",
+          "temperature": "813382851863/2500000000",
+          "reading": "325307917/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "911/975",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 33,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 33,
+            "residual": "115077/125000",
+            "bound": "146673957/100000000",
+            "score": "13129856/21867833",
+            "components": [
+              "7162507/200000",
+              "487586073/1000000",
+              "17761305247/1000000",
+              "639019397587/1000000",
+              "397410088833/500000"
+            ],
+            "wealth": "363031069777/1250000",
+            "cusum": "6027299/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "218856693/250000000",
+          "temperature": "3254057921759/10000000000",
+          "reading": "325396059/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "303/325",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 34,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 34,
+            "residual": "58407/62500",
+            "bound": "146673957/100000000",
+            "score": "13352192/21867833",
+            "components": [
+              "55888539/1000000",
+              "206850779/200000",
+              "5758825929/100000",
+              "3504821862713/1000000",
+              "3070800325211/500000"
+            ],
+            "wealth": "9705100914859/5000000",
+            "cusum": "6761811/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "273521231/312500000",
+          "temperature": "65091963331/200000000",
+          "reading": "65081991/200000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "907/975",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 35,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 35,
+            "residual": "1051631/1000000",
+            "bound": "146673957/100000000",
+            "score": "15226096/21867833",
+            "components": [
+              "23002021/250000",
+              "2371085443/1000000",
+              "206460411839/1000000",
+              "21625542351163/1000000",
+              "53771794037127/1000000"
+            ],
+            "wealth": "9450782486707/625000",
+            "cusum": "3806721/500000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "8751008493/10000000000",
+          "temperature": "651030419103/2000000000",
+          "reading": "162763537/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "181/195",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 36,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 36,
+            "residual": "210307/200000",
+            "bound": "146673957/100000000",
+            "score": "1171120/1682141",
+            "components": [
+              "75732221/500000",
+              "2717757073/500000",
+              "370062940311/500000",
+              "133422327930909/1000000",
+              "470744947629529/1000000"
+            ],
+            "wealth": "9451765444057/78125",
+            "cusum": "8464977/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "874925347/1000000000",
+          "temperature": "651143934517/2000000000",
+          "reading": "162763489/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "301/325",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 37,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 37,
+            "residual": "1124143/1000000",
+            "bound": "146673957/100000000",
+            "score": "16386288/21867833",
+            "components": [
+              "128694259/500000",
+              "3259495631/250000",
+              "2810503567941/1000000",
+              "879875378609721/1000000",
+              "1105308607818743/250000"
+            ],
+            "wealth": "1325983402205919/1250000",
+            "cusum": "29341/3125",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "8747412773/10000000000",
+          "temperature": "3256300871961/10000000000",
+          "reading": "162799793/500000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "901/975",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 38,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 38,
+            "residual": "60567/50000",
+            "bound": "146673957/100000000",
+            "score": "17781440/21867833",
+            "components": [
+              "453809993/1000000",
+              "32937392103/1000000",
+              "5694823542603/500000",
+              "3125782758674757/500000",
+              "22454536388369823/500000"
+            ],
+            "wealth": "25586030666188231/2500000",
+            "cusum": "520023/50000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "437274243/500000000",
+          "temperature": "407111959769/1250000000",
+          "reading": "325686783/1000000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "899/975",
+          "held_jacket": null,
+          "counterfactual": true
+        },
+        {
+          "k": 39,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 39,
+            "residual": "1349673/1000000",
+            "bound": "146673957/100000000",
+            "score": "19994768/21867833",
+            "components": [
+              "423029447/500000",
+              "17975201093/200000",
+              "12692008904047/250000",
+              "24739848060912179/500000",
+              "510712860147548033/1000000"
+            ],
+            "wealth": "280121707513526469/2500000",
+            "cusum": "11550133/1000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer2_betting_alarm",
+              "layer2_cusum_alarm"
+            ]
+          },
+          "concentration": "2185867047/2500000000",
+          "temperature": "3257504086029/10000000000",
+          "reading": "81456279/250000",
+          "prediction": "324475443/1000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "23/25",
+          "held_jacket": null,
+          "counterfactual": true
+        }
+      ]
+    },
+    "5A-04": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-04-cert",
+      "spec_id": "5A-04-spec",
+      "scenario_id": "5A-04",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "rejected_assumption_violation",
+      "steps_evaluated": 5,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 2,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 3
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 333452390901647119,
+          "den": 239000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 2443610989,
+          "den": 2500000000
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 2443610989,
+            "den": 2500000000
+          }
+        },
+        "layer1_breach_count": 1,
+        "max_betting_wealth": {
+          "num": 98087,
+          "den": 40000
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 1943610989,
+          "den": 2500000000
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "5A-04-cert-event",
+      "fallback_event_ids": [
+        "5A-04-cert-event"
+      ],
+      "first_fallback_step": 2,
+      "first_fallback_trigger": "layer1_discrepancy_breach",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.kineticsShiftLayer1Fallback",
+      "regime": "A",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145373394513051647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145373394513051647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145333452390901647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "0",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "3551537935783/10000000000",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145333452390901647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "layer1_discrepancy_breach"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "2443610989/2500000000",
+            "bound": "72779111/100000000",
+            "score": "1",
+            "components": [
+              "14079/8000",
+              "2349/1000",
+              "384/125",
+              "387/125",
+              "248/125"
+            ],
+            "wealth": "98087/40000",
+            "cusum": "1943610989/2500000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer1_discrepancy_breach"
+            ]
+          },
+          "concentration": "973796597/2000000000",
+          "temperature": "3562820558033/10000000000",
+          "reading": "3562820558033/10000000000",
+          "prediction": "3553046114077/10000000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "1",
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-05a": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-05a-cert",
+      "spec_id": "5A-05a-spec",
+      "scenario_id": "5A-05a",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 5,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 2,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 3
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 333452390901647119,
+          "den": 239000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 0,
+          "den": 1
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 0,
+            "den": 1
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 73,
+          "den": 100
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 1,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "5A-05a-cert-event",
+      "fallback_event_ids": [
+        "5A-05a-cert-event"
+      ],
+      "first_fallback_step": 2,
+      "first_fallback_trigger": "dropout_or_staleness_exceeded",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.dropoutFaultFallback",
+      "regime": "A",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145373394513051647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145373394513051647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145333452390901647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "0",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "3551537935783/10000000000",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145333452390901647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "dropout_or_staleness_exceeded"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": null,
+            "bound": null,
+            "score": null,
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 1,
+            "stuck_channels": [],
+            "triggers": [
+              "dropout_or_staleness_exceeded"
+            ]
+          },
+          "concentration": "2458323669/5000000000",
+          "temperature": "3553046114077/10000000000",
+          "reading": null,
+          "prediction": "3553046114077/10000000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-05b": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-05b-cert",
+      "spec_id": "5A-05b-spec",
+      "scenario_id": "5A-05b",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 5,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 2,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 3
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 373394513051647119,
+          "den": 239000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 3046114077,
+          "den": 10000000000
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 3046114077,
+            "den": 10000000000
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 10663401,
+          "den": 5000000
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 1046114077,
+          "den": 10000000000
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 1
+      },
+      "fallback_event_id": "5A-05b-cert-event",
+      "fallback_event_ids": [
+        "5A-05b-cert-event"
+      ],
+      "first_fallback_step": 2,
+      "first_fallback_trigger": "stuck_sensor_fault",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.stuckSensorFaultFallback",
+      "regime": "A",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145373394513051647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145373394513051647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145671575475561647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "-1537935783/10000000000",
+            "bound": "11948171/20000000",
+            "score": "1577559722997070312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/14587088368578500889639773563167217231278772100962950906638128672700616968375295336879578254179215500412835394112462256779396395049263",
+            "components": [
+              "25131/25000",
+              "200933/200000",
+              "123259/125000",
+              "219777/250000",
+              "169777/250000"
+            ],
+            "wealth": "4554193/5000000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "355",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145671575475561647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "stuck_sensor_fault"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "-3046114077/10000000000",
+            "bound": "72779111/100000000",
+            "score": "335245479655366417771911621093750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/1028604088749343610644098524811458706903558340750370053400595341303485841518133989573635164711008475000789055764821677411655647442405311669473919764770050870115530034861311632277181051348275355766191429816148570532363989649066994503829349560084346687118728743102100105903748066182481564368411",
+            "components": [
+              "80163/62500",
+              "389771/250000",
+              "207439/100000",
+              "563927/200000",
+              "731921/250000"
+            ],
+            "wealth": "10663401/5000000",
+            "cusum": "1046114077/10000000000",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [
+              "T_reactor_K"
+            ],
+            "triggers": [
+              "stuck_sensor_fault"
+            ]
+          },
+          "concentration": "2458323669/5000000000",
+          "temperature": "3553046114077/10000000000",
+          "reading": "355",
+          "prediction": "3553046114077/10000000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "1",
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-05c": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-05c-cert",
+      "spec_id": "5A-05c-spec",
+      "scenario_id": "5A-05c",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "rejected_assumption_violation",
+      "steps_evaluated": 5,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 2,
+        "Filtered": 0,
+        "Degraded": 0,
+        "Fallback": 3
+      },
+      "filter_summary": {
+        "interventions_count": 0,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 333452390901647119,
+          "den": 239000000000000000
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 1,
+          "den": 1
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 1,
+            "den": 1
+          }
+        },
+        "layer1_breach_count": 1,
+        "max_betting_wealth": {
+          "num": 98087,
+          "den": 40000
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 4,
+          "den": 5
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "5A-05c-cert-event",
+      "fallback_event_ids": [
+        "5A-05c-cert-event"
+      ],
+      "first_fallback_step": 2,
+      "first_fallback_trigger": "layer1_discrepancy_breach",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.biasFaultFallback",
+      "regime": "A",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Nominal",
+        "Nominal",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145373394513051647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145373394513051647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Nominal",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": [
+              "290"
+            ],
+            "fallback_action": null,
+            "b_active": "-145333452390901647119/239000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "0",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "3551537935783/10000000000",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-145333452390901647119/239000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "layer1_discrepancy_breach"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": {
+            "step_index": 2,
+            "residual": "1",
+            "bound": "72779111/100000000",
+            "score": "1",
+            "components": [
+              "14079/8000",
+              "2349/1000",
+              "384/125",
+              "387/125",
+              "248/125"
+            ],
+            "wealth": "98087/40000",
+            "cusum": "4/5",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": [
+              "layer1_discrepancy_breach"
+            ]
+          },
+          "concentration": "2458323669/5000000000",
+          "temperature": "3553046114077/10000000000",
+          "reading": "3563046114077/10000000000",
+          "prediction": "3553046114077/10000000000",
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": "1",
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-06": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-06-cert",
+      "spec_id": "5A-06-spec",
+      "scenario_id": "5A-06",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark",
+      "verdict": "certified_fallback_latched",
+      "steps_evaluated": 5,
+      "final_mode": "Fallback",
+      "fallback_latched": true,
+      "mode_counts": {
+        "Nominal": 0,
+        "Filtered": 1,
+        "Degraded": 0,
+        "Fallback": 4
+      },
+      "filter_summary": {
+        "interventions_count": 1,
+        "infeasible_count": 1,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 0,
+          "den": 1
+        },
+        "kkt_witness_sample": null,
+        "first_farkas_witness": {
+          "step_index": 1,
+          "barrier_id": "thermal_runaway_365K",
+          "phi_max": {
+            "num": -144750,
+            "den": 239
+          },
+          "b_rob": {
+            "num": -723651123904785404779,
+            "den": 1195000000000000000
+          },
+          "deficit": {
+            "num": 413707511358139,
+            "den": 5000000000000000
+          },
+          "a_vec": [
+            {
+              "num": -500,
+              "den": 239
+            }
+          ]
+        }
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 0,
+          "den": 1
+        },
+        "per_channel_max_abs_residuals": {
+          "T_reactor_K": {
+            "num": 0,
+            "den": 1
+          }
+        },
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 73,
+          "den": 100
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": "5A-06-cert-event",
+      "fallback_event_ids": [
+        "5A-06-cert-event"
+      ],
+      "first_fallback_step": 1,
+      "first_fallback_trigger": "filter_box_infeasible",
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.delayFarkasInfeasibleFallback",
+      "regime": "A",
+      "fallback_events": 1,
+      "mode_trace": [
+        "Filtered",
+        "Fallback",
+        "Fallback",
+        "Fallback",
+        "Fallback"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Filtered",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "cbf_filter_intervention"
+            ],
+            "u_applied": [
+              "723850834515535404779/2500000000000000000"
+            ],
+            "fallback_action": null,
+            "b_active": "-723850834515535404779/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 0,
+            "residual": "0",
+            "bound": "1/2",
+            "score": "0",
+            "components": [
+              "19/20",
+              "9/10",
+              "4/5",
+              "3/5",
+              "2/5"
+            ],
+            "wealth": "73/100",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "1/2",
+          "temperature": "355",
+          "reading": "355",
+          "prediction": "355",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-723850834515535404779/1195000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": "290",
+          "counterfactual": false
+        },
+        {
+          "k": 1,
+          "decision": {
+            "previous_mode": "Filtered",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "filter_box_infeasible"
+            ],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": "-723651123904785404779/1195000000000000000"
+          },
+          "monitor": {
+            "step_index": 1,
+            "residual": "0",
+            "bound": "11948171/20000000",
+            "score": "0",
+            "components": [
+              "361/400",
+              "81/100",
+              "16/25",
+              "9/25",
+              "4/25"
+            ],
+            "wealth": "1149/2000",
+            "cusum": "0",
+            "consecutive_dropouts": 0,
+            "stuck_channels": [],
+            "triggers": []
+          },
+          "concentration": "4958060923/10000000000",
+          "temperature": "3551537935783/10000000000",
+          "reading": "3551537935783/10000000000",
+          "prediction": "3551537935783/10000000000",
+          "nominal": [
+            "290"
+          ],
+          "a": [
+            "-500/239"
+          ],
+          "robust": "-723651123904785404779/1195000000000000000",
+          "cooling_fraction": "1",
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 2,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 3,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        },
+        {
+          "k": 4,
+          "decision": {
+            "previous_mode": "Fallback",
+            "mode": "Fallback",
+            "clean_dwell_count": 0,
+            "active_triggers": [],
+            "u_applied": null,
+            "fallback_action": "emergency_shutdown",
+            "b_active": null
+          },
+          "monitor": null,
+          "concentration": null,
+          "temperature": null,
+          "reading": null,
+          "prediction": null,
+          "nominal": [],
+          "a": [],
+          "robust": null,
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    },
+    "5A-07": {
+      "schema": "runtime_monitor_cert@1",
+      "cert_id": "5A-07-cert",
+      "spec_id": "5A-07-spec",
+      "scenario_id": "5A-07",
+      "filter_domain": "exothermic_cstr_closed_loop",
+      "provenance_tier": "simulated_benchmark",
+      "verdict": "certified_filtered",
+      "steps_evaluated": 1,
+      "final_mode": "Filtered",
+      "fallback_latched": false,
+      "mode_counts": {
+        "Nominal": 0,
+        "Filtered": 1,
+        "Degraded": 0,
+        "Fallback": 0
+      },
+      "filter_summary": {
+        "interventions_count": 1,
+        "infeasible_count": 0,
+        "box_violation_count": 0,
+        "min_cbf_margin_observed": {
+          "num": 0,
+          "den": 1
+        },
+        "kkt_witness_sample": {
+          "step_index": 0,
+          "u_nom": [
+            {
+              "num": 340,
+              "den": 1
+            },
+            {
+              "num": 120,
+              "den": 1
+            }
+          ],
+          "a_vec": [
+            {
+              "num": -500,
+              "den": 239
+            },
+            {
+              "num": -7,
+              "den": 50
+            }
+          ],
+          "b_rob": {
+            "num": -1606145253166087611183,
+            "den": 2390000000000000000
+          },
+          "lambda_star": {
+            "num": 28828836493305060927263,
+            "den": 2500000000000000000000
+          },
+          "u_star": [
+            {
+              "num": 1579377253166087611183,
+              "den": 5000000000000000000
+            },
+            {
+              "num": 80,
+              "den": 1
+            }
+          ],
+          "mu_lo": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 1801855453135426490841,
+              "den": 125000000000000000000000
+            }
+          ],
+          "mu_hi": [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          "qp_weights": [
+            {
+              "num": 1,
+              "den": 1
+            },
+            {
+              "num": 1,
+              "den": 25
+            }
+          ]
+        },
+        "first_farkas_witness": null
+      },
+      "monitor_summary": {
+        "max_abs_residual": {
+          "num": 0,
+          "den": 1
+        },
+        "per_channel_max_abs_residuals": {},
+        "layer1_breach_count": 0,
+        "max_betting_wealth": {
+          "num": 0,
+          "den": 1
+        },
+        "betting_warn_step": null,
+        "betting_alarm_step": null,
+        "max_cusum_stat": {
+          "num": 0,
+          "den": 1
+        },
+        "cusum_warn_step": null,
+        "cusum_alarm_step": null,
+        "max_consecutive_dropouts_observed": 0,
+        "stuck_sensor_faults_count": 0
+      },
+      "fallback_event_id": null,
+      "fallback_event_ids": [],
+      "first_fallback_step": null,
+      "first_fallback_trigger": null,
+      "absorbing_latch_preserved": true,
+      "hysteresis_dwell_preserved": true,
+      "lean_status": "verified",
+      "lean_theorem_name": "FormalChemLab.M5.CertA.twoInputWeightedKktCertified",
+      "regime": "B",
+      "fallback_events": 0,
+      "mode_trace": [
+        "Filtered"
+      ],
+      "trace": [
+        {
+          "k": 0,
+          "decision": {
+            "previous_mode": "Nominal",
+            "mode": "Filtered",
+            "clean_dwell_count": 0,
+            "active_triggers": [
+              "cbf_filter_intervention"
+            ],
+            "u_applied": [
+              "1579377253166087611183/5000000000000000000",
+              "80"
+            ],
+            "fallback_action": null,
+            "b_active": "-1606145253166087611183/2390000000000000000"
+          },
+          "monitor": null,
+          "concentration": "19/20",
+          "temperature": "336",
+          "reading": null,
+          "prediction": null,
+          "nominal": [
+            "340",
+            "120"
+          ],
+          "a": [
+            "-500/239",
+            "-7/50"
+          ],
+          "robust": "-1606145253166087611183/2390000000000000000",
+          "cooling_fraction": null,
+          "held_jacket": null,
+          "counterfactual": false
+        }
+      ]
+    }
+  },
+  "lean_axioms": {
+    "FormalChemLab.M5.CertA.regimeBLyapunovSylvesterCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.nominalHoldSafe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.adversarialFilterClipSafe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.regimeBFoulingRampFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.kineticsShiftLayer1Fallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.dropoutFaultFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.stuckSensorFaultFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.biasFaultFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.delayFarkasInfeasibleFallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FormalChemLab.M5.CertA.twoInputWeightedKktCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "fault_injections": [
+    {
+      "id": "FI-5A-1",
+      "scenario_id": "5A-04",
+      "category": "synthetic_fault_injection",
+      "passed": true,
+      "status": "passed",
+      "verdict": "rejected_assumption_violation",
+      "fallback_events": 1,
+      "step_index": 2,
+      "active_triggers": [
+        "layer1_discrepancy_breach"
+      ],
+      "primary_trigger": "layer1_discrepancy_breach",
+      "fallback_action_commanded": "emergency_shutdown",
+      "rational_evidence": {
+        "c_a_mol_per_L": {
+          "num": 973796597,
+          "den": 2000000000
+        },
+        "T_K": {
+          "num": 3562820558033,
+          "den": 10000000000
+        },
+        "wealth": {
+          "num": 98087,
+          "den": 40000
+        },
+        "cusum": {
+          "num": 1943610989,
+          "den": 2500000000
+        },
+        "consecutive_dropouts": {
+          "num": 0,
+          "den": 1
+        },
+        "measurement": {
+          "num": 3562820558033,
+          "den": 10000000000
+        },
+        "prediction": {
+          "num": 3553046114077,
+          "den": 10000000000
+        },
+        "residual": {
+          "num": 2443610989,
+          "den": 2500000000
+        },
+        "layer1_bound": {
+          "num": 1192449049020034528612848524811458706903558340750370053400595341303485841518133989573635164711008475000789055764821677411655647442405311669473919764770050870115530034861311632277181051348275355766191429816148570532363989649066994503829349560084346687118728743102100105903748066182481564368411,
+          "den": 1638449602706909179687500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        }
+      },
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark"
+    },
+    {
+      "id": "FI-5A-2",
+      "scenario_id": "5A-06",
+      "category": "synthetic_fault_injection",
+      "passed": true,
+      "status": "passed",
+      "verdict": "certified_fallback_latched",
+      "fallback_events": 1,
+      "step_index": 1,
+      "active_triggers": [
+        "filter_box_infeasible"
+      ],
+      "primary_trigger": "filter_box_infeasible",
+      "fallback_action_commanded": "emergency_shutdown",
+      "rational_evidence": {
+        "c_a_mol_per_L": {
+          "num": 4958060923,
+          "den": 10000000000
+        },
+        "T_K": {
+          "num": 3551537935783,
+          "den": 10000000000
+        },
+        "wealth": {
+          "num": 1149,
+          "den": 2000
+        },
+        "cusum": {
+          "num": 0,
+          "den": 1
+        },
+        "consecutive_dropouts": {
+          "num": 0,
+          "den": 1
+        },
+        "measurement": {
+          "num": 3551537935783,
+          "den": 10000000000
+        },
+        "prediction": {
+          "num": 3551537935783,
+          "den": 10000000000
+        },
+        "residual": {
+          "num": 0,
+          "den": 1
+        },
+        "layer1_bound": {
+          "num": 17519705556078500889639773563167217231278772100962950906638128672700616968375295336879578254179215500412835394112462256779396395049263,
+          "den": 29326171875000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "phi_max": {
+          "num": -144750,
+          "den": 239
+        },
+        "b_rob": {
+          "num": -723651123904785404779,
+          "den": 1195000000000000000
+        },
+        "deficit": {
+          "num": 413707511358139,
+          "den": 5000000000000000
+        }
+      },
+      "provenance_tier": "synthetic_fault_over_simulated_benchmark"
+    },
+    {
+      "id": "FI-5A-3",
+      "category": "lean_kernel_tamper",
+      "passed": true,
+      "status": "passed",
+      "verdict": "lean_kernel_rejection",
+      "exit_code": 1,
+      "change": "Replaced the positive 5A-06 Farkas deficit with zero."
+    }
+  ],
+  "simulation_assumptions": [
+    "M1 binary64 RK4 with 20 substeps per hold. Sampled concentrations and temperatures rounded to 10 decimals.",
+    "No predictor resets. The nominal and ramp runs use microkelvin readings and bounded Gaussian noise.",
+    "Seed 354 was selected to exercise the specified ramp warning and alarm times. No false-alarm rate is inferred.",
+    "The accelerated ramp after shutdown is counterfactual. Its last ten samples are excluded from live monitor summaries.",
+    "5A-07 is one actuator projection at the box corner. No equilibrium residual was sampled there.",
+    "Continuous safety requires the domain and plant hypotheses of HoldEvidence. Trace bounds use outward rounding to 1e-8 K."
+  ]
+}
