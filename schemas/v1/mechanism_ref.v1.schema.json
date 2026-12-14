@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mechanism_ref@1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mechanism_ref_id",
+    "source_type",
+    "graph_sha256",
+    "spec_sha256",
+    "equation_sha256",
+    "family",
+    "name",
+    "module_prefix",
+    "required_theorems",
+    "sibling_repo_ref",
+    "screen_status",
+    "cert_status"
+  ],
+  "properties": {
+    "schema": { "const": "mechanism_ref@1" },
+    "mechanism_ref_id": { "type": "string", "minLength": 1 },
+    "source_type": { "type": "string", "enum": ["formalchemgen", "standalone_literature"] },
+    "graph_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "spec_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "equation_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "family": {
+      "type": "string",
+      "enum": [
+        "her_surface",
+        "oer_surface",
+        "catalytic_reactor",
+        "elementary_kinetics",
+        "electrolysis_polarization"
+      ]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "module_prefix": { "type": ["string", "null"], "pattern": "^M[0-9a-f]{12}$" },
+    "required_theorems": { "type": "array", "items": { "type": "string" } },
+    "sibling_repo_ref": { "type": "string", "minLength": 1 },
+    "screen_status": { "type": "string", "enum": ["pass", "fail", "not_applicable", "unknown"] },
+    "cert_status": { "type": "string", "enum": ["verified", "failed", "not_run"] }
+  }
+}

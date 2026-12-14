@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_spec@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "protocol_spec@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "domain_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primitive_pack": {
+      "enum": [
+        "synthesis_xdl",
+        "reactor_thermal",
+        "electrochem_cell"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lo": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "hi": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "lo",
+                "hi",
+                "unit"
+              ]
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "parameters"
+        ]
+      }
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark_case": {
+      "type": "string",
+      "enum": [
+        "4A",
+        "4B",
+        "4C"
+      ]
+    },
+    "protocol_domain": {
+      "type": "string",
+      "enum": [
+        "xdl_synthesis",
+        "incompatibility_quench",
+        "reactor_ag_handoff"
+      ]
+    },
+    "source_format": {
+      "type": "string",
+      "enum": [
+        "xdl_xml",
+        "clean_room_json",
+        "reactor_sop_json",
+        "synthetic_fault_mutation"
+      ]
+    },
+    "source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rulebase_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vessel_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reagent_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "step_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_quench_rate_mL_per_min": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/exact_rational"
+        }
+      ]
+    },
+    "assumed_hardware_limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "vessel_id",
+          "field",
+          "value",
+          "basis"
+        ],
+        "properties": {
+          "vessel_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "max_volume_mL",
+              "t_min_K",
+              "t_max_K",
+              "p_max_kPa",
+              "u_min_K",
+              "u_max_K",
+              "has_vent",
+              "has_jacket",
+              "has_inert_purge"
+            ]
+          },
+          "value": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/exact_rational"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "safety_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enforce_capacity",
+        "enforce_stoichiometry",
+        "enforce_thermal_boiling",
+        "enforce_atmosphere_moisture",
+        "enforce_incompatibility_taint",
+        "enforce_reactor_ag"
+      ],
+      "properties": {
+        "enforce_capacity": {
+          "type": "boolean"
+        },
+        "enforce_stoichiometry": {
+          "type": "boolean"
+        },
+        "enforce_thermal_boiling": {
+          "type": "boolean"
+        },
+        "enforce_atmosphere_moisture": {
+          "type": "boolean"
+        },
+        "enforce_incompatibility_taint": {
+          "type": "boolean"
+        },
+        "enforce_reactor_ag": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mechanism_ref_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "graph_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "domain_profile",
+    "primitive_pack",
+    "spec_id"
+  ],
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "steps"
+          ],
+          "properties": {
+            "steps": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "migration_metadata",
+            "spec_id",
+            "benchmark_case",
+            "protocol_domain",
+            "source_format",
+            "source_manifest_sha256",
+            "rulebase_sha256",
+            "vessel_count",
+            "reagent_count",
+            "step_count",
+            "max_quench_rate_mL_per_min",
+            "assumed_hardware_limits",
+            "safety_policy",
+            "mechanism_ref_id",
+            "graph_sha256"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,834 @@
+{
+  "discrimination_task@1": {
+    "schema": "discrimination_task@1",
+    "candidate_ref_ids": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "condition_domain": {
+      "T_K": {
+        "lower": "606616666666667/1000000000000",
+        "upper": "6324666666666669/10000000000000",
+        "unit": "K"
+      },
+      "pC2H6_in_bar": {
+        "lower": "906139771342099/20000000000000000",
+        "upper": "1800678613963327/5000000000000000",
+        "unit": "bar"
+      },
+      "pO2_in_bar": {
+        "lower": "35349123781311/800000000000000",
+        "upper": "7453068956431581/20000000000000000",
+        "unit": "bar"
+      }
+    },
+    "criterion": "set_disjointness"
+  },
+  "discrimination_result@1": {
+    "schema": "discrimination_result@1",
+    "candidate_ref_ids": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "condition_domain": {
+      "T_K": {
+        "lower": "606616666666667/1000000000000",
+        "upper": "6324666666666669/10000000000000",
+        "unit": "K"
+      },
+      "pC2H6_in_bar": {
+        "lower": "906139771342099/20000000000000000",
+        "upper": "1800678613963327/5000000000000000",
+        "unit": "bar"
+      },
+      "pO2_in_bar": {
+        "lower": "35349123781311/800000000000000",
+        "upper": "7453068956431581/20000000000000000",
+        "unit": "bar"
+      }
+    },
+    "criterion": "set_disjointness",
+    "witness_conditions": {
+      "T_K": {
+        "lower": "12133/20",
+        "upper": "12133/20",
+        "unit": "K"
+      },
+      "pC2H6_in_bar": {
+        "lower": "4303463940478297/12500000000000000",
+        "upper": "4303463940478297/12500000000000000",
+        "unit": "bar"
+      },
+      "pO2_in_bar": {
+        "lower": "1588919040751937/12500000000000000",
+        "upper": "1588919040751937/12500000000000000",
+        "unit": "bar"
+      }
+    },
+    "falsified_ref_ids": []
+  },
+  "guardrail_spec@1": {
+    "schema": "guardrail_spec@1",
+    "spec_id": "m3a-exact_integer",
+    "invariant_class": "stoichiometry_charge",
+    "epistemic_mode": "exact_integer",
+    "repair_policy": "filter_only",
+    "mechanism_ref_id": "m3a-wb97xd3-slice200",
+    "graph_sha256": null,
+    "molecule_id": null,
+    "domain_parameters": {
+      "source_type": "standalone_literature",
+      "units": "atom counts and charge"
+    },
+    "tolerances": {
+      "residual_sq_tolerance": {
+        "num": 0,
+        "den": 1
+      },
+      "quadrature_tolerance": null,
+      "curl_ratio_sq_tolerance": null
+    },
+    "input_manifest_sha256": "819a66e5059cfa3cc01e4043af2d14db9e707aebc92a58c5445f9cbb269baff3"
+  },
+  "guardrail_cert@1": {
+    "schema": "guardrail_cert@1",
+    "cert_id": "m3a-412-raw-exact_integer",
+    "spec_id": "m3a-exact_integer",
+    "invariant_class": "stoichiometry_charge",
+    "verdict": "rejected_hard_invariant",
+    "provenance_tier": "real_dft_benchmark",
+    "lean_status": "verified",
+    "lean_theorem_name": "FormalChemLab.M3.CertA.chargeImbalance",
+    "witness_payload": {
+      "witness_kind": "violation_witness",
+      "summary": "wb97xd3 row 412, raw, exact_integer",
+      "integer_witnesses": {
+        "idx": 412,
+        "variant": "raw",
+        "E": [
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          0,
+          1
+        ],
+        "rows": 4,
+        "cols": 2,
+        "row_labels": "C,H,N,charge",
+        "nu": [
+          -1,
+          1
+        ],
+        "residual": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_index": 3,
+        "row_label": "charge",
+        "row": [
+          0,
+          1
+        ],
+        "row_residual": 1
+      },
+      "rational_witnesses": {}
+    },
+    "raw_residual_sq": {
+      "num": 1,
+      "den": 1
+    },
+    "projected_residual_sq": null,
+    "projection_displacement_sq": null
+  },
+  "protocol_spec@1": {
+    "assumed_hardware_limits": [],
+    "benchmark_case": "4C",
+    "graph_sha256": null,
+    "max_quench_rate_mL_per_min": {
+      "den": 1,
+      "num": 2
+    },
+    "mechanism_ref_id": "ExothermicCSTR",
+    "protocol_domain": "reactor_ag_handoff",
+    "reagent_count": 5,
+    "rulebase_sha256": "99a74b12b6996167db6337abcb65c96773a27567f1ae5f0d2c693c8bcf6a79f2",
+    "safety_policy": {
+      "enforce_atmosphere_moisture": true,
+      "enforce_capacity": true,
+      "enforce_incompatibility_taint": true,
+      "enforce_reactor_ag": true,
+      "enforce_stoichiometry": true,
+      "enforce_thermal_boiling": true
+    },
+    "schema": "protocol_spec@1",
+    "source_format": "reactor_sop_json",
+    "source_manifest_sha256": "9ddc391a097b2453e14a8ecf64bac7d6751a360228dc34d1f8bd8924223d6741",
+    "spec_id": "4C-spec-canonical",
+    "step_count": 10,
+    "vessel_count": 1
+  },
+  "protocol_cert@1": {
+    "cert_id": "4C-cert-canonical",
+    "counterexample_witness": null,
+    "first_failing_step": null,
+    "lean_status": "verified",
+    "lean_theorem_name": "FormalChemLab.M4.CertC.safeReactorSopCompiled",
+    "protocol_domain": "reactor_ag_handoff",
+    "provenance_tier": "simulated_benchmark",
+    "schema": "protocol_cert@1",
+    "spec_id": "4C-spec-canonical",
+    "steps_total": 10,
+    "verdict": "compiled_safe",
+    "violated_invariants": []
+  },
+  "protocol_ag_contract@1": {
+    "cbf_budget": {
+      "actuator_bound_K": {
+        "den": 2,
+        "num": 1
+      },
+      "cbf_margin": {
+        "den": 239000000000000000,
+        "num": 891398760861647119
+      },
+      "cbf_residual_ref": {
+        "den": 100000000,
+        "num": 1224142387
+      },
+      "certified_u_max_K": {
+        "den": 2,
+        "num": 581
+      },
+      "certified_u_min_K": {
+        "den": 2,
+        "num": 579
+      },
+      "d0_K": {
+        "den": 5,
+        "num": 1
+      },
+      "d_x_K": {
+        "den": 20000000,
+        "num": 11946171
+      },
+      "delay_max_min": {
+        "den": 1,
+        "num": 0
+      },
+      "delta_bound_K_per_min": {
+        "den": 100000000,
+        "num": 127180493
+      },
+      "gamma_per_min": {
+        "den": 1,
+        "num": 2
+      },
+      "held_margin_K_per_min": {
+        "den": 239000000000000000,
+        "num": 373394513051647119
+      },
+      "lu": {
+        "den": 239,
+        "num": 500
+      },
+      "lx": {
+        "den": 50000000,
+        "num": 624944749
+      },
+      "max_age_min": {
+        "den": 50,
+        "num": 1
+      },
+      "max_consecutive_dropouts": 0,
+      "nominal_residual_loss_K_per_min": {
+        "den": 50000000,
+        "num": 44778843
+      },
+      "sensor_bound_K": {
+        "den": 10,
+        "num": 3
+      },
+      "t_safe_K": {
+        "den": 1,
+        "num": 365
+      },
+      "tau_min": {
+        "den": 50,
+        "num": 1
+      },
+      "tc_ref_K": {
+        "den": 1,
+        "num": 290
+      },
+      "u_max_K": {
+        "den": 1,
+        "num": 370
+      },
+      "u_min_K": {
+        "den": 1,
+        "num": 280
+      }
+    },
+    "cert_id": "4C-cert-canonical",
+    "compile_time_guarantees": [
+      "Phase chaining, dwell, actuator bounds and static thermal and budget checks."
+    ],
+    "contract_id": "ag-4C-cert-canonical",
+    "discrepancy_cert_id": "cstr-single_hold",
+    "emergency_fallback_trigger": {
+      "action": "emergency_shutdown",
+      "condition": "Observed residual exceeds the discrepancy bound.",
+      "condition_kind": "residual_exceeds_delta",
+      "threshold_delta_K_per_min": {
+        "den": 100000000,
+        "num": 127180493
+      }
+    },
+    "linked_m1_audit_ref": {
+      "audit_path": "modules/m1_uncertainty/reports/target_c_audit.json",
+      "audit_sha256": "4e65a6c6f6fb16fd36c95f779b5e609f5dcb5d397226a153ce3ffe57efb3b163",
+      "nominal_residual_loss_json_pointer": "/nominal_residual_loss_K_per_min",
+      "residual_ref_lower_json_pointer": "/residual_ref_K_per_min/lower",
+      "sensor_bound_json_pointer": "/assumptions/sensor_bound_K"
+    },
+    "min_dwell_min": {
+      "den": 50,
+      "num": 1
+    },
+    "phases": [
+      {
+        "entry_box": null,
+        "exit_box": null,
+        "jacket_setpoint_K": {
+          "den": 1,
+          "num": 290
+        },
+        "phase_id": "P0_PreCheck",
+        "phase_kind": "precheck_inertize",
+        "t_end_min": {
+          "den": 1,
+          "num": 1
+        },
+        "t_start_min": {
+          "den": 1,
+          "num": 0
+        },
+        "vented_required": false
+      },
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 2,
+              "num": 1
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 355
+            },
+            "lo": {
+              "den": 1,
+              "num": 350
+            },
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 100,
+              "num": 49
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 356
+            },
+            "lo": {
+              "den": 1,
+              "num": 354
+            },
+            "unit": "K"
+          }
+        },
+        "jacket_setpoint_K": {
+          "den": 1,
+          "num": 290
+        },
+        "phase_id": "P1_ControlledCharge",
+        "phase_kind": "controlled_charge",
+        "t_end_min": {
+          "den": 1,
+          "num": 2
+        },
+        "t_start_min": {
+          "den": 1,
+          "num": 1
+        },
+        "vented_required": false
+      },
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 25,
+              "num": 12
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 357
+            },
+            "lo": {
+              "den": 1,
+              "num": 353
+            },
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 25,
+              "num": 12
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 357
+            },
+            "lo": {
+              "den": 1,
+              "num": 353
+            },
+            "unit": "K"
+          }
+        },
+        "jacket_setpoint_K": {
+          "den": 1,
+          "num": 290
+        },
+        "phase_id": "P2_CertifiedHold",
+        "phase_kind": "certified_hold",
+        "t_end_min": {
+          "den": 50,
+          "num": 101
+        },
+        "t_start_min": {
+          "den": 1,
+          "num": 2
+        },
+        "vented_required": false
+      },
+      {
+        "entry_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 25,
+              "num": 12
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 357
+            },
+            "lo": {
+              "den": 1,
+              "num": 353
+            },
+            "unit": "K"
+          }
+        },
+        "exit_box": {
+          "c_a": {
+            "hi": {
+              "den": 100,
+              "num": 51
+            },
+            "lo": {
+              "den": 4,
+              "num": 1
+            },
+            "unit": "mol/L"
+          },
+          "temp_K": {
+            "hi": {
+              "den": 1,
+              "num": 357
+            },
+            "lo": {
+              "den": 1,
+              "num": 320
+            },
+            "unit": "K"
+          }
+        },
+        "jacket_setpoint_K": {
+          "den": 1,
+          "num": 290
+        },
+        "phase_id": "P3_ControlledQuench",
+        "phase_kind": "controlled_quench",
+        "t_end_min": {
+          "den": 50,
+          "num": 151
+        },
+        "t_start_min": {
+          "den": 50,
+          "num": 101
+        },
+        "vented_required": true
+      },
+      {
+        "entry_box": null,
+        "exit_box": null,
+        "jacket_setpoint_K": null,
+        "phase_id": "P4_SafeShutdown",
+        "phase_kind": "safe_shutdown",
+        "t_end_min": {
+          "den": 50,
+          "num": 201
+        },
+        "t_start_min": {
+          "den": 50,
+          "num": 151
+        },
+        "vented_required": false
+      }
+    ],
+    "provenance_tier": "simulated_benchmark",
+    "runtime_assumptions_for_m5": [
+      "Same applied input for both trajectories. No multi-hold invariance claim.",
+      "Enforce sensor, delay, dropout, actuator and residual bounds.",
+      "Check saturated filter feasibility and recursive invariance at runtime.",
+      "Monitor phase membership, temperature, data age and residual. Shut down on breach or infeasibility."
+    ],
+    "schema": "protocol_ag_contract@1",
+    "spec_id": "4C-spec-canonical",
+    "stoessel": {
+      "assumed_parameters": [
+        "t_d24",
+        "x_accum",
+        "mtt"
+      ],
+      "c_a_max_mol_L": {
+        "den": 100,
+        "num": 51
+      },
+      "delta_t_ad_K": {
+        "den": 239,
+        "num": 25500
+      },
+      "h_coeff_K_L_mol": {
+        "den": 239,
+        "num": 50000
+      },
+      "mtsr_K": {
+        "den": 239,
+        "num": 86598
+      },
+      "mtt_K": {
+        "den": 1,
+        "num": 365
+      },
+      "t_d24_K": {
+        "den": 1,
+        "num": 385
+      },
+      "t_proc_K": {
+        "den": 1,
+        "num": 357
+      },
+      "x_accum": {
+        "den": 20,
+        "num": 1
+      }
+    },
+    "target_control_benchmark": "exothermic_cstr_henson_seborg"
+  },
+  "safety_filter_spec@1": {
+    "schema": "safety_filter_spec@1",
+    "spec_id": "5B-spec-irox_add_rep1",
+    "benchmark_case": "5B",
+    "filter_domain": "aem_electrolyzer_voltage_derating",
+    "source_manifest_sha256": "c20b2e99d5bfa0edd13db32ea39ef9faf7dad63ca38cb72e251f1a94e7fb25aa",
+    "source_format": "real_electrolyzer_csv",
+    "ag_contract_id": null,
+    "linked_m4_contract_ref": null,
+    "discrepancy_cert_id": null,
+    "linked_m1_audit_ref": null,
+    "mechanism_ref_id": null,
+    "graph_sha256": null,
+    "input_dimension": 1,
+    "input_channels": [
+      {
+        "channel_id": "j_current_density_A_per_cm2",
+        "u_min": {
+          "num": 1,
+          "den": 2
+        },
+        "u_max": {
+          "num": 2,
+          "den": 1
+        },
+        "certified_u_min": {
+          "num": 1,
+          "den": 2
+        },
+        "certified_u_max": {
+          "num": 2,
+          "den": 1
+        },
+        "lipschitz_Lu": {
+          "num": 250,
+          "den": 1
+        },
+        "actuator_bound": {
+          "num": 1,
+          "den": 50
+        },
+        "qp_weight": {
+          "num": 1,
+          "den": 1
+        },
+        "unit": "A/cm2"
+      }
+    ],
+    "sampling_and_timing": {
+      "tau_min": {
+        "num": 1,
+        "den": 1
+      },
+      "delay_max_min": {
+        "num": 0,
+        "den": 1
+      },
+      "max_consecutive_dropouts": 0,
+      "max_age_min": {
+        "num": 1,
+        "den": 1
+      },
+      "tau_eff_max_min": {
+        "num": 1,
+        "den": 1
+      },
+      "time_unit": "min"
+    },
+    "cbf_parameters": {
+      "gamma": {
+        "num": 1,
+        "den": 10
+      },
+      "tc_ref": null,
+      "d0": {
+        "num": 15,
+        "den": 1
+      },
+      "d_x_m1": null,
+      "d_x_eff": {
+        "num": 20,
+        "den": 1
+      },
+      "sensor_bound": {
+        "num": 5,
+        "den": 1
+      },
+      "field_lipschitz_Lf": null,
+      "lipschitz_Lx": {
+        "num": 1,
+        "den": 10
+      },
+      "nominal_residual_loss_m1": null,
+      "nominal_residual_loss_tau_eff_max": {
+        "num": 5,
+        "den": 1
+      },
+      "delta_cert": {
+        "num": 180,
+        "den": 1
+      },
+      "delta_unit": "mV",
+      "state_unit": "mV",
+      "cbf_residual_ref": null,
+      "cbf_margin": null,
+      "held_margin": null,
+      "issf_delta_excess_max": {
+        "num": 10,
+        "den": 1
+      },
+      "degraded_margin_eta": {
+        "num": 10,
+        "den": 1
+      },
+      "safety_envelope_ceiling": {
+        "num": 2650,
+        "den": 1
+      },
+      "certified_box_floor": {
+        "num": 2000,
+        "den": 1
+      },
+      "certified_box_ceiling": {
+        "num": 2500,
+        "den": 1
+      },
+      "ceiling_unit": "mV"
+    },
+    "residual_monitor_config": {
+      "layer1_bound_mode": "empirical_burnin_constant",
+      "layer1_bound_basis": "empirical_burnin_baseline",
+      "layer1_delta_cert": {
+        "num": 180,
+        "den": 1
+      },
+      "layer1_noise_margin": {
+        "num": 40,
+        "den": 1
+      },
+      "layer1_unit": "mV",
+      "betting_deadband": {
+        "num": 115,
+        "den": 1
+      },
+      "betting_mu0": {
+        "num": 1,
+        "den": 200
+      },
+      "betting_alpha_warn": {
+        "num": 1,
+        "den": 20
+      },
+      "betting_alpha_alarm": {
+        "num": 1,
+        "den": 100
+      },
+      "betting_rounding_grid_den": 1000000,
+      "betting_grid": [
+        {
+          "lambda_rat": {
+            "num": 1,
+            "den": 4
+          },
+          "weight_rat": {
+            "num": 1,
+            "den": 4
+          }
+        },
+        {
+          "lambda_rat": {
+            "num": 1,
+            "den": 2
+          },
+          "weight_rat": {
+            "num": 1,
+            "den": 4
+          }
+        },
+        {
+          "lambda_rat": {
+            "num": 1,
+            "den": 1
+          },
+          "weight_rat": {
+            "num": 1,
+            "den": 4
+          }
+        },
+        {
+          "lambda_rat": {
+            "num": 2,
+            "den": 1
+          },
+          "weight_rat": {
+            "num": 1,
+            "den": 4
+          }
+        }
+      ],
+      "cusum_slack_kappa": {
+        "num": 115,
+        "den": 1
+      },
+      "cusum_h_warn": {
+        "num": 2000,
+        "den": 1
+      },
+      "cusum_h_alarm": {
+        "num": 8000,
+        "den": 1
+      },
+      "cusum_triggers_hard_fallback": false,
+      "stuck_sensor_window_k": 5,
+      "stuck_sensor_active_channels": [
+        "Ewe_mV"
+      ]
+    },
+    "rta_policy": {
+      "dwell_steps_k": 2,
+      "hysteresis_margin_eta": {
+        "num": 5,
+        "den": 1
+      },
+      "fallback_is_absorbing": true,
+      "fallback_action": "emergency_current_shutdown"
+    },
+    "assumed_runtime_parameters": [
+      {
+        "parameter": "R_ohm",
+        "value": {
+          "num": 250,
+          "den": 1
+        },
+        "unit": "mV/(A/cm2)",
+        "basis": "Steady-state ohmic-slope proxy. Zenodo 10.5281/zenodo.14868077 20-h durability sheets log only (time/h, Ewe/V) at constant 2 A/cm2 and 70 C without per-step temperature T(t) or in-situ high-frequency resistance R_ohm(t). Therefore, 1-D current-derating safety filtering uses an explicitly assumed constant area-specific ohmic-slope proxy."
+      },
+      {
+        "parameter": "E_base",
+        "value": {
+          "num": 12906977,
+          "den": 6000
+        },
+        "unit": "mV",
+        "basis": "Mean of irox_add_rep1 minutes 0..119 fixed across all cells."
+      }
+    ]
+  }
+}

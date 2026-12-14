@@ -1,0 +1,1318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runtime_monitor_cert@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    },
+    "rta_mode": {
+      "type": "string",
+      "enum": [
+        "Nominal",
+        "Filtered",
+        "Degraded",
+        "Fallback"
+      ]
+    },
+    "trigger_code": {
+      "type": "string",
+      "enum": [
+        "safety_envelope_breach",
+        "domain_box_exit",
+        "layer1_discrepancy_breach",
+        "filter_box_infeasible",
+        "dropout_or_staleness_exceeded",
+        "stuck_sensor_fault",
+        "layer2_betting_alarm",
+        "layer2_cusum_alarm",
+        "layer2_drift_warning",
+        "cbf_filter_intervention"
+      ]
+    },
+    "kkt_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "u_nom",
+        "u_star",
+        "qp_weights",
+        "lambda_star",
+        "mu_lo",
+        "mu_hi",
+        "a_vec",
+        "b_rob"
+      ],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "u_nom": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "u_star": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "qp_weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "lambda_star": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "mu_lo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "mu_hi": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "a_vec": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "b_rob": {
+          "$ref": "#/$defs/exact_rational"
+        }
+      }
+    },
+    "farkas_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "barrier_id",
+        "a_vec",
+        "b_rob",
+        "phi_max",
+        "deficit"
+      ],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "barrier_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "a_vec": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "b_rob": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "phi_max": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "deficit": {
+          "$ref": "#/$defs/exact_rational"
+        }
+      }
+    },
+    "monitor_unit": {
+      "type": "string",
+      "enum": [
+        "K",
+        "K/min",
+        "mV",
+        "V",
+        "C",
+        "mbar",
+        "kg/h",
+        "dimensionless"
+      ]
+    },
+    "actuator_unit": {
+      "type": "string",
+      "enum": [
+        "K",
+        "A/cm2",
+        "L/min",
+        "kg/h",
+        "mbar",
+        "V",
+        "dimensionless"
+      ]
+    },
+    "input_box_channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel_id",
+        "u_min",
+        "u_max",
+        "certified_u_min",
+        "certified_u_max",
+        "lipschitz_Lu",
+        "actuator_bound",
+        "qp_weight",
+        "unit"
+      ],
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "u_min": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "u_max": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "certified_u_min": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "certified_u_max": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "lipschitz_Lu": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "actuator_bound": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "qp_weight": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "unit": {
+          "$ref": "#/$defs/actuator_unit"
+        }
+      }
+    },
+    "betting_grid_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lambda_rat",
+        "weight_rat"
+      ],
+      "properties": {
+        "lambda_rat": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "weight_rat": {
+          "$ref": "#/$defs/exact_rational"
+        }
+      }
+    },
+    "linked_m4_contract_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ag_contract_id",
+        "contract_path",
+        "contract_sha256"
+      ],
+      "properties": {
+        "ag_contract_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "linked_m1_audit_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_path",
+        "audit_sha256",
+        "discrepancy_cert_id"
+      ],
+      "properties": {
+        "audit_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "discrepancy_cert_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "runtime_monitor_cert@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "filter_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark_case": {
+          "type": "string",
+          "enum": [
+            "5A",
+            "5B",
+            "5C"
+          ]
+        },
+        "filter_domain": {
+          "type": "string",
+          "enum": [
+            "exothermic_cstr_closed_loop",
+            "aem_electrolyzer_voltage_derating",
+            "miniplant_multisensor_monitoring"
+          ]
+        },
+        "source_format": {
+          "type": "string",
+          "enum": [
+            "m4_ag_contract_handoff",
+            "real_electrolyzer_csv",
+            "real_miniplant_csv",
+            "synthetic_fault_injection"
+          ]
+        },
+        "source_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ag_contract_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "linked_m4_contract_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/linked_m4_contract_ref"
+            }
+          ]
+        },
+        "discrepancy_cert_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "linked_m1_audit_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/linked_m1_audit_ref"
+            }
+          ]
+        },
+        "mechanism_ref_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "graph_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_dimension": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_channels": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/input_box_channel"
+          }
+        },
+        "sampling_and_timing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tau_min",
+            "delay_max_min",
+            "max_consecutive_dropouts",
+            "max_age_min",
+            "tau_eff_max_min",
+            "time_unit"
+          ],
+          "properties": {
+            "tau_min": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "delay_max_min": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "max_consecutive_dropouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_age_min": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "tau_eff_max_min": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "time_unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "cbf_parameters": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gamma",
+                "tc_ref",
+                "d0",
+                "d_x_m1",
+                "d_x_eff",
+                "sensor_bound",
+                "field_lipschitz_Lf",
+                "lipschitz_Lx",
+                "nominal_residual_loss_m1",
+                "nominal_residual_loss_tau_eff_max",
+                "delta_cert",
+                "delta_unit",
+                "state_unit",
+                "cbf_residual_ref",
+                "cbf_margin",
+                "held_margin",
+                "issf_delta_excess_max",
+                "degraded_margin_eta",
+                "safety_envelope_ceiling",
+                "certified_box_floor",
+                "certified_box_ceiling",
+                "ceiling_unit"
+              ],
+              "properties": {
+                "gamma": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "tc_ref": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "d0": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "d_x_m1": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "d_x_eff": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "sensor_bound": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "field_lipschitz_Lf": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "lipschitz_Lx": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "nominal_residual_loss_m1": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "nominal_residual_loss_tau_eff_max": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "delta_cert": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "delta_unit": {
+                  "$ref": "#/$defs/monitor_unit"
+                },
+                "state_unit": {
+                  "$ref": "#/$defs/monitor_unit"
+                },
+                "cbf_residual_ref": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "cbf_margin": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "held_margin": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "issf_delta_excess_max": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "degraded_margin_eta": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "safety_envelope_ceiling": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "certified_box_floor": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "certified_box_ceiling": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    }
+                  ]
+                },
+                "ceiling_unit": {
+                  "$ref": "#/$defs/monitor_unit"
+                }
+              }
+            }
+          ]
+        },
+        "residual_monitor_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layer1_bound_mode",
+            "layer1_bound_basis",
+            "layer1_delta_cert",
+            "layer1_noise_margin",
+            "layer1_unit",
+            "betting_deadband",
+            "betting_mu0",
+            "betting_alpha_warn",
+            "betting_alpha_alarm",
+            "betting_rounding_grid_den",
+            "betting_grid",
+            "cusum_slack_kappa",
+            "cusum_h_warn",
+            "cusum_h_alarm",
+            "cusum_triggers_hard_fallback",
+            "stuck_sensor_window_k",
+            "stuck_sensor_active_channels"
+          ],
+          "properties": {
+            "layer1_bound_mode": {
+              "type": "string",
+              "enum": [
+                "time_indexed_gronwall",
+                "time_uniform_iss",
+                "empirical_burnin_constant"
+              ]
+            },
+            "layer1_bound_basis": {
+              "type": "string",
+              "enum": [
+                "m1_hard_bound",
+                "iss_lyapunov_hard_bound",
+                "empirical_burnin_baseline"
+              ]
+            },
+            "layer1_delta_cert": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "layer1_noise_margin": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "layer1_unit": {
+              "$ref": "#/$defs/monitor_unit"
+            },
+            "betting_deadband": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "betting_mu0": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "betting_alpha_warn": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "betting_alpha_alarm": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "betting_rounding_grid_den": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "betting_grid": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/betting_grid_entry"
+              }
+            },
+            "cusum_slack_kappa": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "cusum_h_warn": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "cusum_h_alarm": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "cusum_triggers_hard_fallback": {
+              "type": "boolean"
+            },
+            "stuck_sensor_window_k": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "stuck_sensor_active_channels": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "rta_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dwell_steps_k",
+            "hysteresis_margin_eta",
+            "fallback_is_absorbing",
+            "fallback_action"
+          ],
+          "properties": {
+            "dwell_steps_k": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "hysteresis_margin_eta": {
+              "$ref": "#/$defs/exact_rational"
+            },
+            "fallback_is_absorbing": {
+              "const": true
+            },
+            "fallback_action": {
+              "type": "string",
+              "enum": [
+                "emergency_shutdown",
+                "emergency_vent_and_quench",
+                "emergency_current_shutdown",
+                "emergency_feed_reduction_shutdown"
+              ]
+            }
+          }
+        },
+        "assumed_runtime_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parameter",
+              "value",
+              "unit",
+              "basis"
+            ],
+            "properties": {
+              "parameter": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "spec_id",
+        "benchmark_case",
+        "filter_domain",
+        "source_format",
+        "source_manifest_sha256",
+        "ag_contract_id",
+        "linked_m4_contract_ref",
+        "discrepancy_cert_id",
+        "linked_m1_audit_ref",
+        "mechanism_ref_id",
+        "graph_sha256",
+        "input_dimension",
+        "input_channels",
+        "sampling_and_timing",
+        "cbf_parameters",
+        "residual_monitor_config",
+        "rta_policy",
+        "assumed_runtime_parameters"
+      ]
+    },
+    "cert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "filter_domain": {
+      "type": "string",
+      "enum": [
+        "exothermic_cstr_closed_loop",
+        "aem_electrolyzer_voltage_derating",
+        "miniplant_multisensor_monitoring"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "certified_nominal",
+        "certified_filtered",
+        "certified_degraded",
+        "certified_fallback_latched",
+        "rejected_assumption_violation"
+      ]
+    },
+    "steps_evaluated": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "final_mode": {
+      "$ref": "#/$defs/rta_mode"
+    },
+    "fallback_latched": {
+      "type": "boolean"
+    },
+    "mode_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Nominal",
+        "Filtered",
+        "Degraded",
+        "Fallback"
+      ],
+      "properties": {
+        "Nominal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Filtered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Degraded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Fallback": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "filter_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interventions_count",
+        "infeasible_count",
+        "box_violation_count",
+        "min_cbf_margin_observed",
+        "kkt_witness_sample",
+        "first_farkas_witness"
+      ],
+      "properties": {
+        "interventions_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infeasible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "box_violation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_cbf_margin_observed": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/exact_rational"
+            }
+          ]
+        },
+        "kkt_witness_sample": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/kkt_witness"
+            }
+          ]
+        },
+        "first_farkas_witness": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/farkas_witness"
+            }
+          ]
+        }
+      }
+    },
+    "monitor_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_abs_residual",
+        "per_channel_max_abs_residuals",
+        "layer1_breach_count",
+        "max_betting_wealth",
+        "betting_warn_step",
+        "betting_alarm_step",
+        "max_cusum_stat",
+        "cusum_warn_step",
+        "cusum_alarm_step",
+        "max_consecutive_dropouts_observed",
+        "stuck_sensor_faults_count"
+      ],
+      "properties": {
+        "max_abs_residual": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "per_channel_max_abs_residuals": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "$ref": "#/$defs/exact_rational"
+            }
+          }
+        },
+        "layer1_breach_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_betting_wealth": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "betting_warn_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "betting_alarm_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_cusum_stat": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "cusum_warn_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cusum_alarm_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_consecutive_dropouts_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stuck_sensor_faults_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fallback_event_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "fallback_event_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "first_fallback_step": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "first_fallback_trigger": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/trigger_code"
+        }
+      ]
+    },
+    "absorbing_latch_preserved": {
+      "type": "boolean"
+    },
+    "hysteresis_dwell_preserved": {
+      "type": "boolean"
+    },
+    "lean_theorem_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "lean_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "not_run"
+      ]
+    },
+    "proof_decl_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lean_file_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "lean_status",
+    "proof_decl_ref",
+    "lean_file_sha256"
+  ],
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "cert_id",
+            "spec_id",
+            "scenario_id",
+            "filter_domain",
+            "verdict",
+            "steps_evaluated",
+            "final_mode",
+            "fallback_latched",
+            "mode_counts",
+            "filter_summary",
+            "monitor_summary",
+            "fallback_event_id",
+            "fallback_event_ids",
+            "first_fallback_step",
+            "first_fallback_trigger",
+            "absorbing_latch_preserved",
+            "hysteresis_dwell_preserved",
+            "lean_theorem_name"
+          ]
+        },
+        {
+          "required": [
+            "filter_spec"
+          ]
+        }
+      ]
+    },
+    {
+      "dependentRequired": {
+        "cert_id": [
+          "cert_id",
+          "spec_id",
+          "scenario_id",
+          "filter_domain",
+          "verdict",
+          "steps_evaluated",
+          "final_mode",
+          "fallback_latched",
+          "mode_counts",
+          "filter_summary",
+          "monitor_summary",
+          "fallback_event_id",
+          "fallback_event_ids",
+          "first_fallback_step",
+          "first_fallback_trigger",
+          "absorbing_latch_preserved",
+          "hysteresis_dwell_preserved",
+          "lean_theorem_name"
+        ],
+        "spec_id": [
+          "cert_id"
+        ],
+        "scenario_id": [
+          "cert_id"
+        ],
+        "filter_domain": [
+          "cert_id"
+        ],
+        "verdict": [
+          "cert_id"
+        ],
+        "steps_evaluated": [
+          "cert_id"
+        ],
+        "final_mode": [
+          "cert_id"
+        ],
+        "fallback_latched": [
+          "cert_id"
+        ],
+        "mode_counts": [
+          "cert_id"
+        ],
+        "filter_summary": [
+          "cert_id"
+        ],
+        "monitor_summary": [
+          "cert_id"
+        ],
+        "fallback_event_id": [
+          "cert_id"
+        ],
+        "fallback_event_ids": [
+          "cert_id"
+        ],
+        "first_fallback_step": [
+          "cert_id"
+        ],
+        "first_fallback_trigger": [
+          "cert_id"
+        ],
+        "absorbing_latch_preserved": [
+          "cert_id"
+        ],
+        "hysteresis_dwell_preserved": [
+          "cert_id"
+        ],
+        "lean_theorem_name": [
+          "cert_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lean_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "lean_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proof_decl_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_file_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  ]
+}

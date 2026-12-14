@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "guardrail_spec@1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "den"],
+      "properties": {
+        "num": { "type": "integer" },
+        "den": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "spec_id",
+    "invariant_class",
+    "mechanism_ref_id",
+    "graph_sha256",
+    "molecule_id",
+    "epistemic_mode",
+    "repair_policy",
+    "domain_parameters",
+    "tolerances",
+    "input_manifest_sha256"
+  ],
+  "properties": {
+    "schema": { "const": "guardrail_spec@1" },
+    "spec_id": { "type": "string", "minLength": 1 },
+    "invariant_class": {
+      "type": "string",
+      "enum": [
+        "stoichiometry_charge",
+        "barrier_enthalpy_cone",
+        "wegscheider_hess_cycle",
+        "mlip_rigid_body_momentum",
+        "mlip_path_work_conservatism"
+      ]
+    },
+    "mechanism_ref_id": { "type": ["string", "null"], "minLength": 1 },
+    "graph_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "molecule_id": { "type": ["string", "null"], "minLength": 1 },
+    "epistemic_mode": {
+      "type": "string",
+      "enum": [
+        "exact_integer",
+        "affine_only",
+        "nonnegative_cone",
+        "unweighted_l2",
+        "weighted_inverse_variance",
+        "rigid_body_l2",
+        "calibrated_quadrature_bound"
+      ]
+    },
+    "repair_policy": {
+      "type": "string",
+      "enum": ["filter_only", "certified_projection"]
+    },
+    "domain_parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/exact_rational" },
+          { "type": "string", "minLength": 1 },
+          { "type": "integer" }
+        ]
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["residual_sq_tolerance", "quadrature_tolerance", "curl_ratio_sq_tolerance"],
+      "properties": {
+        "residual_sq_tolerance": { "$ref": "#/$defs/exact_rational" },
+        "quadrature_tolerance": {
+          "oneOf": [
+            { "$ref": "#/$defs/exact_rational" },
+            { "type": "null" }
+          ]
+        },
+        "curl_ratio_sq_tolerance": {
+          "oneOf": [
+            { "$ref": "#/$defs/exact_rational" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "input_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

@@ -1,0 +1,3166 @@
+{
+  "schema_version": 2,
+  "compat_tag": "v0.4.0",
+  "compat_commit": "5909cfa1a940b5944c52801f36e5186652f9ab70",
+  "generated_from_commit": "2bba3ddb9f57c41160c17241b1bb4ba2137c9399",
+  "repos": {
+    "chemlib": "https://github.com/FormalChem/chemlib",
+    "formalchem": "https://github.com/FormalChem/FormalChem"
+  },
+  "modules": {
+    "ChemPaperLib/AnalyticalChemistry/AcidBase.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.AcidBase",
+      "new_module": "Chemlib.AnalyticalChemistry.AcidBase",
+      "new_path": "Chemlib/AnalyticalChemistry/AcidBase.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/ActivityCoefficientsDebyeHuckel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel",
+      "new_module": "FormalChem.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel",
+      "new_path": "FormalChem/AnalyticalChemistry/ActivityCoefficientsDebyeHuckel.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/BeerLambert.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.BeerLambert",
+      "new_module": "FormalChem.AnalyticalChemistry.BeerLambert",
+      "new_path": "FormalChem/AnalyticalChemistry/BeerLambert.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/Chromatography.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.Chromatography",
+      "new_module": "Chemlib.AnalyticalChemistry.Chromatography",
+      "new_path": "Chemlib/AnalyticalChemistry/Chromatography.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/ComplexometricAndRedoxTitration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.ComplexometricAndRedoxTitration",
+      "new_module": "FormalChem.AnalyticalChemistry.ComplexometricAndRedoxTitration",
+      "new_path": "FormalChem/AnalyticalChemistry/ComplexometricAndRedoxTitration.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/ConductometricTitration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.ConductometricTitration",
+      "new_module": "FormalChem.AnalyticalChemistry.ConductometricTitration",
+      "new_path": "FormalChem/AnalyticalChemistry/ConductometricTitration.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/CoulometricAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.CoulometricAnalysis",
+      "new_module": "FormalChem.AnalyticalChemistry.CoulometricAnalysis",
+      "new_path": "FormalChem/AnalyticalChemistry/CoulometricAnalysis.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/DetectionLimitsFiguresOfMerit.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.DetectionLimitsFiguresOfMerit",
+      "new_module": "FormalChem.AnalyticalChemistry.DetectionLimitsFiguresOfMerit",
+      "new_path": "FormalChem/AnalyticalChemistry/DetectionLimitsFiguresOfMerit.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/FourierTransformInstrumentation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.FourierTransformInstrumentation",
+      "new_module": "FormalChem.AnalyticalChemistry.FourierTransformInstrumentation",
+      "new_path": "FormalChem/AnalyticalChemistry/FourierTransformInstrumentation.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/IonSelectiveElectrodeSelectivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.IonSelectiveElectrodeSelectivity",
+      "new_module": "FormalChem.AnalyticalChemistry.IonSelectiveElectrodeSelectivity",
+      "new_path": "FormalChem/AnalyticalChemistry/IonSelectiveElectrodeSelectivity.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/IsotopeDilutionMassSpectrometry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.IsotopeDilutionMassSpectrometry",
+      "new_module": "FormalChem.AnalyticalChemistry.IsotopeDilutionMassSpectrometry",
+      "new_path": "FormalChem/AnalyticalChemistry/IsotopeDilutionMassSpectrometry.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/IsotopePatternMassSpectrometry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.IsotopePatternMassSpectrometry",
+      "new_module": "FormalChem.AnalyticalChemistry.IsotopePatternMassSpectrometry",
+      "new_path": "FormalChem/AnalyticalChemistry/IsotopePatternMassSpectrometry.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/KineticMethodsOfAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.KineticMethodsOfAnalysis",
+      "new_module": "FormalChem.AnalyticalChemistry.KineticMethodsOfAnalysis",
+      "new_path": "FormalChem/AnalyticalChemistry/KineticMethodsOfAnalysis.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/MethodValidationStatistics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.MethodValidationStatistics",
+      "new_module": "FormalChem.AnalyticalChemistry.MethodValidationStatistics",
+      "new_path": "FormalChem/AnalyticalChemistry/MethodValidationStatistics.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/PhotometricErrorPropagation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.PhotometricErrorPropagation",
+      "new_module": "FormalChem.AnalyticalChemistry.PhotometricErrorPropagation",
+      "new_path": "FormalChem/AnalyticalChemistry/PhotometricErrorPropagation.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/PolyproticSpeciationAndTitration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.PolyproticSpeciationAndTitration",
+      "new_module": "FormalChem.AnalyticalChemistry.PolyproticSpeciationAndTitration",
+      "new_path": "FormalChem/AnalyticalChemistry/PolyproticSpeciationAndTitration.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/PrincipalComponentCalibration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.PrincipalComponentCalibration",
+      "new_module": "FormalChem.AnalyticalChemistry.PrincipalComponentCalibration",
+      "new_path": "FormalChem/AnalyticalChemistry/PrincipalComponentCalibration.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/QualityControlCharts.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.QualityControlCharts",
+      "new_module": "FormalChem.AnalyticalChemistry.QualityControlCharts",
+      "new_path": "FormalChem/AnalyticalChemistry/QualityControlCharts.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/RedoxIndicatorTransition.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.RedoxIndicatorTransition",
+      "new_module": "FormalChem.AnalyticalChemistry.RedoxIndicatorTransition",
+      "new_path": "FormalChem/AnalyticalChemistry/RedoxIndicatorTransition.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/SignalAveragingAndFiltering.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.SignalAveragingAndFiltering",
+      "new_module": "FormalChem.AnalyticalChemistry.SignalAveragingAndFiltering",
+      "new_path": "FormalChem/AnalyticalChemistry/SignalAveragingAndFiltering.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation",
+      "new_module": "FormalChem.AnalyticalChemistry.SolubilityProductPrecipitation",
+      "new_path": "FormalChem/AnalyticalChemistry/SolubilityProductPrecipitation.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/SolventExtractionDistribution.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.SolventExtractionDistribution",
+      "new_module": "Chemlib.AnalyticalChemistry.SolventExtractionDistribution",
+      "new_path": "Chemlib/AnalyticalChemistry/SolventExtractionDistribution.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/StandardAdditionAndInternalStandard.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.StandardAdditionAndInternalStandard",
+      "new_module": "FormalChem.AnalyticalChemistry.StandardAdditionAndInternalStandard",
+      "new_path": "FormalChem/AnalyticalChemistry/StandardAdditionAndInternalStandard.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/UncertaintyPropagation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation",
+      "new_module": "FormalChem.AnalyticalChemistry.UncertaintyPropagation",
+      "new_path": "FormalChem/AnalyticalChemistry/UncertaintyPropagation.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/VanDeemterDerivation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.VanDeemterDerivation",
+      "new_module": "FormalChem.AnalyticalChemistry.VanDeemterDerivation",
+      "new_path": "FormalChem/AnalyticalChemistry/VanDeemterDerivation.lean"
+    },
+    "ChemPaperLib/AnalyticalChemistry/WeightedCalibrationRegression.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.AnalyticalChemistry.WeightedCalibrationRegression",
+      "new_module": "FormalChem.AnalyticalChemistry.WeightedCalibrationRegression",
+      "new_path": "FormalChem/AnalyticalChemistry/WeightedCalibrationRegression.lean"
+    },
+    "ChemPaperLib/Biochemistry/AllostericMWCModel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.AllostericMWCModel",
+      "new_module": "FormalChem.Biochemistry.AllostericMWCModel",
+      "new_path": "FormalChem/Biochemistry/AllostericMWCModel.lean"
+    },
+    "ChemPaperLib/Biochemistry/BisubstrateKinetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.BisubstrateKinetics",
+      "new_module": "FormalChem.Biochemistry.BisubstrateKinetics",
+      "new_path": "FormalChem/Biochemistry/BisubstrateKinetics.lean"
+    },
+    "ChemPaperLib/Biochemistry/DegreeOfReductionBalance.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.DegreeOfReductionBalance",
+      "new_module": "FormalChem.Biochemistry.DegreeOfReductionBalance",
+      "new_path": "FormalChem/Biochemistry/DegreeOfReductionBalance.lean"
+    },
+    "ChemPaperLib/Biochemistry/EnergyChargeCoupling.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.EnergyChargeCoupling",
+      "new_module": "FormalChem.Biochemistry.EnergyChargeCoupling",
+      "new_path": "FormalChem/Biochemistry/EnergyChargeCoupling.lean"
+    },
+    "ChemPaperLib/Biochemistry/EnzymeInhibitionKinetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics",
+      "new_module": "FormalChem.Biochemistry.EnzymeInhibitionKinetics",
+      "new_path": "FormalChem/Biochemistry/EnzymeInhibitionKinetics.lean"
+    },
+    "ChemPaperLib/Biochemistry/EnzymeTemperatureOptimum.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.EnzymeTemperatureOptimum",
+      "new_module": "FormalChem.Biochemistry.EnzymeTemperatureOptimum",
+      "new_path": "FormalChem/Biochemistry/EnzymeTemperatureOptimum.lean"
+    },
+    "ChemPaperLib/Biochemistry/FBA.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.FBA",
+      "new_module": "FormalChem.Biochemistry.FBA",
+      "new_path": "FormalChem/Biochemistry/FBA.lean"
+    },
+    "ChemPaperLib/Biochemistry/FluxCone.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.FluxCone",
+      "new_module": "FormalChem.Biochemistry.FluxCone",
+      "new_path": "FormalChem/Biochemistry/FluxCone.lean"
+    },
+    "ChemPaperLib/Biochemistry/HaldaneRelationReversibleKinetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics",
+      "new_module": "FormalChem.Biochemistry.HaldaneRelationReversibleKinetics",
+      "new_path": "FormalChem/Biochemistry/HaldaneRelationReversibleKinetics.lean"
+    },
+    "ChemPaperLib/Biochemistry/KineticProofreading.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.KineticProofreading",
+      "new_module": "FormalChem.Biochemistry.KineticProofreading",
+      "new_path": "FormalChem/Biochemistry/KineticProofreading.lean"
+    },
+    "ChemPaperLib/Biochemistry/MembranePotentialGHK.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.MembranePotentialGHK",
+      "new_module": "FormalChem.Biochemistry.MembranePotentialGHK",
+      "new_path": "FormalChem/Biochemistry/MembranePotentialGHK.lean"
+    },
+    "ChemPaperLib/Biochemistry/MetabolicControlAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.MetabolicControlAnalysis",
+      "new_module": "FormalChem.Biochemistry.MetabolicControlAnalysis",
+      "new_path": "FormalChem/Biochemistry/MetabolicControlAnalysis.lean"
+    },
+    "ChemPaperLib/Biochemistry/NucleicAcidMelting.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.NucleicAcidMelting",
+      "new_module": "FormalChem.Biochemistry.NucleicAcidMelting",
+      "new_path": "FormalChem/Biochemistry/NucleicAcidMelting.lean"
+    },
+    "ChemPaperLib/Biochemistry/OsmoticVirial.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.OsmoticVirial",
+      "new_module": "FormalChem.Biochemistry.OsmoticVirial",
+      "new_path": "FormalChem/Biochemistry/OsmoticVirial.lean"
+    },
+    "ChemPaperLib/Biochemistry/PHRateProfile.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.PHRateProfile",
+      "new_module": "FormalChem.Biochemistry.PHRateProfile",
+      "new_path": "FormalChem/Biochemistry/PHRateProfile.lean"
+    },
+    "ChemPaperLib/Biochemistry/PathwayThermodynamicFeasibility.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.PathwayThermodynamicFeasibility",
+      "new_module": "FormalChem.Biochemistry.PathwayThermodynamicFeasibility",
+      "new_path": "FormalChem/Biochemistry/PathwayThermodynamicFeasibility.lean"
+    },
+    "ChemPaperLib/Biochemistry/PhotosyntheticQuantumRequirement.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.PhotosyntheticQuantumRequirement",
+      "new_module": "FormalChem.Biochemistry.PhotosyntheticQuantumRequirement",
+      "new_path": "FormalChem/Biochemistry/PhotosyntheticQuantumRequirement.lean"
+    },
+    "ChemPaperLib/Biochemistry/ProteinChargeIsoelectricPoint.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.ProteinChargeIsoelectricPoint",
+      "new_module": "FormalChem.Biochemistry.ProteinChargeIsoelectricPoint",
+      "new_path": "FormalChem/Biochemistry/ProteinChargeIsoelectricPoint.lean"
+    },
+    "ChemPaperLib/Biochemistry/ProteinLigandBindingAdair.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Biochemistry.ProteinLigandBindingAdair",
+      "new_module": "Chemlib.Biochemistry.ProteinLigandBindingAdair",
+      "new_path": "Chemlib/Biochemistry/ProteinLigandBindingAdair.lean"
+    },
+    "ChemPaperLib/Biochemistry/ProtonMotiveForce.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.ProtonMotiveForce",
+      "new_module": "FormalChem.Biochemistry.ProtonMotiveForce",
+      "new_path": "FormalChem/Biochemistry/ProtonMotiveForce.lean"
+    },
+    "ChemPaperLib/Biochemistry/QSSA.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.QSSA",
+      "new_module": "FormalChem.Biochemistry.QSSA",
+      "new_path": "FormalChem/Biochemistry/QSSA.lean"
+    },
+    "ChemPaperLib/Biochemistry/ScatchardAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.ScatchardAnalysis",
+      "new_module": "FormalChem.Biochemistry.ScatchardAnalysis",
+      "new_path": "FormalChem/Biochemistry/ScatchardAnalysis.lean"
+    },
+    "ChemPaperLib/Biochemistry/SequenceAlignmentOptimality.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.SequenceAlignmentOptimality",
+      "new_module": "FormalChem.Biochemistry.SequenceAlignmentOptimality",
+      "new_path": "FormalChem/Biochemistry/SequenceAlignmentOptimality.lean"
+    },
+    "ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.TwoStateProteinFolding",
+      "new_module": "FormalChem.Biochemistry.TwoStateProteinFolding",
+      "new_path": "FormalChem/Biochemistry/TwoStateProteinFolding.lean"
+    },
+    "ChemPaperLib/Biochemistry/WymanLinkage.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Biochemistry.WymanLinkage",
+      "new_module": "Chemlib.Biochemistry.WymanLinkage",
+      "new_path": "Chemlib/Biochemistry/WymanLinkage.lean"
+    },
+    "ChemPaperLib/Biochemistry/ZeroOrderUltrasensitivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Biochemistry.ZeroOrderUltrasensitivity",
+      "new_module": "FormalChem.Biochemistry.ZeroOrderUltrasensitivity",
+      "new_path": "FormalChem/Biochemistry/ZeroOrderUltrasensitivity.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/AdiabaticReactor.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.AdiabaticReactor",
+      "new_module": "FormalChem.ChemicalEngineering.AdiabaticReactor",
+      "new_path": "FormalChem/ChemicalEngineering/AdiabaticReactor.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/AxialDispersion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.AxialDispersion",
+      "new_module": "FormalChem.ChemicalEngineering.AxialDispersion",
+      "new_path": "FormalChem/ChemicalEngineering/AxialDispersion.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/BubbleDewPoint.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.BubbleDewPoint",
+      "new_module": "Chemlib.ChemicalEngineering.BubbleDewPoint",
+      "new_path": "Chemlib/ChemicalEngineering/BubbleDewPoint.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/ConsecutiveReactions.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.ConsecutiveReactions",
+      "new_module": "FormalChem.ChemicalEngineering.ConsecutiveReactions",
+      "new_path": "FormalChem/ChemicalEngineering/ConsecutiveReactions.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/ConversionSelectivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.ConversionSelectivity",
+      "new_module": "FormalChem.ChemicalEngineering.ConversionSelectivity",
+      "new_path": "FormalChem/ChemicalEngineering/ConversionSelectivity.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/DryingKinetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.DryingKinetics",
+      "new_module": "FormalChem.ChemicalEngineering.DryingKinetics",
+      "new_path": "FormalChem/ChemicalEngineering/DryingKinetics.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/EffectivenessNTU.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.EffectivenessNTU",
+      "new_module": "FormalChem.ChemicalEngineering.EffectivenessNTU",
+      "new_path": "FormalChem/ChemicalEngineering/EffectivenessNTU.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/EquilibriumConversion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.EquilibriumConversion",
+      "new_module": "FormalChem.ChemicalEngineering.EquilibriumConversion",
+      "new_path": "FormalChem/ChemicalEngineering/EquilibriumConversion.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/ErgunPackedBed.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.ErgunPackedBed",
+      "new_module": "FormalChem.ChemicalEngineering.ErgunPackedBed",
+      "new_path": "FormalChem/ChemicalEngineering/ErgunPackedBed.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/FickDiffusion.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.FickDiffusion",
+      "new_module": "Chemlib.ChemicalEngineering.FickDiffusion",
+      "new_path": "Chemlib/ChemicalEngineering/FickDiffusion.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/FilmTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.FilmTheory",
+      "new_module": "FormalChem.ChemicalEngineering.FilmTheory",
+      "new_path": "FormalChem/ChemicalEngineering/FilmTheory.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/FlashCalculation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.FlashCalculation",
+      "new_module": "Chemlib.ChemicalEngineering.FlashCalculation",
+      "new_path": "Chemlib/ChemicalEngineering/FlashCalculation.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/HagenPoiseuille.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.HagenPoiseuille",
+      "new_module": "FormalChem.ChemicalEngineering.HagenPoiseuille",
+      "new_path": "FormalChem/ChemicalEngineering/HagenPoiseuille.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/HeatExchangerLMTD.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD",
+      "new_module": "Chemlib.ChemicalEngineering.HeatExchangerLMTD",
+      "new_path": "Chemlib/ChemicalEngineering/HeatExchangerLMTD.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/HenryLaw.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.HenryLaw",
+      "new_module": "Chemlib.ChemicalEngineering.HenryLaw",
+      "new_path": "Chemlib/ChemicalEngineering/HenryLaw.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/McCabeThiele.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.McCabeThiele",
+      "new_module": "FormalChem.ChemicalEngineering.McCabeThiele",
+      "new_path": "FormalChem/ChemicalEngineering/McCabeThiele.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/MembraneSeparation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.MembraneSeparation",
+      "new_module": "FormalChem.ChemicalEngineering.MembraneSeparation",
+      "new_path": "FormalChem/ChemicalEngineering/MembraneSeparation.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/PinchAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.PinchAnalysis",
+      "new_module": "FormalChem.ChemicalEngineering.PinchAnalysis",
+      "new_path": "FormalChem/ChemicalEngineering/PinchAnalysis.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/ReactionEnthalpy.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.ReactionEnthalpy",
+      "new_module": "FormalChem.ChemicalEngineering.ReactionEnthalpy",
+      "new_path": "FormalChem/ChemicalEngineering/ReactionEnthalpy.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/Reactors.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.Reactors",
+      "new_module": "Chemlib.ChemicalEngineering.Reactors",
+      "new_path": "Chemlib/ChemicalEngineering/Reactors.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/ResidenceTimeDistribution.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.ResidenceTimeDistribution",
+      "new_module": "FormalChem.ChemicalEngineering.ResidenceTimeDistribution",
+      "new_path": "FormalChem/ChemicalEngineering/ResidenceTimeDistribution.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/Separations.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.Separations",
+      "new_module": "FormalChem.ChemicalEngineering.Separations",
+      "new_path": "FormalChem/ChemicalEngineering/Separations.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/Transport.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ChemicalEngineering.Transport",
+      "new_module": "Chemlib.ChemicalEngineering.Transport",
+      "new_path": "Chemlib/ChemicalEngineering/Transport.lean"
+    },
+    "ChemPaperLib/ChemicalEngineering/UnderwoodReflux.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ChemicalEngineering.UnderwoodReflux",
+      "new_module": "FormalChem.ChemicalEngineering.UnderwoodReflux",
+      "new_path": "FormalChem/ChemicalEngineering/UnderwoodReflux.lean"
+    },
+    "ChemPaperLib/Composition/BlackBoxing.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.BlackBoxing",
+      "new_module": "FormalChem.Composition.BlackBoxing",
+      "new_path": "FormalChem/Composition/BlackBoxing.lean"
+    },
+    "ChemPaperLib/Composition/ControlReactionBridge.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.ControlReactionBridge",
+      "new_module": "FormalChem.Composition.ControlReactionBridge",
+      "new_path": "FormalChem/Composition/ControlReactionBridge.lean"
+    },
+    "ChemPaperLib/Composition/DecoratedCospans.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.DecoratedCospans",
+      "new_module": "FormalChem.Composition.DecoratedCospans",
+      "new_path": "FormalChem/Composition/DecoratedCospans.lean"
+    },
+    "ChemPaperLib/Composition/ExperimentalFalsification.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.ExperimentalFalsification",
+      "new_module": "FormalChem.Composition.ExperimentalFalsification",
+      "new_path": "FormalChem/Composition/ExperimentalFalsification.lean"
+    },
+    "ChemPaperLib/Composition/GraphicalLinearAlgebra.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.GraphicalLinearAlgebra",
+      "new_module": "FormalChem.Composition.GraphicalLinearAlgebra",
+      "new_path": "FormalChem/Composition/GraphicalLinearAlgebra.lean"
+    },
+    "ChemPaperLib/Composition/HypergraphCategory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.HypergraphCategory",
+      "new_module": "FormalChem.Composition.HypergraphCategory",
+      "new_path": "FormalChem/Composition/HypergraphCategory.lean"
+    },
+    "ChemPaperLib/Composition/Lumpability.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.Lumpability",
+      "new_module": "FormalChem.Composition.Lumpability",
+      "new_path": "FormalChem/Composition/Lumpability.lean"
+    },
+    "ChemPaperLib/Composition/MarkovComposition.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.MarkovComposition",
+      "new_module": "FormalChem.Composition.MarkovComposition",
+      "new_path": "FormalChem/Composition/MarkovComposition.lean"
+    },
+    "ChemPaperLib/Composition/MicroMacroBridges.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.MicroMacroBridges",
+      "new_module": "FormalChem.Composition.MicroMacroBridges",
+      "new_path": "FormalChem/Composition/MicroMacroBridges.lean"
+    },
+    "ChemPaperLib/Composition/NetworkMorphisms.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.NetworkMorphisms",
+      "new_module": "FormalChem.Composition.NetworkMorphisms",
+      "new_path": "FormalChem/Composition/NetworkMorphisms.lean"
+    },
+    "ChemPaperLib/Composition/OpenNetworks.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.OpenNetworks",
+      "new_module": "Chemlib.Composition.OpenNetworks",
+      "new_path": "Chemlib/Composition/OpenNetworks.lean"
+    },
+    "ChemPaperLib/Composition/PassiveNetworks.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.PassiveNetworks",
+      "new_module": "FormalChem.Composition.PassiveNetworks",
+      "new_path": "FormalChem/Composition/PassiveNetworks.lean"
+    },
+    "ChemPaperLib/Composition/PetriNet.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.PetriNet",
+      "new_module": "Chemlib.Composition.PetriNet",
+      "new_path": "Chemlib/Composition/PetriNet.lean"
+    },
+    "ChemPaperLib/Composition/PlaceInvariants.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.PlaceInvariants",
+      "new_module": "Chemlib.Composition.PlaceInvariants",
+      "new_path": "Chemlib/Composition/PlaceInvariants.lean"
+    },
+    "ChemPaperLib/Composition/RuleSchemes.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.RuleSchemes",
+      "new_module": "FormalChem.Composition.RuleSchemes",
+      "new_path": "FormalChem/Composition/RuleSchemes.lean"
+    },
+    "ChemPaperLib/Composition/SignalFlowGraphs.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.SignalFlowGraphs",
+      "new_module": "FormalChem.Composition.SignalFlowGraphs",
+      "new_path": "FormalChem/Composition/SignalFlowGraphs.lean"
+    },
+    "ChemPaperLib/Composition/StochasticPetri.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Composition.StochasticPetri",
+      "new_module": "FormalChem.Composition.StochasticPetri",
+      "new_path": "FormalChem/Composition/StochasticPetri.lean"
+    },
+    "ChemPaperLib/Composition/StoichiometricMonoid.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.StoichiometricMonoid",
+      "new_module": "Chemlib.Composition.StoichiometricMonoid",
+      "new_path": "Chemlib/Composition/StoichiometricMonoid.lean"
+    },
+    "ChemPaperLib/Composition/SymmetricMonoidalNetworks.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.SymmetricMonoidalNetworks",
+      "new_module": "Chemlib.Composition.SymmetricMonoidalNetworks",
+      "new_path": "Chemlib/Composition/SymmetricMonoidalNetworks.lean"
+    },
+    "ChemPaperLib/Composition/TInvariants.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.TInvariants",
+      "new_module": "Chemlib.Composition.TInvariants",
+      "new_path": "Chemlib/Composition/TInvariants.lean"
+    },
+    "ChemPaperLib/Composition/WiringDiagrams.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Composition.WiringDiagrams",
+      "new_module": "Chemlib.Composition.WiringDiagrams",
+      "new_path": "Chemlib/Composition/WiringDiagrams.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/AlchemicalFreeEnergy.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.AlchemicalFreeEnergy",
+      "new_module": "FormalChem.ComputationalChemistry.AlchemicalFreeEnergy",
+      "new_path": "FormalChem/ComputationalChemistry/AlchemicalFreeEnergy.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/BasisSetSuperpositionError.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.BasisSetSuperpositionError",
+      "new_module": "FormalChem.ComputationalChemistry.BasisSetSuperpositionError",
+      "new_path": "FormalChem/ComputationalChemistry/BasisSetSuperpositionError.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/ConfigurationInteraction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.ConfigurationInteraction",
+      "new_module": "FormalChem.ComputationalChemistry.ConfigurationInteraction",
+      "new_path": "FormalChem/ComputationalChemistry/ConfigurationInteraction.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/ConformationalAveraging.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.ConformationalAveraging",
+      "new_module": "FormalChem.ComputationalChemistry.ConformationalAveraging",
+      "new_path": "FormalChem/ComputationalChemistry/ConformationalAveraging.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/CoupledClusterExponential.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.CoupledClusterExponential",
+      "new_module": "FormalChem.ComputationalChemistry.CoupledClusterExponential",
+      "new_path": "FormalChem/ComputationalChemistry/CoupledClusterExponential.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/DistanceGeometryEmbedding.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.DistanceGeometryEmbedding",
+      "new_module": "FormalChem.ComputationalChemistry.DistanceGeometryEmbedding",
+      "new_path": "FormalChem/ComputationalChemistry/DistanceGeometryEmbedding.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/Equivariance.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.Equivariance",
+      "new_module": "FormalChem.ComputationalChemistry.Equivariance",
+      "new_path": "FormalChem/ComputationalChemistry/Equivariance.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/GaussianIntegrals.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.GaussianIntegrals",
+      "new_module": "FormalChem.ComputationalChemistry.GaussianIntegrals",
+      "new_path": "FormalChem/ComputationalChemistry/GaussianIntegrals.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/GeometryOptimization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.GeometryOptimization",
+      "new_module": "FormalChem.ComputationalChemistry.GeometryOptimization",
+      "new_path": "FormalChem/ComputationalChemistry/GeometryOptimization.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/GraphCanonicalization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.GraphCanonicalization",
+      "new_module": "FormalChem.ComputationalChemistry.GraphCanonicalization",
+      "new_path": "FormalChem/ComputationalChemistry/GraphCanonicalization.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/HartreeFockSCF.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.HartreeFockSCF",
+      "new_module": "FormalChem.ComputationalChemistry.HartreeFockSCF",
+      "new_path": "FormalChem/ComputationalChemistry/HartreeFockSCF.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/ImplicitSolvationContinuum.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ComputationalChemistry.ImplicitSolvationContinuum",
+      "new_module": "Chemlib.ComputationalChemistry.ImplicitSolvationContinuum",
+      "new_path": "Chemlib/ComputationalChemistry/ImplicitSolvationContinuum.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/KernelMachineLearningPotentials.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.KernelMachineLearningPotentials",
+      "new_module": "FormalChem.ComputationalChemistry.KernelMachineLearningPotentials",
+      "new_path": "FormalChem/ComputationalChemistry/KernelMachineLearningPotentials.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/KohnShamDensityFunctional.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.KohnShamDensityFunctional",
+      "new_module": "FormalChem.ComputationalChemistry.KohnShamDensityFunctional",
+      "new_path": "FormalChem/ComputationalChemistry/KohnShamDensityFunctional.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/MetropolisMonteCarlo.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.MetropolisMonteCarlo",
+      "new_module": "FormalChem.ComputationalChemistry.MetropolisMonteCarlo",
+      "new_path": "FormalChem/ComputationalChemistry/MetropolisMonteCarlo.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/MolecularDynamics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.MolecularDynamics",
+      "new_module": "FormalChem.ComputationalChemistry.MolecularDynamics",
+      "new_path": "FormalChem/ComputationalChemistry/MolecularDynamics.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/MolecularMechanicsForceField.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.MolecularMechanicsForceField",
+      "new_module": "FormalChem.ComputationalChemistry.MolecularMechanicsForceField",
+      "new_path": "FormalChem/ComputationalChemistry/MolecularMechanicsForceField.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/MollerPlessetPerturbation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.MollerPlessetPerturbation",
+      "new_module": "FormalChem.ComputationalChemistry.MollerPlessetPerturbation",
+      "new_path": "FormalChem/ComputationalChemistry/MollerPlessetPerturbation.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/NormalModesThermochemistry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.NormalModesThermochemistry",
+      "new_module": "FormalChem.ComputationalChemistry.NormalModesThermochemistry",
+      "new_path": "FormalChem/ComputationalChemistry/NormalModesThermochemistry.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/NudgedElasticBand.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ComputationalChemistry.NudgedElasticBand",
+      "new_module": "Chemlib.ComputationalChemistry.NudgedElasticBand",
+      "new_path": "Chemlib/ComputationalChemistry/NudgedElasticBand.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/PeriodicBoundaryEwald.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.PeriodicBoundaryEwald",
+      "new_module": "FormalChem.ComputationalChemistry.PeriodicBoundaryEwald",
+      "new_path": "FormalChem/ComputationalChemistry/PeriodicBoundaryEwald.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/PopulationAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.PopulationAnalysis",
+      "new_module": "FormalChem.ComputationalChemistry.PopulationAnalysis",
+      "new_path": "FormalChem/ComputationalChemistry/PopulationAnalysis.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/QMMMEnergyPartitioning.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.ComputationalChemistry.QMMMEnergyPartitioning",
+      "new_module": "Chemlib.ComputationalChemistry.QMMMEnergyPartitioning",
+      "new_path": "Chemlib/ComputationalChemistry/QMMMEnergyPartitioning.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/TensorNetworkDMRG.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.TensorNetworkDMRG",
+      "new_module": "FormalChem.ComputationalChemistry.TensorNetworkDMRG",
+      "new_path": "FormalChem/ComputationalChemistry/TensorNetworkDMRG.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/ThermostatsAndBarostats.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.ThermostatsAndBarostats",
+      "new_module": "FormalChem.ComputationalChemistry.ThermostatsAndBarostats",
+      "new_path": "FormalChem/ComputationalChemistry/ThermostatsAndBarostats.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/UmbrellaSamplingWHAM.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.UmbrellaSamplingWHAM",
+      "new_module": "FormalChem.ComputationalChemistry.UmbrellaSamplingWHAM",
+      "new_path": "FormalChem/ComputationalChemistry/UmbrellaSamplingWHAM.lean"
+    },
+    "ChemPaperLib/ComputationalChemistry/VariationalQuantumMonteCarlo.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.ComputationalChemistry.VariationalQuantumMonteCarlo",
+      "new_module": "FormalChem.ComputationalChemistry.VariationalQuantumMonteCarlo",
+      "new_path": "FormalChem/ComputationalChemistry/VariationalQuantumMonteCarlo.lean"
+    },
+    "ChemPaperLib/Dynamics/BendixsonDulac.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.BendixsonDulac",
+      "new_module": "FormalChem.Dynamics.BendixsonDulac",
+      "new_path": "FormalChem/Dynamics/BendixsonDulac.lean"
+    },
+    "ChemPaperLib/Dynamics/Brusselator.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.Brusselator",
+      "new_module": "FormalChem.Dynamics.Brusselator",
+      "new_path": "FormalChem/Dynamics/Brusselator.lean"
+    },
+    "ChemPaperLib/Dynamics/CenterManifold.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.CenterManifold",
+      "new_module": "FormalChem.Dynamics.CenterManifold",
+      "new_path": "FormalChem/Dynamics/CenterManifold.lean"
+    },
+    "ChemPaperLib/Dynamics/DetailedBalance.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.DetailedBalance",
+      "new_module": "Chemlib.Dynamics.DetailedBalance",
+      "new_path": "Chemlib/Dynamics/DetailedBalance.lean"
+    },
+    "ChemPaperLib/Dynamics/FirstIntegrals.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.FirstIntegrals",
+      "new_module": "Chemlib.Dynamics.FirstIntegrals",
+      "new_path": "Chemlib/Dynamics/FirstIntegrals.lean"
+    },
+    "ChemPaperLib/Dynamics/Flow.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.Flow",
+      "new_module": "Chemlib.Dynamics.Flow",
+      "new_path": "Chemlib/Dynamics/Flow.lean"
+    },
+    "ChemPaperLib/Dynamics/GenericConvergence.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.GenericConvergence",
+      "new_module": "FormalChem.Dynamics.GenericConvergence",
+      "new_path": "FormalChem/Dynamics/GenericConvergence.lean"
+    },
+    "ChemPaperLib/Dynamics/GlobalAttractor.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.GlobalAttractor",
+      "new_module": "FormalChem.Dynamics.GlobalAttractor",
+      "new_path": "FormalChem/Dynamics/GlobalAttractor.lean"
+    },
+    "ChemPaperLib/Dynamics/Gronwall.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.Gronwall",
+      "new_module": "FormalChem.Dynamics.Gronwall",
+      "new_path": "FormalChem/Dynamics/Gronwall.lean"
+    },
+    "ChemPaperLib/Dynamics/HartmanGrobman.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.HartmanGrobman",
+      "new_module": "FormalChem.Dynamics.HartmanGrobman",
+      "new_path": "FormalChem/Dynamics/HartmanGrobman.lean"
+    },
+    "ChemPaperLib/Dynamics/HopfBifurcation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.HopfBifurcation",
+      "new_module": "FormalChem.Dynamics.HopfBifurcation",
+      "new_path": "FormalChem/Dynamics/HopfBifurcation.lean"
+    },
+    "ChemPaperLib/Dynamics/KamkeComparison.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.KamkeComparison",
+      "new_module": "FormalChem.Dynamics.KamkeComparison",
+      "new_path": "FormalChem/Dynamics/KamkeComparison.lean"
+    },
+    "ChemPaperLib/Dynamics/LaSalle.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.LaSalle",
+      "new_module": "FormalChem.Dynamics.LaSalle",
+      "new_path": "FormalChem/Dynamics/LaSalle.lean"
+    },
+    "ChemPaperLib/Dynamics/LinearSystems.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.LinearSystems",
+      "new_module": "Chemlib.Dynamics.LinearSystems",
+      "new_path": "Chemlib/Dynamics/LinearSystems.lean"
+    },
+    "ChemPaperLib/Dynamics/LogisticGrowth.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.LogisticGrowth",
+      "new_module": "Chemlib.Dynamics.LogisticGrowth",
+      "new_path": "Chemlib/Dynamics/LogisticGrowth.lean"
+    },
+    "ChemPaperLib/Dynamics/LotkaVolterra.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.LotkaVolterra",
+      "new_module": "FormalChem.Dynamics.LotkaVolterra",
+      "new_path": "FormalChem/Dynamics/LotkaVolterra.lean"
+    },
+    "ChemPaperLib/Dynamics/NagumoTangency.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.NagumoTangency",
+      "new_module": "Chemlib.Dynamics.NagumoTangency",
+      "new_path": "Chemlib/Dynamics/NagumoTangency.lean"
+    },
+    "ChemPaperLib/Dynamics/PoincareBendixson.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.PoincareBendixson",
+      "new_module": "FormalChem.Dynamics.PoincareBendixson",
+      "new_path": "FormalChem/Dynamics/PoincareBendixson.lean"
+    },
+    "ChemPaperLib/Dynamics/SaddleNodeBifurcation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.SaddleNodeBifurcation",
+      "new_module": "FormalChem.Dynamics.SaddleNodeBifurcation",
+      "new_path": "FormalChem/Dynamics/SaddleNodeBifurcation.lean"
+    },
+    "ChemPaperLib/Dynamics/ScalarFlows.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Dynamics.ScalarFlows",
+      "new_module": "Chemlib.Dynamics.ScalarFlows",
+      "new_path": "Chemlib/Dynamics/ScalarFlows.lean"
+    },
+    "ChemPaperLib/Dynamics/StableManifold.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.StableManifold",
+      "new_module": "FormalChem.Dynamics.StableManifold",
+      "new_path": "FormalChem/Dynamics/StableManifold.lean"
+    },
+    "ChemPaperLib/Dynamics/TikhonovReduction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Dynamics.TikhonovReduction",
+      "new_module": "FormalChem.Dynamics.TikhonovReduction",
+      "new_path": "FormalChem/Dynamics/TikhonovReduction.lean"
+    },
+    "ChemPaperLib/Electrochemistry/BatteryThermodynamics.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.BatteryThermodynamics",
+      "new_module": "Chemlib.Electrochemistry.BatteryThermodynamics",
+      "new_path": "Chemlib/Electrochemistry/BatteryThermodynamics.lean"
+    },
+    "ChemPaperLib/Electrochemistry/ButlerVolmer.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.ButlerVolmer",
+      "new_module": "Chemlib.Electrochemistry.ButlerVolmer",
+      "new_path": "Chemlib/Electrochemistry/ButlerVolmer.lean"
+    },
+    "ChemPaperLib/Electrochemistry/CellEfficiency.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.CellEfficiency",
+      "new_module": "FormalChem.Electrochemistry.CellEfficiency",
+      "new_path": "FormalChem/Electrochemistry/CellEfficiency.lean"
+    },
+    "ChemPaperLib/Electrochemistry/CorrosionMixedPotential.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.CorrosionMixedPotential",
+      "new_module": "FormalChem.Electrochemistry.CorrosionMixedPotential",
+      "new_path": "FormalChem/Electrochemistry/CorrosionMixedPotential.lean"
+    },
+    "ChemPaperLib/Electrochemistry/CottrellResponse.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.CottrellResponse",
+      "new_module": "FormalChem.Electrochemistry.CottrellResponse",
+      "new_path": "FormalChem/Electrochemistry/CottrellResponse.lean"
+    },
+    "ChemPaperLib/Electrochemistry/DebyeHuckelActivity.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.DebyeHuckelActivity",
+      "new_module": "Chemlib.Electrochemistry.DebyeHuckelActivity",
+      "new_path": "Chemlib/Electrochemistry/DebyeHuckelActivity.lean"
+    },
+    "ChemPaperLib/Electrochemistry/DonnanEquilibrium.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.DonnanEquilibrium",
+      "new_module": "FormalChem.Electrochemistry.DonnanEquilibrium",
+      "new_path": "FormalChem/Electrochemistry/DonnanEquilibrium.lean"
+    },
+    "ChemPaperLib/Electrochemistry/ElectrochemicalPotential.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.ElectrochemicalPotential",
+      "new_module": "Chemlib.Electrochemistry.ElectrochemicalPotential",
+      "new_path": "Chemlib/Electrochemistry/ElectrochemicalPotential.lean"
+    },
+    "ChemPaperLib/Electrochemistry/FaradayLaws.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.FaradayLaws",
+      "new_module": "FormalChem.Electrochemistry.FaradayLaws",
+      "new_path": "FormalChem/Electrochemistry/FaradayLaws.lean"
+    },
+    "ChemPaperLib/Electrochemistry/GouyChapman.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.GouyChapman",
+      "new_module": "FormalChem.Electrochemistry.GouyChapman",
+      "new_path": "FormalChem/Electrochemistry/GouyChapman.lean"
+    },
+    "ChemPaperLib/Electrochemistry/KohlrauschConductivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.KohlrauschConductivity",
+      "new_module": "FormalChem.Electrochemistry.KohlrauschConductivity",
+      "new_path": "FormalChem/Electrochemistry/KohlrauschConductivity.lean"
+    },
+    "ChemPaperLib/Electrochemistry/LimitingCurrent.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.LimitingCurrent",
+      "new_module": "FormalChem.Electrochemistry.LimitingCurrent",
+      "new_path": "FormalChem/Electrochemistry/LimitingCurrent.lean"
+    },
+    "ChemPaperLib/Electrochemistry/LiquidJunction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.LiquidJunction",
+      "new_module": "FormalChem.Electrochemistry.LiquidJunction",
+      "new_path": "FormalChem/Electrochemistry/LiquidJunction.lean"
+    },
+    "ChemPaperLib/Electrochemistry/Marcus.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.Marcus",
+      "new_module": "Chemlib.Electrochemistry.Marcus",
+      "new_path": "Chemlib/Electrochemistry/Marcus.lean"
+    },
+    "ChemPaperLib/Electrochemistry/NernstEquation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.NernstEquation",
+      "new_module": "Chemlib.Electrochemistry.NernstEquation",
+      "new_path": "Chemlib/Electrochemistry/NernstEquation.lean"
+    },
+    "ChemPaperLib/Electrochemistry/NernstPlanck.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.NernstPlanck",
+      "new_module": "FormalChem.Electrochemistry.NernstPlanck",
+      "new_path": "FormalChem/Electrochemistry/NernstPlanck.lean"
+    },
+    "ChemPaperLib/Electrochemistry/OverpotentialDecomposition.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.OverpotentialDecomposition",
+      "new_module": "FormalChem.Electrochemistry.OverpotentialDecomposition",
+      "new_path": "FormalChem/Electrochemistry/OverpotentialDecomposition.lean"
+    },
+    "ChemPaperLib/Electrochemistry/PorousElectrodeImpedance.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance",
+      "new_module": "FormalChem.Electrochemistry.PorousElectrodeImpedance",
+      "new_path": "FormalChem/Electrochemistry/PorousElectrodeImpedance.lean"
+    },
+    "ChemPaperLib/Electrochemistry/RandlesSevcik.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.RandlesSevcik",
+      "new_module": "FormalChem.Electrochemistry.RandlesSevcik",
+      "new_path": "FormalChem/Electrochemistry/RandlesSevcik.lean"
+    },
+    "ChemPaperLib/Electrochemistry/RotatingDisk.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.RotatingDisk",
+      "new_module": "FormalChem.Electrochemistry.RotatingDisk",
+      "new_path": "FormalChem/Electrochemistry/RotatingDisk.lean"
+    },
+    "ChemPaperLib/Electrochemistry/SandEquation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.SandEquation",
+      "new_module": "FormalChem.Electrochemistry.SandEquation",
+      "new_path": "FormalChem/Electrochemistry/SandEquation.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/AssumptionLedger.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.AssumptionLedger",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.AssumptionLedger",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/AssumptionLedger.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/ECModel.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.ECModel",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.ECModel",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/ECModel.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/EvidenceBounds.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.EvidenceBounds",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.EvidenceBounds",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/EvidenceBounds.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/Foundations.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.Foundations",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.Foundations",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/Foundations.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/FrumkinModel.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.FrumkinModel",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.FrumkinModel",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/FrumkinModel.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/Main.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.Main",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.Main",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/Main.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/MultistepModel.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.MultistepModel",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.MultistepModel",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/MultistepModel.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/NonUniqueness.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.NonUniqueness",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.NonUniqueness",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/NonUniqueness.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/VHModel.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.VHModel",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.VHModel",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/VHModel.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/VTModel.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelIdentifiability.VTModel",
+      "new_module": "Chemlib.Electrochemistry.TafelIdentifiability.VTModel",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/VTModel.lean"
+    },
+    "ChemPaperLib/Electrochemistry/TafelKinetics.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Electrochemistry.TafelKinetics",
+      "new_module": "Chemlib.Electrochemistry.TafelKinetics",
+      "new_path": "Chemlib/Electrochemistry/TafelKinetics.lean"
+    },
+    "ChemPaperLib/Electrochemistry/WarburgImpedance.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Electrochemistry.WarburgImpedance",
+      "new_module": "FormalChem.Electrochemistry.WarburgImpedance",
+      "new_path": "FormalChem/Electrochemistry/WarburgImpedance.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.AquaticAndPourbaix",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.AquaticAndPourbaix",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/Bioaccumulation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.Bioaccumulation",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/Bioaccumulation.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/ContaminantTransport.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.ContaminantTransport",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/ContaminantTransport.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/DarcyFlow.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.DarcyFlow",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.DarcyFlow",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/DarcyFlow.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/DepositionVelocity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.DepositionVelocity",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/DepositionVelocity.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/FugacityModel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.FugacityModel",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/FugacityModel.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/GasParticlePartitioning.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.GasParticlePartitioning",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/GasParticlePartitioning.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/GaussianPlume.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.GaussianPlume",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/GaussianPlume.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/GeothermalConduction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.GeothermalConduction",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.GeothermalConduction",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/GeothermalConduction.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/IsotopeMixing.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.IsotopeMixing",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/IsotopeMixing.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/KohlerActivation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.KohlerActivation",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/KohlerActivation.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/LiebigMinimum.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.LiebigMinimum",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.LiebigMinimum",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/LiebigMinimum.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/MetalSpeciation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.MetalSpeciation",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.MetalSpeciation",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/MetalSpeciation.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/MineralDissolution.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.MineralDissolution",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/MineralDissolution.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/PhaseBoundaryClapeyron.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.PhaseBoundaryClapeyron",
+      "new_module": "Chemlib.EnvironmentalAndGeochemistry.PhaseBoundaryClapeyron",
+      "new_path": "Chemlib/EnvironmentalAndGeochemistry/PhaseBoundaryClapeyron.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/PhotolysisRate.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.PhotolysisRate",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.PhotolysisRate",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/PhotolysisRate.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/RadiativeForcing.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.RadiativeForcing",
+      "new_module": "Chemlib.EnvironmentalAndGeochemistry.RadiativeForcing",
+      "new_path": "Chemlib/EnvironmentalAndGeochemistry/RadiativeForcing.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/SilicateWeathering.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.SilicateWeathering",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/SilicateWeathering.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/SolubilityProduct.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.SolubilityProduct",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.SolubilityProduct",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/SolubilityProduct.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/StreeterPhelps.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.StreeterPhelps",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/StreeterPhelps.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/SurfaceComplexation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.SurfaceComplexation",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/SurfaceComplexation.lean"
+    },
+    "ChemPaperLib/EnvironmentalAndGeochemistry/TransientDiffusion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion",
+      "new_module": "FormalChem.EnvironmentalAndGeochemistry.TransientDiffusion",
+      "new_path": "FormalChem/EnvironmentalAndGeochemistry/TransientDiffusion.lean"
+    },
+    "ChemPaperLib/Foundations/AlgebraicConnectivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.AlgebraicConnectivity",
+      "new_module": "FormalChem.Foundations.AlgebraicConnectivity",
+      "new_path": "FormalChem/Foundations/AlgebraicConnectivity.lean"
+    },
+    "ChemPaperLib/Foundations/BirkhoffVonNeumann.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.BirkhoffVonNeumann",
+      "new_module": "FormalChem.Foundations.BirkhoffVonNeumann",
+      "new_path": "FormalChem/Foundations/BirkhoffVonNeumann.lean"
+    },
+    "ChemPaperLib/Foundations/CauchyBinet.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.CauchyBinet",
+      "new_module": "FormalChem.Foundations.CauchyBinet",
+      "new_path": "FormalChem/Foundations/CauchyBinet.lean"
+    },
+    "ChemPaperLib/Foundations/CollatzWielandt.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.CollatzWielandt",
+      "new_module": "FormalChem.Foundations.CollatzWielandt",
+      "new_path": "FormalChem/Foundations/CollatzWielandt.lean"
+    },
+    "ChemPaperLib/Foundations/CourantFischer.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.CourantFischer",
+      "new_module": "Chemlib.Foundations.CourantFischer",
+      "new_path": "Chemlib/Foundations/CourantFischer.lean"
+    },
+    "ChemPaperLib/Foundations/DimensionalAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.DimensionalAnalysis",
+      "new_module": "FormalChem.Foundations.DimensionalAnalysis",
+      "new_path": "FormalChem/Foundations/DimensionalAnalysis.lean"
+    },
+    "ChemPaperLib/Foundations/Farkas.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.Farkas",
+      "new_module": "Chemlib.Foundations.Farkas",
+      "new_path": "Chemlib/Foundations/Farkas.lean"
+    },
+    "ChemPaperLib/Foundations/Gershgorin.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.Gershgorin",
+      "new_module": "FormalChem.Foundations.Gershgorin",
+      "new_path": "FormalChem/Foundations/Gershgorin.lean"
+    },
+    "ChemPaperLib/Foundations/HoffmanWielandt.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.HoffmanWielandt",
+      "new_module": "FormalChem.Foundations.HoffmanWielandt",
+      "new_path": "FormalChem/Foundations/HoffmanWielandt.lean"
+    },
+    "ChemPaperLib/Foundations/JensenConvexity.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.JensenConvexity",
+      "new_module": "Chemlib.Foundations.JensenConvexity",
+      "new_path": "Chemlib/Foundations/JensenConvexity.lean"
+    },
+    "ChemPaperLib/Foundations/KKTDuality.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.KKTDuality",
+      "new_module": "FormalChem.Foundations.KKTDuality",
+      "new_path": "FormalChem/Foundations/KKTDuality.lean"
+    },
+    "ChemPaperLib/Foundations/LatticeClosureIteration.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.LatticeClosureIteration",
+      "new_module": "Chemlib.Foundations.LatticeClosureIteration",
+      "new_path": "Chemlib/Foundations/LatticeClosureIteration.lean"
+    },
+    "ChemPaperLib/Foundations/LogarithmicNorm.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.LogarithmicNorm",
+      "new_module": "FormalChem.Foundations.LogarithmicNorm",
+      "new_path": "FormalChem/Foundations/LogarithmicNorm.lean"
+    },
+    "ChemPaperLib/Foundations/Majorization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.Majorization",
+      "new_module": "FormalChem.Foundations.Majorization",
+      "new_path": "FormalChem/Foundations/Majorization.lean"
+    },
+    "ChemPaperLib/Foundations/MatrixInversionUpdate.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.MatrixInversionUpdate",
+      "new_module": "FormalChem.Foundations.MatrixInversionUpdate",
+      "new_path": "FormalChem/Foundations/MatrixInversionUpdate.lean"
+    },
+    "ChemPaperLib/Foundations/MatrixTree.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.MatrixTree",
+      "new_module": "Chemlib.Foundations.MatrixTree",
+      "new_path": "Chemlib/Foundations/MatrixTree.lean"
+    },
+    "ChemPaperLib/Foundations/MotzkinTransposition.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.MotzkinTransposition",
+      "new_module": "Chemlib.Foundations.MotzkinTransposition",
+      "new_path": "Chemlib/Foundations/MotzkinTransposition.lean"
+    },
+    "ChemPaperLib/Foundations/PerronFrobenius.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.PerronFrobenius",
+      "new_module": "Chemlib.Foundations.PerronFrobenius",
+      "new_path": "Chemlib/Foundations/PerronFrobenius.lean"
+    },
+    "ChemPaperLib/Foundations/Premises.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.Premises",
+      "new_module": "Chemlib.Foundations.Premises",
+      "new_path": "Chemlib/Foundations/Premises.lean"
+    },
+    "ChemPaperLib/Foundations/ReactionBalancing.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.ReactionBalancing",
+      "new_module": "FormalChem.Foundations.ReactionBalancing",
+      "new_path": "FormalChem/Foundations/ReactionBalancing.lean"
+    },
+    "ChemPaperLib/Foundations/SchurComplement.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.SchurComplement",
+      "new_module": "FormalChem.Foundations.SchurComplement",
+      "new_path": "FormalChem/Foundations/SchurComplement.lean"
+    },
+    "ChemPaperLib/Foundations/SeparationAndTangent.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.SeparationAndTangent",
+      "new_module": "FormalChem.Foundations.SeparationAndTangent",
+      "new_path": "FormalChem/Foundations/SeparationAndTangent.lean"
+    },
+    "ChemPaperLib/Foundations/Stoichiometry.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.Stoichiometry",
+      "new_module": "Chemlib.Foundations.Stoichiometry",
+      "new_path": "Chemlib/Foundations/Stoichiometry.lean"
+    },
+    "ChemPaperLib/Foundations/SylvesterInertia.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.SylvesterInertia",
+      "new_module": "FormalChem.Foundations.SylvesterInertia",
+      "new_path": "FormalChem/Foundations/SylvesterInertia.lean"
+    },
+    "ChemPaperLib/Foundations/Units.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Foundations.Units",
+      "new_module": "Chemlib.Foundations.Units",
+      "new_path": "Chemlib/Foundations/Units.lean"
+    },
+    "ChemPaperLib/Foundations/UnitsBridge.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.UnitsBridge",
+      "new_module": "FormalChem.Foundations.UnitsBridge",
+      "new_path": "FormalChem/Foundations/UnitsBridge.lean"
+    },
+    "ChemPaperLib/Foundations/WeylInequalities.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Foundations.WeylInequalities",
+      "new_module": "FormalChem.Foundations.WeylInequalities",
+      "new_path": "FormalChem/Foundations/WeylInequalities.lean"
+    },
+    "ChemPaperLib/Kinetics/AcidBaseCatalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.AcidBaseCatalysis",
+      "new_module": "FormalChem.Kinetics.AcidBaseCatalysis",
+      "new_path": "FormalChem/Kinetics/AcidBaseCatalysis.lean"
+    },
+    "ChemPaperLib/Kinetics/ActivationVolume.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.ActivationVolume",
+      "new_module": "FormalChem.Kinetics.ActivationVolume",
+      "new_path": "FormalChem/Kinetics/ActivationVolume.lean"
+    },
+    "ChemPaperLib/Kinetics/ArrheniusLaw.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.ArrheniusLaw",
+      "new_module": "Chemlib.Kinetics.ArrheniusLaw",
+      "new_path": "Chemlib/Kinetics/ArrheniusLaw.lean"
+    },
+    "ChemPaperLib/Kinetics/Autocatalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.Autocatalysis",
+      "new_module": "FormalChem.Kinetics.Autocatalysis",
+      "new_path": "FormalChem/Kinetics/Autocatalysis.lean"
+    },
+    "ChemPaperLib/Kinetics/ChainBranching.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.ChainBranching",
+      "new_module": "FormalChem.Kinetics.ChainBranching",
+      "new_path": "FormalChem/Kinetics/ChainBranching.lean"
+    },
+    "ChemPaperLib/Kinetics/CollisionTheory.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.CollisionTheory",
+      "new_module": "Chemlib.Kinetics.CollisionTheory",
+      "new_path": "Chemlib/Kinetics/CollisionTheory.lean"
+    },
+    "ChemPaperLib/Kinetics/DetailedBalance.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.DetailedBalance",
+      "new_module": "Chemlib.Kinetics.DetailedBalance",
+      "new_path": "Chemlib/Kinetics/DetailedBalance.lean"
+    },
+    "ChemPaperLib/Kinetics/DiffusionControlled.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.DiffusionControlled",
+      "new_module": "Chemlib.Kinetics.DiffusionControlled",
+      "new_path": "Chemlib/Kinetics/DiffusionControlled.lean"
+    },
+    "ChemPaperLib/Kinetics/EnzymeInhibition.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.EnzymeInhibition",
+      "new_module": "FormalChem.Kinetics.EnzymeInhibition",
+      "new_path": "FormalChem/Kinetics/EnzymeInhibition.lean"
+    },
+    "ChemPaperLib/Kinetics/EquilibriumFromKinetics.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.EquilibriumFromKinetics",
+      "new_module": "Chemlib.Kinetics.EquilibriumFromKinetics",
+      "new_path": "Chemlib/Kinetics/EquilibriumFromKinetics.lean"
+    },
+    "ChemPaperLib/Kinetics/FirstOrderRateLaws.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.FirstOrderRateLaws",
+      "new_module": "Chemlib.Kinetics.FirstOrderRateLaws",
+      "new_path": "Chemlib/Kinetics/FirstOrderRateLaws.lean"
+    },
+    "ChemPaperLib/Kinetics/KineticIsotopeEffect.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.KineticIsotopeEffect",
+      "new_module": "FormalChem.Kinetics.KineticIsotopeEffect",
+      "new_path": "FormalChem/Kinetics/KineticIsotopeEffect.lean"
+    },
+    "ChemPaperLib/Kinetics/KramersEscape.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.KramersEscape",
+      "new_module": "FormalChem.Kinetics.KramersEscape",
+      "new_path": "FormalChem/Kinetics/KramersEscape.lean"
+    },
+    "ChemPaperLib/Kinetics/LindemannFalloff.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.LindemannFalloff",
+      "new_module": "FormalChem.Kinetics.LindemannFalloff",
+      "new_path": "FormalChem/Kinetics/LindemannFalloff.lean"
+    },
+    "ChemPaperLib/Kinetics/MassAction.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.MassAction",
+      "new_module": "Chemlib.Kinetics.MassAction",
+      "new_path": "Chemlib/Kinetics/MassAction.lean"
+    },
+    "ChemPaperLib/Kinetics/MeanFieldLimit.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.MeanFieldLimit",
+      "new_module": "FormalChem.Kinetics.MeanFieldLimit",
+      "new_path": "FormalChem/Kinetics/MeanFieldLimit.lean"
+    },
+    "ChemPaperLib/Kinetics/Network.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.Network",
+      "new_module": "Chemlib.Kinetics.Network",
+      "new_path": "Chemlib/Kinetics/Network.lean"
+    },
+    "ChemPaperLib/Kinetics/OscillatoryInstability.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.OscillatoryInstability",
+      "new_module": "FormalChem.Kinetics.OscillatoryInstability",
+      "new_path": "FormalChem/Kinetics/OscillatoryInstability.lean"
+    },
+    "ChemPaperLib/Kinetics/ParallelReactions.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.ParallelReactions",
+      "new_module": "FormalChem.Kinetics.ParallelReactions",
+      "new_path": "FormalChem/Kinetics/ParallelReactions.lean"
+    },
+    "ChemPaperLib/Kinetics/RRKMRate.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.RRKMRate",
+      "new_module": "FormalChem.Kinetics.RRKMRate",
+      "new_path": "FormalChem/Kinetics/RRKMRate.lean"
+    },
+    "ChemPaperLib/Kinetics/RadicalPolymerization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.RadicalPolymerization",
+      "new_module": "FormalChem.Kinetics.RadicalPolymerization",
+      "new_path": "FormalChem/Kinetics/RadicalPolymerization.lean"
+    },
+    "ChemPaperLib/Kinetics/RelaxationStability.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.RelaxationStability",
+      "new_module": "Chemlib.Kinetics.RelaxationStability",
+      "new_path": "Chemlib/Kinetics/RelaxationStability.lean"
+    },
+    "ChemPaperLib/Kinetics/ReversibleFirstOrder.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.ReversibleFirstOrder",
+      "new_module": "Chemlib.Kinetics.ReversibleFirstOrder",
+      "new_path": "Chemlib/Kinetics/ReversibleFirstOrder.lean"
+    },
+    "ChemPaperLib/Kinetics/SecondOrderRateLaws.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.SecondOrderRateLaws",
+      "new_module": "FormalChem.Kinetics.SecondOrderRateLaws",
+      "new_path": "FormalChem/Kinetics/SecondOrderRateLaws.lean"
+    },
+    "ChemPaperLib/Kinetics/SensitivityControl.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.SensitivityControl",
+      "new_module": "FormalChem.Kinetics.SensitivityControl",
+      "new_path": "FormalChem/Kinetics/SensitivityControl.lean"
+    },
+    "ChemPaperLib/Kinetics/StochasticSimulation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.StochasticSimulation",
+      "new_module": "FormalChem.Kinetics.StochasticSimulation",
+      "new_path": "FormalChem/Kinetics/StochasticSimulation.lean"
+    },
+    "ChemPaperLib/Kinetics/StoichiometryBridge.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.StoichiometryBridge",
+      "new_module": "FormalChem.Kinetics.StoichiometryBridge",
+      "new_path": "FormalChem/Kinetics/StoichiometryBridge.lean"
+    },
+    "ChemPaperLib/Kinetics/SurfaceCatalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Kinetics.SurfaceCatalysis",
+      "new_module": "FormalChem.Kinetics.SurfaceCatalysis",
+      "new_path": "FormalChem/Kinetics/SurfaceCatalysis.lean"
+    },
+    "ChemPaperLib/Kinetics/TransitionStateTheory.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Kinetics.TransitionStateTheory",
+      "new_module": "Chemlib.Kinetics.TransitionStateTheory",
+      "new_path": "Chemlib/Kinetics/TransitionStateTheory.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/AvramiKinetics.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.AvramiKinetics",
+      "new_module": "Chemlib.MaterialsAndSolidState.AvramiKinetics",
+      "new_path": "Chemlib/MaterialsAndSolidState/AvramiKinetics.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/BandTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.BandTheory",
+      "new_module": "FormalChem.MaterialsAndSolidState.BandTheory",
+      "new_path": "FormalChem/MaterialsAndSolidState/BandTheory.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/BlochTheorem.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.BlochTheorem",
+      "new_module": "FormalChem.MaterialsAndSolidState.BlochTheorem",
+      "new_path": "FormalChem/MaterialsAndSolidState/BlochTheorem.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/BornLandeLattice.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.BornLandeLattice",
+      "new_module": "Chemlib.MaterialsAndSolidState.BornLandeLattice",
+      "new_path": "Chemlib/MaterialsAndSolidState/BornLandeLattice.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/ClassicalNucleation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation",
+      "new_module": "FormalChem.MaterialsAndSolidState.ClassicalNucleation",
+      "new_path": "FormalChem/MaterialsAndSolidState/ClassicalNucleation.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/CrystalPacking.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.CrystalPacking",
+      "new_module": "FormalChem.MaterialsAndSolidState.CrystalPacking",
+      "new_path": "FormalChem/MaterialsAndSolidState/CrystalPacking.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/Crystallography.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.Crystallography",
+      "new_module": "FormalChem.MaterialsAndSolidState.Crystallography",
+      "new_path": "FormalChem/MaterialsAndSolidState/Crystallography.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/CurieWeiss.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.CurieWeiss",
+      "new_module": "FormalChem.MaterialsAndSolidState.CurieWeiss",
+      "new_path": "FormalChem/MaterialsAndSolidState/CurieWeiss.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/DebyeHeatCapacity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity",
+      "new_module": "FormalChem.MaterialsAndSolidState.DebyeHeatCapacity",
+      "new_path": "FormalChem/MaterialsAndSolidState/DebyeHeatCapacity.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/DrudeConductivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity",
+      "new_module": "FormalChem.MaterialsAndSolidState.DrudeConductivity",
+      "new_path": "FormalChem/MaterialsAndSolidState/DrudeConductivity.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/DulongPetit.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.DulongPetit",
+      "new_module": "Chemlib.MaterialsAndSolidState.DulongPetit",
+      "new_path": "Chemlib/MaterialsAndSolidState/DulongPetit.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/EinsteinHeatCapacity.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.EinsteinHeatCapacity",
+      "new_module": "Chemlib.MaterialsAndSolidState.EinsteinHeatCapacity",
+      "new_path": "Chemlib/MaterialsAndSolidState/EinsteinHeatCapacity.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/GriffithFracture.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.GriffithFracture",
+      "new_module": "FormalChem.MaterialsAndSolidState.GriffithFracture",
+      "new_path": "FormalChem/MaterialsAndSolidState/GriffithFracture.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/GruneisenExpansion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion",
+      "new_module": "FormalChem.MaterialsAndSolidState.GruneisenExpansion",
+      "new_path": "FormalChem/MaterialsAndSolidState/GruneisenExpansion.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/LeverRule.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.LeverRule",
+      "new_module": "FormalChem.MaterialsAndSolidState.LeverRule",
+      "new_path": "FormalChem/MaterialsAndSolidState/LeverRule.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/MadelungLattice.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.MadelungLattice",
+      "new_module": "FormalChem.MaterialsAndSolidState.MadelungLattice",
+      "new_path": "FormalChem/MaterialsAndSolidState/MadelungLattice.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/PointDefects.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.PointDefects",
+      "new_module": "FormalChem.MaterialsAndSolidState.PointDefects",
+      "new_path": "FormalChem/MaterialsAndSolidState/PointDefects.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/ScheilSolidification.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification",
+      "new_module": "FormalChem.MaterialsAndSolidState.ScheilSolidification",
+      "new_path": "FormalChem/MaterialsAndSolidState/ScheilSolidification.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/SemiconductorCarriers.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers",
+      "new_module": "FormalChem.MaterialsAndSolidState.SemiconductorCarriers",
+      "new_path": "FormalChem/MaterialsAndSolidState/SemiconductorCarriers.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/SolidStateDiffusion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion",
+      "new_module": "FormalChem.MaterialsAndSolidState.SolidStateDiffusion",
+      "new_path": "FormalChem/MaterialsAndSolidState/SolidStateDiffusion.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/SommerfeldGas.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.SommerfeldGas",
+      "new_module": "FormalChem.MaterialsAndSolidState.SommerfeldGas",
+      "new_path": "FormalChem/MaterialsAndSolidState/SommerfeldGas.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/VoigtReussBounds.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.VoigtReussBounds",
+      "new_module": "FormalChem.MaterialsAndSolidState.VoigtReussBounds",
+      "new_path": "FormalChem/MaterialsAndSolidState/VoigtReussBounds.lean"
+    },
+    "ChemPaperLib/MaterialsAndSolidState/WulffConstruction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.MaterialsAndSolidState.WulffConstruction",
+      "new_module": "FormalChem.MaterialsAndSolidState.WulffConstruction",
+      "new_path": "FormalChem/MaterialsAndSolidState/WulffConstruction.lean"
+    },
+    "ChemPaperLib/Meta/Status.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Meta.Status",
+      "new_module": "Chemlib.Meta.Status",
+      "new_path": "Chemlib/Meta/Status.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/AlphaDecayGamowTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.AlphaDecayGamowTheory",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.AlphaDecayGamowTheory",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/AlphaDecayGamowTheory.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/BetaDecayEnergetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.BetaDecayEnergetics",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.BetaDecayEnergetics",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/BetaDecayEnergetics.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/BetheWeizsackerMassFormula.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.BetheWeizsackerMassFormula",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.BetheWeizsackerMassFormula",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/BetheWeizsackerMassFormula.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/ComptonScatteringKinematics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.ComptonScatteringKinematics",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.ComptonScatteringKinematics",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/ComptonScatteringKinematics.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/DecayChains.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.DecayChains",
+      "new_module": "Chemlib.NuclearAndRadiochemistry.DecayChains",
+      "new_path": "Chemlib/NuclearAndRadiochemistry/DecayChains.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/DecayHeat.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.DecayHeat",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.DecayHeat",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/DecayHeat.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/DeuteronBoundState.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.DeuteronBoundState",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.DeuteronBoundState",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/DeuteronBoundState.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/FissionProductYields.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.FissionProductYields",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.FissionProductYields",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/FissionProductYields.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/IsochronDating.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.IsochronDating",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.IsochronDating",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/IsochronDating.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability",
+      "new_module": "Chemlib.NuclearAndRadiochemistry.IsotopeAndStability",
+      "new_path": "Chemlib/NuclearAndRadiochemistry/IsotopeAndStability.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/MossbauerRecoilFreeFraction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.MossbauerRecoilFreeFraction",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.MossbauerRecoilFreeFraction",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/MossbauerRecoilFreeFraction.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/NeutronActivationAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.NeutronActivationAnalysis",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.NeutronActivationAnalysis",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/NeutronActivationAnalysis.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/NuclearFissionEnergetics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.NuclearFissionEnergetics",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.NuclearFissionEnergetics",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/NuclearFissionEnergetics.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/NuclearShellModel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.NuclearShellModel",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.NuclearShellModel",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/NuclearShellModel.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/PositronAnnihilationPairProduction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.PositronAnnihilationPairProduction",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.PositronAnnihilationPairProduction",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/PositronAnnihilationPairProduction.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/RadiationAttenuation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.RadiationAttenuation",
+      "new_module": "Chemlib.NuclearAndRadiochemistry.RadiationAttenuation",
+      "new_path": "Chemlib/NuclearAndRadiochemistry/RadiationAttenuation.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/RadiationDoseShielding.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.RadiationDoseShielding",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.RadiationDoseShielding",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/RadiationDoseShielding.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/RadioactiveCountingStatistics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.RadioactiveCountingStatistics",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.RadioactiveCountingStatistics",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/RadioactiveCountingStatistics.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/RadiocarbonDating.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.RadiocarbonDating",
+      "new_module": "Chemlib.NuclearAndRadiochemistry.RadiocarbonDating",
+      "new_path": "Chemlib/NuclearAndRadiochemistry/RadiocarbonDating.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/RadiochemicalYield.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.RadiochemicalYield",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.RadiochemicalYield",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/RadiochemicalYield.lean"
+    },
+    "ChemPaperLib/NuclearAndRadiochemistry/ReactionQValueThreshold.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.NuclearAndRadiochemistry.ReactionQValueThreshold",
+      "new_module": "FormalChem.NuclearAndRadiochemistry.ReactionQValueThreshold",
+      "new_path": "FormalChem/NuclearAndRadiochemistry/ReactionQValueThreshold.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/AlkaneConformationalAnalysis.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.AlkaneConformationalAnalysis",
+      "new_module": "FormalChem.OrganicAndInorganic.AlkaneConformationalAnalysis",
+      "new_path": "FormalChem/OrganicAndInorganic/AlkaneConformationalAnalysis.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/AromaticityAndPericyclic.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.AromaticityAndPericyclic",
+      "new_module": "FormalChem.OrganicAndInorganic.AromaticityAndPericyclic",
+      "new_path": "FormalChem/OrganicAndInorganic/AromaticityAndPericyclic.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/BellEvansPolanyiRelation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.BellEvansPolanyiRelation",
+      "new_module": "FormalChem.OrganicAndInorganic.BellEvansPolanyiRelation",
+      "new_path": "FormalChem/OrganicAndInorganic/BellEvansPolanyiRelation.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/BensonGroupAdditivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.BensonGroupAdditivity",
+      "new_module": "FormalChem.OrganicAndInorganic.BensonGroupAdditivity",
+      "new_path": "FormalChem/OrganicAndInorganic/BensonGroupAdditivity.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/CarbocationHyperconjugationStability.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.CarbocationHyperconjugationStability",
+      "new_module": "Chemlib.OrganicAndInorganic.CarbocationHyperconjugationStability",
+      "new_path": "Chemlib/OrganicAndInorganic/CarbocationHyperconjugationStability.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/ChelateEffect.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.ChelateEffect",
+      "new_module": "FormalChem.OrganicAndInorganic.ChelateEffect",
+      "new_path": "FormalChem/OrganicAndInorganic/ChelateEffect.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry",
+      "new_module": "FormalChem.OrganicAndInorganic.CoordinationChemistry",
+      "new_path": "FormalChem/OrganicAndInorganic/CoordinationChemistry.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/CurtinHammettPrinciple.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.CurtinHammettPrinciple",
+      "new_module": "FormalChem.OrganicAndInorganic.CurtinHammettPrinciple",
+      "new_path": "FormalChem/OrganicAndInorganic/CurtinHammettPrinciple.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/CycloadditionSigmatropicRules.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.CycloadditionSigmatropicRules",
+      "new_module": "FormalChem.OrganicAndInorganic.CycloadditionSigmatropicRules",
+      "new_path": "FormalChem/OrganicAndInorganic/CycloadditionSigmatropicRules.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/CyclohexaneConformersAndAValues.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.CyclohexaneConformersAndAValues",
+      "new_module": "FormalChem.OrganicAndInorganic.CyclohexaneConformersAndAValues",
+      "new_path": "FormalChem/OrganicAndInorganic/CyclohexaneConformersAndAValues.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/E2AntiPeriplanarElimination.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.E2AntiPeriplanarElimination",
+      "new_module": "FormalChem.OrganicAndInorganic.E2AntiPeriplanarElimination",
+      "new_path": "FormalChem/OrganicAndInorganic/E2AntiPeriplanarElimination.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/FrontierOrbitalPerturbation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.FrontierOrbitalPerturbation",
+      "new_module": "FormalChem.OrganicAndInorganic.FrontierOrbitalPerturbation",
+      "new_path": "FormalChem/OrganicAndInorganic/FrontierOrbitalPerturbation.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/GraphGroupAdditivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.GraphGroupAdditivity",
+      "new_module": "FormalChem.OrganicAndInorganic.GraphGroupAdditivity",
+      "new_path": "FormalChem/OrganicAndInorganic/GraphGroupAdditivity.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/GrunwaldWinsteinSolventScale.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.GrunwaldWinsteinSolventScale",
+      "new_module": "FormalChem.OrganicAndInorganic.GrunwaldWinsteinSolventScale",
+      "new_path": "FormalChem/OrganicAndInorganic/GrunwaldWinsteinSolventScale.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/HSABHardness.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.HSABHardness",
+      "new_module": "FormalChem.OrganicAndInorganic.HSABHardness",
+      "new_path": "FormalChem/OrganicAndInorganic/HSABHardness.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/HammettEquation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.HammettEquation",
+      "new_module": "Chemlib.OrganicAndInorganic.HammettEquation",
+      "new_path": "Chemlib/OrganicAndInorganic/HammettEquation.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/HammettMicroscopic.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.HammettMicroscopic",
+      "new_module": "FormalChem.OrganicAndInorganic.HammettMicroscopic",
+      "new_path": "FormalChem/OrganicAndInorganic/HammettMicroscopic.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/HundsRulesTermSymbols.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.HundsRulesTermSymbols",
+      "new_module": "FormalChem.OrganicAndInorganic.HundsRulesTermSymbols",
+      "new_path": "FormalChem/OrganicAndInorganic/HundsRulesTermSymbols.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/IrvingWilliamsSeries.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.IrvingWilliamsSeries",
+      "new_module": "FormalChem.OrganicAndInorganic.IrvingWilliamsSeries",
+      "new_path": "FormalChem/OrganicAndInorganic/IrvingWilliamsSeries.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/JahnTellerTheorem.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.JahnTellerTheorem",
+      "new_module": "FormalChem.OrganicAndInorganic.JahnTellerTheorem",
+      "new_path": "FormalChem/OrganicAndInorganic/JahnTellerTheorem.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/KineticIsotopeEffect.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.KineticIsotopeEffect",
+      "new_module": "Chemlib.OrganicAndInorganic.KineticIsotopeEffect",
+      "new_path": "Chemlib/OrganicAndInorganic/KineticIsotopeEffect.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/LigandSubstitutionMechanisms.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.LigandSubstitutionMechanisms",
+      "new_module": "FormalChem.OrganicAndInorganic.LigandSubstitutionMechanisms",
+      "new_path": "FormalChem/OrganicAndInorganic/LigandSubstitutionMechanisms.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/OrganometallicCatalyticCycle.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.OrganometallicCatalyticCycle",
+      "new_module": "FormalChem.OrganicAndInorganic.OrganometallicCatalyticCycle",
+      "new_path": "FormalChem/OrganicAndInorganic/OrganometallicCatalyticCycle.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/ProchiralityAndStereotopicFaces.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.ProchiralityAndStereotopicFaces",
+      "new_module": "FormalChem.OrganicAndInorganic.ProchiralityAndStereotopicFaces",
+      "new_path": "FormalChem/OrganicAndInorganic/ProchiralityAndStereotopicFaces.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/RadicalHalogenationSelectivity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.RadicalHalogenationSelectivity",
+      "new_module": "FormalChem.OrganicAndInorganic.RadicalHalogenationSelectivity",
+      "new_path": "FormalChem/OrganicAndInorganic/RadicalHalogenationSelectivity.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/SN2WaldenInversion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.SN2WaldenInversion",
+      "new_module": "FormalChem.OrganicAndInorganic.SN2WaldenInversion",
+      "new_path": "FormalChem/OrganicAndInorganic/SN2WaldenInversion.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/VSEPRGeometryPrediction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.VSEPRGeometryPrediction",
+      "new_module": "FormalChem.OrganicAndInorganic.VSEPRGeometryPrediction",
+      "new_path": "FormalChem/OrganicAndInorganic/VSEPRGeometryPrediction.lean"
+    },
+    "ChemPaperLib/OrganicAndInorganic/WadeMingosClusterRules.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.OrganicAndInorganic.WadeMingosClusterRules",
+      "new_module": "FormalChem.OrganicAndInorganic.WadeMingosClusterRules",
+      "new_path": "FormalChem/OrganicAndInorganic/WadeMingosClusterRules.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/DLVOColloids.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids",
+      "new_module": "FormalChem.PolymerAndSoftMatter.DLVOColloids",
+      "new_path": "FormalChem/PolymerAndSoftMatter/DLVOColloids.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/DepletionInteraction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction",
+      "new_module": "FormalChem.PolymerAndSoftMatter.DepletionInteraction",
+      "new_path": "FormalChem/PolymerAndSoftMatter/DepletionInteraction.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/FloryExponent.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.FloryExponent",
+      "new_module": "FormalChem.PolymerAndSoftMatter.FloryExponent",
+      "new_path": "FormalChem/PolymerAndSoftMatter/FloryExponent.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/FloryHuggins.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins",
+      "new_module": "Chemlib.PolymerAndSoftMatter.FloryHuggins",
+      "new_path": "Chemlib/PolymerAndSoftMatter/FloryHuggins.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/FloryRehnerSwelling.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling",
+      "new_module": "FormalChem.PolymerAndSoftMatter.FloryRehnerSwelling",
+      "new_path": "FormalChem/PolymerAndSoftMatter/FloryRehnerSwelling.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/FreelyJointedChain.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.FreelyJointedChain",
+      "new_module": "Chemlib.PolymerAndSoftMatter.FreelyJointedChain",
+      "new_path": "Chemlib/PolymerAndSoftMatter/FreelyJointedChain.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/GaussianChainSpring.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring",
+      "new_module": "FormalChem.PolymerAndSoftMatter.GaussianChainSpring",
+      "new_path": "FormalChem/PolymerAndSoftMatter/GaussianChainSpring.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/MaierSaupeNematic.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.MaierSaupeNematic",
+      "new_module": "FormalChem.PolymerAndSoftMatter.MaierSaupeNematic",
+      "new_path": "FormalChem/PolymerAndSoftMatter/MaierSaupeNematic.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/ManningCondensation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation",
+      "new_module": "FormalChem.PolymerAndSoftMatter.ManningCondensation",
+      "new_path": "FormalChem/PolymerAndSoftMatter/ManningCondensation.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/MarkHouwink.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink",
+      "new_module": "FormalChem.PolymerAndSoftMatter.MarkHouwink",
+      "new_path": "FormalChem/PolymerAndSoftMatter/MarkHouwink.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/OnsagerNematic.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic",
+      "new_module": "FormalChem.PolymerAndSoftMatter.OnsagerNematic",
+      "new_path": "FormalChem/PolymerAndSoftMatter/OnsagerNematic.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/OsmoticVirial.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.OsmoticVirial",
+      "new_module": "Chemlib.PolymerAndSoftMatter.OsmoticVirial",
+      "new_path": "Chemlib/PolymerAndSoftMatter/OsmoticVirial.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/PersistenceLength.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength",
+      "new_module": "FormalChem.PolymerAndSoftMatter.PersistenceLength",
+      "new_path": "FormalChem/PolymerAndSoftMatter/PersistenceLength.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/RadiusOfGyration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration",
+      "new_module": "FormalChem.PolymerAndSoftMatter.RadiusOfGyration",
+      "new_path": "FormalChem/PolymerAndSoftMatter/RadiusOfGyration.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/ReptationDynamics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics",
+      "new_module": "FormalChem.PolymerAndSoftMatter.ReptationDynamics",
+      "new_path": "FormalChem/PolymerAndSoftMatter/ReptationDynamics.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/RouseDynamics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics",
+      "new_module": "FormalChem.PolymerAndSoftMatter.RouseDynamics",
+      "new_path": "FormalChem/PolymerAndSoftMatter/RouseDynamics.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/RubberElasticity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity",
+      "new_module": "FormalChem.PolymerAndSoftMatter.RubberElasticity",
+      "new_path": "FormalChem/PolymerAndSoftMatter/RubberElasticity.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/SedimentationEquilibrium.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.SedimentationEquilibrium",
+      "new_module": "FormalChem.PolymerAndSoftMatter.SedimentationEquilibrium",
+      "new_path": "FormalChem/PolymerAndSoftMatter/SedimentationEquilibrium.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/SmoluchowskiCoagulation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.SmoluchowskiCoagulation",
+      "new_module": "FormalChem.PolymerAndSoftMatter.SmoluchowskiCoagulation",
+      "new_path": "FormalChem/PolymerAndSoftMatter/SmoluchowskiCoagulation.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/StepGrowth.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.StepGrowth",
+      "new_module": "FormalChem.PolymerAndSoftMatter.StepGrowth",
+      "new_path": "FormalChem/PolymerAndSoftMatter/StepGrowth.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/StokesEinstein.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein",
+      "new_module": "Chemlib.PolymerAndSoftMatter.StokesEinstein",
+      "new_path": "Chemlib/PolymerAndSoftMatter/StokesEinstein.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/WettingCapillarity.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.WettingCapillarity",
+      "new_module": "Chemlib.PolymerAndSoftMatter.WettingCapillarity",
+      "new_path": "Chemlib/PolymerAndSoftMatter/WettingCapillarity.lean"
+    },
+    "ChemPaperLib/PolymerAndSoftMatter/ZimmDynamics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics",
+      "new_module": "FormalChem.PolymerAndSoftMatter.ZimmDynamics",
+      "new_path": "FormalChem/PolymerAndSoftMatter/ZimmDynamics.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/AdditionTheorem.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.AdditionTheorem",
+      "new_module": "FormalChem.QuantumChemistry.AdditionTheorem",
+      "new_path": "FormalChem/QuantumChemistry/AdditionTheorem.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/AngularMomentum.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.AngularMomentum",
+      "new_module": "Chemlib.QuantumChemistry.AngularMomentum",
+      "new_path": "Chemlib/QuantumChemistry/AngularMomentum.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/BrillouinTheorem.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.BrillouinTheorem",
+      "new_module": "Chemlib.QuantumChemistry.BrillouinTheorem",
+      "new_path": "Chemlib/QuantumChemistry/BrillouinTheorem.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/ClebschGordan.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.ClebschGordan",
+      "new_module": "FormalChem.QuantumChemistry.ClebschGordan",
+      "new_path": "FormalChem/QuantumChemistry/ClebschGordan.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/CoordinateScaling.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.CoordinateScaling",
+      "new_module": "FormalChem.QuantumChemistry.CoordinateScaling",
+      "new_path": "FormalChem/QuantumChemistry/CoordinateScaling.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/CoupledCluster.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.CoupledCluster",
+      "new_module": "FormalChem.QuantumChemistry.CoupledCluster",
+      "new_path": "FormalChem/QuantumChemistry/CoupledCluster.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/DegeneratePerturbation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.DegeneratePerturbation",
+      "new_module": "FormalChem.QuantumChemistry.DegeneratePerturbation",
+      "new_path": "FormalChem/QuantumChemistry/DegeneratePerturbation.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/DeterminantExpansion.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.DeterminantExpansion",
+      "new_module": "Chemlib.QuantumChemistry.DeterminantExpansion",
+      "new_path": "Chemlib/QuantumChemistry/DeterminantExpansion.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/FermiGoldenRule.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.FermiGoldenRule",
+      "new_module": "FormalChem.QuantumChemistry.FermiGoldenRule",
+      "new_path": "FormalChem/QuantumChemistry/FermiGoldenRule.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/GaussianIntegrals.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.GaussianIntegrals",
+      "new_module": "Chemlib.QuantumChemistry.GaussianIntegrals",
+      "new_path": "Chemlib/QuantumChemistry/GaussianIntegrals.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/HohenbergKohnAndHuckel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.HohenbergKohnAndHuckel",
+      "new_module": "FormalChem.QuantumChemistry.HohenbergKohnAndHuckel",
+      "new_path": "FormalChem/QuantumChemistry/HohenbergKohnAndHuckel.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/HylleraasUndheimMacDonald.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.HylleraasUndheimMacDonald",
+      "new_module": "FormalChem.QuantumChemistry.HylleraasUndheimMacDonald",
+      "new_path": "FormalChem/QuantumChemistry/HylleraasUndheimMacDonald.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/JahnTeller.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.JahnTeller",
+      "new_module": "FormalChem.QuantumChemistry.JahnTeller",
+      "new_path": "FormalChem/QuantumChemistry/JahnTeller.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/Koopmans.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.Koopmans",
+      "new_module": "FormalChem.QuantumChemistry.Koopmans",
+      "new_path": "FormalChem/QuantumChemistry/Koopmans.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/KramersDegeneracy.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.KramersDegeneracy",
+      "new_module": "FormalChem.QuantumChemistry.KramersDegeneracy",
+      "new_path": "FormalChem/QuantumChemistry/KramersDegeneracy.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/LowdinOrthogonalization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization",
+      "new_module": "FormalChem.QuantumChemistry.LowdinOrthogonalization",
+      "new_path": "FormalChem/QuantumChemistry/LowdinOrthogonalization.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/MollerPlesset.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.MollerPlesset",
+      "new_module": "FormalChem.QuantumChemistry.MollerPlesset",
+      "new_path": "FormalChem/QuantumChemistry/MollerPlesset.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/PerturbationSeries.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.PerturbationSeries",
+      "new_module": "Chemlib.QuantumChemistry.PerturbationSeries",
+      "new_path": "Chemlib/QuantumChemistry/PerturbationSeries.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/PulayForces.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.PulayForces",
+      "new_module": "FormalChem.QuantumChemistry.PulayForces",
+      "new_path": "FormalChem/QuantumChemistry/PulayForces.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/RoothaanHall.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.RoothaanHall",
+      "new_module": "FormalChem.QuantumChemistry.RoothaanHall",
+      "new_path": "FormalChem/QuantumChemistry/RoothaanHall.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/SecondQuantization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.SecondQuantization",
+      "new_module": "FormalChem.QuantumChemistry.SecondQuantization",
+      "new_path": "FormalChem/QuantumChemistry/SecondQuantization.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/SlaterCondonRules.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.SlaterCondonRules",
+      "new_module": "FormalChem.QuantumChemistry.SlaterCondonRules",
+      "new_path": "FormalChem/QuantumChemistry/SlaterCondonRules.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/SlaterDeterminant.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.SlaterDeterminant",
+      "new_module": "Chemlib.QuantumChemistry.SlaterDeterminant",
+      "new_path": "Chemlib/QuantumChemistry/SlaterDeterminant.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/SpinHalf.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.SpinHalf",
+      "new_module": "Chemlib.QuantumChemistry.SpinHalf",
+      "new_path": "Chemlib/QuantumChemistry/SpinHalf.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/ThomasFermi.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.ThomasFermi",
+      "new_module": "FormalChem.QuantumChemistry.ThomasFermi",
+      "new_path": "FormalChem/QuantumChemistry/ThomasFermi.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/UniformElectronGas.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.UniformElectronGas",
+      "new_module": "FormalChem.QuantumChemistry.UniformElectronGas",
+      "new_path": "FormalChem/QuantumChemistry/UniformElectronGas.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/VariationalPrinciple.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.QuantumChemistry.VariationalPrinciple",
+      "new_module": "Chemlib.QuantumChemistry.VariationalPrinciple",
+      "new_path": "Chemlib/QuantumChemistry/VariationalPrinciple.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/VirialTheorem.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.VirialTheorem",
+      "new_module": "FormalChem.QuantumChemistry.VirialTheorem",
+      "new_path": "FormalChem/QuantumChemistry/VirialTheorem.lean"
+    },
+    "ChemPaperLib/QuantumChemistry/WignerEckart.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.QuantumChemistry.WignerEckart",
+      "new_module": "FormalChem.QuantumChemistry.WignerEckart",
+      "new_path": "FormalChem/QuantumChemistry/WignerEckart.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/ChemicalShift.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.ChemicalShift",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.ChemicalShift",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/ChemicalShift.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/CircularDichroism.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.CircularDichroism",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/CircularDichroism.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/DopplerBroadening.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.DopplerBroadening",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.DopplerBroadening",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/DopplerBroadening.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/EinsteinCoefficients.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.EinsteinCoefficients",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/EinsteinCoefficients.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/ExcitonCoupling.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.ExcitonCoupling",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/ExcitonCoupling.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/FermiGoldenRule.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.FermiGoldenRule",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/FermiGoldenRule.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/FluorescenceAnisotropy.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/FluorescenceAnisotropy.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/FranckCondon.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.FranckCondon",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/FranckCondon.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/HyperfineStructure.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.HyperfineStructure",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/HyperfineStructure.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/KoopmansIonization.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.KoopmansIonization",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.KoopmansIonization",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/KoopmansIonization.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/LaserGain.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.LaserGain",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/LaserGain.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/LineShapeTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.LineShapeTheory",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/LineShapeTheory.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/MoessbauerEffect.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.MoessbauerEffect",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/MoessbauerEffect.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.Photophysics",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/Photophysics.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/RamanDepolarization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.RamanDepolarization",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/RamanDepolarization.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/RamanScattering.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.RamanScattering",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/RamanScattering.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/ResonanceEnergyTransfer.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/ResonanceEnergyTransfer.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/RotationalSpectrum.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.RotationalSpectrum",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.RotationalSpectrum",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/RotationalSpectrum.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/SelectionRules.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.SelectionRules",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.SelectionRules",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/SelectionRules.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/SpinEcho.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.SpinEcho",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/StarkEffect.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.StarkEffect",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.StarkEffect",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/StarkEffect.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/TermSymbols.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.TermSymbols",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/TermSymbols.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/TwoLevelRabi.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.TwoLevelRabi",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/TwoLevelRabi.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/TwoPhotonAbsorption.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/TwoPhotonAbsorption.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/VibrationalNormalModes.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.VibrationalNormalModes",
+      "new_module": "Chemlib.SpectroscopyAndPhotochemistry.VibrationalNormalModes",
+      "new_path": "Chemlib/SpectroscopyAndPhotochemistry/VibrationalNormalModes.lean"
+    },
+    "ChemPaperLib/SpectroscopyAndPhotochemistry/ZeemanEffect.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect",
+      "new_module": "FormalChem.SpectroscopyAndPhotochemistry.ZeemanEffect",
+      "new_path": "FormalChem/SpectroscopyAndPhotochemistry/ZeemanEffect.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/BlockSpinRG.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.BlockSpinRG",
+      "new_module": "FormalChem.StatisticalMechanics.BlockSpinRG",
+      "new_path": "FormalChem/StatisticalMechanics/BlockSpinRG.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/BoltzmannGibbs.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.BoltzmannGibbs",
+      "new_module": "Chemlib.StatisticalMechanics.BoltzmannGibbs",
+      "new_path": "Chemlib/StatisticalMechanics/BoltzmannGibbs.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/BoseEinsteinCondensation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation",
+      "new_module": "FormalChem.StatisticalMechanics.BoseEinsteinCondensation",
+      "new_path": "FormalChem/StatisticalMechanics/BoseEinsteinCondensation.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/BrownianLangevin.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.BrownianLangevin",
+      "new_module": "FormalChem.StatisticalMechanics.BrownianLangevin",
+      "new_path": "FormalChem/StatisticalMechanics/BrownianLangevin.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/ChemicalEquilibriumStatMech.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.ChemicalEquilibriumStatMech",
+      "new_module": "FormalChem.StatisticalMechanics.ChemicalEquilibriumStatMech",
+      "new_path": "FormalChem/StatisticalMechanics/ChemicalEquilibriumStatMech.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/DebyeModel.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.DebyeModel",
+      "new_module": "FormalChem.StatisticalMechanics.DebyeModel",
+      "new_path": "FormalChem/StatisticalMechanics/DebyeModel.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/DensityOfStates.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.DensityOfStates",
+      "new_module": "FormalChem.StatisticalMechanics.DensityOfStates",
+      "new_path": "FormalChem/StatisticalMechanics/DensityOfStates.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/EinsteinSolid.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.EinsteinSolid",
+      "new_module": "FormalChem.StatisticalMechanics.EinsteinSolid",
+      "new_path": "FormalChem/StatisticalMechanics/EinsteinSolid.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/EnsembleEquivalence.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence",
+      "new_module": "FormalChem.StatisticalMechanics.EnsembleEquivalence",
+      "new_path": "FormalChem/StatisticalMechanics/EnsembleEquivalence.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/Equipartition.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.Equipartition",
+      "new_module": "Chemlib.StatisticalMechanics.Equipartition",
+      "new_path": "Chemlib/StatisticalMechanics/Equipartition.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/FermiGas.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.FermiGas",
+      "new_module": "FormalChem.StatisticalMechanics.FermiGas",
+      "new_path": "FormalChem/StatisticalMechanics/FermiGas.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/FokkerPlanck.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.FokkerPlanck",
+      "new_module": "FormalChem.StatisticalMechanics.FokkerPlanck",
+      "new_path": "FormalChem/StatisticalMechanics/FokkerPlanck.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/FreeEnergyPerturbation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation",
+      "new_module": "FormalChem.StatisticalMechanics.FreeEnergyPerturbation",
+      "new_path": "FormalChem/StatisticalMechanics/FreeEnergyPerturbation.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/HardSphereFluid.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.HardSphereFluid",
+      "new_module": "FormalChem.StatisticalMechanics.HardSphereFluid",
+      "new_path": "FormalChem/StatisticalMechanics/HardSphereFluid.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/IdealGasAndEnsembles.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.IdealGasAndEnsembles",
+      "new_module": "Chemlib.StatisticalMechanics.IdealGasAndEnsembles",
+      "new_path": "Chemlib/StatisticalMechanics/IdealGasAndEnsembles.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/IsingChain.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.IsingChain",
+      "new_module": "Chemlib.StatisticalMechanics.IsingChain",
+      "new_path": "Chemlib/StatisticalMechanics/IsingChain.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/KineticTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.KineticTheory",
+      "new_module": "FormalChem.StatisticalMechanics.KineticTheory",
+      "new_path": "FormalChem/StatisticalMechanics/KineticTheory.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/KuboLinearResponse.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.KuboLinearResponse",
+      "new_module": "FormalChem.StatisticalMechanics.KuboLinearResponse",
+      "new_path": "FormalChem/StatisticalMechanics/KuboLinearResponse.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/LandauTheory.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.LandauTheory",
+      "new_module": "FormalChem.StatisticalMechanics.LandauTheory",
+      "new_path": "FormalChem/StatisticalMechanics/LandauTheory.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/LatticeGas.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.LatticeGas",
+      "new_module": "FormalChem.StatisticalMechanics.LatticeGas",
+      "new_path": "FormalChem/StatisticalMechanics/LatticeGas.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/MeanFieldMagnetization.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization",
+      "new_module": "FormalChem.StatisticalMechanics.MeanFieldMagnetization",
+      "new_path": "FormalChem/StatisticalMechanics/MeanFieldMagnetization.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/MicrocanonicalEnsemble.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.MicrocanonicalEnsemble",
+      "new_module": "Chemlib.StatisticalMechanics.MicrocanonicalEnsemble",
+      "new_path": "Chemlib/StatisticalMechanics/MicrocanonicalEnsemble.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/NonequilibriumWork.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.NonequilibriumWork",
+      "new_module": "FormalChem.StatisticalMechanics.NonequilibriumWork",
+      "new_path": "FormalChem/StatisticalMechanics/NonequilibriumWork.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/PlanckRadiation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.PlanckRadiation",
+      "new_module": "FormalChem.StatisticalMechanics.PlanckRadiation",
+      "new_path": "FormalChem/StatisticalMechanics/PlanckRadiation.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/RandomWalkDiffusion.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.StatisticalMechanics.RandomWalkDiffusion",
+      "new_module": "Chemlib.StatisticalMechanics.RandomWalkDiffusion",
+      "new_path": "Chemlib/StatisticalMechanics/RandomWalkDiffusion.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/RigidRotor.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.RigidRotor",
+      "new_module": "FormalChem.StatisticalMechanics.RigidRotor",
+      "new_path": "FormalChem/StatisticalMechanics/RigidRotor.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/StructureFactor.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.StructureFactor",
+      "new_module": "FormalChem.StatisticalMechanics.StructureFactor",
+      "new_path": "FormalChem/StatisticalMechanics/StructureFactor.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/TransferMatrix.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.TransferMatrix",
+      "new_module": "FormalChem.StatisticalMechanics.TransferMatrix",
+      "new_path": "FormalChem/StatisticalMechanics/TransferMatrix.lean"
+    },
+    "ChemPaperLib/StatisticalMechanics/TwoLevelSystem.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.StatisticalMechanics.TwoLevelSystem",
+      "new_module": "FormalChem.StatisticalMechanics.TwoLevelSystem",
+      "new_path": "FormalChem/StatisticalMechanics/TwoLevelSystem.lean"
+    },
+    "ChemPaperLib/Structure/AdjacencySpectrum.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Structure.AdjacencySpectrum",
+      "new_module": "Chemlib.Structure.AdjacencySpectrum",
+      "new_path": "Chemlib/Structure/AdjacencySpectrum.lean"
+    },
+    "ChemPaperLib/Structure/AlkaneIsomers.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.AlkaneIsomers",
+      "new_module": "FormalChem.Structure.AlkaneIsomers",
+      "new_path": "FormalChem/Structure/AlkaneIsomers.lean"
+    },
+    "ChemPaperLib/Structure/AutomorphismActions.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.AutomorphismActions",
+      "new_module": "FormalChem.Structure.AutomorphismActions",
+      "new_path": "FormalChem/Structure/AutomorphismActions.lean"
+    },
+    "ChemPaperLib/Structure/BurnsideOrbits.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Structure.BurnsideOrbits",
+      "new_module": "Chemlib.Structure.BurnsideOrbits",
+      "new_path": "Chemlib/Structure/BurnsideOrbits.lean"
+    },
+    "ChemPaperLib/Structure/CanonicalLabelling.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.CanonicalLabelling",
+      "new_module": "FormalChem.Structure.CanonicalLabelling",
+      "new_path": "FormalChem/Structure/CanonicalLabelling.lean"
+    },
+    "ChemPaperLib/Structure/CayleyPrufer.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.CayleyPrufer",
+      "new_module": "FormalChem.Structure.CayleyPrufer",
+      "new_path": "FormalChem/Structure/CayleyPrufer.lean"
+    },
+    "ChemPaperLib/Structure/CharacterTables.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.CharacterTables",
+      "new_module": "FormalChem.Structure.CharacterTables",
+      "new_path": "FormalChem/Structure/CharacterTables.lean"
+    },
+    "ChemPaperLib/Structure/ChiralityCriterion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.ChiralityCriterion",
+      "new_module": "FormalChem.Structure.ChiralityCriterion",
+      "new_path": "FormalChem/Structure/ChiralityCriterion.lean"
+    },
+    "ChemPaperLib/Structure/ColourRefinement.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.ColourRefinement",
+      "new_module": "FormalChem.Structure.ColourRefinement",
+      "new_path": "FormalChem/Structure/ColourRefinement.lean"
+    },
+    "ChemPaperLib/Structure/ConnectivityIndex.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.ConnectivityIndex",
+      "new_module": "FormalChem.Structure.ConnectivityIndex",
+      "new_path": "FormalChem/Structure/ConnectivityIndex.lean"
+    },
+    "ChemPaperLib/Structure/CoulsonFormula.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.CoulsonFormula",
+      "new_module": "FormalChem.Structure.CoulsonFormula",
+      "new_path": "FormalChem/Structure/CoulsonFormula.lean"
+    },
+    "ChemPaperLib/Structure/DegreeBoundedTrees.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.DegreeBoundedTrees",
+      "new_module": "FormalChem.Structure.DegreeBoundedTrees",
+      "new_path": "FormalChem/Structure/DegreeBoundedTrees.lean"
+    },
+    "ChemPaperLib/Structure/DegreeSequences.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Structure.DegreeSequences",
+      "new_module": "Chemlib.Structure.DegreeSequences",
+      "new_path": "Chemlib/Structure/DegreeSequences.lean"
+    },
+    "ChemPaperLib/Structure/HosoyaIndex.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.HosoyaIndex",
+      "new_module": "FormalChem.Structure.HosoyaIndex",
+      "new_path": "FormalChem/Structure/HosoyaIndex.lean"
+    },
+    "ChemPaperLib/Structure/MatchingPolynomial.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.MatchingPolynomial",
+      "new_module": "FormalChem.Structure.MatchingPolynomial",
+      "new_path": "FormalChem/Structure/MatchingPolynomial.lean"
+    },
+    "ChemPaperLib/Structure/McClelland.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.McClelland",
+      "new_module": "FormalChem.Structure.McClelland",
+      "new_path": "FormalChem/Structure/McClelland.lean"
+    },
+    "ChemPaperLib/Structure/MolecularGraph.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Structure.MolecularGraph",
+      "new_module": "Chemlib.Structure.MolecularGraph",
+      "new_path": "Chemlib/Structure/MolecularGraph.lean"
+    },
+    "ChemPaperLib/Structure/MolecularSpanningTrees.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.MolecularSpanningTrees",
+      "new_module": "FormalChem.Structure.MolecularSpanningTrees",
+      "new_path": "FormalChem/Structure/MolecularSpanningTrees.lean"
+    },
+    "ChemPaperLib/Structure/Planarity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.Planarity",
+      "new_module": "FormalChem.Structure.Planarity",
+      "new_path": "FormalChem/Structure/Planarity.lean"
+    },
+    "ChemPaperLib/Structure/PointGroupOperations.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.PointGroupOperations",
+      "new_module": "FormalChem.Structure.PointGroupOperations",
+      "new_path": "FormalChem/Structure/PointGroupOperations.lean"
+    },
+    "ChemPaperLib/Structure/PolyaEnumeration.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.PolyaEnumeration",
+      "new_module": "FormalChem.Structure.PolyaEnumeration",
+      "new_path": "FormalChem/Structure/PolyaEnumeration.lean"
+    },
+    "ChemPaperLib/Structure/SachsTheorem.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Structure.SachsTheorem",
+      "new_module": "Chemlib.Structure.SachsTheorem",
+      "new_path": "Chemlib/Structure/SachsTheorem.lean"
+    },
+    "ChemPaperLib/Structure/Stereochemistry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.Stereochemistry",
+      "new_module": "FormalChem.Structure.Stereochemistry",
+      "new_path": "FormalChem/Structure/Stereochemistry.lean"
+    },
+    "ChemPaperLib/Structure/StereoisomerCounting.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.StereoisomerCounting",
+      "new_module": "FormalChem.Structure.StereoisomerCounting",
+      "new_path": "FormalChem/Structure/StereoisomerCounting.lean"
+    },
+    "ChemPaperLib/Structure/TreeIsomorphism.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.TreeIsomorphism",
+      "new_module": "FormalChem.Structure.TreeIsomorphism",
+      "new_path": "FormalChem/Structure/TreeIsomorphism.lean"
+    },
+    "ChemPaperLib/Structure/ValenceConstraints.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.ValenceConstraints",
+      "new_module": "FormalChem.Structure.ValenceConstraints",
+      "new_path": "FormalChem/Structure/ValenceConstraints.lean"
+    },
+    "ChemPaperLib/Structure/WienerIndex.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Structure.WienerIndex",
+      "new_module": "FormalChem.Structure.WienerIndex",
+      "new_path": "FormalChem/Structure/WienerIndex.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/AdsorptionRelaxation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.AdsorptionRelaxation",
+      "new_module": "FormalChem.SurfaceAndCatalysis.AdsorptionRelaxation",
+      "new_path": "FormalChem/SurfaceAndCatalysis/AdsorptionRelaxation.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/AdsorptionVanHoff.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.AdsorptionVanHoff",
+      "new_module": "FormalChem.SurfaceAndCatalysis.AdsorptionVanHoff",
+      "new_path": "FormalChem/SurfaceAndCatalysis/AdsorptionVanHoff.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/ArrheniusLaw.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.ArrheniusLaw",
+      "new_module": "Chemlib.SurfaceAndCatalysis.ArrheniusLaw",
+      "new_path": "Chemlib/SurfaceAndCatalysis/ArrheniusLaw.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/BETIsotherm.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.BETIsotherm",
+      "new_module": "FormalChem.SurfaceAndCatalysis.BETIsotherm",
+      "new_path": "FormalChem/SurfaceAndCatalysis/BETIsotherm.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/BellEvansPolanyi.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi",
+      "new_module": "FormalChem.SurfaceAndCatalysis.BellEvansPolanyi",
+      "new_path": "FormalChem/SurfaceAndCatalysis/BellEvansPolanyi.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/CatalyticCycle.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.CatalyticCycle",
+      "new_module": "Chemlib.SurfaceAndCatalysis.CatalyticCycle",
+      "new_path": "Chemlib/SurfaceAndCatalysis/CatalyticCycle.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/CompetitiveLangmuir.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir",
+      "new_module": "Chemlib.SurfaceAndCatalysis.CompetitiveLangmuir",
+      "new_path": "Chemlib/SurfaceAndCatalysis/CompetitiveLangmuir.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/Deactivation.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.Deactivation",
+      "new_module": "FormalChem.SurfaceAndCatalysis.Deactivation",
+      "new_path": "FormalChem/SurfaceAndCatalysis/Deactivation.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/DissociativeAdsorption.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.DissociativeAdsorption",
+      "new_module": "FormalChem.SurfaceAndCatalysis.DissociativeAdsorption",
+      "new_path": "FormalChem/SurfaceAndCatalysis/DissociativeAdsorption.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/EleyRideal.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.EleyRideal",
+      "new_module": "Chemlib.SurfaceAndCatalysis.EleyRideal",
+      "new_path": "Chemlib/SurfaceAndCatalysis/EleyRideal.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/EyringTST.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.EyringTST",
+      "new_module": "Chemlib.SurfaceAndCatalysis.EyringTST",
+      "new_path": "Chemlib/SurfaceAndCatalysis/EyringTST.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/FowlerGuggenheim.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.FowlerGuggenheim",
+      "new_module": "Chemlib.SurfaceAndCatalysis.FowlerGuggenheim",
+      "new_path": "Chemlib/SurfaceAndCatalysis/FowlerGuggenheim.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/LangmuirHinshelwood.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.LangmuirHinshelwood",
+      "new_module": "FormalChem.SurfaceAndCatalysis.LangmuirHinshelwood",
+      "new_path": "FormalChem/SurfaceAndCatalysis/LangmuirHinshelwood.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/LangmuirIsotherm.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm",
+      "new_module": "Chemlib.SurfaceAndCatalysis.LangmuirIsotherm",
+      "new_path": "Chemlib/SurfaceAndCatalysis/LangmuirIsotherm.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/MarsVanKrevelen.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.MarsVanKrevelen",
+      "new_module": "Chemlib.SurfaceAndCatalysis.MarsVanKrevelen",
+      "new_path": "Chemlib/SurfaceAndCatalysis/MarsVanKrevelen.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/MetalDispersion.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.MetalDispersion",
+      "new_module": "Chemlib.SurfaceAndCatalysis.MetalDispersion",
+      "new_path": "Chemlib/SurfaceAndCatalysis/MetalDispersion.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/PolanyiWigner.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.PolanyiWigner",
+      "new_module": "FormalChem.SurfaceAndCatalysis.PolanyiWigner",
+      "new_path": "FormalChem/SurfaceAndCatalysis/PolanyiWigner.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/SabatierOptimum.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum",
+      "new_module": "FormalChem.SurfaceAndCatalysis.SabatierOptimum",
+      "new_path": "FormalChem/SurfaceAndCatalysis/SabatierOptimum.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/Simplex.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.Simplex",
+      "new_module": "Chemlib.SurfaceAndCatalysis.Simplex",
+      "new_path": "Chemlib/SurfaceAndCatalysis/Simplex.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/SiteBlocking.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.SiteBlocking",
+      "new_module": "FormalChem.SurfaceAndCatalysis.SiteBlocking",
+      "new_path": "FormalChem/SurfaceAndCatalysis/SiteBlocking.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/SurfaceDiffusion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion",
+      "new_module": "FormalChem.SurfaceAndCatalysis.SurfaceDiffusion",
+      "new_path": "FormalChem/SurfaceAndCatalysis/SurfaceDiffusion.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/TemkinIsotherm.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.TemkinIsotherm",
+      "new_module": "Chemlib.SurfaceAndCatalysis.TemkinIsotherm",
+      "new_path": "Chemlib/SurfaceAndCatalysis/TemkinIsotherm.lean"
+    },
+    "ChemPaperLib/SurfaceAndCatalysis/ThermalDesorption.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption",
+      "new_module": "Chemlib.SurfaceAndCatalysis.ThermalDesorption",
+      "new_path": "Chemlib/SurfaceAndCatalysis/ThermalDesorption.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ActivityCoefficients.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.ActivityCoefficients",
+      "new_module": "Chemlib.Thermodynamics.ActivityCoefficients",
+      "new_path": "Chemlib/Thermodynamics/ActivityCoefficients.lean"
+    },
+    "ChemPaperLib/Thermodynamics/CaratheodoryIntegrability.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability",
+      "new_module": "FormalChem.Thermodynamics.CaratheodoryIntegrability",
+      "new_path": "FormalChem/Thermodynamics/CaratheodoryIntegrability.lean"
+    },
+    "ChemPaperLib/Thermodynamics/CarnotTheorems.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.CarnotTheorems",
+      "new_module": "FormalChem.Thermodynamics.CarnotTheorems",
+      "new_path": "FormalChem/Thermodynamics/CarnotTheorems.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ChemicalEquilibrium.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.ChemicalEquilibrium",
+      "new_module": "Chemlib.Thermodynamics.ChemicalEquilibrium",
+      "new_path": "Chemlib/Thermodynamics/ChemicalEquilibrium.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ClapeyronEquation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.ClapeyronEquation",
+      "new_module": "Chemlib.Thermodynamics.ClapeyronEquation",
+      "new_path": "Chemlib/Thermodynamics/ClapeyronEquation.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ClausiusInequality.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.ClausiusInequality",
+      "new_module": "FormalChem.Thermodynamics.ClausiusInequality",
+      "new_path": "FormalChem/Thermodynamics/ClausiusInequality.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ColligativeProperties.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.ColligativeProperties",
+      "new_module": "FormalChem.Thermodynamics.ColligativeProperties",
+      "new_path": "FormalChem/Thermodynamics/ColligativeProperties.lean"
+    },
+    "ChemPaperLib/Thermodynamics/DeDonderAffinity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.DeDonderAffinity",
+      "new_module": "FormalChem.Thermodynamics.DeDonderAffinity",
+      "new_path": "FormalChem/Thermodynamics/DeDonderAffinity.lean"
+    },
+    "ChemPaperLib/Thermodynamics/EntropyProduction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.EntropyProduction",
+      "new_module": "FormalChem.Thermodynamics.EntropyProduction",
+      "new_path": "FormalChem/Thermodynamics/EntropyProduction.lean"
+    },
+    "ChemPaperLib/Thermodynamics/FirstLawCycle.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.FirstLawCycle",
+      "new_module": "FormalChem.Thermodynamics.FirstLawCycle",
+      "new_path": "FormalChem/Thermodynamics/FirstLawCycle.lean"
+    },
+    "ChemPaperLib/Thermodynamics/GibbsAdsorption.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.GibbsAdsorption",
+      "new_module": "FormalChem.Thermodynamics.GibbsAdsorption",
+      "new_path": "FormalChem/Thermodynamics/GibbsAdsorption.lean"
+    },
+    "ChemPaperLib/Thermodynamics/GibbsDuhem.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.GibbsDuhem",
+      "new_module": "Chemlib.Thermodynamics.GibbsDuhem",
+      "new_path": "Chemlib/Thermodynamics/GibbsDuhem.lean"
+    },
+    "ChemPaperLib/Thermodynamics/GibbsHelmholtz.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.GibbsHelmholtz",
+      "new_module": "Chemlib.Thermodynamics.GibbsHelmholtz",
+      "new_path": "Chemlib/Thermodynamics/GibbsHelmholtz.lean"
+    },
+    "ChemPaperLib/Thermodynamics/GibbsPhaseRule.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.GibbsPhaseRule",
+      "new_module": "Chemlib.Thermodynamics.GibbsPhaseRule",
+      "new_path": "Chemlib/Thermodynamics/GibbsPhaseRule.lean"
+    },
+    "ChemPaperLib/Thermodynamics/HeatCapacityRelations.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.HeatCapacityRelations",
+      "new_module": "FormalChem.Thermodynamics.HeatCapacityRelations",
+      "new_path": "FormalChem/Thermodynamics/HeatCapacityRelations.lean"
+    },
+    "ChemPaperLib/Thermodynamics/IdealSolutionMixing.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.IdealSolutionMixing",
+      "new_module": "Chemlib.Thermodynamics.IdealSolutionMixing",
+      "new_path": "Chemlib/Thermodynamics/IdealSolutionMixing.lean"
+    },
+    "ChemPaperLib/Thermodynamics/JouleThomson.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.JouleThomson",
+      "new_module": "FormalChem.Thermodynamics.JouleThomson",
+      "new_path": "FormalChem/Thermodynamics/JouleThomson.lean"
+    },
+    "ChemPaperLib/Thermodynamics/LeChatelierBraun.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.LeChatelierBraun",
+      "new_module": "FormalChem.Thermodynamics.LeChatelierBraun",
+      "new_path": "FormalChem/Thermodynamics/LeChatelierBraun.lean"
+    },
+    "ChemPaperLib/Thermodynamics/LegendreStability.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.LegendreStability",
+      "new_module": "Chemlib.Thermodynamics.LegendreStability",
+      "new_path": "Chemlib/Thermodynamics/LegendreStability.lean"
+    },
+    "ChemPaperLib/Thermodynamics/LeverRule.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.LeverRule",
+      "new_module": "Chemlib.Thermodynamics.LeverRule",
+      "new_path": "Chemlib/Thermodynamics/LeverRule.lean"
+    },
+    "ChemPaperLib/Thermodynamics/LiebYngvason.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.LiebYngvason",
+      "new_module": "FormalChem.Thermodynamics.LiebYngvason",
+      "new_path": "FormalChem/Thermodynamics/LiebYngvason.lean"
+    },
+    "ChemPaperLib/Thermodynamics/MaximumWork.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.MaximumWork",
+      "new_module": "FormalChem.Thermodynamics.MaximumWork",
+      "new_path": "FormalChem/Thermodynamics/MaximumWork.lean"
+    },
+    "ChemPaperLib/Thermodynamics/MaxwellConstruction.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.MaxwellConstruction",
+      "new_module": "FormalChem.Thermodynamics.MaxwellConstruction",
+      "new_path": "FormalChem/Thermodynamics/MaxwellConstruction.lean"
+    },
+    "ChemPaperLib/Thermodynamics/MaxwellRelations.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.MaxwellRelations",
+      "new_module": "Chemlib.Thermodynamics.MaxwellRelations",
+      "new_path": "Chemlib/Thermodynamics/MaxwellRelations.lean"
+    },
+    "ChemPaperLib/Thermodynamics/OnsagerReciprocity.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.OnsagerReciprocity",
+      "new_module": "FormalChem.Thermodynamics.OnsagerReciprocity",
+      "new_path": "FormalChem/Thermodynamics/OnsagerReciprocity.lean"
+    },
+    "ChemPaperLib/Thermodynamics/OpenThermodynamics.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.OpenThermodynamics",
+      "new_module": "Chemlib.Thermodynamics.OpenThermodynamics",
+      "new_path": "Chemlib/Thermodynamics/OpenThermodynamics.lean"
+    },
+    "ChemPaperLib/Thermodynamics/OsmoticVirial.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.OsmoticVirial",
+      "new_module": "FormalChem.Thermodynamics.OsmoticVirial",
+      "new_path": "FormalChem/Thermodynamics/OsmoticVirial.lean"
+    },
+    "ChemPaperLib/Thermodynamics/StoichiometryBridge.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.StoichiometryBridge",
+      "new_module": "FormalChem.Thermodynamics.StoichiometryBridge",
+      "new_path": "FormalChem/Thermodynamics/StoichiometryBridge.lean"
+    },
+    "ChemPaperLib/Thermodynamics/Thermochemistry.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.Thermochemistry",
+      "new_module": "FormalChem.Thermodynamics.Thermochemistry",
+      "new_path": "FormalChem/Thermodynamics/Thermochemistry.lean"
+    },
+    "ChemPaperLib/Thermodynamics/ThirdLawNernst.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.ThirdLawNernst",
+      "new_module": "FormalChem.Thermodynamics.ThirdLawNernst",
+      "new_path": "FormalChem/Thermodynamics/ThirdLawNernst.lean"
+    },
+    "ChemPaperLib/Thermodynamics/VanDerWaals.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.VanDerWaals",
+      "new_module": "FormalChem.Thermodynamics.VanDerWaals",
+      "new_path": "FormalChem/Thermodynamics/VanDerWaals.lean"
+    },
+    "ChemPaperLib/Thermodynamics/VanTHoffEquation.lean": {
+      "repo": "chemlib",
+      "old_module": "ChemPaperLib.Thermodynamics.VanTHoffEquation",
+      "new_module": "Chemlib.Thermodynamics.VanTHoffEquation",
+      "new_path": "Chemlib/Thermodynamics/VanTHoffEquation.lean"
+    },
+    "ChemPaperLib/Thermodynamics/VirialExpansion.lean": {
+      "repo": "formalchem",
+      "old_module": "ChemPaperLib.Thermodynamics.VirialExpansion",
+      "new_module": "FormalChem.Thermodynamics.VirialExpansion",
+      "new_path": "FormalChem/Thermodynamics/VirialExpansion.lean"
+    }
+  },
+  "non_lean_files": {
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/README.md": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/README.md"
+    },
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability/README.zh-CN.md": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability/README.zh-CN.md"
+    },
+    "ChemPaperLib/Megatheorems/README.md": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Megatheorems/README.md"
+    },
+    "ChemPaperLib/Megatheorems/README.zh-CN.md": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Megatheorems/README.zh-CN.md"
+    },
+    "ChemPaperLib/Megatheorems/registry.yaml": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Megatheorems/registry.yaml"
+    }
+  },
+  "directories": {
+    "ChemPaperLib/Electrochemistry/TafelIdentifiability": {
+      "repo": "chemlib",
+      "new_path": "Chemlib/Electrochemistry/TafelIdentifiability"
+    }
+  }
+}

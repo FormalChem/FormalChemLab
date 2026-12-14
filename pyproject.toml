@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "formalchemlab"
+version = "2.0.0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.23"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/formalchemlab", "schemas", "pyproject.toml", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/formalchemlab"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "formalchemlab/schemas"

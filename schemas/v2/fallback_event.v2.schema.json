@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fallback_event@2",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    },
+    "rta_mode": {
+      "type": "string",
+      "enum": [
+        "Nominal",
+        "Filtered",
+        "Degraded",
+        "Fallback"
+      ]
+    },
+    "trigger_code": {
+      "type": "string",
+      "enum": [
+        "safety_envelope_breach",
+        "domain_box_exit",
+        "layer1_discrepancy_breach",
+        "filter_box_infeasible",
+        "dropout_or_staleness_exceeded",
+        "stuck_sensor_fault",
+        "layer2_betting_alarm",
+        "layer2_cusum_alarm",
+        "layer2_drift_warning",
+        "cbf_filter_intervention"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "fallback_event@2"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_tier": {
+      "enum": [
+        "wet_lab",
+        "real_experimental_time_series",
+        "real_dft_benchmark",
+        "real_curated_mechanism",
+        "real_ab_initio_md",
+        "real_xdl_protocol",
+        "clean_room_rulebase_benchmark",
+        "simulated_benchmark",
+        "synthetic_perturbation_over_real_data",
+        "synthetic_fault_over_real_data",
+        "synthetic_fault_over_real_protocol",
+        "synthetic_fault_over_simulated_benchmark"
+      ]
+    },
+    "migration_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "migrated_from_v1_schema": {
+          "enum": [
+            "discrimination_result@1",
+            "discrimination_task@1",
+            "fallback_event@1",
+            "guardrail_cert@1",
+            "guardrail_spec@1",
+            "mechanism_ref@1",
+            "model_discrepancy_cert@1",
+            "observable_observation@1",
+            "parameter_interval@1",
+            "protocol_ag_contract@1",
+            "protocol_cert@1",
+            "protocol_spec@1",
+            "runtime_monitor_cert@1",
+            "safety_filter_spec@1"
+          ]
+        },
+        "migrated_from_v1_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source_benchmark_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_provenance_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "wet_lab",
+                "real_experimental_time_series",
+                "real_dft_benchmark",
+                "real_curated_mechanism",
+                "real_ab_initio_md",
+                "real_xdl_protocol",
+                "clean_room_rulebase_benchmark",
+                "simulated_benchmark",
+                "synthetic_perturbation_over_real_data",
+                "synthetic_fault_over_real_data",
+                "synthetic_fault_over_real_protocol",
+                "synthetic_fault_over_simulated_benchmark"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_rational_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "token"
+            ]
+          }
+        }
+      },
+      "required": [
+        "migrated_from_v1_schema",
+        "migrated_from_v1_sha256",
+        "source_benchmark_id",
+        "original_status",
+        "original_provenance_tier"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ag_contract_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "discrepancy_cert_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "step_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "$ref": "#/$defs/exact_rational"
+    },
+    "time_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous_mode": {
+      "$ref": "#/$defs/rta_mode"
+    },
+    "new_mode": {
+      "const": "Fallback"
+    },
+    "active_triggers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/trigger_code"
+      }
+    },
+    "primary_trigger": {
+      "$ref": "#/$defs/trigger_code"
+    },
+    "latch_engaged": {
+      "const": true
+    },
+    "fallback_action_commanded": {
+      "type": "string",
+      "enum": [
+        "emergency_shutdown",
+        "emergency_vent_and_quench",
+        "emergency_current_shutdown",
+        "emergency_feed_reduction_shutdown"
+      ]
+    },
+    "rational_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.*$": {
+          "$ref": "#/$defs/exact_rational"
+        }
+      }
+    },
+    "symbolic_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.*$": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "recalibration_required": {
+      "const": true
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "discrepancy_cert_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ag_contract_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "system_id",
+    "provenance_tier",
+    "event_id",
+    "spec_id",
+    "cert_id",
+    "ag_contract_id",
+    "discrepancy_cert_id",
+    "step_index",
+    "timestamp",
+    "time_unit",
+    "previous_mode",
+    "new_mode",
+    "active_triggers",
+    "primary_trigger",
+    "latch_engaged",
+    "fallback_action_commanded",
+    "rational_evidence",
+    "symbolic_evidence",
+    "recalibration_required",
+    "summary",
+    "discrepancy_cert_sha256",
+    "ag_contract_sha256"
+  ],
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "discrepancy_cert_id": {
+              "type": "null"
+            },
+            "discrepancy_cert_sha256": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "discrepancy_cert_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "discrepancy_cert_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "ag_contract_id": {
+              "type": "null"
+            },
+            "ag_contract_sha256": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "ag_contract_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ag_contract_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "ag_contract_id": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "ag_contract_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "migration_metadata"
+        ],
+        "properties": {
+          "migration_metadata": {
+            "properties": {
+              "migrated_from_v1_schema": {
+                "const": "fallback_event@1"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
