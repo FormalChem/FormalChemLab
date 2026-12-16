@@ -1,6 +1,7 @@
 """Versioned JSON Schema validation and field ownership."""
 
 import json
+import re
 from functools import cache
 from importlib.resources import files
 from pathlib import Path
@@ -51,7 +52,43 @@ class SchemaRegistry:
                 raise ValueError("changed historical provenance")
 
 
+def validate_material_ids(ids, *, minimum=1):
+    if (not isinstance(ids, list) or len(ids) < minimum
+            or any(not isinstance(s, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", s)
+                   for s in ids) or len(set(ids)) != len(ids)):
+        raise ValueError("expected distinct canonical material IDs")
+
+
+def _check_pairs(rows):
+    seen = set()
+    for row in rows:
+        validate_material_ids(row["materials"], minimum=2)
+        pair_id = row["pair_id"]
+        if pair_id in seen:
+            raise ValueError("duplicate pair_id")
+        seen.add(pair_id)
+        if pair_id != "::".join(sorted(row["materials"])):
+            raise ValueError("pair_id does not match materials")
+        if row["status"] == "falsified_at_conditions" and row["evidence_ref"] is None:
+            raise ValueError("falsification requires evidence")
+        if row["status"] == "not_checked" and row["evidence_ref"] is not None:
+            raise ValueError("unchecked pair cannot cite evidence")
+
+
+def validate_incompatibility_evidence(rows):
+    """Apply the feedback field's schema and semantics to standalone cache results."""
+    validator = registry().validators["discovery_feedback@2"]
+    schema = validator.schema["properties"]["incompatibility_evidence"]
+    error = next(validator.descend(rows, schema), None)
+    if error is not None:
+        raise ValueError(f"incompatibility_evidence {error.json_path}: {error.message}") from error
+    _check(rows, None)
+    _check_pairs(rows)
+
+
 def _domain_checks(name, record):
+    if name == "discovery_feedback@2":
+        _check_pairs(record.get("incompatibility_evidence", []))
     if name in ("observable_observation@1", "experiment_observation@2"):
         factor = record["coverage_factor"]
         if (record["bound_interpretation"] == "hard_bound") != (factor is None):
@@ -88,6 +125,12 @@ def _domain_checks(name, record):
         if "cert_id" not in record and record["lean_status"] != "not_run":
             raise ValueError("a specification alone has no instance proof")
     if name == "protocol_ag_contract@2":
+        env = record["operating_envelope"]
+        if "max_transmembrane_dp_bar" in env and parse_rat(env["max_transmembrane_dp_bar"]) < 0:
+            raise ValueError("negative transmembrane pressure limit")
+        for key in ("feed_material_ids", "electrode_material_ids"):
+            if key in record["operating_setpoints"]:
+                validate_material_ids(record["operating_setpoints"][key])
         channels = record["measured_telemetry_channels"]
         if set(channels).intersection(record["operating_setpoints"]):
             raise ValueError("setpoints cannot stand in for telemetry")
@@ -202,6 +245,9 @@ FIELD_CONSUMERS = {
             "falsified_mechanisms.[].lean_status falsified_mechanisms.[].proof_instance_ref "
             "falsified_mechanisms.[].proof_instance_ref.lean_file_sha256 "
             "falsified_mechanisms.[].proof_instance_ref.proof_decl_ref feedback_id migration_metadata "
+            "incompatibility_evidence.[].evidence_ref incompatibility_evidence.[].evidence_ref.doi "
+            "incompatibility_evidence.[].evidence_ref.manifest_sha256 "
+            "incompatibility_evidence.[].evidence_ref.quote_excerpt "
             "migration_metadata.migrated_from_v1_schema migration_metadata.migrated_from_v1_sha256 "
             "migration_metadata.original_provenance_tier migration_metadata.original_status "
             "migration_metadata.raw_rational_tokens migration_metadata.raw_rational_tokens.[].path "
@@ -215,6 +261,12 @@ FIELD_CONSUMERS = {
         **dict.fromkeys((
             "candidate_revision falsified_mechanisms falsified_mechanisms.[].evidence_strength "
             "falsified_mechanisms.[].mechanism_class runtime_breach_events target_consumer "
+            "incompatibility_evidence incompatibility_evidence.[].pair_id "
+            "incompatibility_evidence.[].materials incompatibility_evidence.[].status "
+            "incompatibility_evidence.[].conditions incompatibility_evidence.[].conditions.solvent "
+            "incompatibility_evidence.[].conditions.pressure_bar "
+            "incompatibility_evidence.[].conditions.temperature_K "
+            "incompatibility_evidence.[].conditions.anode_regime incompatibility_evidence.[].conditions.notes "
         ).split(), "feedback_output"),
     },
     "discrepancy_cert@2": {
@@ -337,9 +389,11 @@ FIELD_CONSUMERS = {
             "operating_envelope.cell_voltage_V.hi operating_envelope.cell_voltage_V.lo "
             "operating_envelope.cell_voltage_V.unit operating_envelope.dwell_s "
             "operating_envelope.horizon_s operating_envelope.invariant_set "
+            "operating_envelope.max_transmembrane_dp_bar "
             "operating_envelope.invariant_set.[].bound operating_envelope.invariant_set.[].channel "
             "operating_envelope.invariant_set.[].kind operating_envelope.invariant_set.[].unit "
             "operating_setpoints operating_setpoints.current_density_A_cm2 "
+            "operating_setpoints.feed_material_ids operating_setpoints.electrode_material_ids "
             "operating_setpoints.feed_electrolyte operating_setpoints.jacket_setpoint_K "
             "operating_setpoints.temperature_K primitive_pack reactor_plan reactor_plan.cbf_budget "
             "reactor_plan.cbf_budget.actuator_bound_K reactor_plan.cbf_budget.cbf_margin "
