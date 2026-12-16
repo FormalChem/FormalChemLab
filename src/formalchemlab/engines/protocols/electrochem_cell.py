@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 from formalchemlab.contracts import validate_contract
+from formalchemlab.contracts.registry import validate_material_ids
 from formalchemlab.core.intervals import Interval
 from formalchemlab.core.rationals import canonical_rat as rat, parse_rat as q
 
@@ -115,7 +116,8 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
                      domain_profile="electrochem_water_electrolysis",
                      runtime_assumptions=(), fallback_policy="step_down_current_and_open_circuit",
                      discrepancy_cert_id=None, discrepancy_cert_sha256=None,
-                     current_density_limits=None, temperature_limits_K=None):
+                     current_density_limits=None, temperature_limits_K=None,
+                     feed_material_ids=None, electrode_material_ids=None, max_transmembrane_dp_bar=None):
     """Return (spec, certificate, handoff) after successful static checks only.
 
     Supply limits and voltage windows as (lo, hi) pairs or core intervals.
@@ -132,6 +134,16 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
     fixed = dict(operating_setpoints)
     if set(fixed) != {"current_density_A_cm2", "temperature_K", "feed_electrolyte"}:
         raise ValueError("expected a fixed current density, temperature and feed")
+    for field, ids in (("feed_material_ids", feed_material_ids),
+                       ("electrode_material_ids", electrode_material_ids)):
+        if ids is not None:
+            if isinstance(ids, tuple):
+                ids = list(ids)
+            validate_material_ids(ids)
+            fixed[field] = ids.copy()
+    dp_limit = None if max_transmembrane_dp_bar is None else q(max_transmembrane_dp_bar)
+    if dp_limit is not None and dp_limit < 0:
+        raise ValueError("negative transmembrane pressure limit")
     current, temp = q(fixed["current_density_A_cm2"]), q(fixed["temperature_K"])
     if current_density_limits is not None and not window(current_density_limits).contains(current):
         raise ValueError("current_density_limit_violation")
@@ -155,6 +167,8 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
                     cell_voltage_V=dict(lo=rat(voltage.lo), hi=rat(voltage.hi), unit="V"),
                     invariant_set=[dict(channel="cell_voltage_V", kind="upper_safety_ceiling",
                                         bound=rat(voltage_ceiling_V), unit="V")])
+    if dp_limit is not None:
+        envelope["max_transmembrane_dp_bar"] = rat(dp_limit)
     ag = dict(common, **pack, schema="protocol_ag_contract@2", contract_id=contract_id,
               discrepancy_cert_id=discrepancy_cert_id, discrepancy_cert_sha256=discrepancy_cert_sha256,
               operating_setpoints=fixed, measured_telemetry_channels=channels, operating_envelope=envelope,

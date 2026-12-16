@@ -388,6 +388,92 @@
           "sha256"
         ]
       }
+    },
+    "incompatibility_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pair_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "materials": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$"
+            }
+          },
+          "status": {
+            "enum": [
+              "falsified_at_conditions",
+              "evidence_gap",
+              "not_checked"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "solvent": {
+                "type": "string"
+              },
+              "pressure_bar": {
+                "$ref": "#/$defs/exact_rational"
+              },
+              "temperature_K": {
+                "$ref": "#/$defs/exact_rational"
+              },
+              "anode_regime": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "doi": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "maxLength": 64
+                  },
+                  "quote_excerpt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "doi",
+                  "manifest_sha256"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "pair_id",
+          "materials",
+          "status",
+          "conditions",
+          "evidence_ref"
+        ]
+      }
     }
   },
   "required": [
