@@ -41,6 +41,7 @@
         "electrode_conditioning",
         "lsv_polarization",
         "chronopotentiometry",
+        "pulsed_chronoamperometry",
         "eis_sweep",
         "safe_cell_shutdown"
       ]
