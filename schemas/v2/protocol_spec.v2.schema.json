@@ -223,6 +223,7 @@
         "xdl_synthesis",
         "incompatibility_quench",
         "reactor_ag_handoff",
+        "reactor_thermal",
         "electrochem_cell"
       ]
     },

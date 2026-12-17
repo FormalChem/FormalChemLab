@@ -43,7 +43,11 @@
         "chronopotentiometry",
         "pulsed_chronoamperometry",
         "eis_sweep",
-        "safe_cell_shutdown"
+        "safe_cell_shutdown",
+        "catalyst_reduction",
+        "pressurize_reactor",
+        "fixed_bed_catalysis",
+        "depressurize_and_cool"
       ]
     },
     "invariant_code": {
@@ -220,6 +224,7 @@
         "xdl_synthesis",
         "incompatibility_quench",
         "reactor_ag_handoff",
+        "reactor_thermal",
         "electrochem_cell"
       ]
     },
