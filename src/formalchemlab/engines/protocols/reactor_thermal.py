@@ -10,6 +10,8 @@ from contextvars import ContextVar
 import re
 
 from formalchemlab.contracts import validate_contract
+from formalchemlab.contracts.registry import validate_material_ids
+from formalchemlab.core.intervals import Interval
 from formalchemlab.core.rationals import canonical_rat as rat, obj_to_rat as q, parse_rat as to_rat
 
 AG = "protocol_ag_contract@1"
@@ -378,3 +380,193 @@ def build_protocol_ag_contract(spec, cert, plan, *, contract_id=None, audited_th
 def compile_protocol(spec, cert, plan, **bindings):
     """Compile a checked thermal handoff in the current reference context."""
     return build_protocol_ag_contract(spec, cert, plan, **bindings)
+
+
+_FB_UNITS = {"temperature_K": "K", "duration_s": "s", "pressure_bar": "bar", "space_velocity_per_h": "1/h"}
+_FB_FIELDS = {
+    "catalyst_reduction": ("temperature_K", "duration_s", "pressure_bar"),
+    "pressurize_reactor": ("pressure_bar",),
+    "fixed_bed_catalysis": ("temperature_K", "pressure_bar", "space_velocity_per_h", "duration_s"),
+    "depressurize_and_cool": (),
+}
+
+
+def _fb_step(operation, **parameters):
+    rows = []
+    for name, value in parameters.items():
+        if isinstance(value, Interval):
+            if value.width():
+                raise ValueError("expected fixed quantity")
+            value = value.lo
+        rows.append(dict(name=name, lo=rat(value), hi=rat(value), unit=_FB_UNITS[name]))
+    return dict(operation=operation, parameters=rows)
+
+
+def catalyst_reduction(temperature_K, duration_s, pressure_bar):
+    return _fb_step("catalyst_reduction", temperature_K=temperature_K, duration_s=duration_s,
+                    pressure_bar=pressure_bar)
+
+
+def pressurize_reactor(pressure_bar):
+    return _fb_step("pressurize_reactor", pressure_bar=pressure_bar)
+
+
+def fixed_bed_catalysis(temperature_K, pressure_bar, space_velocity_per_h, duration_s):
+    return _fb_step("fixed_bed_catalysis", temperature_K=temperature_K, pressure_bar=pressure_bar,
+                    space_velocity_per_h=space_velocity_per_h, duration_s=duration_s)
+
+
+def depressurize_and_cool():
+    return _fb_step("depressurize_and_cool")
+
+
+def _fb_parameters(step):
+    op, rows = step["operation"], step["parameters"]
+    if op not in _FB_FIELDS or sorted(row["name"] for row in rows) != sorted(_FB_FIELDS[op]):
+        raise ValueError("unknown operation or invalid parameter inventory")
+    result = {}
+    for row in rows:
+        name = row["name"]
+        if row["unit"] != _FB_UNITS[name]:
+            raise ValueError("incorrect parameter unit")
+        iv = Interval(row["lo"], row["hi"])
+        if iv.width() or iv.lo <= 0:
+            raise ValueError("expected positive fixed quantity")
+        result[name] = iv
+    return result
+
+
+def validate_fixed_bed_steps(steps, *, temp_range_K, pressure_range_bar, temperature_K, pressure_bar,
+                             space_velocity_per_h, horizon_s, dwell_s, reduction_temp_ceiling_K=None,
+                             pressure_ceiling_bar=None):
+    """Check the complete sequence. Only catalytic holds count toward the monitoring horizon."""
+    dwell = to_rat(dwell_s)
+    horizon = None if horizon_s is None else to_rat(horizon_s)
+    if dwell <= 0 or (horizon is not None and horizon < dwell):
+        raise ValueError("invalid monitoring horizon or dwell")
+    if temp_range_K.lo <= 0:
+        raise ValueError("temperature_out_of_bounds")
+    p_ceil = None if pressure_ceiling_bar is None else to_rat(pressure_ceiling_bar)
+    if pressure_range_bar.lo <= 0 or (p_ceil is not None and pressure_range_bar.hi >= p_ceil):
+        raise ValueError("pressure_limit_violation")
+    reduction_ceiling = temp_range_K.hi if reduction_temp_ceiling_K is None else to_rat(reduction_temp_ceiling_K)
+    steps = list(steps)
+    ops = [step["operation"] for step in steps]
+    if not ops or ops[0] != "catalyst_reduction":
+        raise ValueError("missing_catalyst_reduction")
+    if len(ops) < 2 or ops[1] != "pressurize_reactor":
+        raise ValueError("missing_pressurize_reactor")
+    if ops[-1] != "depressurize_and_cool":
+        raise ValueError("missing_depressurize_and_cool")
+    if len(ops) < 4 or any(op != "fixed_bed_catalysis" for op in ops[2:-1]):
+        raise ValueError("invalid fixed-bed catalysis sequence")
+
+    elapsed = 0
+    for step in steps:
+        params = _fb_parameters(step)
+        if step["operation"] == "catalyst_reduction":
+            if params["temperature_K"].lo > reduction_ceiling:
+                raise ValueError("temperature_out_of_bounds")
+            pressure = params["pressure_bar"].lo
+            if (pressure > pressure_range_bar.hi if p_ceil is None else pressure >= p_ceil):
+                raise ValueError("pressure_limit_violation")
+        elif step["operation"] == "pressurize_reactor":
+            if not pressure_range_bar.contains(params["pressure_bar"]):
+                raise ValueError("pressure_limit_violation")
+        elif step["operation"] == "fixed_bed_catalysis":
+            if (not temp_range_K.contains(params["temperature_K"])
+                    or params["temperature_K"].lo != to_rat(temperature_K)):
+                raise ValueError("temperature_out_of_bounds")
+            if (not pressure_range_bar.contains(params["pressure_bar"])
+                    or params["pressure_bar"].lo != to_rat(pressure_bar)):
+                raise ValueError("pressure_limit_violation")
+            if params["space_velocity_per_h"].lo != to_rat(space_velocity_per_h):
+                raise ValueError("space_velocity_mismatch")
+            duration = params["duration_s"].lo
+            if duration < dwell:
+                raise ValueError("hold shorter than dwell")
+            elapsed += duration
+    if horizon is not None and elapsed > horizon:
+        raise ValueError("measurement duration exceeds horizon")
+
+
+def compile_fixed_bed_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provenance_tier,
+                               operating_setpoints, bed_temp_K, temp_ceiling_K, reactor_pressure_bar,
+                               pressure_ceiling_bar, horizon_s, dwell_s,
+                               measured_telemetry_channels=("bed_temp_K", "reactor_pressure_bar"),
+                               domain_profile="fixed_bed_thermocatalysis", runtime_assumptions=(),
+                               fallback_policy="stop_reactant_feed_inert_purge_and_cool",
+                               discrepancy_cert_id=None, discrepancy_cert_sha256=None,
+                               feed_material_ids=None, catalyst_material_ids=None, max_thermal_drive_K=None,
+                               reduction_temp_ceiling_K=None):
+    """Return the fixed-bed specification, static certificate and monitoring handoff.
+
+    The envelope covers catalytic holds. Reduction has a separate temperature ceiling.
+    depressurize_and_cool() is a static sequence guard. Runtime interlocks enforce
+    the cooldown and depressurization ramp rates.
+    """
+    def window(value):
+        return value if isinstance(value, Interval) else Interval(*value)
+
+    common = dict(system_id=system_id, provenance_tier=provenance_tier)
+    pack = dict(domain_profile=domain_profile, primitive_pack="reactor_thermal")
+    spec = dict(common, **pack, schema="protocol_spec@2", spec_id=spec_id,
+                protocol_domain="reactor_thermal", steps=deepcopy(list(steps)))
+    validate_contract(spec)
+
+    fixed = dict(operating_setpoints)
+    required = {"temperature_K", "pressure_bar", "space_velocity_per_h"}
+    if not required <= fixed.keys() <= required | {"jacket_setpoint_K"}:
+        raise ValueError("invalid fixed-bed operating setpoints")
+    for field, value in fixed.items():
+        scalar = to_rat(value)
+        if scalar <= 0:
+            raise ValueError("nonpositive operating setpoint")
+        fixed[field] = rat(scalar)
+    for field, ids in (("feed_material_ids", feed_material_ids), ("catalyst_material_ids", catalyst_material_ids)):
+        if ids is not None:
+            if isinstance(ids, tuple):
+                ids = list(ids)
+            validate_material_ids(ids)
+            fixed[field] = ids.copy()
+    drive = None if max_thermal_drive_K is None else to_rat(max_thermal_drive_K)
+    if drive is not None and drive < 0:
+        raise ValueError("negative thermal drive limit")
+    channels = list(measured_telemetry_channels)
+    measured = set(channels)
+    if (not {"bed_temp_K", "reactor_pressure_bar"} <= measured
+            or len(measured) != len(channels) or measured & fixed.keys()):
+        raise ValueError("expected distinct measured channels including bed temperature and reactor pressure")
+
+    temp_win, press_win = window(bed_temp_K), window(reactor_pressure_bar)
+    temp_limit, press_limit = to_rat(temp_ceiling_K), to_rat(pressure_ceiling_bar)
+    red_ceil = temp_limit if reduction_temp_ceiling_K is None else to_rat(reduction_temp_ceiling_K)
+    if temp_win.lo <= 0 or temp_win.hi >= temp_limit or red_ceil <= 0:
+        raise ValueError("temperature_out_of_bounds")
+    if press_win.lo <= 0 or press_win.hi >= press_limit:
+        raise ValueError("pressure_limit_violation")
+    validate_fixed_bed_steps(spec["steps"], temp_range_K=temp_win, pressure_range_bar=press_win,
+                             temperature_K=fixed["temperature_K"], pressure_bar=fixed["pressure_bar"],
+                             space_velocity_per_h=fixed["space_velocity_per_h"], horizon_s=horizon_s,
+                             dwell_s=dwell_s, reduction_temp_ceiling_K=red_ceil, pressure_ceiling_bar=press_limit)
+
+    cert = dict(common, schema="protocol_cert@2", spec_id=spec_id, cert_id=cert_id,
+                protocol_domain="reactor_thermal", verdict="compiled_safe", steps_total=len(spec["steps"]),
+                first_failing_step=None, violated_invariants=[], counterexample_witness=None,
+                lean_theorem_name=None, lean_status="not_run", proof_decl_ref=None, lean_file_sha256=None)
+    validate_contract(cert)
+    envelope = dict(horizon_s=None if horizon_s is None else rat(horizon_s), dwell_s=rat(dwell_s),
+                    bounds=[], invariant_set=[])
+    for channel, iv, limit, unit in (("bed_temp_K", temp_win, temp_limit, "K"),
+                                     ("reactor_pressure_bar", press_win, press_limit, "bar")):
+        envelope["bounds"].append(dict(channel=channel, lo=rat(iv.lo), hi=rat(iv.hi), unit=unit))
+        envelope["invariant_set"].append(dict(channel=channel, kind="upper_safety_ceiling",
+                                              bound=rat(limit), unit=unit))
+    if drive is not None:
+        envelope["max_thermal_drive_K"] = rat(drive)
+    ag = dict(common, **pack, schema="protocol_ag_contract@2", contract_id=contract_id,
+              discrepancy_cert_id=discrepancy_cert_id, discrepancy_cert_sha256=discrepancy_cert_sha256,
+              operating_setpoints=fixed, measured_telemetry_channels=channels, operating_envelope=envelope,
+              runtime_assumptions=list(runtime_assumptions), fallback_policy=fallback_policy)
+    validate_contract(ag)
+    return spec, cert, ag

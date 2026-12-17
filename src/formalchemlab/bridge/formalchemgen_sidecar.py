@@ -159,24 +159,45 @@ def _pressure_limit(row):
     return parse_rat(row["rhs"]) / abs(scale)
 
 
-def _barrier_gaps(requirements, limit):
+def _thermal_drive_limit(row):
+    """Recognize scaled reactor-to-coolant temperature differences in kelvin."""
+    terms = row["terms"]
+    if len(terms) != 2:
+        return None
+    (a, x), (b, y) = terms
+    scale = parse_rat(x)
+    if not scale or scale != -parse_rat(y):
+        return None
+    names = {name.rsplit(".", 1)[-1].lower() for name in (a, b)}
+    if names not in ({"t_k", "t_cool_k"}, {"t", "t_cool"}):
+        return None
+    return parse_rat(row["rhs"]) / abs(scale)
+
+
+def _barrier_gaps(requirements, *, max_dp_bar=None, max_thermal_drive_K=None):
     gaps = []
     for row in requirements:
-        required = _pressure_limit(row)
-        if required is None:
+        if (required := _pressure_limit(row)) is not None:
+            if max_dp_bar is None or parse_rat(max_dp_bar) > required:
+                gaps.append(dict(constraint_id=row["constraint_id"], required_max_dp_bar=canonical_rat(required),
+                                 max_transmembrane_dp_bar=max_dp_bar,
+                                 reason="missing_pressure_limit" if max_dp_bar is None else "pressure_limit_exceeded"))
+        elif (required := _thermal_drive_limit(row)) is not None:
+            if max_thermal_drive_K is None or parse_rat(max_thermal_drive_K) > required:
+                gaps.append(dict(constraint_id=row["constraint_id"], required_max_thermal_drive_K=canonical_rat(required),
+                                 max_thermal_drive_K=max_thermal_drive_K,
+                                 reason="missing_thermal_drive_limit" if max_thermal_drive_K is None
+                                 else "thermal_drive_limit_exceeded"))
+        else:
             gaps.append(dict(constraint_id=row["constraint_id"], reason="unsupported_barrier"))
-        elif limit is None or parse_rat(limit) > required:
-            gaps.append(dict(constraint_id=row["constraint_id"], required_max_dp_bar=canonical_rat(required),
-                             max_transmembrane_dp_bar=limit,
-                             reason="missing_pressure_limit" if limit is None else "pressure_limit_exceeded"))
     return gaps
 
 
-def _pair_evidence(feeds, electrodes, unmatched, cache):
+def _pair_evidence(feeds, solids, unmatched, cache):
     if not isinstance(cache, dict):
         raise ValueError("expected evidence cache keyed by pair_id")
     # Gen's unclassified IDs may play either role. Include new-new contacts as well.
-    pairs = {canonical_pair_id(a, b) for a, b in product(feeds | unmatched, electrodes | unmatched)
+    pairs = {canonical_pair_id(a, b) for a, b in product(feeds | unmatched, solids | unmatched)
              if a != b}
     rows = []
     for pair_id in sorted(pairs):
@@ -214,7 +235,9 @@ def reconcile_system_ref_with_protocol(system_ref, ag_contract, *, ledger=None, 
     fixed = ag_contract["operating_setpoints"]
     feeds = set(fixed.get("feed_material_ids", []))
     electrodes = set(fixed.get("electrode_material_ids", []))
-    unmatched = set(ref["material_ids"]) - feeds - electrodes
+    catalysts = set(fixed.get("catalyst_material_ids", []))
+    solids = electrodes | catalysts
+    unmatched = set(ref["material_ids"]) - feeds - solids
     mismatches = {}
     if not ref["material_ids"]:
         mismatches["undeclared_system_materials"] = True
@@ -224,9 +247,10 @@ def reconcile_system_ref_with_protocol(system_ref, ag_contract, *, ledger=None, 
         mismatches["unmatched_system_materials"] = sorted(unmatched)
     discharge = ref["assumption_discharge"]
     unresolved = {k: discharge[k] for k in _UNRESOLVED if discharge[k]}
-    limit = ag_contract["operating_envelope"].get("max_transmembrane_dp_bar")
-    gaps = _barrier_gaps(ref["barrier_requirements"], limit)
-    evidence = _pair_evidence(feeds, electrodes, unmatched, {} if evidence_cache is None else evidence_cache)
+    envelope = ag_contract["operating_envelope"]
+    gaps = _barrier_gaps(ref["barrier_requirements"], max_dp_bar=envelope.get("max_transmembrane_dp_bar"),
+                         max_thermal_drive_K=envelope.get("max_thermal_drive_K"))
+    evidence = _pair_evidence(feeds, solids, unmatched, {} if evidence_cache is None else evidence_cache)
     blocked = any(row["status"] == "falsified_at_conditions" for row in evidence)
     admissible = ref["claim_scope"] == _REVIEW and not (unresolved or mismatches or gaps or blocked)
     return dict(candidate, system_ref_id=ref["system_ref_id"], contract_id=ag_contract["contract_id"],

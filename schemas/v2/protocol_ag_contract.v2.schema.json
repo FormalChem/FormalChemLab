@@ -240,6 +240,12 @@
         "jacket_setpoint_K": {
           "$ref": "#/$defs/exact_rational"
         },
+        "pressure_bar": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "space_velocity_per_h": {
+          "$ref": "#/$defs/exact_rational"
+        },
         "feed_material_ids": {
           "type": "array",
           "minItems": 1,
@@ -250,6 +256,15 @@
           }
         },
         "electrode_material_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$"
+          }
+        },
+        "catalyst_material_ids": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -366,6 +381,9 @@
           }
         },
         "max_transmembrane_dp_bar": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "max_thermal_drive_K": {
           "$ref": "#/$defs/exact_rational"
         }
       },

@@ -128,11 +128,17 @@ def _domain_checks(name, record):
         env = record["operating_envelope"]
         if "max_transmembrane_dp_bar" in env and parse_rat(env["max_transmembrane_dp_bar"]) < 0:
             raise ValueError("negative transmembrane pressure limit")
-        for key in ("feed_material_ids", "electrode_material_ids"):
-            if key in record["operating_setpoints"]:
-                validate_material_ids(record["operating_setpoints"][key])
+        if "max_thermal_drive_K" in env and parse_rat(env["max_thermal_drive_K"]) < 0:
+            raise ValueError("negative thermal drive limit")
+        fixed = record["operating_setpoints"]
+        for key in ("feed_material_ids", "electrode_material_ids", "catalyst_material_ids"):
+            if key in fixed:
+                validate_material_ids(fixed[key])
+        for key in ("temperature_K", "jacket_setpoint_K", "pressure_bar", "space_velocity_per_h"):
+            if key in fixed and parse_rat(fixed[key]) <= 0:
+                raise ValueError("nonpositive operating setpoint")
         channels = record["measured_telemetry_channels"]
-        if set(channels).intersection(record["operating_setpoints"]):
+        if set(channels).intersection(fixed):
             raise ValueError("setpoints cannot stand in for telemetry")
 
 
@@ -389,11 +395,13 @@ FIELD_CONSUMERS = {
             "operating_envelope.cell_voltage_V.hi operating_envelope.cell_voltage_V.lo "
             "operating_envelope.cell_voltage_V.unit operating_envelope.dwell_s "
             "operating_envelope.horizon_s operating_envelope.invariant_set "
-            "operating_envelope.max_transmembrane_dp_bar "
+            "operating_envelope.max_transmembrane_dp_bar operating_envelope.max_thermal_drive_K "
             "operating_envelope.invariant_set.[].bound operating_envelope.invariant_set.[].channel "
             "operating_envelope.invariant_set.[].kind operating_envelope.invariant_set.[].unit "
             "operating_setpoints operating_setpoints.current_density_A_cm2 "
             "operating_setpoints.feed_material_ids operating_setpoints.electrode_material_ids "
+            "operating_setpoints.catalyst_material_ids operating_setpoints.pressure_bar "
+            "operating_setpoints.space_velocity_per_h "
             "operating_setpoints.feed_electrolyte operating_setpoints.jacket_setpoint_K "
             "operating_setpoints.temperature_K primitive_pack reactor_plan reactor_plan.cbf_budget "
             "reactor_plan.cbf_budget.actuator_bound_K reactor_plan.cbf_budget.cbf_margin "

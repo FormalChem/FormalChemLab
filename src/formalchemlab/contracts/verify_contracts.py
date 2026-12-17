@@ -14,7 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from ..core import obj_to_rat
+from ..core import canonical_rat, obj_to_rat
 from .migrate import migrate_v1_to_v2, recover_v1
 from .provenance import sha256_anchor
 from .registry import lint_registry, registry, validate_contract
@@ -327,6 +327,78 @@ def _verify_pulses(ec):
                  pulse, ec.chronopotentiometry("1/2", "10"), horizon_s="190")
 
 
+def _verify_fixed_bed(rt, sidecar):
+    catalyst = "CuMn_Al2O3"
+    fixed = dict(temperature_K=543, pressure_bar=90, space_velocity_per_h=35000)
+    options = dict(system_id="bed-demo", spec_id="bed-spec", cert_id="bed-cert", contract_id="bed-ag",
+                   provenance_tier="simulated_benchmark", operating_setpoints=fixed,
+                   feed_material_ids=["CO2", "H2"], catalyst_material_ids=[catalyst],
+                   bed_temp_K=(540, 550), temp_ceiling_K=560, reduction_temp_ceiling_K=673,
+                   reactor_pressure_bar=(85, 95), pressure_ceiling_bar=100, max_thermal_drive_K=20,
+                   horizon_s=120, dwell_s=30)
+    hold = rt.fixed_bed_catalysis(**fixed, duration_s=60)
+    steps = [rt.catalyst_reduction(673, 300, 1), rt.pressurize_reactor(90), hold, rt.depressurize_and_cool()]
+
+    def compile_bed(sequence=steps, **overrides):
+        return rt.compile_fixed_bed_protocol(sequence, **(options | overrides))
+
+    spec, cert, ag = compile_bed()
+    for record in (spec, cert, ag):
+        validate_contract(record, system_id=options["system_id"])
+    assert spec["protocol_domain"] == cert["protocol_domain"] == "reactor_thermal"
+    assert spec["steps"] == steps and cert["steps_total"] == len(steps)
+    assert cert["verdict"] == "compiled_safe" and cert["lean_status"] == "not_run"
+    assert ag["primitive_pack"] == spec["primitive_pack"] == "reactor_thermal"
+    assert ag["operating_setpoints"]["catalyst_material_ids"] == [catalyst]
+    envelope = ag["operating_envelope"]
+    assert envelope["max_thermal_drive_K"] == canonical_rat(20)
+    assert [b["channel"] for b in envelope["bounds"]] == ["bed_temp_K", "reactor_pressure_bar"]
+    assert [obj_to_rat(b["bound"]) for b in envelope["invariant_set"]] == [560, 100]
+
+    ref = dict(schema="system_ref@2", system_ref_id="fcg:" + "a" * 64, system_sha256="a" * 64,
+               spec_sha256="b" * 64, domain_tag="reactor_thermal", name="bed-demo", module_prefix="BedDemo",
+               required_theorems=[], screen_status="not_run", cert_status="not_run", producer_version="fixture",
+               material_ids=sorted(["CO2", "H2", catalyst]), compartments=["bed"],
+               barrier_requirements=[dict(constraint_id="drive", terms=[["bed.T_K", "2"], ["bed.T_cool_K", "-2"]],
+                                          rhs="40")],
+               assumption_discharge=dict(lean_assumptions=[], literature_conditions=[], default_fallbacks=[],
+                                         dropped_declarations=[], unmodeled_gaps=[]), claim_scope="partial_model_only")
+    reconcile = sidecar.reconcile_system_ref_with_protocol
+    result = reconcile(ref, ag)
+    assert result["material_mismatches"] == {} and result["barrier_gaps"] == []
+    assert {row["pair_id"] for row in result["incompatibility_evidence"]} == {
+        sidecar.canonical_pair_id(catalyst, feed) for feed in ("CO2", "H2")}
+    with_so2 = dict(ref, material_ids=sorted([*ref["material_ids"], "SO2"]))
+    for protocol in (ag, compile_bed(feed_material_ids=["CO2", "H2", "SO2"])[2]):
+        result = reconcile(with_so2, protocol)
+        assert "CuMn_Al2O3::SO2" in {row["pair_id"] for row in result["incompatibility_evidence"]}
+
+    def reject_bed(expected, sequence=steps, **overrides):
+        try:
+            compile_bed(sequence, **overrides)
+        except ValueError as error:
+            assert str(error) == expected, error
+            return
+        raise AssertionError("expected rejection: " + expected)
+
+    reject_bed("missing_catalyst_reduction", steps[1:])
+    reject_bed("missing_depressurize_and_cool", steps[:-1])
+    reject_bed("temperature_out_of_bounds", bed_temp_K=(540, 560))
+    reject_bed("temperature_out_of_bounds", bed_temp_K=(544, 550))
+    reject_bed("temperature_out_of_bounds", reduction_temp_ceiling_K=None)
+    reject_bed("pressure_limit_violation", reactor_pressure_bar=(85, 100))
+    reject_bed("hold shorter than dwell", dwell_s=61)
+    reject_bed("measurement duration exceeds horizon", [*steps[:-1], hold, steps[-1]], horizon_s=119)
+    for limit, reason in ((25, "thermal_drive_limit_exceeded"), (None, "missing_thermal_drive_limit")):
+        _, _, protocol = compile_bed(max_thermal_drive_K=limit)
+        assert reconcile(ref, protocol)["barrier_gaps"] == [
+            dict(constraint_id="drive", reason=reason, required_max_thermal_drive_K=canonical_rat(20),
+                 max_thermal_drive_K=None if limit is None else canonical_rat(limit))]
+    reject(dict(ag, operating_envelope=dict(envelope, max_thermal_drive_K=canonical_rat(-1))))
+    for key in ("pressure_bar", "space_velocity_per_h"):
+        reject(dict(ag, operating_setpoints={**ag["operating_setpoints"], key: canonical_rat(0)}))
+
+
 def wheel():
     with TemporaryDirectory() as tmp:
         run("uv", "build", "--wheel", "--out-dir", tmp, cwd=ROOT)
@@ -364,9 +436,12 @@ def wheel():
             "except ValueError:\n"
             "  bad=True\n"
             "assert bad\n"
-            "from formalchemlab.contracts.verify_contracts import _verify_pulses\n"
-            "_verify_pulses(ec)", cwd=tmp)
-        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, and electrochem_cell check passed")
+            "from formalchemlab.contracts.verify_contracts import _verify_fixed_bed, _verify_pulses\n"
+            "from formalchemlab.engines.protocols import reactor_thermal as rt\n"
+            "from formalchemlab.bridge import formalchemgen_sidecar as sidecar\n"
+            "_verify_pulses(ec)\n"
+            "_verify_fixed_bed(rt, sidecar)", cwd=tmp)
+        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, electrochem_cell and fixed-bed checks passed")
 
 
 def hygiene():
