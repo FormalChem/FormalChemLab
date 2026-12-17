@@ -282,6 +282,51 @@ def dag():
     print("DAG:", len(tuple(graph.static_order())), "modules, no cycles or forbidden imports")
 
 
+def _verify_pulses(ec):
+    fixed = dict(temperature_K="333", feed_electrolyte="1M_KOH")
+    channels = ("cell_voltage_V", "current_density_A_cm2")
+    options = dict(system_id="cell-demo", spec_id="pulse-spec", cert_id="pulse-cert",
+                   contract_id="pulse-ag", provenance_tier="simulated_benchmark",
+                   operating_setpoints=fixed, measured_telemetry_channels=channels,
+                   cell_voltage_V=("2.0", "3.8"), voltage_ceiling_V="4.2", horizon_s="180", dwell_s="10")
+    pulse = ec.pulsed_chronoamperometry("3.8", "70", "2.0", "20", "2")
+
+    def compile_pulse(step=pulse, *extra, **overrides):
+        steps = [ec.electrolyte_dosing("50"), ec.electrode_conditioning("60"),
+                 step, *extra, ec.safe_cell_shutdown()]
+        return ec.compile_protocol(steps, **(options | overrides))
+
+    spec, cert, ag = compile_pulse()
+    assert spec["steps"][2] == pulse and cert["verdict"] == "compiled_safe"
+    assert "current_density_A_cm2" not in ag["operating_setpoints"]
+    assert ag["measured_telemetry_channels"] == list(channels)
+    limits = ("0", "1")
+    _, cert, ag = compile_pulse(operating_setpoints=dict(fixed, current_density_A_cm2="1/2"),
+                                measured_telemetry_channels=("cell_voltage_V",), current_density_limits=limits)
+    assert cert["verdict"] == "compiled_safe"
+    assert ag["operating_setpoints"]["current_density_A_cm2"] == {"num": 1, "den": 2}
+
+    def reject_pulse(expected, *steps, **overrides):
+        try:
+            compile_pulse(*steps, **overrides)
+        except ValueError as error:
+            assert str(error) == expected, error
+            return
+        raise AssertionError("expected rejection: " + expected)
+
+    for window in (("2.0", "3.7"), ("2.5", "3.8"), ("-1.0", "3.8")):
+        reject_pulse("voltage_limit_violation", cell_voltage_V=window)
+    reject_pulse("degenerate_pulse_voltages", ec.pulsed_chronoamperometry("3.8", "70", "3.8", "20"))
+    for operating, regeneration in (("9", "20"), ("70", "9")):
+        reject_pulse("hold shorter than dwell", ec.pulsed_chronoamperometry("3.8", operating, "2.0", regeneration))
+    for cycles in ("3/2", "0"):
+        reject_pulse("expected positive integer cycles", ec.pulsed_chronoamperometry("3.8", "70", "2.0", "20", cycles))
+    reject_pulse("measurement duration exceeds horizon", horizon_s="179")
+    reject_pulse("current_density_limits requires fixed current_density_A_cm2", current_density_limits=limits)
+    reject_pulse("invalid operating setpoints for measurement sequence",
+                 pulse, ec.chronopotentiometry("1/2", "10"), horizon_s="190")
+
+
 def wheel():
     with TemporaryDirectory() as tmp:
         run("uv", "build", "--wheel", "--out-dir", tmp, cwd=ROOT)
@@ -318,7 +363,9 @@ def wheel():
             "cell_voltage_V=('1.1', '1.9'), voltage_ceiling_V='2.2', horizon_s='200', dwell_s='30')\n"
             "except ValueError:\n"
             "  bad=True\n"
-            "assert bad", cwd=tmp)
+            "assert bad\n"
+            "from formalchemlab.contracts.verify_contracts import _verify_pulses\n"
+            "_verify_pulses(ec)", cwd=tmp)
         print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, and electrochem_cell check passed")
 
 

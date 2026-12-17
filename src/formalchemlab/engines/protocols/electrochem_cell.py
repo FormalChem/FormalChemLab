@@ -8,12 +8,16 @@ from formalchemlab.core.intervals import Interval
 from formalchemlab.core.rationals import canonical_rat as rat, parse_rat as q
 
 _UNITS = {"volume_mL": "mL", "duration_s": "s", "cell_voltage_V": "V",
+          "operating_voltage_V": "V", "operating_duration_s": "s",
+          "regeneration_voltage_V": "V", "regeneration_duration_s": "s", "cycles": "1",
           "current_density_A_cm2": "A/cm^2", "frequency_Hz": "Hz", "scan_rate_V_s": "V/s"}
 _FIELDS = {
     "electrolyte_dosing": ("volume_mL",),
     "electrode_conditioning": ("duration_s",),
     "lsv_polarization": ("cell_voltage_V", "scan_rate_V_s"),
     "chronopotentiometry": ("current_density_A_cm2", "duration_s"),
+    "pulsed_chronoamperometry": ("operating_voltage_V", "operating_duration_s",
+                                 "regeneration_voltage_V", "regeneration_duration_s", "cycles"),
     "eis_sweep": ("frequency_Hz",),
     "safe_cell_shutdown": (),
 }
@@ -45,6 +49,16 @@ def chronopotentiometry(current_density_A_cm2, duration_s):
                  duration_s=duration_s)
 
 
+def pulsed_chronoamperometry(operating_voltage_V, operating_duration_s,
+                             regeneration_voltage_V, regeneration_duration_s, cycles=1):
+    return _step("pulsed_chronoamperometry",
+                 operating_voltage_V=operating_voltage_V,
+                 operating_duration_s=operating_duration_s,
+                 regeneration_voltage_V=regeneration_voltage_V,
+                 regeneration_duration_s=regeneration_duration_s,
+                 cycles=cycles)
+
+
 def eis_sweep(low_Hz, high_Hz):
     return _step("eis_sweep", frequency_Hz=Interval(low_Hz, high_Hz))
 
@@ -67,13 +81,15 @@ def _parameters(step):
         if name in ("cell_voltage_V", "frequency_Hz"):
             if not iv.width() or (name == "frequency_Hz" and iv.lo <= 0):
                 raise ValueError("invalid sweep range")
+        elif name == "cycles" and (iv.lo.denominator != 1 or iv.lo < 1):
+            raise ValueError("expected positive integer cycles")
         elif iv.width() or (name != "current_density_A_cm2" and iv.lo <= 0):
             raise ValueError("expected positive fixed quantity")
         result[name] = iv
     return result
 
 
-def validate_steps(steps, *, voltage_range, current_density_A_cm2, horizon_s, dwell_s):
+def validate_steps(steps, *, voltage_range, current_density_A_cm2=None, horizon_s, dwell_s):
     """Validate one dosing/conditioning cycle with one or more measurement steps.
 
     Horizon covers the monitored hold, excluding preparation and shutdown.
@@ -89,8 +105,8 @@ def validate_steps(steps, *, voltage_range, current_density_A_cm2, horizon_s, dw
         raise ValueError("unconditioned_cell_operation")
     if ops[-1] != "safe_cell_shutdown":
         raise ValueError("missing_safe_shutdown")
-    if len(ops) < 4 or any(op not in ("chronopotentiometry", "lsv_polarization", "eis_sweep")
-                           for op in ops[2:-1]):
+    measurements = ("chronopotentiometry", "pulsed_chronoamperometry", "lsv_polarization", "eis_sweep")
+    if len(ops) < 4 or any(op not in measurements for op in ops[2:-1]):
         raise ValueError("invalid cell measurement sequence")
     elapsed = 0
     for step in steps:
@@ -99,8 +115,22 @@ def validate_steps(steps, *, voltage_range, current_density_A_cm2, horizon_s, dw
             if not voltage_range.contains(params["cell_voltage_V"]):
                 raise ValueError("voltage_limit_violation")
             elapsed += params["cell_voltage_V"].width() / params["scan_rate_V_s"].lo
+        if step["operation"] == "pulsed_chronoamperometry":
+            operating = params["operating_voltage_V"]
+            regeneration = params["regeneration_voltage_V"]
+            if (voltage_range.lo < 0 or not voltage_range.contains(operating)
+                    or not voltage_range.contains(regeneration)):
+                raise ValueError("voltage_limit_violation")
+            if operating.lo == regeneration.lo:
+                raise ValueError("degenerate_pulse_voltages")
+            operating_s = params["operating_duration_s"].lo
+            regeneration_s = params["regeneration_duration_s"].lo
+            if operating_s < dwell or regeneration_s < dwell:
+                raise ValueError("hold shorter than dwell")
+            elapsed += params["cycles"].lo * (operating_s + regeneration_s)
         if "current_density_A_cm2" in params:
-            if params["current_density_A_cm2"].lo != q(current_density_A_cm2):
+            if (current_density_A_cm2 is None
+                    or params["current_density_A_cm2"].lo != q(current_density_A_cm2)):
                 raise ValueError("current_density_limit_violation")
             duration = params["duration_s"].lo
             if duration < dwell:
@@ -121,6 +151,9 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
     """Return (spec, certificate, handoff) after successful static checks only.
 
     Supply limits and voltage windows as (lo, hi) pairs or core intervals.
+    cell_voltage_V defines the allowed voltage envelope, not a time trajectory.
+    current_density_A_cm2 is optional only for potentiostatic protocols with
+    pulsed_chronoamperometry and no chronopotentiometry.
     Fixed setpoints are assumptions, never inferred measurements.
     """
     def window(value):
@@ -131,9 +164,15 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
     spec = dict(common, **pack, schema="protocol_spec@2", spec_id=spec_id,
                 protocol_domain="electrochem_cell", steps=deepcopy(list(steps)))
     validate_contract(spec)
+    has_galvanostatic = any(s["operation"] == "chronopotentiometry" for s in spec["steps"])
+    has_pulse = any(s["operation"] == "pulsed_chronoamperometry" for s in spec["steps"])
     fixed = dict(operating_setpoints)
-    if set(fixed) != {"current_density_A_cm2", "temperature_K", "feed_electrolyte"}:
-        raise ValueError("expected a fixed current density, temperature and feed")
+    required = {"temperature_K", "feed_electrolyte"}
+    allowed = required | {"current_density_A_cm2"}
+    if not has_pulse or has_galvanostatic:
+        required = allowed
+    if not required <= fixed.keys() <= allowed:
+        raise ValueError("invalid operating setpoints for measurement sequence")
     for field, ids in (("feed_material_ids", feed_material_ids),
                        ("electrode_material_ids", electrode_material_ids)):
         if ids is not None:
@@ -144,17 +183,24 @@ def compile_protocol(steps, *, system_id, spec_id, cert_id, contract_id, provena
     dp_limit = None if max_transmembrane_dp_bar is None else q(max_transmembrane_dp_bar)
     if dp_limit is not None and dp_limit < 0:
         raise ValueError("negative transmembrane pressure limit")
-    current, temp = q(fixed["current_density_A_cm2"]), q(fixed["temperature_K"])
-    if current_density_limits is not None and not window(current_density_limits).contains(current):
-        raise ValueError("current_density_limit_violation")
+    if "current_density_A_cm2" in fixed:
+        current = q(fixed["current_density_A_cm2"])
+        if current_density_limits is not None and not window(current_density_limits).contains(current):
+            raise ValueError("current_density_limit_violation")
+        fixed["current_density_A_cm2"] = rat(current)
+    else:
+        current = None
+        if current_density_limits is not None:
+            raise ValueError("current_density_limits requires fixed current_density_A_cm2")
+    temp = q(fixed["temperature_K"])
     if temp <= 0 or (temperature_limits_K is not None and not window(temperature_limits_K).contains(temp)):
         raise ValueError("temperature_out_of_bounds")
-    fixed.update(current_density_A_cm2=rat(current), temperature_K=rat(temp))
+    fixed["temperature_K"] = rat(temp)
     channels = list(measured_telemetry_channels)
     if "cell_voltage_V" not in channels or len(set(channels)) != len(channels) or set(channels) & fixed.keys():
         raise ValueError("expected distinct measured channels including cell voltage")
     voltage = window(cell_voltage_V)
-    if voltage.hi >= q(voltage_ceiling_V):
+    if (has_pulse and voltage.lo < 0) or voltage.hi >= q(voltage_ceiling_V):
         raise ValueError("voltage_limit_violation")
     validate_steps(spec["steps"], voltage_range=voltage, current_density_A_cm2=current,
                    horizon_s=horizon_s, dwell_s=dwell_s)
