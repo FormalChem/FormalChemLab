@@ -6,6 +6,8 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from copy import deepcopy
 from fractions import Fraction
 from graphlib import TopologicalSorter
@@ -245,7 +247,9 @@ def matrix(fixtures, ag):
 
 
 def dag():
-    allowed = {"core": set(), "contracts": {"core"}, "assumptions": {"core", "contracts"},
+    facade = {"core", "contracts", "assumptions", "bridge", "engines", "adapters"}
+    allowed = {None: facade, "cli": facade, "__main__": {"cli"},
+               "core": set(), "contracts": {"core"}, "assumptions": {"core", "contracts"},
                "bridge": {"core", "contracts", "assumptions"},
                "engines": {"core", "contracts", "assumptions"},
                "adapters": {"core", "contracts"}}
@@ -271,7 +275,11 @@ def dag():
             for target in targets:
                 root = target.split(".")[0]
                 if root == "formalchemlab":
-                    assert target in modules and "." in target, (name, target)
+                    if target == "formalchemlab":
+                        assert layer == "cli", (name, target)
+                        deps.add(target)
+                        continue
+                    assert target in modules, (name, target)
                     dest = target.split(".")[1]
                     assert dest == layer or dest in allowed[layer], (name, target)
                     if target != name:
@@ -398,6 +406,79 @@ def _verify_fixed_bed(rt, sidecar):
     for key in ("pressure_bar", "space_velocity_per_h"):
         reject(dict(ag, operating_setpoints={**ag["operating_setpoints"], key: canonical_rat(0)}))
 
+    return ref
+
+
+def _verify_cli(lab, main, ref):
+    expected = {
+        "__version__", "Interval", "canonical_rat", "obj_to_rat", "SchemaRegistry",
+        "validate_contract", "migrate_v1_to_v2", "recover_v1", "sha256_anchor", "AssumptionLedger",
+        "ChemlibCatalog", "reconcile_system_ref_with_protocol", "canonical_pair_id",
+        "emit_assumption_ledger", "read_assumption_ledger", "emit_discovery_feedback",
+        "read_discovery_feedback", "electrochem_cell", "reactor_thermal", "synthesis_xdl",
+        "compile_electrochem_protocol", "compile_fixed_bed_protocol",
+    }
+    assert Path(lab.__file__).resolve().parent == Path.cwd() / "formalchemlab"
+    assert expected <= set(lab.__all__) and all(hasattr(lab, key) for key in lab.__all__)
+    assert lab.compile_electrochem_protocol is lab.electrochem_cell.compile_protocol
+    assert lab.compile_fixed_bed_protocol is lab.reactor_thermal.compile_fixed_bed_protocol
+
+    def invoke(*args):
+        with redirect_stdout(StringIO()) as output:
+            assert main([*args, "--json"]) == 0
+        return json.loads(output.getvalue())
+
+    def invoke_text(*args):
+        with redirect_stdout(StringIO()) as output:
+            assert main(list(args)) == 0
+        return output.getvalue()
+
+    def expect_fail(*args):
+        with redirect_stderr(StringIO()) as errors:
+            assert main(list(args)) == 1
+        return errors.getvalue()
+
+    info = invoke("info")
+    assert info["version"] == lab.__version__ == "2.0.0"
+    assert info["schemas"] == {"@1": 14, "@2": 11, "total": 25} and info["chemlib_modules"] == 521
+    assert "FormalChemLab 2.0.0" in invoke_text("info")
+    for domain in ("electrochem", "pulsed", "fixed-bed"):
+        result = invoke("demo-protocol", "--domain", domain, "--out", domain)
+        assert (result["verdict"] == "compiled_safe" and result["lean_status"] == "not_run"
+                and result["provenance_tier"] == "simulated_benchmark" and result["rejected_fault"])
+        human = invoke_text("demo-protocol", "--domain", domain)
+        assert "provenance: simulated_benchmark" in human and "Lean: not_run" in human
+        for name in ("protocol_spec", "protocol_cert", "protocol_ag_contract"):
+            assert invoke("validate", f"{domain}/{name}.json")["schema"] == name + "@2"
+    assert "system mismatch" in expect_fail("validate", "fixed-bed/protocol_cert.json", "--system-id", "wrong-sys")
+    Path("ref.json").write_text(json.dumps(ref))
+    assert invoke("validate", "ref.json")["source"] == "FormalChemGen"
+    Path("bad_ref.json").write_text(json.dumps({**ref, "claim_scope": "invalid_scope"}))
+    assert "error:" in expect_fail("validate", "bad_ref.json")
+    report = invoke("reconcile", "ref.json", "fixed-bed/protocol_ag_contract.json")
+    assert not report["material_mismatches"] and not report["barrier_gaps"]
+    assert len(report["incompatibility_evidence"]) == 2
+    Path("invalid.json").write_text("{")
+    assert "error:" in expect_fail("validate", "invalid.json")
+    # Exercise v1 validate --system-id rejection and v1 -> v2 migration (plain, linked, and invalid tier).
+    legacy_data = json.loads((Path(lab.__file__).resolve().parent / "contracts/legacy_fixtures.json").read_text())
+    v1_task = legacy_data["discrimination_task@1"]
+    Path("v1_task.json").write_text(json.dumps(v1_task))
+    assert "has no system_id" in expect_fail("validate", "v1_task.json", "--system-id", "sys-demo")
+    migrated_task = invoke("migrate", "v1_task.json", "--system-id", "sys-demo", "--provenance-tier", "wet_lab")
+    assert migrated_task["schema"] == "falsification_oed@2" and lab.recover_v1(migrated_task) == v1_task
+    assert "invalid provenance_tier" in expect_fail(
+        "migrate", "v1_task.json", "--system-id", "sys-demo", "--provenance-tier", "bogus")
+    v1_ag = legacy_data["protocol_ag_contract@1"]
+    Path("v1_ag.json").write_text(json.dumps(v1_ag))
+    assert "invalid provenance_tier" in expect_fail(
+        "migrate", "v1_ag.json", "--system-id", "sys-demo", "--provenance-tier", "bogus")
+    err_unlinked = expect_fail("migrate", "v1_ag.json", "--system-id", "sys-demo", "--provenance-tier", "wet_lab")
+    assert "--discrepancy-cert-sha256" in err_unlinked and len(err_unlinked) < 300
+    migrated_ag = invoke("migrate", "v1_ag.json", "--system-id", "sys-demo", "--provenance-tier", "wet_lab",
+                         "--discrepancy-cert-sha256", "c" * 64)
+    assert migrated_ag["schema"] == "protocol_ag_contract@2" and lab.recover_v1(migrated_ag) == v1_ag
+
 
 def wheel():
     with TemporaryDirectory() as tmp:
@@ -436,12 +517,14 @@ def wheel():
             "except ValueError:\n"
             "  bad=True\n"
             "assert bad\n"
-            "from formalchemlab.contracts.verify_contracts import _verify_fixed_bed, _verify_pulses\n"
+            "import formalchemlab as lab\n"
+            "from formalchemlab.cli import main\n"
+            "from formalchemlab.contracts.verify_contracts import _verify_cli, _verify_fixed_bed, _verify_pulses\n"
             "from formalchemlab.engines.protocols import reactor_thermal as rt\n"
             "from formalchemlab.bridge import formalchemgen_sidecar as sidecar\n"
             "_verify_pulses(ec)\n"
-            "_verify_fixed_bed(rt, sidecar)", cwd=tmp)
-        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, electrochem_cell and fixed-bed checks passed")
+            "_verify_cli(lab, main, _verify_fixed_bed(rt, sidecar))", cwd=tmp)
+        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, public API and CLI checks passed")
 
 
 def hygiene():
@@ -452,12 +535,21 @@ def hygiene():
         text = path.read_text()
         assert not re.search(r"[\u3400-\u9fff\uf900-\ufaff]", text), path
         assert not any(prefix in text for prefix in local), path
-    assert not run("git", "status", "--short", "--", "modules/", "lean/", "docs/",
-                   "GOVERNANCE.md", "DECISION_MAKING.md", "README.md", "ROADMAP.md",
-                   "roadmap/", "review/", cwd=ROOT)
+    docs = [
+        p for p in (ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "ROADMAP.md",
+                    ROOT / "GOVERNANCE.md", ROOT / "DECISION_MAKING.md",
+                    ROOT / "CONTRIBUTING.md", ROOT / "AI-POLICY.md") if p.exists()
+    ]
+    for folder in ("docs", "roadmap", "review"):
+        if (ROOT / folder).is_dir():
+            docs.extend(sorted((ROOT / folder).rglob("*.md")))
+    for path in docs:
+        text = path.read_text()
+        assert not any(prefix in text for prefix in local), path
+    assert not run("git", "status", "--short", "--", "modules/", "lean/", cwd=ROOT)
     assert not any((ROOT / name).exists() for name in ("build", "dist"))
     assert not list(ROOT.glob("*.egg-info"))
-    print("Hygiene:", len(paths), "files, protected paths clean")
+    print("Hygiene:", len(paths) + len(docs), "files, protected paths clean")
 
 
 def main():

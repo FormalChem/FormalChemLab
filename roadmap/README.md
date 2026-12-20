@@ -1,8 +1,13 @@
 # FormalChemLab Thematic Research Roadmap
 
-This directory maintains the **human-steered thematic research roadmap** of **FormalChemLab**. It complements the sequential `Module 0` through `Module 5` foundation overview in [ROADMAP.md](../ROADMAP.md) by organizing post-v1.0 research directions, empirical limits, engineering evaluations, and upstream integration tracks into durable thematic documents.
+This directory maintains the **human-steered thematic research roadmap** of **FormalChemLab**. It complements the sequential `Module 0` through `Module 5` foundation overview and the `v2.0.0` release record in [ROADMAP.md](../ROADMAP.md) by organizing post-v1.0 research directions, empirical limits, engineering evaluations, and upstream integration tracks into durable thematic documents.
 
-Where [ROADMAP.md](../ROADMAP.md) records the linear construction of the six v1.0 foundational stages, `roadmap/` tracks the open scientific and verification questions exposed by those prototypes and defines concrete acceptance gates for post-v1.0 work.
+Where [ROADMAP.md](../ROADMAP.md) records the linear construction of the six v1.0 foundational stages and the completed `v2.0.0` package release, `roadmap/` tracks the open scientific and verification questions exposed by those prototypes and defines concrete acceptance gates for subsequent work.
+
+## Current Release Status
+
+- **`v2.0.0` (current)** — The unified `formalchemlab` package, `25` JSON schemas (`14` frozen `@1` + `11` additive `@2`), the `formalchemlab` CLI, cross-domain protocol compilers (`electrochem_cell` including pulsed operation, `reactor_thermal` including fixed-bed protocols, `synthesis_xdl`), and zero-coupling `FormalChemGen` sidecar reconciliation have landed. See [docs/architecture_v2.0.md](../docs/architecture_v2.0.md) and [docs/quickstart.md](../docs/quickstart.md).
+- **`v1.0.0`** — The six foundational modules (`Module 0` through `Module 5`) are complete, audited, and reproducible on CPU. See [ROADMAP.md](../ROADMAP.md) and [docs/README.md](../docs/README.md).
 
 ---
 
@@ -10,7 +15,7 @@ Where [ROADMAP.md](../ROADMAP.md) records the linear construction of the six v1.
 
 | Track | Status | Target Milestones | Document |
 | :--- | :--- | :--- | :--- |
-| **Verified Feasibility Prototypes & Composition** | `completed-v1.0 + active-post-v1.0` | Lakefile/toolchain standardization evaluation; expanded open-license wet-lab benchmarks (`<= 300 KB`); end-to-end M1–M5 sidecar composition | [verified-feasibility-prototypes.md](./verified-feasibility-prototypes.md) |
+| **Verified Feasibility Prototypes & Composition** | `completed-v1.0 + active-post-v1.0` | Lakefile/toolchain standardization evaluation; expanded open-license wet-lab benchmarks (`<= 300 KB`); end-to-end M1–M5 sidecar composition; `v2.0.0` unified package, CLI, `@2` contracts, and cross-domain protocol compilers delivered | [verified-feasibility-prototypes.md](./verified-feasibility-prototypes.md) |
 | **Observability & Non-Identifiability** | `active-planning` | Machine-checked impossibility witnesses in Lean 4; sparse exact-rational Farkas infeasibility certificates; finite-sample anytime-valid detection lower bounds | [observability-and-non-identifiability.md](./observability-and-non-identifiability.md) |
 | **Upstream `Chemlib` `v0.5` Integration** | `staged-awaiting-upstream-v0.5` | Dual-version provenance mapping (`ChemPaperLib` `v0.4` -> `Chemlib` / `ChemlibAlpha` `v0.5`); optional `@FormalChem/chemlib` Lake evaluation for new prototypes | [chemlib-v05-integration.md](./chemlib-v05-integration.md) |
 
@@ -34,7 +39,7 @@ AI-assisted contributors may draft prototypes, proofs, or documentation aligned 
 
 ### How Thematic Tracks Relate to `ROADMAP.md`
 
-- [ROADMAP.md](../ROADMAP.md) is the chronological record of the completed v1.0 foundation (`Module 0` through `Module 5`), documenting how FormalChemLab built its decoupled Python-rational / Lean 4 kernel architecture one module at a time.
+- [ROADMAP.md](../ROADMAP.md) is the chronological record of the completed v1.0 foundation (`Module 0` through `Module 5`) and the completed `v2.0.0` unified package release, documenting how FormalChemLab built its decoupled Python-rational / Lean 4 kernel architecture one module at a time.
 - `roadmap/` is the living, human-owned post-v1.0 planning layer. Each track synthesizes verified empirical boundaries from existing `FIDELITY_REVIEW.md` audits into scoped engineering and research milestones with explicit acceptance criteria and non-goals.
 - When a post-v1.0 milestone is approved for implementation under [DECISION_MAKING.md](../DECISION_MAKING.md), it must preserve backward compatibility with the six immutable Module 0 `@1` schemas and the standalone reproducibility of `Modules 1–5`.
 
@@ -52,6 +57,9 @@ Any pull request or technical proposal targeting a track in this directory must 
 
 ## Related Repository Entry Points
 
-- [README.md](../README.md) — Top-level repository overview, v1.0 module matrix, and normative `@1` JSON schema contracts
-- [ROADMAP.md](../ROADMAP.md) — Sequential `Module 0` through `Module 5` foundation roadmap
+- [README.md](../README.md) — Top-level `v2.0.0` overview, quickstart, contract surface, and `v1.0` module summary
+- [ROADMAP.md](../ROADMAP.md) — `v2.0.0` release record and sequential `Module 0` through `Module 5` foundation roadmap
+- [docs/README.md](../docs/README.md) — Documentation hub and `v1.0` milestone archive
+- [docs/architecture_v2.0.md](../docs/architecture_v2.0.md) — `v2.0.0` package layering, 25-schema registry, protocol compilers, and verification contract
+- [docs/quickstart.md](../docs/quickstart.md) — CLI and Python API walkthrough
 - [docs/m0_baseline.md](../docs/m0_baseline.md) — Module 0 landscape audit and immutable core sidecar schemas
