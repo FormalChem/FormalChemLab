@@ -2,7 +2,20 @@
 
 FormalChemLab is developed sequentially — one foundational module at a time. Each module combines (a) a source-verified technical baseline and (b) a minimal, reproducible prototype grounded in real experimental or physical benchmark data before advancing to the next module.
 
-All six foundational stages below (`Module 0` through `Module 5`) are **completed (v1.0 milestone)**; audited theorem counts, normative `@1` JSON schemas, and CPU reproduction commands are summarized in [README.md](./README.md). Post-v1.0 research and engineering tracks are maintained under [roadmap/README.md](./roadmap/README.md).
+All six foundational stages below (`Module 0` through `Module 5`) are **completed (v1.0 milestone)**, and the unified package release **`v2.0.0`** is also complete. Audited theorem counts, the 25-schema contract surface, and CPU reproduction commands are summarized in [README.md](./README.md). Post-v1.0 and `v2.0.0` research and engineering tracks are maintained under [roadmap/README.md](./roadmap/README.md).
+
+## v2.0.0: Unified Package & Cross-Domain Protocols (Completed)
+
+The `v2.0.0` release packages the experimental verification bridge into a single installable distribution (`formalchemlab`) while keeping the frozen `v1.0.0` module suite and its `@1` schemas unchanged:
+
+- **Unified Python package and CLI** — `44` modules across `core`, `contracts`, `assumptions`, `bridge`, `engines`, `adapters`, and the `cli` facade (stdlib-only outside `contracts`, which imports `jsonschema`); the `formalchemlab` command provides `info`, `validate`, `migrate`, `demo-protocol`, and `reconcile`.
+- **Contract registry** — `25` Draft 2020-12 JSON schemas: `14` frozen `@1` schemas byte-identical to `v1.0.0` plus `11` additive `@2` schemas with canonical reduced-integer rational encoding and lossless `migrate_v1_to_v2` / `recover_v1`.
+- **Protocol-as-proof compilers** — `electrochem_cell` including dual-potential `pulsed_chronoamperometry`, `reactor_thermal` including `compile_fixed_bed_protocol` with symmetric `max_thermal_drive_K` and `catalyst_material_ids`, and `synthesis_xdl`.
+- **`FormalChemGen` sidecar bridge** — validation of `system_ref@2`, `experiment_observation@2`, `discovery_feedback@2`, and `protocol_ag_contract@2`; structural reconciliation via `reconcile_system_ref_with_protocol`; OpenAlex pair counter-evidence collection; and the pinned `521`-module `ChemlibCatalog`.
+- **Lean 4 `v4.36.0` bridge and verification** — dual-target `lean/` package (`FormalChemLab` and `FormalChemLabControl`), Lean instance verifier, and the repository verification entry point `uv run python -B -m formalchemlab.contracts.verify_contracts`.
+- **Status**: Completed (`v2.0.0`) — see [README.md](./README.md), [docs/quickstart.md](./docs/quickstart.md), and [docs/architecture_v2.0.md](./docs/architecture_v2.0.md).
+
+## v1.0.0 Foundation Modules (Completed)
 
 ## Module 0: Focused Baseline Landscape
 - Audit existing work across formal methods for experimental chemistry, self-driving labs (SDLs), verified interval arithmetic / validated numerics (Lean 4, Coq, KeYmaera X, SymLean), and formal experimental protocol languages (e.g., XDL, Autoprotocol).

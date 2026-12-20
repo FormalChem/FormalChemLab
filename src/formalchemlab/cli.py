@@ -1,0 +1,208 @@
+"""Command-line access to contract validation and static protocol compilation."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import __version__
+from .bridge import ChemlibCatalog, read_system_ref_v2, reconcile_system_ref_with_protocol
+from .contracts import migrate_v1_to_v2, sha256_anchor, validate_contract
+from .contracts.registry import registry
+from .engines.protocols import electrochem_cell as ec, reactor_thermal as rt
+
+
+def _unique_fields(items):
+    record = dict(items)
+    if len(record) != len(items):
+        raise ValueError("duplicate JSON field")
+    return record
+
+
+def _invalid_number(token):
+    raise ValueError(f"invalid JSON number: {token}")
+
+
+def _load(path):
+    record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields,
+                        parse_constant=_invalid_number)
+    if not isinstance(record, dict):
+        raise ValueError("expected a JSON object")
+    return record
+
+
+def _json(data):
+    return json.dumps(data, indent=2, allow_nan=False)
+
+
+def _write(path, data):
+    path.write_text(_json(data) + "\n", encoding="utf-8")
+
+
+def _info(args):
+    schemas = registry().schemas
+    counts = {v: sum(name.endswith(v) for name in schemas) for v in ("@1", "@2")}
+    modules = len(ChemlibCatalog().modules)
+    domains = ["electrochem_cell", "reactor_thermal", "synthesis_xdl"]
+    return (dict(version=__version__, schemas={**counts, "total": len(schemas)},
+                 chemlib_modules=modules, protocol_domains=domains),
+            f"FormalChemLab {__version__}\nSchemas: {counts['@1']} @1 + {counts['@2']} @2 = {len(schemas)}\n"
+            f"Pinned Chemlib modules: {modules}\nProtocol domains: {', '.join(domains)}")
+
+
+def _validate(args):
+    record = _load(args.path)
+    source = "FormalChemLab"
+    if record.get("schema") == "system_ref@2":
+        read_system_ref_v2(record)
+        if args.system_id is not None:
+            raise ValueError("external system_ref@2 has system_ref_id, no system_id")
+        source = "FormalChemGen"
+    else:
+        validate_contract(record, system_id=args.system_id)
+        if args.system_id is not None and record["schema"].endswith("@1"):
+            raise ValueError(f"{record['schema']} has no system_id field; omit --system-id for v1 contracts")
+    digest = sha256_anchor(record)
+    return (dict(status="valid", schema=record["schema"], source=source, sha256=digest),
+            f"Valid {source} {record['schema']}\nSHA256 (canonical JSON): {digest}")
+
+
+def _migrate(args):
+    allowed_tiers = set(registry().schemas["assumption_ledger@2"]["properties"]["provenance_tier"]["enum"])
+    if args.provenance_tier not in allowed_tiers:
+        raise ValueError(f"invalid provenance_tier {args.provenance_tier!r}; expected one of {sorted(allowed_tiers)}")
+    raw = _load(args.path)
+    schema_name = raw.get("schema")
+    if schema_name in ("protocol_ag_contract@1", "fallback_event@1"):
+        if raw.get("discrepancy_cert_id") is not None and args.discrepancy_cert_sha256 is None:
+            raise ValueError(f"{schema_name} has non-null discrepancy_cert_id; pass --discrepancy-cert-sha256")
+        if raw.get("discrepancy_cert_id") is None and args.discrepancy_cert_sha256 is not None:
+            raise ValueError(f"{schema_name} has null discrepancy_cert_id; omit --discrepancy-cert-sha256")
+    if schema_name == "fallback_event@1":
+        if raw.get("ag_contract_id") is not None and args.ag_contract_sha256 is None:
+            raise ValueError("fallback_event@1 has non-null ag_contract_id; pass --ag-contract-sha256")
+        if raw.get("ag_contract_id") is None and args.ag_contract_sha256 is not None:
+            raise ValueError("fallback_event@1 has null ag_contract_id; omit --ag-contract-sha256")
+    record = migrate_v1_to_v2(
+        raw,
+        system_id=args.system_id,
+        provenance_tier=args.provenance_tier,
+        discrepancy_cert_sha256=args.discrepancy_cert_sha256,
+        ag_contract_sha256=args.ag_contract_sha256,
+    )
+    validate_contract(record, system_id=args.system_id)
+    if args.out:
+        _write(args.out, record)
+        return record, f"Wrote {record['schema']} to {args.out}"
+    return record, _json(record)
+
+
+def _demo_inputs(domain):
+    if domain == "fixed-bed":
+        fixed = dict(temperature_K=543, pressure_bar=90, space_velocity_per_h=35000)
+        steps = [rt.catalyst_reduction(673, 300, 1), rt.pressurize_reactor(90),
+                 rt.fixed_bed_catalysis(**fixed, duration_s=60), rt.depressurize_and_cool()]
+        options = dict(system_id="bed-demo", operating_setpoints=fixed,
+                       feed_material_ids=["CO2", "H2"], catalyst_material_ids=["CuMn_Al2O3"],
+                       bed_temp_K=(540, 550), temp_ceiling_K=560, reduction_temp_ceiling_K=673,
+                       reactor_pressure_bar=(85, 95), pressure_ceiling_bar=100,
+                       max_thermal_drive_K=20, horizon_s=120, dwell_s=30)
+        return rt.compile_fixed_bed_protocol, steps, options, "missing_depressurize_and_cool"
+
+    fixed = dict(temperature_K="333", feed_electrolyte="1M_KOH")
+    steps = [ec.electrolyte_dosing("50"), ec.electrode_conditioning("60")]
+    if domain == "pulsed":
+        steps.append(ec.pulsed_chronoamperometry("3.8", "70", "2.0", "20", "2"))
+        options = dict(domain_profile="electrochem_mea", cell_voltage_V=("2.0", "3.8"),
+                       measured_telemetry_channels=("cell_voltage_V", "current_density_A_cm2"),
+                       voltage_ceiling_V="4.2", horizon_s="180", dwell_s="10")
+    else:
+        fixed["current_density_A_cm2"] = "1/2"
+        steps.extend([ec.lsv_polarization("1.2", "1.8", "1/100"),
+                      ec.chronopotentiometry("1/2", "60"), ec.eis_sweep("1/10", "10000")])
+        options = dict(cell_voltage_V=("1.1", "1.9"), voltage_ceiling_V="2.2",
+                       horizon_s="200", dwell_s="30")
+    steps.append(ec.safe_cell_shutdown())
+    options.update(system_id="cell-demo", operating_setpoints=fixed)
+    return ec.compile_protocol, steps, options, "missing_safe_shutdown"
+
+
+def _demo(args):
+    domain = args.domain
+    compiler, steps, options, fault = _demo_inputs(domain)
+    options.update(spec_id=domain + "-spec", cert_id=domain + "-cert", contract_id=domain + "-ag",
+                   provenance_tier="simulated_benchmark")
+    records = compiler(steps, **options)
+    for record in records:
+        validate_contract(record, system_id=options["system_id"])
+    cert = records[1]
+    if cert["verdict"] != "compiled_safe":
+        raise ValueError("demo failed static verification")
+    try:
+        compiler(steps[:-1], **options)
+    except ValueError as error:
+        if str(error) != fault:
+            raise
+    else:
+        raise ValueError("compiler accepted missing shutdown")
+    schemas = [record["schema"] for record in records]
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
+        for record in records:
+            _write(args.out / (record["schema"].split("@")[0] + ".json"), record)
+    return (dict(domain=domain, verdict=cert["verdict"], provenance_tier=cert["provenance_tier"],
+                 lean_status=cert["lean_status"], validated=schemas, rejected_fault=fault),
+            f"{domain}: {cert['verdict']} (static checks, provenance: {cert['provenance_tier']}, "
+            f"Lean: {cert['lean_status']})\nValidated: {', '.join(schemas)}\nRejected fault: {fault}")
+
+
+def _reconcile(args):
+    result = reconcile_system_ref_with_protocol(_load(args.system_ref), _load(args.protocol))
+    if args.out:
+        _write(args.out, result)
+    pairs = [f"{row['pair_id']} ({row['status']})" for row in result["incompatibility_evidence"]]
+    return result, (f"Protocol admissible: {result['protocol_admissible']}\n"
+                    f"Material mismatches: {_json(result['material_mismatches'])}\n"
+                    f"Barrier gaps: {_json(result['barrier_gaps'])}\n"
+                    f"Incompatibility evidence: {', '.join(pairs) or 'none'}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="formalchemlab", description=__doc__)
+    commands = parser.add_subparsers(required=True)
+
+    def command(name, handler, help_text):
+        sub = commands.add_parser(name, help=help_text, description=help_text)
+        sub.add_argument("--json", action="store_true", help="print machine-readable JSON")
+        sub.set_defaults(handler=handler)
+        return sub
+
+    command("info", _info, "Show version, schemas, catalog and protocol domains.")
+    validate = command("validate", _validate, "Validate a contract or external FormalChemGen system_ref@2.")
+    validate.add_argument("path", type=Path, metavar="path.json")
+    validate.add_argument("--system-id", metavar="ID", help="check the expected contract system ID")
+    migrate = command("migrate", _migrate, "Upgrade a v1 contract and print JSON unless --out is given.")
+    migrate.add_argument("path", type=Path, metavar="path.json")
+    migrate.add_argument("--system-id", required=True, metavar="ID")
+    migrate.add_argument("--provenance-tier", required=True, metavar="TIER", help="tier for untagged records")
+    migrate.add_argument("--discrepancy-cert-sha256", metavar="HEX64",
+                         help="SHA-256 digest of linked discrepancy cert for protocol_ag_contract@1")
+    migrate.add_argument("--ag-contract-sha256", metavar="HEX64",
+                         help="SHA-256 digest of linked A-G contract for fallback_event@1")
+    demo = command("demo-protocol", _demo, "Compile a simulated protocol and check shutdown rejection.")
+    demo.add_argument("--domain", required=True, choices=("electrochem", "pulsed", "fixed-bed"))
+    demo.add_argument("--out", type=Path, metavar="DIR", help="write all three contracts")
+    reconcile = command("reconcile", _reconcile, "Compare a FormalChemGen system reference with a protocol.")
+    reconcile.add_argument("system_ref", type=Path, metavar="system_ref.json")
+    reconcile.add_argument("protocol", type=Path, metavar="protocol_ag_contract.json")
+    for sub in (migrate, reconcile):
+        sub.add_argument("--out", type=Path, help="write result to a JSON file")
+
+    args = parser.parse_args(argv)
+    try:
+        result, summary = args.handler(args)
+        print(_json(result) if args.json else summary)
+    except (OSError, ValueError, TypeError, ArithmeticError, KeyError, RecursionError) as error:
+        print(_json({"error": str(error)}) if args.json else f"error: {error}", file=sys.stderr)
+        return 1
+    return 0
