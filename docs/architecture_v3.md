@@ -121,12 +121,13 @@ All four contracts under `schemas/v3/` obey a strict portable serialization disc
 
 Every disposition decision is justified using a unique, closed set of **16** reason codes partitioned into four families:
 
-| Family | Code Range | Scope |
+| Family | Code Range | Exact Reason Codes |
 | :--- | :--- | :--- |
-| Safety & Compilation | `#1–#4` | Safety assumption violations, compilation binding or recompilation failures |
-| Bench, Range & Compatibility | `#5–#12` | Capability expiration, unsupported steps, range violations, missing or failed pairwise material compatibility |
-| Discriminability & Transport | `#13–#14` | Post-projection discriminability loss and dispatch transport constraints |
-| Manual Action Prerequisites | `#15–#16` | Manual-only steps and human operator completion items |
+| Compilation, Bench Snapshot & Interlocks | `#1–#4` | `blocked_protocol_not_compiled_safe`, `blocked_stale_capability`, `blocked_unknown_bench`, `blocked_interlock_owner_unsupported` |
+| Step Support, Mapping & Operating Ranges | `#5–#8` | `blocked_unsupported_step`, `blocked_unit_or_param_unmappable`, `blocked_parameter_out_of_range`, `blocked_current_scale` |
+| Barriers, Material Compatibility & Pre/Postconditions | `#9–#12` | `blocked_barrier_unverified`, `blocked_incompatibility_unresolved`, `blocked_material_not_allowed`, `blocked_pre_or_postcondition_missing` |
+| Discriminability & Transport | `#13–#14` | `blocked_discriminability_lost`, `blocked_dispatch_transport_disabled` |
+| Manual Action Prerequisites | `#15–#16` | `draft_manual_step_required`, `draft_manual_parameters_required` |
 
 Disposition status obeys a strict severity partial order:
 
@@ -157,7 +158,7 @@ Failure or incomplete evaluation is classified via a closed set of **4** `subcod
 `wetlab_return_bundle@1` governs the reverse flow of human-attested empirical wet-lab results into `FormalChemLab`.
 
 - **Provenance Lock and `@2` Transcoding**: Forward-locked to `source: "lab_measured"` and `provenance_tier: "lab_measured"`. When transcribing accepted records into legacy frozen `@2` contracts, the engine performs an explicit one-way provenance mapping: `"lab_measured" -> "wet_lab"`.
-- **Mandatory Four-Element `attestation`**: Requires a structured four-element attestation block containing a cross-host pseudonymous principal digest (`sha256:principal:...`) and strictly ordered UTC timestamps (`attested_at <= verified_at`).
+- **Mandatory Six-Field `attestation`**: Requires a structured `attestation` object with six required fields (`attested_lab_measured`, `attested_by`, `attested_at`, `statement`, `raw_file_count`, `raw_files_sha256`, plus optional `raw_archive_batch`), using a cross-host pseudonymous principal digest (`sha256:principal:...`) and non-decreasing UTC timestamps (`attested_at <= verified_at`).
 - **Replay Protection and Cross-Bundle Deduplication**:
   - `bundle_nonce` prevents bundle replay.
   - Duplicate `test_event_id` records arriving across bundles are handled deterministically: identical canonical digests are accepted idempotently; conflicting digests trigger quarantine/isolation.
@@ -174,7 +175,7 @@ Failure or incomplete evaluation is classified via a closed set of **4** `subcod
 
 - `verification_scope`: Fixed to `"structural_and_digest_only_private_custody_required"`.
 - `custody_gate_status`: Constrained to `{"structural_only_pending_custody", "private_custody_attested"}`.
-- **Indexed Observation Metadata**: Records full per-observation intake metadata keyed by collision-free `observation_id`, including mandatory `order_binding`.
+- **Indexed Observation Metadata**: Records full per-observation intake metadata keyed by collision-free `observation_id`, where `order_binding` is a required key in each receipt entry (nullable via `anyOf: [order_binding, null]`; optional on incoming `wetlab_return_bundle@1` records).
 - **Trust Boundary Declaration**: Explicitly delineates that the public codebase verifies structural conformance, canonical digests, and schema invariants, while cryptographic verification of real human signers and custody of raw instrument artifacts are anchored in an external laboratory platform.
 
 ---
@@ -230,7 +231,7 @@ All automated contract and structural checks in `verify_contracts` pass on the v
 
 - **Schema corpus**: 14 frozen `v1` + 11 `v2` + 4 `v3` schemas (**29** total).
 - **v3 validation test suite**: **21** positive cases and **162** negative cases.
-- **Architecture & packaging hygiene**: **59**-module acyclic DAG enforcement, **577**-module `ChemlibCatalog` anchor verification, wheel distribution packaging check, and **122**-file repository hygiene check.
+- **Architecture & packaging hygiene**: **59**-module acyclic DAG enforcement, **577**-module `ChemlibCatalog` anchor verification, wheel distribution packaging check, and **123**-file repository hygiene check.
 
 ### 6.3 `SafeFalsify-LabBench` Measured Results
 

@@ -14,7 +14,7 @@
 - **精确 `Fraction` 有理数运算与 29 个严格 JSON Schema。** 契约采用 26 关键字受限 JSON Schema Draft 2020-12 子集、精确 `{num, den}` 有理数编码（同时兼容冻结 `@1` 有理数文本）并统一设置 `additionalProperties: false`，拒绝二进制浮点数，覆盖 `14` 个冻结 `@1`（`schemas/v1/`，与 `v1.0.0` 逐字节一致）、`11` 个 `@2`（`schemas/v2/`）与 `4` 个新增公开 `v3` 契约（`schemas/v3/`）；跨仓 `canonical_vectors.json` 与 `FormalChemGen` 逐字节一致。
 - **静态协议即证明编译器与 `v3` 台架投影、防重放回流引擎。** `electrochem_cell`、`reactor_thermal` 与 `synthesis_xdl` 在执行前检查操作顺序、电压、电流密度、温度、压力、驻留时间与时间上限，对不安全的 SOP 以明确故障名拒绝（`missing_safe_shutdown`、`missing_depressurize_and_cool`、`voltage_limit_violation` 等），且不驱动任何硬件执行机构。新增的 `engines/dispatch/` 实现正向台架能力投影、强制域编译器重验、4 摘要重绑定与保判别力编译；`engines/wetlab/` 实现防重放湿实验回流校验与严格分级证伪（区分硬界逆否证伪与统计覆盖不一致）。
 - **零耦合跨仓 sidecar 桥接与自动化 `ChemlibCatalog`。** `system_ref@2`、`experiment_observation@2`、`discovery_feedback@2`、`protocol_ag_contract@2` 及 `v3` 执行交接契约均以经校验的 JSON 跨越仓库与平台边界；一致性对账报告物料不匹配、屏障缺口与逐对不相容证据，不给出兼容性结论。自动化目录刷新工具（`bridge/refresh_catalog.py`）维护的 `ChemlibCatalog` 覆盖 `577` 个固定版本模块（`215` 个 `FormalChem/chemlib v0.20.0 @ ac0b7dfe` + `362` 个 `FormalChem/FormalChem @ 809c325a`），100% 保留 `521` 条 `ChemPaperLib.*` 历史别名，并将 `25` 条核心引用归属更新为 `19` 个 `chemlib` + `6` 个 `formalchem`。
-- **如实的可行性原型范围与显式 `lean_status` / `not_run` 标注。** 每份输出的证书都记录 `lean_status`（静态 CLI 编译为 `not_run`）；当前实测湿实验数据为 `lab_measured = 0`，`SafeFalsify-LabBench` 为纯合成 `fixture:` 基线；保留的 `v1.0` `Modules 0–5` 原型包含 `245` 条经审计的 Lean 4 `v4.36.0` 定理，不宣称工业安全认证。
+- **如实的可行性原型范围与显式 `lean_status` / `not_run` 标注。** 每份输出的证书都记录 `lean_status`（静态 CLI 编译为 `not_run`）；当前实测湿实验数据为 `lab_measured = 0`，`SafeFalsify-LabBench` 为纯合成 `fixture:` 基线；保留的 `v1.0` `Modules 1–5` 原型包含 `245` 条经审计的 Lean 4 `v4.36.0` 定理，不宣称工业安全认证。
 
 ## 60 秒快速上手（CLI 与 Python API）
 
