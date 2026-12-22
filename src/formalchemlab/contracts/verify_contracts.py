@@ -46,7 +46,7 @@ def walk(x):
 def frozen():
     paths = sorted((ROOT / "schemas/v1").glob("*.json"))
     assert len(paths) == len(V1_FROZEN_SCHEMAS) == 14
-    assert registry().counts == {"v1": 14, "v2": 11, "v3": 4}
+    assert registry().counts == {"v1": 14, "v2": 11, "v3": len(SELF_FIELDS)}
     for p in paths:
         source, = ROOT.glob("modules/m[2345]*/schemas/" + p.name)
         run("cmp", "-s", source, p)
@@ -302,7 +302,10 @@ def v3_matrix():
     drive = dict(constraint_id="drive", terms=[["bed.T_K", "2"], ["bed.T_cool_K", "-2"]], rhs="40")
     assert not barrier_gaps([drive], max_thermal_drive_K=20)
     assert barrier_gaps([drive], max_thermal_drive_K=21)[0]["reason"] == "thermal_drive_limit_exceeded"
-    assert barrier_gaps([dict(drive, terms=[])])[0]["reason"] == "unsupported_barrier"
+    for invalid in (dict(drive, terms=[]), dict(drive, rhs="-40"),
+                    dict(drive, terms=[["bed.T_K", "-2"], ["bed.T_cool_K", "2"]]),
+                    dict(drive, terms=[["bed.T_cool_K", "2"], ["bed.T_K", "-2"]])):
+        assert barrier_gaps([invalid], max_thermal_drive_K=21)[0]["reason"] == "unsupported_barrier"
     for gap, expected in ((3, 1), (2, 0)):
         rows = [{"y": RatInterval.point(x)} for x in (0, gap, 10)]
         assert effective_separation(rows, {"y": 1}, {"y": 1}) == expected
@@ -370,7 +373,15 @@ def v3_matrix():
     check(mixed)
     check(dict(mixed, projection_status="blocked"), accepted=True)
     check(dict(pkg, blocked_reasons=[dict(reason, code="blocked_unknown")]))
+    check(dict(pkg, blocked_reasons=pkg["blocked_reasons"] * 2))
     binding = clear["compile_binding"]
+    no_steps = dict(binding["compile_inputs_canonical"])
+    del no_steps["steps"]
+    incomplete = dict(binding, compile_inputs_canonical=no_steps,
+                      compile_inputs_sha256=sha256_anchor(canonical_bytes(no_steps)))
+    check(dict(clear, compile_binding=incomplete))
+    check(dict(pkg, compile_binding=dict(binding, safety_assumptions_complete={"unknown": True})))
+    check(dict(pkg, projected_steps=[], compile_binding=dict(binding, safety_assumptions_complete={})), accepted=True)
     check(dict(clear, compile_binding=dict(binding, safety_assumptions_complete={})))
     check(dict(clear, compile_binding=dict(binding, compile_inputs_sha256="0"*64)))
     check(dict(clear, compile_binding=dict(binding, protocol_spec_sha256="0"*64)))
@@ -410,6 +421,8 @@ def v3_matrix():
         check(dict(bundle, provenance_tier=tier))
         check(dict(bundle, source=tier))
     att = bundle["attestation"]
+    for private in ("source=/" + "Users/me/secret.csv", "uri=file:/etc/passwd"):
+        check(dict(bundle, attestation=dict(att, statement=private)))
     check(bundle, verified_at=att["attested_at"], accepted=True)
     check(bundle, verified_at="2025-12-31T23:59:59Z")
     for change in (dict(attested_by="fixture:name"), dict(attested_lab_measured=False),
@@ -441,6 +454,10 @@ def v3_matrix():
     oid, = receipt["accepted_observation_ids"]
     meta = receipt["observation_metadata"][oid]
     check(dict(receipt, observation_metadata={oid: dict(meta, channel_id="changed")}))
+    unbound = dict(meta, order_binding=None)
+    check(dict(receipt, observation_metadata={oid: unbound}), accepted=True)
+    del unbound["order_binding"]
+    check(dict(receipt, observation_metadata={oid: unbound}))
     print("v3:", dict(counts), "canonical vectors:", len(vectors), "fixture-only, private custody not verified")
 
 

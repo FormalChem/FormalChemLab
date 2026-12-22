@@ -96,19 +96,20 @@ def barrier_gaps(requirements, *, max_dp_bar=None, max_thermal_drive_K=None):
     gaps = []
     for row in requirements:
         terms = row["terms"]
-        names = {name.rsplit(".", 1)[-1].lower() for name, _ in terms}
+        names = tuple(name.rsplit(".", 1)[-1].lower() for name, _ in terms)
         scale = parse_rat(terms[0][1]) if len(terms) == 2 else None
-        if not scale or scale != -parse_rat(terms[1][1]):
-            names = set()
-        if names in ({"p_gas", "p_liq"}, {"p_gas_bar", "p_liq_bar"}):
+        rhs = parse_rat(row["rhs"])
+        if scale is None or scale <= 0 or rhs < 0 or scale != -parse_rat(terms[1][1]):
+            names = ()
+        if names in (("p_gas", "p_liq"), ("p_gas_bar", "p_liq_bar")):
             limit, key, kind, required = max_dp_bar, "max_transmembrane_dp_bar", "pressure", "required_max_dp_bar"
-        elif names in ({"t_k", "t_cool_k"}, {"t", "t_cool"}):
+        elif names in (("t_k", "t_cool_k"), ("t", "t_cool")):
             limit, key, kind = max_thermal_drive_K, "max_thermal_drive_K", "thermal_drive"
             required = "required_max_thermal_drive_K"
         else:
             gaps.append(dict(constraint_id=row["constraint_id"], reason="unsupported_barrier"))
             continue
-        bound = parse_rat(row["rhs"]) / abs(scale)
+        bound = rhs / scale
         if limit is None or not 0 <= parse_rat(limit) <= bound:
             reason = f"missing_{kind}_limit" if limit is None else f"{kind}_limit_exceeded"
             gaps.append(dict(constraint_id=row["constraint_id"], reason=reason,

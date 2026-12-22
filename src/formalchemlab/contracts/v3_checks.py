@@ -38,7 +38,7 @@ REASON_CODES = (
     "draft_manual_step_required", "draft_manual_parameters_required",
 )
 COMPONENT = re.compile(r"[A-Za-z0-9._/-]+")
-PRIVATE = re.compile(r"(?:^|\s)(?:/|[a-zA-Z]:[\\/]|~[/\\]|file:|\\\\)|(?:^|[/\\])\.\.(?:[/\\]|$)"
+PRIVATE = re.compile(r"(?i:file:)|(?:^|[\s=:(])(?:/|[a-zA-Z]:[\\/]|~[/\\]|\\\\)|(?:^|[/\\])\.\.(?:[/\\]|$)"
                      r"|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 
 
@@ -197,20 +197,22 @@ def _binding(record, codes):
     if verdict == "rejected" and REASON_CODES[0] not in codes:
         raise ValueError("rejection must block dispatch")
     assumptions = binding["safety_assumptions_complete"]
-    if record["projection_status"] == "blocked":
-        return
-    steps = record["projected_steps"]
-    if not inputs or not assumptions or not steps:
-        raise ValueError("missing compilation context or steps")
     if any(k not in inputs or canonical_bytes(inputs[k]) != canonical_bytes(v)
            for k, v in assumptions.items()):
         raise ValueError("safety assumptions outside compile inputs")
+    if record["projection_status"] == "blocked":
+        return
+    original = inputs.get("steps")
+    if not isinstance(original, list):
+        raise ValueError("missing compile steps")
+    steps = record["projected_steps"]
+    if not assumptions or not steps:
+        raise ValueError("missing compilation context or steps")
     if any(step["source_operation"] == "catalyst_reduction" for step in steps):
         if assumptions.get("reduction_temp_ceiling_K") is None:
             raise ValueError("missing reduction temperature ceiling")
-    if not triggered and "steps" in inputs:
-        original = inputs["steps"]
-        if not isinstance(original, list) or len(original) != len(steps):
+    if not triggered:
+        if len(original) != len(steps):
             raise ValueError("step count changed without recompile")
         for step, source in zip(steps, original):
             if not isinstance(source, dict) or source.get("operation") != step["source_operation"]:
@@ -241,6 +243,8 @@ def _dispatch(record):
     _utc(record["created_at"])
     reasons = record["blocked_reasons"]
     codes = [item["code"] for item in reasons]
+    if len(set(codes)) != len(codes):
+        raise ValueError("duplicate dispatch reason code")
     if codes != sorted(codes, key=REASON_CODES.index) or record["projection_status"] != projection_status(codes):
         raise ValueError("inconsistent reason priority or projection status")
     _binding(record, codes)

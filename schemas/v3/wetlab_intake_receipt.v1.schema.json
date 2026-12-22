@@ -236,7 +236,14 @@
               "$ref": "#/$defs/lineage"
             },
             "order_binding": {
-              "$ref": "#/$defs/order_binding"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/order_binding"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "blank_control": {
               "$ref": "#/$defs/blank_control"
@@ -276,6 +283,7 @@
           },
           "required": [
             "lineage",
+            "order_binding",
             "blank_control",
             "replicate_group",
             "anomaly",
