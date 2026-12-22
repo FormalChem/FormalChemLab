@@ -36,7 +36,7 @@ uv run formalchemlab validate outputs/demo_bed/protocol_cert.json
 - `demo-protocol` accepts `--domain electrochem`, `--domain pulsed`, or `--domain fixed-bed`. Each compiles `protocol_spec@2`, `protocol_cert@2`, and `protocol_ag_contract@2`, validates all three, and demonstrates static fault rejection (`missing_safe_shutdown` for `electrochem`/`pulsed`, `missing_depressurize_and_cool` for `fixed-bed`).
 - `--out DIR` writes `protocol_spec.json`, `protocol_cert.json`, and `protocol_ag_contract.json`; every subcommand accepts `--json` for machine-readable output.
 - `validate` checks FormalChemLab contracts (with optional `--system-id`) and external `FormalChemGen` `system_ref@2` files. Once you have a `FormalChemGen` `system_ref@2` file (see [docs/quickstart.md](docs/quickstart.md) for a runnable example), reconcile it against a protocol with `uv run formalchemlab reconcile <system_ref.json> outputs/demo_bed/protocol_ag_contract.json`.
-- For `v3` bench-capability projection and wet-lab return intake, the CLI provides `formalchemlab dispatch-compile`, `formalchemlab wetlab-validate`, and `formalchemlab wetlab-ingest` (see [docs/architecture_v3.md](docs/architecture_v3.md) and [docs/README.md](docs/README.md)).
+- For `v3` cross-engine protocol compilation, bench-capability projection, wet-lab return intake, and receipt-bound graded falsification, the CLI provides `formalchemlab protocol-compile`, `formalchemlab dispatch-compile`, `formalchemlab wetlab-validate`, `formalchemlab wetlab-ingest`, and `formalchemlab wetlab-falsify` (see [docs/architecture_v3.md](docs/architecture_v3.md) and [docs/README.md](docs/README.md)).
 
 ```text
 FormalChemLab 2.0.0
@@ -117,9 +117,11 @@ All code outside `contracts` uses the Python standard library only; `engines` is
 
 | Subcommand | Role & enforced invariants |
 | --- | --- |
+| `formalchemlab protocol-compile` | `--domain {electrochem_cell,reactor_thermal} --inputs INPUTS_JSON [--out DIR] [--json]`: compiles `protocol_spec@2`, `protocol_cert@2`, and `protocol_ag_contract@2` from a JSON input bundle, stripping dispatch context metadata keys consistently with `engines/dispatch/_binding.py`, rejecting unknown keys and private-path fields, and validating all three `@2` records against `system_id` |
 | `formalchemlab dispatch-compile` | Forward bench-capability projection against `bench_capability@1` with mandatory domain recompilation and 4-digest rebinding, 16-code taxonomy, `blocked > draft_only > dispatchable` precedence, `can_auto_dispatch=false`, `requires_human_approval=true`, and discriminability retention check |
 | `formalchemlab wetlab-validate` | Structural, digest, attestation, and hygiene validation for `wetlab_return_bundle@1`; defaults to `allow_test_fixtures=False` |
-| `formalchemlab wetlab-ingest` | Validated intake producing `wetlab_intake_receipt@1` and graded falsification into `@2` artifacts; defaults to `allow_test_fixtures=False`, separates hard-bound disjointness (deterministic falsification) from statistical intervals (`inconsistent_at_coverage` only), and provides zero `include_quarantined` bypass |
+| `formalchemlab wetlab-ingest` | `BUNDLE_JSON --license LICENSE [--custody-ref CUSTODY_REF] [--verified-at ISO] [--allow-test-fixtures] [--out-dir DIR] [--json]`: validated intake emitting `experiment_observation@2` records and `wetlab_intake_receipt@1`; defaults to `allow_test_fixtures=False`, provides zero `include_quarantined` bypass, and requires `--allow-test-fixtures` for `--verified-at` clock overrides (otherwise hard-rejected with `ValueError`) to support deterministic `receipt_id` reproduction on offline synthetic fixtures |
+| `formalchemlab wetlab-falsify` | `BUNDLE_JSON [--allow-test-fixtures] [--out-dir DIR] [--json]`: receipt-bound graded falsification (`falsify_wetlab_observations`) over exact rational intervals (`models` and optional `designs`), emitting `discrepancy_cert@2`, `falsification_oed@2`, and `discovery_feedback@2`; separates hard-bound contrapositive refutation (`falsified_ref_ids`) from statistical coverage tension (`inconsistent_at_coverage` only), hard-rejects any `allow_unattested_fixture_simulation` key inside the JSON payload, and gates fixture simulation exclusively via `--allow-test-fixtures` (default `False`) |
 | `formalchemlab info --json` | Emits machine-readable package metadata including schema counts (`14 + 11 + 4 = 29`), protocol domains, and `catalog_meta` (`577` modules across `chemlib v0.20.0 @ ac0b7dfe` and `FormalChem @ 809c325a`) |
 
 ## Documentation (Diátaxis)
@@ -161,6 +163,7 @@ All metrics below are measured on deterministic synthetic fixtures (`lab_measure
 | Statistical-interval false falsification | `0/16` (`0%`) |
 | Hard-bound true falsification | `4/4` (`100%`) |
 | CLI flows verified | `4/4` |
+| Cross-engine CLI interop (`cli.interop`) | Verified in `run_safe_falsify_bench.py` (`protocol-compile`, `wetlab-ingest --verified-at` clock-override rejection & deterministic `receipt_id` reproduction, and `wetlab-falsify` default fixture rejection + explicit authorized falsification; byte-identical across consecutive reruns at `8,951` bytes, `lab_measured = 0`) |
 
 ### Completed `v1.0` Lean 4 Benchmark Suite (`Modules 1–5`)
 

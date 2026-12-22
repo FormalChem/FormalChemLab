@@ -56,11 +56,13 @@ Rejected fault: missing_depressurize_and_cool
 
 ### `v3` 执行交接与湿实验回流 CLI 子命令
 
-在保留全部既有命令的基础上，`formalchemlab` 新增以下三个 `v3` 子命令（完整参数与契约示例见 [v3 架构与契约参考](docs/architecture_v3.md) 与 [docs/quickstart.md](docs/quickstart.md)）：
+在保留全部既有命令的基础上，`formalchemlab` 新增以下五个 `v3` 子命令（完整参数与契约示例见 [v3 架构与契约参考](docs/architecture_v3.md) 与 [docs/quickstart.md](docs/quickstart.md)）：
 
+- **`protocol-compile`**（`formalchemlab protocol-compile --domain {electrochem_cell,reactor_thermal} --inputs INPUTS_JSON [--out DIR] [--json]`）：从 JSON 输入包编译 `protocol_spec@2`、`protocol_cert@2` 与 `protocol_ag_contract@2`，按与 `engines/dispatch/_binding.py` 一致的规则剥离派发上下文元数据键，拒绝未知键与私有路径字段，并依据 `system_id` 校验全部三份 `@2` 记录。
 - **`dispatch-compile`**：执行正向台架能力投影（结合 `bench_capability@1`）、强制域编译器重验与 4 摘要重绑定，依据 16 项封闭原因码与 `blocked > draft_only > dispatchable` 优先级生成 `protocol_dispatch_package@1`，强制固定 `can_auto_dispatch=false` 与 `requires_human_approval=true`，并执行保判别力校验。
 - **`wetlab-validate`**：校验外部实验执行平台回传的 `wetlab_return_bundle@1` 结构、SHA-256 摘要、签字元数据与卫生约束（默认 `allow_test_fixtures=False`）。
-- **`wetlab-ingest`**：对 `wetlab_return_bundle@1` 执行防重放接收并签发 `wetlab_intake_receipt@1`，严格区分硬界逆否证伪与统计覆盖不一致（`inconsistent_at_coverage`）并分级产出下游 `@2` 契约（默认 `allow_test_fixtures=False`，且不提供 `include_quarantined` 旁路）。
+- **`wetlab-ingest`**（`formalchemlab wetlab-ingest BUNDLE_JSON --license LICENSE [--custody-ref CUSTODY_REF] [--verified-at ISO] [--allow-test-fixtures] [--out-dir DIR] [--json]`）：对 `wetlab_return_bundle@1` 执行校验接收并产出 `experiment_observation@2` 记录与 `wetlab_intake_receipt@1`（默认 `allow_test_fixtures=False`，不提供 `include_quarantined` 旁路）；`--verified-at` 时钟覆盖必须同时显式指定 `--allow-test-fixtures`（否则直接抛出 `ValueError` 拒收），以支持离线合成夹具的确定性 `receipt_id` 复现。
+- **`wetlab-falsify`**（`formalchemlab wetlab-falsify BUNDLE_JSON [--allow-test-fixtures] [--out-dir DIR] [--json]`）：在精确有理数区间（`models` 及可选 `designs`）上执行绑定接收回执的分级证伪（`falsify_wetlab_observations`），产出 `discrepancy_cert@2`、`falsification_oed@2` 与 `discovery_feedback@2`，严格区分硬界逆否证伪（`falsified_ref_ids`）与统计覆盖张力（仅标记 `inconsistent_at_coverage`）；强拒绝 JSON 载荷内的 `allow_unattested_fixture_simulation` 键，测试夹具模拟权限仅由 CLI 参数 `--allow-test-fixtures` 控制（默认 `False`）。
 
 ### Python API 示例
 
@@ -101,7 +103,7 @@ flowchart LR
     LAB -->|"dispatch-compile (requires_human_approval=true)"| V3BOUNDARY
     V3BOUNDARY -->|"下发待审批协议包"| EXEC
     EXEC -->|"回传台架能力与实验数据包"| V3BOUNDARY
-    V3BOUNDARY -->|"wetlab-validate / wetlab-ingest"| LAB
+    V3BOUNDARY -->|"wetlab-validate / wetlab-ingest / wetlab-falsify"| LAB
 ```
 
 `FormalChemGen`、`FormalChemLab` 与外部实验执行平台之间没有 Python 运行时导入耦合；每条跨仓库记录都按显式 Schema 校验，并以规范化 JSON 的 SHA-256 摘要锚定，跨仓 `canonical_vectors.json` 与 `FormalChemGen` 逐字节一致。
@@ -180,6 +182,7 @@ uv run python -B benchmarks/v3_safe_falsify/run_safe_falsify_bench.py
 | 统计区间假证伪率 | `0/16`（`0%`） |
 | 硬界违背真证伪率 | `4/4`（`100%`） |
 | CLI 端到端流程 | `4/4` 通过 |
+| 跨引擎 CLI 互操作（`cli.interop`） | 已在 `run_safe_falsify_bench.py` 中验证（覆盖 `protocol-compile`、`wetlab-ingest --verified-at` 时钟覆盖拒收与确定性 `receipt_id` 复现，以及 `wetlab-falsify` 默认测试夹具拒收与显式授权证伪；连续重跑逐字节一致，`8,951` 字节，`lab_measured = 0`） |
 
 ### 已完成的 `v1.0` 可行性原型基准（Modules 1–5）
 

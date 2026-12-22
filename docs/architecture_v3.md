@@ -50,7 +50,7 @@ flowchart TD
     end
 
     subgraph CLI["CLI Entry Points"]
-        CMD["dispatch-compile | wetlab-validate | wetlab-ingest | info --json"]
+        CMD["protocol-compile | dispatch-compile | wetlab-validate | wetlab-ingest | wetlab-falsify | info --json"]
     end
 
     subgraph External["External Trust Boundary (Canonical JSON + SHA-256 only)"]
@@ -218,11 +218,13 @@ Accepted wet-lab observations flow into four frozen `@2` downstream contracts:
 
 ### 6.1 CLI Additions
 
-`FormalChemLab v3` exposes three new subcommands and extends runtime metadata inspection:
+`FormalChemLab v3` exposes five new subcommands and extends runtime metadata inspection:
 
+- `protocol-compile`: `formalchemlab protocol-compile --domain {electrochem_cell,reactor_thermal} --inputs INPUTS_JSON [--out DIR] [--json]` — Compiles `protocol_spec@2`, `protocol_cert@2`, and `protocol_ag_contract@2` from a JSON input bundle, stripping dispatch context metadata keys consistently with `engines/dispatch/_binding.py`, rejecting unknown keys and private-path fields, and validating all three `@2` records against `system_id`.
 - `dispatch-compile`: Runs forward safety projection, domain recompilation, and discriminability preservation checks to emit `protocol_dispatch_package@1`.
 - `wetlab-validate`: Performs structural, digest, attestation, and hygiene validation on a `wetlab_return_bundle@1` (defaults to `allow_test_fixtures=False`).
-- `wetlab-ingest`: Executes validated wet-lab ingestion, audit receipt emission (`wetlab_intake_receipt@1`), and graded falsification into `@2` artifacts (defaults to `allow_test_fixtures=False`).
+- `wetlab-ingest`: `formalchemlab wetlab-ingest BUNDLE_JSON --license LICENSE [--custody-ref CUSTODY_REF] [--verified-at ISO] [--allow-test-fixtures] [--out-dir DIR] [--json]` — Executes validated wet-lab intake and emits `experiment_observation@2` records plus `wetlab_intake_receipt@1` (defaults to `allow_test_fixtures=False`, with zero `include_quarantined` bypass). `--verified-at` clock overrides require `--allow-test-fixtures` (otherwise hard-rejected with `ValueError`), enabling deterministic `receipt_id` reproduction for offline synthetic fixtures.
+- `wetlab-falsify`: `formalchemlab wetlab-falsify BUNDLE_JSON [--allow-test-fixtures] [--out-dir DIR] [--json]` — Executes receipt-bound graded falsification (`falsify_wetlab_observations`) over exact rational intervals (`models` and optional `designs`), emitting `discrepancy_cert@2`, `falsification_oed@2`, and `discovery_feedback@2` while separating hard-bound contrapositive refutation (`falsified_ref_ids`) from statistical coverage tension (`inconsistent_at_coverage` only). Hard-rejects any `allow_unattested_fixture_simulation` key inside the JSON payload; fixture simulation permission is controlled exclusively via the CLI `--allow-test-fixtures` flag (default `False`).
 - `info --json`: Extended with `catalog_meta` exposing pinned catalog revisions, module counts, and attribution metadata.
 
 ### 6.2 Repository Verification Gate (`verify_contracts`)
@@ -251,6 +253,7 @@ The v3 end-to-end synthetic benchmark (`benchmarks/v3_safe_falsify/run_safe_fals
 | Statistical-interval false falsification rate | `0/16` (`0%`) |
 | Hard-bound violation true falsification rate | `4/4` (`100%`) |
 | End-to-end CLI execution flows | `4/4` passing |
+| Cross-engine CLI interop (`cli.interop`) | Verified in `run_safe_falsify_bench.py` (`protocol-compile`, `wetlab-ingest --verified-at` clock-override rejection & deterministic `receipt_id` reproduction, and `wetlab-falsify` default fixture rejection + explicit authorized falsification; byte-identical across consecutive reruns at `8,951` bytes, `lab_measured = 0`) |
 
 ---
 
