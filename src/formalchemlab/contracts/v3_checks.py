@@ -38,7 +38,7 @@ REASON_CODES = (
     "draft_manual_step_required", "draft_manual_parameters_required",
 )
 COMPONENT = re.compile(r"[A-Za-z0-9._/-]+")
-PRIVATE = re.compile(r"(?i:file:)|(?:^|[\s=:(])(?:/|[a-zA-Z]:[\\/]|~[/\\]|\\\\)|(?:^|[/\\])\.\.(?:[/\\]|$)"
+PRIVATE = re.compile(r"(?<![A-Za-z])(?i:file:)|(?:^|[\s=(]|(?<!https)(?<!http):)(?:/(?!/)|[a-zA-Z]:[\\/]|~[/\\]|\\\\)|(?:^|[/\\])\.\.(?:[/\\]|$)"
                      r"|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 
 
