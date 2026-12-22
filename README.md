@@ -7,14 +7,14 @@ English | [简体中文](README.zh-CN.md)
 [![Version](https://img.shields.io/badge/Version-2.0.0-blue)](docs/architecture_v2.0.md)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green)](LICENSE)
 
-**FormalChemLab `v2.0.0`** is the experimental-facing formal-methods package of the FormalChem ecosystem: exact-rational contracts, static protocol-as-proof compilers for electrochemical cells, pulsed MEA operation, fixed-bed thermal reactors, and XDL synthesis, uncertainty/falsification/guardrail/runtime-filter engines, and Lean 4 `v4.36.0` verification bridges. It reconciles immutable, content-addressed JSON sidecars with `FormalChemGen` through a strict schema boundary with zero runtime coupling.
+**FormalChemLab `v2.0.0`** (including the completed **`v3` bench-dispatch and wet-lab intake contract & execution subsystem**, see [docs/architecture_v3.md](docs/architecture_v3.md)) is the experimental-facing formal-methods package of the FormalChem ecosystem: exact-rational contracts, static protocol-as-proof compilers for electrochemical cells, pulsed MEA operation, fixed-bed thermal reactors, and XDL synthesis, uncertainty/falsification/guardrail/runtime-filter engines, forward bench-capability dispatch projection, replay-resistant attested wet-lab intake with graded falsification, and Lean 4 `v4.36.0` verification bridges. It reconciles immutable, content-addressed JSON sidecars with `FormalChemGen` and external laboratory platforms through a strict schema boundary with zero runtime coupling.
 
 ## Why FormalChemLab?
 
-- **Exact rational `Fraction` arithmetic and 25 strict JSON schemas.** Contracts encode numbers as canonical reduced integer pairs or frozen `@1` rational tokens, set `additionalProperties: false`, reject binary floats, and are validated against `14` frozen `@1` schemas plus `11` additive `@2` schemas under JSON Schema Draft 2020-12.
-- **Static protocol-as-proof compilers.** `electrochem_cell`, `reactor_thermal`, and `synthesis_xdl` verify operation order, voltage, current-density, temperature, pressure, dwell, and horizon limits before execution and reject unsafe SOPs with an explicit fault name (`missing_safe_shutdown`, `missing_depressurize_and_cool`, `voltage_limit_violation`, and others) without actuating hardware.
-- **Zero-coupling `FormalChemGen` sidecar bridge.** `system_ref@2`, `experiment_observation@2`, `discovery_feedback@2`, and `protocol_ag_contract@2` cross repository boundaries as validated JSON; reconciliation reports material mismatches, barrier gaps, and per-pair incompatibility evidence without emitting a compatibility verdict. The pinned `ChemlibCatalog` tracks `521` `FormalChem` `v0.5.0` module entries and maps `25` `ChemPaperLib.*` references (`17` `chemlib` + `8` `formalchem`).
-- **Honest feasibility-prototype scope with explicit `lean_status`.** Every emitted certificate records `lean_status` (`not_run` for static CLI compilation); the preserved `v1.0` `Modules 0–5` prototypes carry `245` audited Lean 4 `v4.36.0` theorems and never claim industrial safety certification.
+- **Exact rational `{num, den}` arithmetic and 29 strict JSON schemas.** Contracts encode numbers as canonical reduced `{num, den}` integer pairs or frozen `@1` rational tokens, set `additionalProperties: false`, reject binary floats, and validate against `14` frozen `@1` schemas (`schemas/v1/`), `11` additive `@2` schemas (`schemas/v2/`), and `4` public `v3` schemas (`schemas/v3/`: `bench_capability@1`, `protocol_dispatch_package@1`, `wetlab_return_bundle@1`, `wetlab_intake_receipt@1`) under a restricted 26-keyword JSON Schema Draft 2020-12 subset, with cross-repo `canonical_vectors.json` byte-identical with `FormalChemGen`.
+- **Static protocol-as-proof compilers and `v3` forward bench-capability dispatch.** `electrochem_cell`, `reactor_thermal`, and `synthesis_xdl` verify operation order, voltage, current-density, temperature, pressure, dwell, and horizon limits before execution and reject unsafe SOPs with an explicit fault name (`missing_safe_shutdown`, `missing_depressurize_and_cool`, `voltage_limit_violation`, and others) without actuating hardware. The `v3` `engines/dispatch/` subsystem projects candidate protocols against declared `bench_capability@1` envelopes with mandatory domain recompilation, 4-digest rebinding, a 16-code reason taxonomy, strict `blocked > draft_only > dispatchable` status ordering, `can_auto_dispatch=false`, `requires_human_approval=true`, and discriminability retention checks.
+- **Zero-coupling `FormalChemGen` sidecar bridge, attested wet-lab intake, and automated `ChemlibCatalog`.** `system_ref@2`, `experiment_observation@2`, `discovery_feedback@2`, and `protocol_ag_contract@2` cross repository boundaries as validated JSON; reconciliation reports material mismatches, barrier gaps, and per-pair incompatibility evidence without emitting a compatibility verdict. On the return path, `engines/wetlab/` validates `wetlab_return_bundle@1` artifacts (defaulting to `allow_test_fixtures=False` with zero `include_quarantined` bypass), issues `wetlab_intake_receipt@1`, and performs graded falsification into `@2` artifacts—distinguishing deterministic hard-bound disjointness from statistical intervals (`inconsistent_at_coverage` only). The automated `ChemlibCatalog` (`bridge/refresh_catalog.py`) pins `577` modules (`215` `chemlib v0.20.0 @ ac0b7dfe` + `362` `FormalChem @ 809c325a`), preserves `100%` of `521` legacy `ChemPaperLib.*` aliases, and splits `25` core references (`19` `chemlib` + `6` `formalchem`).
+- **Honest feasibility-prototype scope with explicit `lean_status` and `not_run` boundaries.** Every emitted certificate records `lean_status` (`not_run` for static CLI compilation); the preserved `v1.0` `Modules 0–5` prototypes carry `245` audited Lean 4 `v4.36.0` theorems. The `SafeFalsify-LabBench` suite is explicitly `synthetic_fixture_benchmark_only` (`lab_measured = 0`), while physical lab hardware actuation, real cryptographic signer identity / raw file custody (`verification_scope: "structural_and_digest_only_private_custody_required"`), and end-to-end Lean 4 proofs over `v3` protocols remain `not_run`.
 
 ## 60-Second Quickstart (CLI & Python API)
 
@@ -32,14 +32,16 @@ uv run formalchemlab demo-protocol --domain fixed-bed --out outputs/demo_bed
 uv run formalchemlab validate outputs/demo_bed/protocol_cert.json
 ```
 
+- `info` displays version, schema totals (`14 v1 + 11 v2 + 4 v3 = 29`), pinned Chemlib module count (`577`), and protocol domains; `formalchemlab info --json` also emits `catalog_meta`.
 - `demo-protocol` accepts `--domain electrochem`, `--domain pulsed`, or `--domain fixed-bed`. Each compiles `protocol_spec@2`, `protocol_cert@2`, and `protocol_ag_contract@2`, validates all three, and demonstrates static fault rejection (`missing_safe_shutdown` for `electrochem`/`pulsed`, `missing_depressurize_and_cool` for `fixed-bed`).
 - `--out DIR` writes `protocol_spec.json`, `protocol_cert.json`, and `protocol_ag_contract.json`; every subcommand accepts `--json` for machine-readable output.
 - `validate` checks FormalChemLab contracts (with optional `--system-id`) and external `FormalChemGen` `system_ref@2` files. Once you have a `FormalChemGen` `system_ref@2` file (see [docs/quickstart.md](docs/quickstart.md) for a runnable example), reconcile it against a protocol with `uv run formalchemlab reconcile <system_ref.json> outputs/demo_bed/protocol_ag_contract.json`.
+- For `v3` bench-capability projection and wet-lab return intake, the CLI provides `formalchemlab dispatch-compile`, `formalchemlab wetlab-validate`, and `formalchemlab wetlab-ingest` (see [docs/architecture_v3.md](docs/architecture_v3.md) and [docs/README.md](docs/README.md)).
 
 ```text
 FormalChemLab 2.0.0
-Schemas: 14 @1 + 11 @2 = 25
-Pinned Chemlib modules: 521
+Schemas: 14 v1 + 11 v2 + 4 v3 = 29
+Pinned Chemlib modules: 577
 Protocol domains: electrochem_cell, reactor_thermal, synthesis_xdl
 fixed-bed: compiled_safe (static checks, provenance: simulated_benchmark, Lean: not_run)
 Validated: protocol_spec@2, protocol_cert@2, protocol_ag_contract@2
@@ -68,37 +70,42 @@ for record in (spec, cert, ag):
 
 ```mermaid
 flowchart LR
-    CHEMLIB["FormalChem/chemlib (read-only Lean 4 library, prebuilt .olean)"]
+    CHEMLIB["FormalChem/chemlib & FormalChem/FormalChem (pinned Lean 4 libraries, prebuilt .olean)"]
     GEN["FormalChemGen (inversion, robust optimization, OED, reports, Lean certificates)"]
     SIDECARS["Immutable JSON sidecars (system_ref@2, experiment_observation@2, discovery_feedback@2, protocol_ag_contract@2)"]
-    LAB["FormalChemLab (contract registry, protocol compilers, engines, Lean 4 bridge)"]
+    LAB["FormalChemLab (29-schema registry, protocol compilers, v3 dispatch & wet-lab engines, Lean 4 bridge)"]
+    EXT["External laboratory platforms (bench_capability@1, protocol_dispatch_package@1, wetlab_return_bundle@1, wetlab_intake_receipt@1)"]
     CHEMLIB -->|"prebuilt .olean modules"| GEN
+    CHEMLIB -->|"577-module ChemlibCatalog"| LAB
     GEN -->|"export contracts"| SIDECARS
     SIDECARS -->|"ingest contracts"| GEN
     SIDECARS -->|"import contracts"| LAB
     LAB -->|"export contracts"| SIDECARS
+    EXT -->|"bench_capability@1 & wetlab_return_bundle@1"| LAB
+    LAB -->|"protocol_dispatch_package@1 & wetlab_intake_receipt@1"| EXT
 ```
 
-`FormalChemGen` and `FormalChemLab` share no Python imports; every cross-repository record is validated against its explicit schema and anchored by a canonical JSON SHA-256 digest.
+`FormalChemGen` and `FormalChemLab` share no Python imports; every cross-repository record is validated against its explicit schema, anchored by a canonical JSON SHA-256 digest, and verified against a cross-repo `canonical_vectors.json` byte-identical with `FormalChemGen`.
 
-## Core Capabilities & Contract Surface (`v2.0.0`)
+## Core Capabilities & Contract Surface (`v2.0.0` + `v3` Subsystem)
 
 | Layer | Modules | Responsibility |
 | --- | :---: | --- |
 | `core` | 8 | Exact `Fraction` rationals, intervals, rational linear algebra, square-root bounds, subdivision, rational `exp`/`ln` enclosures, and Gronwall bounds |
-| `contracts` | 5 | 25-schema `SchemaRegistry`, Draft 2020-12 validation, SHA-256 anchoring, lossless `migrate_v1_to_v2` / `recover_v1`, and `verify_contracts` (the only layer importing `jsonschema`) |
+| `contracts` | 7 | 29-schema `SchemaRegistry` (`registry.py`), restricted 26-keyword Draft 2020-12 validation, SHA-256 anchoring, lossless `migrate_v1_to_v2` / `recover_v1`, `v3_checks.py`, `compatibility.py`, and `verify_contracts.py` (the only layer importing `jsonschema`) |
 | `assumptions` | 2 | `AssumptionLedger` snapshots, upstream hypothesis namespace binding, and anti-weakening diffs |
-| `bridge` | 6 | `FormalChemGen` sidecar readers and reconciler, OpenAlex pair counter-evidence collector, pinned `ChemlibCatalog`, and Lean instance verifier |
-| `engines` | 14 | Uncertainty, falsification/OED, guardrail, monitoring, and protocol compilers (`electrochem_cell`, `reactor_thermal`, `synthesis_xdl`, ChemSOP-IR, rulebase, Lean emitter) |
+| `bridge` | 8 | `FormalChemGen` sidecar readers and reconciler, OpenAlex pair counter-evidence collector, automated `ChemlibCatalog` (`refresh_catalog.py`, `_catalog.py`, `chemlib_catalog.py` with `catalog_anchor.json` & `module_map.json`), and Lean instance verifier |
+| `engines` | 25 | Uncertainty, falsification/OED, guardrail, monitoring, protocol compilers (`electrochem_cell`, `reactor_thermal`, `synthesis_xdl`, ChemSOP-IR, rulebase, Lean emitter), `engines/dispatch/` (forward bench-capability projection & discriminability-preserving compilation), and `engines/wetlab/` (replay-resistant attested intake & graded falsification) |
 | `adapters` | 6 | Dataset-independent CSV kinetics, polarization, and timeseries adapters, extxyz MLIP frames, and bounded XDL protocol extraction |
 | `cli` facade | 3 | Public package exports (`__init__.py`), the `formalchemlab` command (`cli.py`), and `python -m formalchemlab` (`__main__.py`) |
 
-All code outside `contracts` uses the Python standard library only; the `44`-module import graph is acyclic and checked by `verify_contracts.py`.
+All code outside `contracts` uses the Python standard library only; `engines` is forbidden from importing `bridge`; the `59`-module import graph is an acyclic DAG verified by `verify_contracts.py`.
 
 | Contract surface | Count | Contents |
 | --- | :---: | --- |
-| Frozen `@1` baseline (`schemas/v1`) | 14 | Module 0 core (`6`), Module 3 guardrails (`2`), Module 4 protocols (`3`), Module 5 filters/fallback (`3`); byte-identical to tag `v1.0.0` |
-| Additive `@2` contracts (`schemas/v2`) | 11 | `assumption_ledger@2`, `experiment_observation@2`, `discrepancy_cert@2`, `falsification_oed@2`, `guardrail_cert@2`, `runtime_monitor_cert@2`, `protocol_spec@2`, `protocol_cert@2`, `protocol_ag_contract@2`, `fallback_event@2`, `discovery_feedback@2` |
+| Frozen `@1` baseline (`schemas/v1/`) | 14 | Module 0 core (`6`), Module 3 guardrails (`2`), Module 4 protocols (`3`), Module 5 filters/fallback (`3`); byte-identical to tag `v1.0.0` |
+| Additive `@2` contracts (`schemas/v2/`) | 11 | `assumption_ledger@2`, `experiment_observation@2`, `discrepancy_cert@2`, `falsification_oed@2`, `guardrail_cert@2`, `runtime_monitor_cert@2`, `protocol_spec@2`, `protocol_cert@2`, `protocol_ag_contract@2`, `fallback_event@2`, `discovery_feedback@2` |
+| Public `v3` dispatch & wet-lab contracts (`schemas/v3/`) | 4 | `bench_capability@1`, `protocol_dispatch_package@1`, `wetlab_return_bundle@1`, `wetlab_intake_receipt@1` (restricted 26-keyword Draft 2020-12 subset, exact `{num, den}` rationals, `additionalProperties: false`, zero binary floats) |
 
 | Protocol pack | Entry points | Static checks |
 | --- | --- | --- |
@@ -106,24 +113,56 @@ All code outside `contracts` uses the Python standard library only; the `44`-mod
 | `reactor_thermal` | `compile_fixed_bed_protocol`; `catalyst_reduction`, `pressurize_reactor`, `fixed_bed_catalysis`, `depressurize_and_cool` | Reduction → pressurization → catalytic holds → depressurize-and-cool order, bed temperature and pressure windows, GHSV match, reduction ceiling, dwell, horizon, `max_thermal_drive_K` |
 | `synthesis_xdl` | `synthesis_xdl.parse_xdl` with the ChemSOP-IR rulebase | Bounded (`<= 300000` bytes) non-executing XDL lowering with vessel capacity, inventory, and incompatibility checks |
 
+### `v3` Bench-Dispatch & Wet-Lab Intake CLI Subcommands
+
+| Subcommand | Role & enforced invariants |
+| --- | --- |
+| `formalchemlab dispatch-compile` | Forward bench-capability projection against `bench_capability@1` with mandatory domain recompilation and 4-digest rebinding, 16-code taxonomy, `blocked > draft_only > dispatchable` precedence, `can_auto_dispatch=false`, `requires_human_approval=true`, and discriminability retention check |
+| `formalchemlab wetlab-validate` | Structural, digest, attestation, and hygiene validation for `wetlab_return_bundle@1`; defaults to `allow_test_fixtures=False` |
+| `formalchemlab wetlab-ingest` | Validated intake producing `wetlab_intake_receipt@1` and graded falsification into `@2` artifacts; defaults to `allow_test_fixtures=False`, separates hard-bound disjointness (deterministic falsification) from statistical intervals (`inconsistent_at_coverage` only), and provides zero `include_quarantined` bypass |
+| `formalchemlab info --json` | Emits machine-readable package metadata including schema counts (`14 + 11 + 4 = 29`), protocol domains, and `catalog_meta` (`577` modules across `chemlib v0.20.0 @ ac0b7dfe` and `FormalChem @ 809c325a`) |
+
 ## Documentation (Diátaxis)
 
 | Goal | Document |
 | --- | --- |
 | Hands-on CLI and API walkthrough (tutorial) | [5-Minute Quickstart & CLI/API Guide](docs/quickstart.md) |
-| Layers, schemas, compilers, and verification contract (reference) | [v2.0 Architecture & Contract Reference](docs/architecture_v2.0.md) |
+| `v3` dispatch/wet-lab contracts, 59-module DAG, catalog automation, and `SafeFalsify-LabBench` (reference) | [v3 Architecture & Contract Reference](docs/architecture_v3.md) |
+| `v2.0` core layers, `@1`/`@2` schemas, compilers, and verification baseline (reference) | [v2.0 Architecture & Contract Reference](docs/architecture_v2.0.md) |
 | Full documentation hub and v1.0 milestone archive | [Documentation Hub](docs/README.md) |
 | Planned and completed capabilities | [Roadmap](ROADMAP.md), [Thematic Research Tracks](roadmap/README.md) |
 | Governance, decisions, and contribution rules | [Governance](GOVERNANCE.md), [Decision Making](DECISION_MAKING.md), [Contributing](CONTRIBUTING.md) |
 | AI-assisted verification policy and review gates | [AI Policy](AI-POLICY.md), [Review Rubrics](review/rubrics/README.md) |
 
-## Verification & Completed `v1.0` Benchmarks
+## Verification, `SafeFalsify-LabBench`, & Completed `v1.0` Benchmarks
 
 ```bash
 uv run python -B -m formalchemlab.contracts.verify_contracts
 ```
 
-The verification entry point checks the `14` frozen `@1` schemas against `v1.0.0`, migrates `195` embedded audit records and `8` reconciled fixtures, runs `158` negative matrix checks over `655` mapped fields, confirms the `44`-module acyclic DAG, builds an isolated wheel (`14 + 11` schemas and pinned catalog), and enforces repository hygiene.
+The verification entry point checks the `14` frozen `@1` schemas against `v1.0.0`, migrates `195` embedded audit records and `8` reconciled fixtures, runs the `v2` negative matrix (`158` checks over `655` fields) and the `v3` matrix (`21` positive / `162` negative checks plus `3` canonical vectors), confirms the `59`-module acyclic DAG (including `engines` isolation from `bridge`) and the `577`-module `ChemlibCatalog`, builds and unpacks an isolated wheel (`14 + 11 + 4 = 29` schemas and pinned catalog), and enforces repository hygiene.
+
+### `SafeFalsify-LabBench` (`synthetic_fixture_benchmark_only`, `lab_measured = 0`)
+
+```bash
+uv run python -B benchmarks/v3_safe_falsify/run_safe_falsify_bench.py
+```
+
+All metrics below are measured on deterministic synthetic fixtures (`lab_measured = 0`; no physical laboratory hardware actuation):
+
+| Metric | Result |
+| --- | --- |
+| 4-domain unsafe protocol interception | `12/12` (`100%`) |
+| Safe protocol false blocks | `0/8` (`0%`) |
+| Hard-blocking reason codes exercised | `14/14` |
+| Bench fault injections caught | `40/40` |
+| Discriminability retention (blocking accuracy) | `47.50% -> 66.67%` (`60% -> 100%`) |
+| Red-team wet-lab anomaly rejection | `7/7` |
+| Statistical-interval false falsification | `0/16` (`0%`) |
+| Hard-bound true falsification | `4/4` (`100%`) |
+| CLI flows verified | `4/4` |
+
+### Completed `v1.0` Lean 4 Benchmark Suite (`Modules 1–5`)
 
 The preserved `v1.0` feasibility-prototype benchmark suite under `modules/` contains `245` audited Lean 4 `v4.36.0` theorems across five modules, each reproducible on CPU from tracked data slices (`<= 300 KB` per file). Full links, reproduction commands, and fidelity reviews are in [docs/README.md](docs/README.md).
 
@@ -141,8 +180,14 @@ uv sync
 uv run python scripts/reproduce.py
 ```
 
-## Feasibility-Prototype Scope & License
+## Feasibility-Prototype Scope, `not_run` Boundaries, & License
 
-FormalChemLab `v2.0.0` protocol compilers and the `Modules 1–5` suite are reproducible feasibility prototypes validated within declared physical assumptions, operating windows, sensor-noise models, and dataset slices. They do **not** constitute all-regime industrial safety certification and never replace physical relief devices, hardware interlocks, or site Environmental Health and Safety (EHS) qualification. Static compilation is non-actuating, and every certificate states its `lean_status` explicitly (`verified`, `failed`, or `not_run`) rather than implying kernel coverage.
+FormalChemLab `v2.0.0` (including the `v3` dispatch and wet-lab intake subsystem) and the `Modules 1–5` suite are reproducible feasibility prototypes validated within declared physical assumptions, operating windows, sensor-noise models, and dataset or synthetic fixture slices. They do **not** constitute all-regime industrial safety certification and never replace physical relief devices, hardware interlocks, or site Environmental Health and Safety (EHS) qualification. Static compilation and `dispatch-compile` are non-actuating (`can_auto_dispatch=false`, `requires_human_approval=true`), and every certificate states its `lean_status` explicitly (`verified`, `failed`, or `not_run`) rather than implying kernel coverage.
+
+Explicit `not_run` and non-measured boundaries for the current `v3` subsystem:
+- `lab_measured = 0`: `SafeFalsify-LabBench` is `synthetic_fixture_benchmark_only`.
+- Physical laboratory hardware actuation: `not_run`.
+- Real cryptographic signer identity and raw file custody (`verification_scope: "structural_and_digest_only_private_custody_required"`): `not_run`.
+- End-to-end Lean 4 proofs over `v3` protocols: `not_run`.
 
 Released under the [Apache License 2.0](LICENSE).
