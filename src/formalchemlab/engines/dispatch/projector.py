@@ -132,7 +132,7 @@ def _discrimination(policy, before, after, epsilons, ag):
                 or any(row.get(k) is None or errors[k] is None for row in rows for k in scales)):
             return None
         predictions = [{k: _interval(row[k]) for k in scales} for row in rows]
-        return effective_separation(predictions, errors, scales)
+        return effective_separation(predictions, {k: errors[k] for k in scales}, scales)
 
     if before and after:
         if isinstance(before, dict) != isinstance(after, dict):
