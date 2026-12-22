@@ -1,16 +1,18 @@
-"""Offline contract validation, protocol compilation, bench projection and wet-lab intake."""
+"""Offline contract validation, protocol compilation, bench projection, wet-lab intake and falsification."""
 
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from . import (__version__, compile_dispatch_package, ingest_wetlab_return_bundle,
-               validate_wetlab_return_bundle)
+from . import (__version__, compile_dispatch_package, falsify_wetlab_observations,
+               ingest_wetlab_return_bundle, validate_wetlab_return_bundle)
 from .bridge import ChemlibCatalog, read_system_ref_v2, reconcile_system_ref_with_protocol
 from .contracts import migrate_v1_to_v2, sha256_anchor, strict_loads, validate_contract
 from .contracts.registry import V1_FROZEN_SCHEMAS, registry
 from .contracts.v3_checks import _public_fields
+from .core import RatInterval, parse_rat
+from .engines.dispatch._binding import CONTEXT as DISPATCH_CONTEXT
 from .engines.protocols import electrochem_cell as ec, reactor_thermal as rt
 
 
@@ -178,8 +180,32 @@ def _load_v3(path):
     return data
 
 
+_PROTOCOL_COMPILERS = {
+    "electrochem_cell": ec.compile_protocol,
+    "reactor_thermal": rt.compile_fixed_bed_protocol,
+}
 _DISPATCH_FIELDS = ("protocol_spec", "protocol_cert", "protocol_ag_contract",
                     "bench_capability", "compile_inputs", "safety_assumptions_complete")
+
+
+def _write_records(directory, records):
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, record in records.items():
+        _write(directory / f"{name}.json", record)
+
+
+def _protocol_compile(args):
+    inputs = _load_v3(args.inputs)
+    # Static @2 compilation also supports simulated protocols with fixture IDs.
+    _public_fields(inputs, allow_test_fixtures=True)
+    arguments = {key: value for key, value in inputs.items() if key not in DISPATCH_CONTEXT}
+    spec, cert, ag = _PROTOCOL_COMPILERS[args.domain](**arguments)
+    result = dict(protocol_spec=spec, protocol_cert=cert, protocol_ag_contract=ag)
+    for record in result.values():
+        validate_contract(record, system_id=spec["system_id"])
+    if args.out:
+        _write_records(args.out, result)
+    return result, f"{args.domain}: {cert['verdict']}"
 
 
 def _dispatch(args):
@@ -217,15 +243,50 @@ def _wetlab_validate(args):
 
 
 def _wetlab_ingest(args):
+    if args.verified_at is not None and not args.allow_test_fixtures:
+        raise ValueError("clock overrides require --allow-test-fixtures")
     intake = ingest_wetlab_return_bundle(
         _load_v3(args.bundle), dataset_license=args.license, private_custody_receipt_ref=args.custody_ref,
-        allow_test_fixtures=args.allow_test_fixtures)
+        verified_at=args.verified_at, allow_test_fixtures=args.allow_test_fixtures)
     if args.out_dir:
-        args.out_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("observations", "receipt"):
-            _write(args.out_dir / f"{name}.json", intake[name])
+        _write_records(args.out_dir, intake)
     return intake, (f"Observations: {len(intake['observations'])}\n"
                     f"Custody: {intake['receipt']['custody_gate_status']}")
+
+
+def _interval(value):
+    if isinstance(value, list) and len(value) == 2:
+        lo, hi = value
+    elif isinstance(value, dict) and value.keys() == {"lo", "hi"}:
+        lo, hi = value["lo"], value["hi"]
+    else:
+        raise ValueError("expected an exact interval [lo, hi] or {lo, hi}")
+    return RatInterval(parse_rat(lo), parse_rat(hi))
+
+
+def _wetlab_falsify(args):
+    request = _load_v3(args.bundle)
+    if "allow_unattested_fixture_simulation" in request:
+        raise ValueError("fixture permission requires the CLI flag --allow-test-fixtures")
+    _public_fields(request, args.allow_test_fixtures)
+    if not isinstance(request.get("models"), dict):
+        raise ValueError("expected an object for models")
+    if "designs" in request and not isinstance(request["designs"], list):
+        raise ValueError("expected an array for designs")
+    for model in request["models"].values():
+        model["prediction"] = _interval(model["prediction"])
+    for design in request.get("designs", ()):
+        for envelope in design["envelopes"].values():
+            for quantity, bounds in envelope.items():
+                envelope[quantity] = _interval(bounds)
+    result = falsify_wetlab_observations(
+        **request, allow_unattested_fixture_simulation=args.allow_test_fixtures)
+    if args.out_dir:
+        names = ("discrepancy_certs", "falsification_oed", "discovery_feedback")
+        records = {name: result[name] for name in names}
+        _write_records(args.out_dir, {"result": result, **records})
+    return result, (f"Falsified: {len(result['falsified_ref_ids'])}\n"
+                    f"Inconsistent at coverage: {len(result['inconsistent_at_coverage'])}")
 
 
 def main(argv=None):
@@ -256,6 +317,10 @@ def main(argv=None):
     reconcile = command("reconcile", _reconcile, "Compare a FormalChemGen system reference with a protocol.")
     reconcile.add_argument("system_ref", type=Path, metavar="system_ref.json")
     reconcile.add_argument("protocol", type=Path, metavar="protocol_ag_contract.json")
+    protocol = command("protocol-compile", _protocol_compile, "Compile and validate all three protocol contracts.")
+    protocol.add_argument("--domain", required=True, choices=tuple(_PROTOCOL_COMPILERS))
+    protocol.add_argument("--inputs", type=Path, required=True, metavar="INPUTS_JSON")
+    protocol.add_argument("--out", type=Path, metavar="DIR", help="write all three contracts")
     dispatch = command("dispatch-compile", _dispatch, "Project a protocol without actuating a bench.")
     for field, label in zip(_DISPATCH_FIELDS[:4], ("spec", "cert", "ag", "bench_capability")):
         dispatch.add_argument(field, type=Path, nargs="?", metavar=label + ".json")
@@ -269,10 +334,13 @@ def main(argv=None):
     ingest = command("wetlab-ingest", _wetlab_ingest, "Build observations and a structural intake receipt.")
     ingest.add_argument("--license", required=True)
     ingest.add_argument("--custody-ref")
+    ingest.add_argument("--verified-at", metavar="ISO", help="override verification time for test fixtures only")
     ingest.add_argument("--out-dir", type=Path, help="write observations.json and receipt.json")
-    for sub in (check, ingest):
+    falsify = command("wetlab-falsify", _wetlab_falsify, "Evaluate models against receipt-bound observations.")
+    falsify.add_argument("--out-dir", type=Path, metavar="DIR", help="write result, certificates, OED and feedback")
+    for sub in (check, ingest, falsify):
         sub.add_argument("bundle", type=Path, metavar="bundle.json")
-    for sub in (dispatch, check, ingest):
+    for sub in (dispatch, check, ingest, falsify):
         sub.add_argument("--allow-test-fixtures", action="store_true",
                          help="accept fixture: identifiers for offline simulations")
     for sub in (migrate, reconcile, dispatch):
@@ -283,6 +351,11 @@ def main(argv=None):
         result, summary = args.handler(args)
         print(_json(result) if args.json else summary)
     except (OSError, ValueError, TypeError, ArithmeticError, LookupError, AttributeError, RecursionError) as error:
-        print(_json({"error": str(error)}) if args.json else f"error: {error}", file=sys.stderr)
+        # File errors can include private filesystem paths.
+        message = str(error)
+        if isinstance(error, OSError) and error.filename and args.handler in (
+                _protocol_compile, _wetlab_ingest, _wetlab_falsify):
+            message = error.strerror
+        print(_json({"error": message}) if args.json else f"error: {message}", file=sys.stderr)
         return 1
     return 0

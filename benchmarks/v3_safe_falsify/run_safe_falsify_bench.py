@@ -292,6 +292,35 @@ def _noise():
                 true_falsification_rate=sum(r["falsified"] for r in hard) / len(hard), cases=rows)
 
 
+def _falsify_request(intake):
+    # JSON counterpart of wet._evaluate, with both interval encodings.
+    candidate = dict(candidate_id="fixture:candidate", candidate_revision="fixture:revision")
+    mechanisms = [
+        dict(mechanism_ref_id=ref, source_type="standalone_literature", graph_sha256=None,
+             spec_sha256=None, equation_sha256=lab.sha256_anchor(ref), family="elementary_kinetics",
+             name=ref, module_prefix=None, required_theorems=["fixture:forward"],
+             sibling_repo_ref="fixture:only", screen_status="unknown", cert_status="not_run")
+        for ref in wet.REFS
+    ]
+    ledger = dict(schema="assumption_ledger@2", ledger_id="fixture:ledger", system_id=intake["receipt"]["system_id"],
+                  provenance_tier="simulated_benchmark", candidates=[candidate], mechanisms=mechanisms,
+                  parameters=[], hypotheses=[], operating_windows=[
+                      dict(channel="temperature_K", lo=rat(290), hi=rat(310), unit="K")],
+                  delta_bound=dict(value=rat(0), delta_space="linear", unit="s",
+                                   delta_semantics="observable_residual"))
+    models = {ref: dict(prediction=[0, "1"] if ref == wet.REFS[0] else dict(lo=rat(2), hi=4),
+                        upstream_theorem="fixture:forward") for ref in wet.REFS}
+    design = dict(conditions=intake["observations"][0]["operating_conditions"], errors={"time": 1},
+                  envelopes={ref: {"time": bounds} for ref, bounds in zip(
+                      wet.REFS, ([0, 0], [0, 0], dict(lo="5/2", hi=rat("5/2")), [4, 4]), strict=True)})
+    return dict(**intake, **candidate, ledger=ledger, group_id="fixture:group", channel_id="c1",
+                quantity="time", condition_tokens={"mode": "manual"}, models=models,
+                designs=[design], observable_scales={"time": 2}, collision_witness=dict(
+                    upstream_theorem="fixture:collision", recommended_oed_observable="fixture:alternative"),
+                incompatibility_claims=[dict(mechanism_ref_id=wet.REFS[0], materials=["B", "A"],
+                                             conditions={"temperature_K": rat(300)})])
+
+
 def _cli():
     def invoke(*args, error=None):
         proc = subprocess.run([sys.executable, "-B", "-m", "formalchemlab", *args, "--json"],
@@ -314,8 +343,29 @@ def _cli():
             path.write_text(json.dumps(data), encoding="utf-8")
             return path
 
+        def check_files(directory, expected):
+            assert {path.name for path in directory.iterdir()} == {name + ".json" for name in expected}
+            for name, record in expected.items():
+                assert json.loads((directory / (name + ".json")).read_text()) == record
+
+        def compile_request(domain):
+            request = _request(domain)
+            inputs = save(domain + "_inputs", request["compile_inputs"])
+            compiled = invoke("protocol-compile", "--domain", domain, "--inputs", inputs, "--out", root / domain)
+            keys = ("protocol_spec", "protocol_cert", "protocol_ag_contract")
+            assert compiled == {key: request[key] for key in keys}
+            check_files(root / domain, compiled)
+            return request | compiled, inputs
+
         flag = "--allow-test-fixtures"
-        request = _request()
+        compile_request(BED)
+        request, inputs = compile_request(CELL)
+        invalid = save("invalid", dict(request["compile_inputs"], allow_test_fixtures=True))
+        invoke("protocol-compile", "--domain", CELL, "--inputs", invalid, "--out", root / "invalid",
+               error="unexpected keyword argument")
+        assert not (root / "invalid").exists()
+
+        # Send the CLI-generated cell contracts through both dispatch input modes.
         request["bench_capability"] = dispatch._seal(dict(request["bench_capability"], valid_until=None))
         req = save("request", request)
         out = root / "package.json"
@@ -325,11 +375,11 @@ def _cli():
         invoke("dispatch-compile", "--bundle", spoof, error="fixture permission")
         package = invoke(*compile_args, flag, "--out", out)
         assert package == json.loads(out.read_text()) and package["projection_status"] == "dispatchable"
-        paths = {key: save(key, value) for key, value in request.items()}
-        separate = invoke("dispatch-compile", paths["protocol_spec"], paths["protocol_cert"],
-                          paths["protocol_ag_contract"], paths["bench_capability"],
-                          "--compile-inputs", paths["compile_inputs"],
-                          "--assumptions", paths["safety_assumptions_complete"], flag)
+        protocol_dir = root / CELL
+        separate = invoke("dispatch-compile", protocol_dir / "protocol_spec.json", protocol_dir / "protocol_cert.json",
+                          protocol_dir / "protocol_ag_contract.json", save("bench", request["bench_capability"]),
+                          "--compile-inputs", inputs,
+                          "--assumptions", save("assumptions", request["safety_assumptions_complete"]), flag)
         for result in (separate, package):
             lab.validate_contract(result, allow_test_fixtures=True)
             assert result["projection_status"] == "dispatchable"
@@ -340,17 +390,42 @@ def _cli():
         ingest = ("wetlab-ingest", bundle, "--license", "CC0-1.0", "--out-dir", root / "intake")
         for command in (validate, ingest):
             invoke(*command, error="test fixture rejected")
+        timed = (*ingest, "--verified-at", wet.NOW)
+        invoke(*timed, error="clock overrides require --allow-test-fixtures")
         assert not (root / "intake").exists()
         report = invoke(*validate, flag)
         assert report == lab.validate_wetlab_return_bundle(data, verified_at=wet.NOW, allow_test_fixtures=True)
         intake = invoke(*ingest, flag, "--custody-ref", "fixture:custody")
-        for key in ("receipt", "observations"):
-            assert intake[key] == json.loads((root / "intake" / (key + ".json")).read_text())
+        check_files(root / "intake", intake)
         assert intake["receipt"]["private_custody_receipt_ref"] == "fixture:custody"
         assert intake["receipt"]["bundle_sha256"] == report["bundle_sha256"]
         assert len(intake["observations"]) == 2
+        replay = invoke(*timed, flag)
+        assert replay["receipt"]["verified_at"] == wet.NOW
+        assert replay["receipt"]["receipt_id"] == invoke(*timed, flag)["receipt"]["receipt_id"]
+        check_files(root / "intake", replay)
+
+        payload = _falsify_request(replay)
+        results = root / "results"
+        falsify = ("wetlab-falsify", save("falsify", payload), "--out-dir", results)
+        invoke(*falsify, error="test fixture rejected")
+        forged = save("forged", dict(payload, allow_unattested_fixture_simulation=False))
+        invoke("wetlab-falsify", forged, flag, "--out-dir", results,
+               error="fixture permission requires the CLI flag --allow-test-fixtures")
+        insufficient = save("insufficient", dict(payload, min_replicates=3))
+        invoke("wetlab-falsify", insufficient, flag, "--out-dir", results, error="insufficient_replicates")
+        assert not results.exists()
+        result = invoke(*falsify, flag)
+        assert result == wet._evaluate(replay, designs=[wet._design([0, 0, "5/2", 4], 300)],
+                                       incompatibility_claims=payload["incompatibility_claims"])
+        check_files(results, dict(result=result, discrepancy_certs=result["discrepancy_certs"],
+                                  falsification_oed=result["falsification_oed"],
+                                  discovery_feedback=result["discovery_feedback"]))
     return dict(commands=["info", "dispatch-compile", "wetlab-validate", "wetlab-ingest"],
-                dispatch_inputs=["bundle", "separate"], fixture_rejections=3, status="passed")
+                dispatch_inputs=["bundle", "separate"], fixture_rejections=3, status="passed",
+                interop=dict(commands=["protocol-compile", "wetlab-ingest", "wetlab-falsify"],
+                             domains=[CELL, BED], clock_override_rejected=True,
+                             receipt_reproduced=True, fixture_rejections=1, status="passed"))
 
 
 def main():
