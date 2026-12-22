@@ -1,7 +1,6 @@
 """Versioned JSON Schema validation and field ownership."""
 
 import json
-import re
 from functools import cache
 from importlib.resources import files
 from pathlib import Path
@@ -9,6 +8,16 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, ValidationError
 
 from ..core import obj_to_rat, parse_rat
+from .compatibility import validate_material_ids
+from .v3_checks import SELF_FIELDS, validate_v3
+
+V1_FROZEN_SCHEMAS = frozenset({
+    "discrimination_result@1", "discrimination_task@1", "fallback_event@1",
+    "guardrail_cert@1", "guardrail_spec@1", "mechanism_ref@1",
+    "model_discrepancy_cert@1", "observable_observation@1", "parameter_interval@1",
+    "protocol_ag_contract@1", "protocol_cert@1", "protocol_spec@1",
+    "runtime_monitor_cert@1", "safety_filter_spec@1",
+})
 
 
 class SchemaRegistry:
@@ -17,15 +26,28 @@ class SchemaRegistry:
         if not root.is_dir():
             root = Path(__file__).resolve().parents[3] / "schemas"
         self.schemas = {}
-        for version in ("v1", "v2"):
+        self.schema_version_dir = {}
+        for version in ("v1", "v2", "v3"):
             for path in sorted(root.joinpath(version).iterdir(), key=lambda p: p.name):
                 if path.name.endswith(".schema.json"):
                     schema = json.loads(path.read_text(encoding="utf-8"))
                     Draft202012Validator.check_schema(schema)
-                    self.schemas[schema["title"]] = schema
+                    name = schema["title"]
+                    if name in self.schemas or schema["properties"]["schema"]["const"] != name:
+                        raise ValueError(f"duplicate or misnamed schema: {name}")
+                    self.schemas[name] = schema
+                    self.schema_version_dir[name] = version
+        for version, expected in (("v1", V1_FROZEN_SCHEMAS), ("v3", SELF_FIELDS.keys())):
+            if {k for k, v in self.schema_version_dir.items() if v == version} != expected:
+                raise ValueError(f"{version} schema inventory mismatch")
         self.validators = {k: Draft202012Validator(v) for k, v in self.schemas.items()}
 
-    def validate(self, record, *, system_id=None):
+    @property
+    def counts(self):
+        versions = self.schema_version_dir.values()
+        return {v: sum(item == v for item in versions) for v in ("v1", "v2", "v3")}
+
+    def validate(self, record, *, system_id=None, allow_test_fixtures=False, verified_at=None):
         name = record.get("schema") if isinstance(record, dict) else None
         if not isinstance(name, str) or name not in self.validators:
             raise ValueError("unknown or absent schema")
@@ -34,7 +56,9 @@ class SchemaRegistry:
         except ValidationError as exc:
             raise ValueError(f"{name} {exc.json_path}: {exc.message}") from exc
         _check(record, record.get("system_id") if system_id is None else system_id)
-        _domain_checks(name, record)
+        if self.schema_version_dir[name] == "v3" and system_id is not None and "system_id" not in record:
+            raise ValueError(f"{name} has no system_id field")
+        _domain_checks(name, record, allow_test_fixtures=allow_test_fixtures, verified_at=verified_at)
         if name == "fallback_event@2" and record["ag_contract_id"] is None:
             if record.get("migration_metadata", {}).get("migrated_from_v1_schema") != "fallback_event@1":
                 raise ValueError("missing governing contract")
@@ -46,17 +70,10 @@ class SchemaRegistry:
             if parse_rat(env["dwell_s"]) < 0 or (env["horizon_s"] is not None
                     and parse_rat(env["horizon_s"]) < parse_rat(env["dwell_s"])):
                 raise ValueError("invalid trajectory timing")
-        if name.endswith("@2") and "migration_metadata" in record:
+        if self.schema_version_dir[name] == "v2" and "migration_metadata" in record:
             original = record["migration_metadata"]["original_provenance_tier"]
             if original is not None and original != record["provenance_tier"]:
                 raise ValueError("changed historical provenance")
-
-
-def validate_material_ids(ids, *, minimum=1):
-    if (not isinstance(ids, list) or len(ids) < minimum
-            or any(not isinstance(s, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", s)
-                   for s in ids) or len(set(ids)) != len(ids)):
-        raise ValueError("expected distinct canonical material IDs")
 
 
 def _check_pairs(rows):
@@ -86,7 +103,9 @@ def validate_incompatibility_evidence(rows):
     _check_pairs(rows)
 
 
-def _domain_checks(name, record):
+def _domain_checks(name, record, *, allow_test_fixtures=False, verified_at=None):
+    if name in SELF_FIELDS:
+        return validate_v3(record, allow_test_fixtures=allow_test_fixtures, verified_at=verified_at)
     if name == "discovery_feedback@2":
         _check_pairs(record.get("incompatibility_evidence", []))
     if name in ("observable_observation@1", "experiment_observation@2"):
@@ -155,7 +174,7 @@ def _check(value, system_id):
         return
     if "system_id" in value and value["system_id"] != system_id:
         raise ValueError("system mismatch")
-    if value.get("lean_status") == "verified" and not str(value.get("schema")).endswith("@1"):
+    if value.get("lean_status") == "verified" and str(value.get("schema")) not in V1_FROZEN_SCHEMAS:
         ref = value.get("proof_instance_ref", value)
         if not ref.get("proof_decl_ref") or not ref.get("lean_file_sha256"):
             raise ValueError("missing kernel instance")
@@ -174,8 +193,9 @@ def registry():
     return SchemaRegistry()
 
 
-def validate_contract(record, *, system_id=None):
-    registry().validate(record, system_id=system_id)
+def validate_contract(record, *, system_id=None, allow_test_fixtures=False, verified_at=None):
+    registry().validate(record, system_id=system_id, allow_test_fixtures=allow_test_fixtures,
+                        verified_at=verified_at)
 
 
 def property_paths(node, prefix=""):

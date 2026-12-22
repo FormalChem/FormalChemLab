@@ -1,0 +1,382 @@
+{
+  "bench_capability@1": {
+    "schema": "bench_capability@1",
+    "producer_commit_sha": "0000000000000000000000000000000000000000",
+    "bench_id": "fixture:bench",
+    "bench_class": "generic",
+    "protocol_version": "bench-capability/1.0",
+    "transport_class": "offline_sheet",
+    "local_interlock_owner": "manual_operator",
+    "dispatchable": false,
+    "control_granularity": [
+      "L2_step"
+    ],
+    "supported_step_types": [
+      "hold",
+      "manual_sample"
+    ],
+    "manual_only_steps": [
+      "manual_sample"
+    ],
+    "step_parameter_limits": {
+      "hold": [
+        {
+          "parameter": "duration",
+          "unit": "s",
+          "min": {
+            "num": 1,
+            "den": 1
+          },
+          "max": {
+            "num": 10,
+            "den": 1
+          }
+        }
+      ]
+    },
+    "global_safety_limits": [
+      {
+        "quantity": "duration",
+        "unit": "s",
+        "min": {
+          "num": 1,
+          "den": 1
+        },
+        "max": {
+          "num": 10,
+          "den": 1
+        }
+      }
+    ],
+    "measurement_channels": [
+      {
+        "channel_id": "c1",
+        "quantity": "time",
+        "unit": "s",
+        "range": {
+          "lower": {
+            "num": 0,
+            "den": 1
+          },
+          "upper": {
+            "num": 10,
+            "den": 1
+          }
+        },
+        "sampling_hz": {
+          "num": 1,
+          "den": 1
+        },
+        "uncertainty": {
+          "kind": "resolution",
+          "value": {
+            "num": 1,
+            "den": 10
+          },
+          "unit": "s"
+        }
+      }
+    ],
+    "required_preconditions": [],
+    "required_postconditions": [],
+    "max_steps": 2,
+    "approval_policy": {
+      "human_approval_required": true,
+      "allow_auto_dispatch_without_manual_steps": false
+    },
+    "valid_until": "2026-01-02T00:00:00Z",
+    "source_digest": "6f95399b87fc99537f1dd487c565ffbe38486a17133ebf013bf273498936f12d",
+    "capability_id": "fixture:615e878d2634eb3ba738d7b518aa534f2895ec1374c47e0fb77e7dd5fcb8d46c"
+  },
+  "protocol_dispatch_package@1": {
+    "schema": "protocol_dispatch_package@1",
+    "producer_commit_sha": "0000000000000000000000000000000000000000",
+    "system_id": "fixture:system",
+    "bench_id": "fixture:bench",
+    "provenance_tier": "simulated_benchmark",
+    "created_at": "2026-01-01T00:00:00Z",
+    "compiler_version": "fixture:compiler",
+    "source_refs": {
+      "protocol_spec": {
+        "id": "fixture:protocol_spec",
+        "sha256": "74673a376a884033d2c240d776df7ebfa87ed088b2e107d0ac62777ea3a83f3a"
+      },
+      "protocol_cert": {
+        "id": "fixture:protocol_cert",
+        "sha256": "abcbfceb1cdd960270e16c889412c372dd2f1b7a8958849f37be46aee0581a7a"
+      },
+      "protocol_ag_contract": {
+        "id": "fixture:protocol_ag_contract",
+        "sha256": "ed4cbe901c0d13c30b9c1a3f71b046de8da707909cc8248696e9b0cbb18c2a0a"
+      },
+      "bench_capability": {
+        "id": "fixture:615e878d2634eb3ba738d7b518aa534f2895ec1374c47e0fb77e7dd5fcb8d46c",
+        "sha256": "e8935ca60c8cec29836360bf4eeb203edd342a68ebb5d300ced39c57eb18bd5c"
+      }
+    },
+    "compile_binding": {
+      "compiler_domain": "generic",
+      "compile_inputs_canonical": {
+        "system_id": "fixture:system",
+        "steps": [
+          {
+            "operation": "hold",
+            "parameters": [
+              {
+                "name": "duration",
+                "unit": "s",
+                "lo": {
+                  "num": 5,
+                  "den": 1
+                },
+                "hi": {
+                  "num": 5,
+                  "den": 1
+                }
+              }
+            ]
+          }
+        ],
+        "duration_ceiling_s": {
+          "num": 10,
+          "den": 1
+        }
+      },
+      "compile_inputs_sha256": "27c7f53f66f6f2791a753671afc2ca8473a099d07f681909069d12bfeeebd156",
+      "safety_assumptions_complete": {
+        "duration_ceiling_s": {
+          "num": 10,
+          "den": 1
+        }
+      },
+      "protocol_spec_sha256": "74673a376a884033d2c240d776df7ebfa87ed088b2e107d0ac62777ea3a83f3a",
+      "protocol_cert_sha256": "abcbfceb1cdd960270e16c889412c372dd2f1b7a8958849f37be46aee0581a7a",
+      "protocol_ag_contract_sha256": "ed4cbe901c0d13c30b9c1a3f71b046de8da707909cc8248696e9b0cbb18c2a0a",
+      "recompile_triggered": false,
+      "recompile_verdict": "not_needed",
+      "recompiled_inputs_sha256": null,
+      "recompiled_spec_sha256": null,
+      "recompiled_cert_sha256": null,
+      "recompiled_ag_contract_sha256": null
+    },
+    "projection_status": "blocked",
+    "blocked_reasons": [
+      {
+        "code": "blocked_dispatch_transport_disabled",
+        "step_index": null,
+        "detail": "Offline only"
+      }
+    ],
+    "can_auto_dispatch": false,
+    "requires_human_approval": true,
+    "projected_steps": [
+      {
+        "step_index": 0,
+        "source_step_index": 0,
+        "source_operation": "hold",
+        "bench_step_type": "hold",
+        "parameters": [
+          {
+            "name": "duration",
+            "value": {
+              "num": 5,
+              "den": 1
+            },
+            "unit": "s",
+            "source": "direct"
+          }
+        ],
+        "manual_required": false
+      }
+    ],
+    "manual_parameters_required": [],
+    "projection_changed": false,
+    "manual_parameters_completed": false,
+    "discriminability_policy": {
+      "require_positive_discriminability": true,
+      "min_retention_ratio": {
+        "num": 1,
+        "den": 2
+      },
+      "observable_scales": {
+        "time": {
+          "num": 1,
+          "den": 1
+        }
+      }
+    },
+    "discriminability_check": {
+      "status": "retained",
+      "D_before": {
+        "num": 1,
+        "den": 1
+      },
+      "D_after": {
+        "num": 1,
+        "den": 1
+      },
+      "separation_retention_ratio": {
+        "num": 1,
+        "den": 1
+      },
+      "subcode": null
+    },
+    "package_id": "fixture:fcbab44abcafdd3712d6848ab5923d947c606e1a70a10f14d88ed47ab3c2e012"
+  },
+  "wetlab_return_bundle@1": {
+    "schema": "wetlab_return_bundle@1",
+    "producer_commit_sha": "0000000000000000000000000000000000000000",
+    "bundle_nonce": "fixture:nonce",
+    "system_id": "fixture:system",
+    "bench_id": "fixture:bench",
+    "campaign_id": "fixture:campaign",
+    "contract_ref": "fixture:contract",
+    "bench_capability_ref": {
+      "capability_id": "fixture:615e878d2634eb3ba738d7b518aa534f2895ec1374c47e0fb77e7dd5fcb8d46c",
+      "sha256": "e8935ca60c8cec29836360bf4eeb203edd342a68ebb5d300ced39c57eb18bd5c"
+    },
+    "source": "lab_measured",
+    "provenance_tier": "lab_measured",
+    "attestation": {
+      "attested_lab_measured": true,
+      "attested_by": "sha256:principal:119cd26e0881cbc0efa0dc2868644edd28e538072cc47cdced147011dca7c7ca",
+      "attested_at": "2026-01-01T00:00:00Z",
+      "statement": "Synthetic contract fixture only. No measurement or signature.",
+      "raw_file_count": 1,
+      "raw_files_sha256": {
+        "fixture.dat": "7cbce785b84005a469a96d1a390773ba98d335a0a21ea114745cea7ad4e2ce42"
+      }
+    },
+    "raw_artifacts": [
+      {
+        "artifact_id": "fixture:curve",
+        "logical_name": "fixture.dat",
+        "role": "raw_curve",
+        "sha256": "7cbce785b84005a469a96d1a390773ba98d335a0a21ea114745cea7ad4e2ce42",
+        "byte_size": 13,
+        "media_type": "application/octet-stream"
+      }
+    ],
+    "records": [
+      {
+        "lineage": {
+          "recipe_id": "fixture:recipe",
+          "prep_batch_id": "fixture:batch",
+          "specimen_id": "fixture:specimen",
+          "test_event_id": "event1"
+        },
+        "blank_control": {
+          "blank_verified": false,
+          "blank_ids": [],
+          "blank_artifact_sha256": []
+        },
+        "replicate_group": {
+          "group_id": "fixture:group",
+          "index": 1,
+          "count": 1,
+          "kind": "replicate"
+        },
+        "anomaly": {
+          "anomaly_preserved": true,
+          "anomaly_flags": []
+        },
+        "order_binding": {
+          "protocol_ag_contract_id": "fixture:protocol_ag_contract",
+          "protocol_ag_contract_sha256": "ed4cbe901c0d13c30b9c1a3f71b046de8da707909cc8248696e9b0cbb18c2a0a"
+        },
+        "qc_status": "passed",
+        "conditions": {
+          "mode": {
+            "param_state": "given",
+            "value": "manual",
+            "unit": null
+          }
+        },
+        "measured_objectives": [
+          {
+            "channel_id": "c1",
+            "quantity": "time",
+            "value": {
+              "num": 5,
+              "den": 1
+            },
+            "unit": "s",
+            "sigma": {
+              "num": 1,
+              "den": 10
+            },
+            "bound_interpretation": "standard_uncertainty",
+            "coverage_factor": {
+              "num": 2,
+              "den": 1
+            }
+          }
+        ],
+        "raw_artifact_ref": {
+          "artifact_id": "fixture:curve",
+          "sha256": "7cbce785b84005a469a96d1a390773ba98d335a0a21ea114745cea7ad4e2ce42"
+        },
+        "data_sha256": "7cbce785b84005a469a96d1a390773ba98d335a0a21ea114745cea7ad4e2ce42",
+        "evidence_strength": "single_trace"
+      }
+    ],
+    "anomaly_manifest": [],
+    "bundle_id": "fixture:0e1f3ad5d3a8a64d221908665649a7fbc829e7b7640247e6bb44a3340f15d678"
+  },
+  "wetlab_intake_receipt@1": {
+    "schema": "wetlab_intake_receipt@1",
+    "producer_commit_sha": "0000000000000000000000000000000000000000",
+    "bundle_id": "fixture:0e1f3ad5d3a8a64d221908665649a7fbc829e7b7640247e6bb44a3340f15d678",
+    "system_id": "fixture:system",
+    "bundle_sha256": "6263943caad10e82ced60eeb465beb05226997b7ce711a3ea59b75d47eb867dc",
+    "verified_at": "2026-01-01T00:00:00Z",
+    "attested_at": "2026-01-01T00:00:00Z",
+    "verification_scope": "structural_and_digest_only_private_custody_required",
+    "custody_gate_status": "structural_only_pending_custody",
+    "accepted_observation_ids": [
+      "event1::c1::time"
+    ],
+    "observation_digests": {
+      "event1::c1::time": "dfc92a78591f20d3028dd1a06dbd41a7b49e8aab8723eaeddf72e0e8dea5385d"
+    },
+    "observation_metadata": {
+      "event1::c1::time": {
+        "lineage": {
+          "recipe_id": "fixture:recipe",
+          "prep_batch_id": "fixture:batch",
+          "specimen_id": "fixture:specimen",
+          "test_event_id": "event1"
+        },
+        "blank_control": {
+          "blank_verified": false,
+          "blank_ids": [],
+          "blank_artifact_sha256": []
+        },
+        "replicate_group": {
+          "group_id": "fixture:group",
+          "index": 1,
+          "count": 1,
+          "kind": "replicate"
+        },
+        "anomaly": {
+          "anomaly_preserved": true,
+          "anomaly_flags": []
+        },
+        "order_binding": {
+          "protocol_ag_contract_id": "fixture:protocol_ag_contract",
+          "protocol_ag_contract_sha256": "ed4cbe901c0d13c30b9c1a3f71b046de8da707909cc8248696e9b0cbb18c2a0a"
+        },
+        "condition_tokens": {
+          "mode": "manual"
+        },
+        "channel_id": "c1",
+        "quantity": "time"
+      }
+    },
+    "quarantined_test_event_ids": [],
+    "rejected_records": [],
+    "anomaly_manifest": [],
+    "builder_version": "fixture:builder",
+    "receipt_id": "fixture:5bb6e5378d4ead76535495a9ea26e9e3cb098303a4a0d136fbea3be75d4ab962"
+  }
+}

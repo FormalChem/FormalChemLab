@@ -16,10 +16,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from ..core import canonical_rat, obj_to_rat
+from ..core import RatInterval, canonical_rat, obj_to_rat
+from .compatibility import (barrier_gaps, convert_unit, discriminability_check,
+                            effective_separation, to_v2_provenance, unresolved_pairs)
 from .migrate import migrate_v1_to_v2, recover_v1
 from .provenance import sha256_anchor
-from .registry import lint_registry, registry, validate_contract
+from .registry import V1_FROZEN_SCHEMAS, lint_registry, registry, validate_contract
+from .v3_checks import (REASON_CODES, SELF_FIELDS, canonical_bytes, projection_status,
+                        self_digest, strict_loads)
 
 ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = ROOT / "src/formalchemlab"
@@ -41,7 +45,8 @@ def walk(x):
 
 def frozen():
     paths = sorted((ROOT / "schemas/v1").glob("*.json"))
-    assert len(paths) == 14
+    assert len(paths) == len(V1_FROZEN_SCHEMAS) == 14
+    assert registry().counts == {"v1": 14, "v2": 11, "v3": 4}
     for p in paths:
         source, = ROOT.glob("modules/m[2345]*/schemas/" + p.name)
         run("cmp", "-s", source, p)
@@ -78,6 +83,7 @@ def legacy():
                 record = {k: v for k, v in record.items() if k not in extras}
             migrate(record, case, tier, fixtures)
             counts[record["schema"]] += 1
+    assert sum(counts.values()) == 195
     assert len(events) == 6 and all(e["ag_contract_id"] is None for e in events)
     print("Embedded records:", sum(counts.values()), dict(counts), "Case 5B: 6/6 null")
 
@@ -176,9 +182,13 @@ def templates(fixtures):
     response = json.loads(run(sys.executable, "-m", "formalchemlab.bridge", input=json.dumps(request)))
     fixtures["discovery_feedback@2"] = response.pop("feedback")
     assert response["rejected"] == 6
+    if "catalog_meta" in response:
+        anchor = response["catalog_meta"]
+        assert response["entries"] == anchor["module_count"]
+        assert response["catalog"] == anchor["sha256"] and response["split"] == anchor["reference_counts"]
     fixtures["assumption_ledger@2"] = ledger
     print("Bridge:", response, "proof:", fixtures["discovery_feedback@2"]["falsified_mechanisms"][0]["lean_status"])
-    return ag
+    return ag, response["entries"]
 
 
 def reject(record, **kw):
@@ -190,9 +200,9 @@ def reject(record, **kw):
 
 
 def matrix(fixtures, ag):
-    assert fixtures.keys() == registry().schemas.keys()
+    assert fixtures.keys() == {k for k, v in registry().schema_version_dir.items() if v != "v3"}
     for schema in registry().schemas.values():
-        if schema["title"].endswith("@2"):
+        if registry().schema_version_dir[schema["title"]] == "v2":
             assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
             assert schema["$defs"]["exact_rational"] == registry().schemas["fallback_event@1"]["$defs"]["exact_rational"]
             for obj in walk(schema):
@@ -222,7 +232,7 @@ def matrix(fixtures, ag):
             bad[key] = 1.25
         reject(bad)
         counts["float"] += 1
-        if name.endswith("@2"):
+        if registry().schema_version_dir[name] == "v2":
             reject({**record, "provenance_tier": "unknown"})
             reject(record, system_id="different")
             counts["semantic"] += 2
@@ -244,6 +254,194 @@ def matrix(fixtures, ag):
     validate_contract({**event, "ag_contract_id": ag["contract_id"], "ag_contract_sha256": sha256_anchor(ag)})
     counts["positive"] += 2
     print("Matrix:", dict(counts), "negative:", sum(counts.values()) - counts["positive"], "mapped_fields:", lint_registry(registry().schemas))
+
+
+def _subset(node):
+    allowed = set("""
+        $schema title $defs $ref type minimum maximum enum const minLength maxLength pattern
+        required additionalProperties properties patternProperties dependentRequired items
+        minItems maxItems uniqueItems anyOf oneOf allOf if then
+    """.split())
+    assert node.keys() <= allowed, node.keys() - allowed
+    if node.get("type") == "object":
+        assert node["additionalProperties"] is False
+    for key in ("$defs", "properties", "patternProperties"):
+        for child in node.get(key, {}).values():
+            _subset(child)
+    for key in ("items", "if", "then"):
+        if key in node:
+            _subset(node[key])
+    for key in ("anyOf", "oneOf", "allOf"):
+        for child in node.get(key, []):
+            _subset(child)
+
+
+def _require_failure(fn, *args, **kwargs):
+    try:
+        fn(*args, **kwargs)
+    except ValueError:
+        return
+    raise AssertionError(f"accepted invalid input to {fn.__name__}")
+
+
+def v3_matrix():
+    root = ROOT / "schemas/v3"
+    records = strict_loads((root / "fixtures.json").read_bytes())
+    vectors = strict_loads((root / "canonical_vectors.json").read_bytes())
+    assert records.keys() == SELF_FIELDS.keys() and len(vectors) >= 3
+    for v in vectors:
+        data = canonical_bytes(v["input"], exclude=v["exclude"])
+        assert data == v["canonical_json"].encode() and sha256_anchor(data) == v["sha256"]
+    for text in ('{"id":1,"id":2}', '1.0', '1e2', 'NaN', 'Infinity', '-Infinity', str(2**256)):
+        _require_failure(strict_loads, text)
+    assert to_v2_provenance("lab_measured") == "wet_lab"
+    _require_failure(to_v2_provenance, "wet_lab")
+    assert convert_unit("273.15", "K", "C") == 0
+    assert convert_unit("1/3", "A/cm^2", "mA", electrode_area_cm2=3) == 1000
+    _require_failure(convert_unit, "1/3", "A/cm2", "mA")
+    drive = dict(constraint_id="drive", terms=[["bed.T_K", "2"], ["bed.T_cool_K", "-2"]], rhs="40")
+    assert not barrier_gaps([drive], max_thermal_drive_K=20)
+    assert barrier_gaps([drive], max_thermal_drive_K=21)[0]["reason"] == "thermal_drive_limit_exceeded"
+    assert barrier_gaps([dict(drive, terms=[])])[0]["reason"] == "unsupported_barrier"
+    for gap, expected in ((3, 1), (2, 0)):
+        rows = [{"y": RatInterval.point(x)} for x in (0, gap, 10)]
+        assert effective_separation(rows, {"y": 1}, {"y": 1}) == expected
+    counts = Counter()
+
+    def check(item, *, accepted=False, **kw):
+        # Re-seal mutations to distinguish field semantics from stale digest rejection.
+        key = SELF_FIELDS[item["schema"]]
+        row = {**item, key: "fixture:" + self_digest(item)}
+        if accepted:
+            validate_contract(row, allow_test_fixtures=True, **kw)
+            counts["positive"] += 1
+        else:
+            reject(row, allow_test_fixtures=True, **kw)
+            counts["negative"] += 1
+
+    for name, item in records.items():
+        schema = registry().schemas[name]
+        _subset(schema)
+        assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+        assert schema["$defs"]["exact_rational"] == registry().schemas["fallback_event@1"]["$defs"]["exact_rational"]
+        validate_contract(item, allow_test_fixtures=True)
+        counts["positive"] += 1
+        reject(item)
+        reject({**item, SELF_FIELDS[name]: "fixture:" + "0"*64}, allow_test_fixtures=True)
+        reject({**item, "unexpected": True}, allow_test_fixtures=True)
+        reject({**item, "producer_commit_sha": 1.0}, allow_test_fixtures=True)
+        _require_failure(migrate_v1_to_v2, item, system_id="fixture:system")
+        counts["negative"] += 5
+        for key in schema["required"]:
+            reject({k: v for k, v in item.items() if k != key}, allow_test_fixtures=True)
+            counts["negative"] += 1
+    bench = records["bench_capability@1"]
+    check(dict(bench, manual_only_steps=["unsupported"]))
+    check(dict(bench, allowed_material_ids=["A", "A"]))
+    check(dict(bench, domain_profile=dict(voltage_basis="cell_voltage", reference_scale="RHE")))
+    check(dict(bench, global_safety_limits=[dict(bench["global_safety_limits"][0], min=canonical_rat(11))]))
+    check(dict(bench, measurement_channels=bench["measurement_channels"] * 2))
+    check(dict(bench, allowed_material_ids=["A", "B"]), accepted=True)
+    pkg = records["protocol_dispatch_package@1"]
+    props = registry().schemas[pkg["schema"]]["properties"]
+    assert props["blocked_reasons"]["items"]["properties"]["code"]["enum"] == list(REASON_CODES)
+    assert len(set(REASON_CODES)) == 16
+    for code in REASON_CODES:
+        assert projection_status([code]) == ("blocked" if code.startswith("blocked_") else "draft_only")
+    clear = dict(pkg, projection_status="dispatchable", blocked_reasons=[])
+    check(clear, accepted=True)
+    check(dict(clear, projected_steps=[]))
+    check(dict(clear, projection_changed=True))
+    changed = deepcopy(clear)
+    changed["projected_steps"][0]["parameters"][0]["value"] = canonical_rat(6)
+    check(changed)
+    check(dict(clear, projected_steps=[dict(clear["projected_steps"][0], source_operation="catalyst_reduction")]))
+    check(dict(clear, material_bindings=[dict(material_id="A", role="feed", bench_allowlisted=True),
+                                         dict(material_id="B", role="electrode", bench_allowlisted=True)]))
+    check(dict(clear, manual_parameters_completed=True))
+    check(dict(clear, can_auto_dispatch=True))
+    check(dict(clear, requires_human_approval=False))
+    reason = dict(code=REASON_CODES[14], detail="Manual step", step_index=0)
+    draft = dict(clear, projection_status="draft_only", blocked_reasons=[reason],
+                 projected_steps=[dict(clear["projected_steps"][0], manual_required=True)])
+    check(draft, accepted=True)
+    check(dict(draft, projection_status="dispatchable", blocked_reasons=[]))
+    mixed = dict(draft, blocked_reasons=pkg["blocked_reasons"] + [reason])
+    check(mixed)
+    check(dict(mixed, projection_status="blocked"), accepted=True)
+    check(dict(pkg, blocked_reasons=[dict(reason, code="blocked_unknown")]))
+    binding = clear["compile_binding"]
+    check(dict(clear, compile_binding=dict(binding, safety_assumptions_complete={})))
+    check(dict(clear, compile_binding=dict(binding, compile_inputs_sha256="0"*64)))
+    check(dict(clear, compile_binding=dict(binding, protocol_spec_sha256="0"*64)))
+    digests = {k: sha256_anchor(k) for k in binding if k.startswith("recompiled_")}
+    assert len(digests) == 4
+    rebound = dict(binding, recompile_triggered=True, recompile_verdict="compiled_safe", **digests)
+    check(dict(clear, projection_changed=True, compile_binding=rebound), accepted=True)
+    check(dict(changed, projection_changed=True, compile_binding=rebound), accepted=True)
+    for key in digests:
+        check(dict(clear, compile_binding={**rebound, key: None}))
+    check(dict(clear, compile_binding=dict(rebound, recompile_verdict="rejected")))
+    for before, after, subcode in (
+            (None, None, "discriminability_not_evaluated"), (0, 1, "discriminability_not_established"),
+            (1, 0, "discriminability_zero_after_projection"), (3, 1, "discriminability_below_threshold")):
+        result = discriminability_check(before, after, pkg["discriminability_policy"])
+        assert result["status"] == "blocked" and result["subcode"] == subcode
+        check(dict(clear, discriminability_check=result))
+        loss = dict(reason, code=REASON_CODES[12], subcode=subcode)
+        check(dict(pkg, blocked_reasons=[loss], discriminability_check=result), accepted=True)
+    assert discriminability_check(2, 1, pkg["discriminability_policy"])["status"] == "retained"
+    window = {"time": dict(lower=canonical_rat(1), upper=canonical_rat(10), unit="s")}
+    contact = dict(clear, contact_pair_ids=["A::B"], operating_conditions=window)
+    check(contact)
+    att = dict(pair_id="A::B", materials=["B", "A"], conditions_window=window,
+               status="compatible_under_conditions", evidence_sha256=sha256_anchor("fixture:evidence"),
+               source_ref="fixture:source")
+    compatible = dict(contact, material_compatibility_attestations=[att])
+    check(compatible, accepted=True)
+    check(dict(compatible, falsified_pair_ids=["A::B"]))
+    outside = {"time": dict(window["time"], upper=canonical_rat(11))}
+    assert unresolved_pairs(["A::B"], outside, [att]) == ["A::B"]
+
+    bundle = records["wetlab_return_bundle@1"]
+    row, = bundle["records"]
+    objective, = row["measured_objectives"]
+    for tier in ("wet_lab", "simulated_benchmark", "literature", "real_experimental_time_series"):
+        check(dict(bundle, provenance_tier=tier))
+        check(dict(bundle, source=tier))
+    att = bundle["attestation"]
+    check(bundle, verified_at=att["attested_at"], accepted=True)
+    check(bundle, verified_at="2025-12-31T23:59:59Z")
+    for change in (dict(attested_by="fixture:name"), dict(attested_lab_measured=False),
+                   dict(raw_file_count=2), dict(raw_files_sha256={"other.dat": "0"*64}),
+                   dict(raw_files_sha256={**att["raw_files_sha256"], "extra.dat": "0"*64})):
+        check(dict(bundle, attestation={**att, **change}))
+    check(dict(bundle, raw_artifacts=bundle["raw_artifacts"]*2))
+    check(dict(bundle, records=[row, row]))
+    excluded = dict(test_event_id=row["lineage"]["test_event_id"], excluded=True, reason_code="fixture:invalid")
+    check(dict(bundle, records=[dict(row, qc_status="quarantined")], anomaly_manifest=[excluded]), accepted=True)
+    hard = dict(objective, bound_interpretation="hard_bound", coverage_factor=None)
+    check(dict(bundle, records=[dict(row, measured_objectives=[hard])]), accepted=True)
+    for change in (dict(data_sha256="0"*64), dict(anomaly=dict(row["anomaly"], anomaly_preserved=False)),
+                   dict(lineage=dict(row["lineage"], test_event_id="a:b")), dict(qc_status="quarantined"),
+                   dict(measured_objectives=[objective, objective]), dict(blank_control=dict(row["blank_control"], blank_verified=True)),
+                   dict(replicate_group=dict(row["replicate_group"], index=2))):
+        check(dict(bundle, records=[{**row, **change}]))
+    for change in (dict(sigma=canonical_rat(0)), dict(channel_id="a:b"), dict(quantity="a:b"),
+                   dict(bound_interpretation="hard_bound"), dict(coverage_factor=None)):
+        check(dict(bundle, records=[dict(row, measured_objectives=[{**objective, **change}])]))
+    receipt = records["wetlab_intake_receipt@1"]
+    assert receipt["bundle_sha256"] == sha256_anchor(canonical_bytes(bundle))
+    check(dict(receipt, verification_scope="verified"))
+    check(dict(receipt, custody_gate_status="private_custody_attested"))
+    check(dict(receipt, custody_gate_status="private_custody_attested",
+               private_custody_receipt_ref="fixture:private"), accepted=True)
+    check(dict(receipt, observation_digests={}))
+    check(dict(receipt, quarantined_test_event_ids=[row["lineage"]["test_event_id"]]))
+    oid, = receipt["accepted_observation_ids"]
+    meta = receipt["observation_metadata"][oid]
+    check(dict(receipt, observation_metadata={oid: dict(meta, channel_id="changed")}))
+    print("v3:", dict(counts), "canonical vectors:", len(vectors), "fixture-only, private custody not verified")
 
 
 def dag():
@@ -287,7 +485,9 @@ def dag():
                 else:
                     assert root in sys.stdlib_module_names or (layer == "contracts" and root == "jsonschema"), target
         graph.add(name, *deps)
-    print("DAG:", len(tuple(graph.static_order())), "modules, no cycles or forbidden imports")
+    size = len(tuple(graph.static_order()))
+    assert size >= 44
+    print("DAG:", size, "modules, no cycles or forbidden imports")
 
 
 def _verify_pulses(ec):
@@ -440,7 +640,23 @@ def _verify_cli(lab, main, ref):
 
     info = invoke("info")
     assert info["version"] == lab.__version__ == "2.0.0"
-    assert info["schemas"] == {"@1": 14, "@2": 11, "total": 25} and info["chemlib_modules"] == 521
+    assert info["schemas"] == {**registry().counts, "total": len(registry().schemas)}
+    assert info["chemlib_modules"] == len(lab.ChemlibCatalog().modules)
+    v3_root = Path(lab.__file__).parent / "schemas/v3"
+    examples = strict_loads((v3_root / "fixtures.json").read_bytes())
+    package = examples["protocol_dispatch_package@1"]
+    Path("package.json").write_bytes(canonical_bytes(package))
+    assert "test fixture rejected" in expect_fail("validate", "package.json", "--system-id", package["system_id"])
+    assert "expected a frozen v1 contract" in expect_fail(
+        "migrate", "package.json", "--system-id", package["system_id"], "--provenance-tier", "wet_lab")
+    # Exercise the production path with an in-memory, blocked simulation.
+    demo = strict_loads(canonical_bytes(package).replace(b"fixture:", b"demo-"))
+    binding = demo["compile_binding"]
+    binding["compile_inputs_sha256"] = sha256_anchor(canonical_bytes(binding["compile_inputs_canonical"]))
+    demo["package_id"] = self_digest(demo)
+    Path("demo.json").write_bytes(canonical_bytes(demo))
+    assert invoke("validate", "demo.json", "--system-id", demo["system_id"])["schema"] == package["schema"]
+    assert "system mismatch" in expect_fail("validate", "demo.json", "--system-id", "wrong")
     assert "FormalChemLab 2.0.0" in invoke_text("info")
     for domain in ("electrochem", "pulsed", "fixed-bed"):
         result = invoke("demo-protocol", "--domain", domain, "--out", domain)
@@ -480,26 +696,29 @@ def _verify_cli(lab, main, ref):
     assert migrated_ag["schema"] == "protocol_ag_contract@2" and lab.recover_v1(migrated_ag) == v1_ag
 
 
-def wheel():
+def wheel(catalog_entries):
     with TemporaryDirectory() as tmp:
         run("uv", "build", "--wheel", "--out-dir", tmp, cwd=ROOT)
         path, = Path(tmp).glob("*.whl")
         with ZipFile(path) as archive:
-            for version, expected in (("v1", 14), ("v2", 11)):
+            for version, expected in registry().counts.items():
                 prefix = f"formalchemlab/schemas/{version}/"
                 entries = [n for n in archive.namelist() if n.startswith(prefix)]
-                assert len(entries) == expected
+                assert sum(n.endswith(".schema.json") for n in entries) == expected
                 for entry in entries:
                     assert archive.read(entry) == (ROOT / entry.split("/", 1)[1]).read_bytes()
-            catalog = "formalchemlab/bridge/data/v05_module_map.json"
-            assert archive.read(catalog) == (ROOT / "src" / catalog).read_bytes()
+            for source in (PACKAGE / "bridge/data").glob("*.json"):
+                assert archive.read(source.relative_to(PACKAGE.parent).as_posix()) == source.read_bytes()
+            for source in (ROOT / "schemas/v3").glob("*.json"):
+                assert archive.read("formalchemlab/" + source.relative_to(ROOT).as_posix()) == source.read_bytes()
             archive.extractall(tmp)
         # Use the extracted wheel ahead of the editable installation.
         run(sys.executable, "-c",
             "from formalchemlab.contracts import SchemaRegistry; "
             "from formalchemlab.bridge import ChemlibCatalog; "
             "from formalchemlab.engines.protocols import electrochem_cell as ec; "
-            "assert len(SchemaRegistry().schemas)==25 and len(ChemlibCatalog().modules)==521; "
+            f"assert SchemaRegistry().counts=={registry().counts!r}; "
+            f"assert len(ChemlibCatalog().modules)=={catalog_entries}; "
             "steps=[ec.electrolyte_dosing('50'), ec.electrode_conditioning('60'), "
             "ec.lsv_polarization('1.2', '1.8', '1/100'), ec.chronopotentiometry('1/2', '60'), "
             "ec.eis_sweep('1/10', '10000'), ec.safe_cell_shutdown()]; "
@@ -524,7 +743,8 @@ def wheel():
             "from formalchemlab.bridge import formalchemgen_sidecar as sidecar\n"
             "_verify_pulses(ec)\n"
             "_verify_cli(lab, main, _verify_fixed_bed(rt, sidecar))", cwd=tmp)
-        print("Wheel:", path.name, "14 + 11 schemas, pinned catalog, public API and CLI checks passed")
+        print("Wheel:", path.name, registry().counts, "schemas,", catalog_entries,
+              "catalog entries, public API and CLI checks passed")
 
 
 def hygiene():
@@ -546,6 +766,16 @@ def hygiene():
     for path in docs:
         text = path.read_text()
         assert not any(prefix in text for prefix in local), path
+    private = re.compile(
+        r"(?i)(?:file:/{2}|[a-z]:[\\/]+users[\\/]|\.formalchem\w*-meta|"
+        r"\b(?:10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01]))"
+        r"\.\d{1,3}\.\d{1,3}\b|\bbearer\s+[a-z0-9._-]{12,}|\b[a-z0-9_]+_pat_[a-z0-9_-]{8,})")
+    for path in paths + docs:
+        assert not private.search(path.read_text()), path
+    for path in run("git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
+                    cwd=ROOT).split("\0"):
+        assert not private.search(path) and not re.search(
+            r"(?i)(?:^|/)(?:\.env(?:\..*)?|id_rsa|credentials\.json)$|\.(?:pem|key|p12)$", path), path
     assert not run("git", "status", "--short", "--", "modules/", "lean/", cwd=ROOT)
     assert not any((ROOT / name).exists() for name in ("build", "dist"))
     assert not list(ROOT.glob("*.egg-info"))
@@ -557,9 +787,11 @@ def main():
         raise RuntimeError("verification requires assertions enabled")
     frozen()
     fixtures = legacy()
-    matrix(fixtures, templates(fixtures))
+    ag, catalog_entries = templates(fixtures)
+    matrix(fixtures, ag)
+    v3_matrix()
     dag()
-    wheel()
+    wheel(catalog_entries)
     hygiene()
 
 

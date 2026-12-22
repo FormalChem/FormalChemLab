@@ -8,7 +8,7 @@ from pathlib import Path
 from . import __version__
 from .bridge import ChemlibCatalog, read_system_ref_v2, reconcile_system_ref_with_protocol
 from .contracts import migrate_v1_to_v2, sha256_anchor, validate_contract
-from .contracts.registry import registry
+from .contracts.registry import V1_FROZEN_SCHEMAS, registry
 from .engines.protocols import electrochem_cell as ec, reactor_thermal as rt
 
 
@@ -41,12 +41,13 @@ def _write(path, data):
 
 def _info(args):
     schemas = registry().schemas
-    counts = {v: sum(name.endswith(v) for name in schemas) for v in ("@1", "@2")}
+    counts = registry().counts
+    breakdown = " + ".join(f"{n} {version}" for version, n in counts.items())
     modules = len(ChemlibCatalog().modules)
     domains = ["electrochem_cell", "reactor_thermal", "synthesis_xdl"]
     return (dict(version=__version__, schemas={**counts, "total": len(schemas)},
                  chemlib_modules=modules, protocol_domains=domains),
-            f"FormalChemLab {__version__}\nSchemas: {counts['@1']} @1 + {counts['@2']} @2 = {len(schemas)}\n"
+            f"FormalChemLab {__version__}\nSchemas: {breakdown} = {len(schemas)}\n"
             f"Pinned Chemlib modules: {modules}\nProtocol domains: {', '.join(domains)}")
 
 
@@ -60,7 +61,7 @@ def _validate(args):
         source = "FormalChemGen"
     else:
         validate_contract(record, system_id=args.system_id)
-        if args.system_id is not None and record["schema"].endswith("@1"):
+        if args.system_id is not None and record["schema"] in V1_FROZEN_SCHEMAS:
             raise ValueError(f"{record['schema']} has no system_id field; omit --system-id for v1 contracts")
     digest = sha256_anchor(record)
     return (dict(status="valid", schema=record["schema"], source=source, sha256=digest),

@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bench_capability@1",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "bench_capability@1"
+    },
+    "producer_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^(fixture:)?[a-f0-9]{64}$"
+    },
+    "bench_id": {
+      "type": "string",
+      "pattern": "^(fixture:)?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "bench_class": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "transport_class": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "local_interlock_owner": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "dispatchable": {
+      "type": "boolean"
+    },
+    "control_granularity": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "supported_step_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "manual_only_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "step_parameter_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "parameter": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "min": {
+                "$ref": "#/$defs/exact_rational"
+              },
+              "max": {
+                "$ref": "#/$defs/exact_rational"
+              },
+              "rational": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "parameter",
+              "unit",
+              "min",
+              "max"
+            ]
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "global_safety_limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "min": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "max": {
+            "$ref": "#/$defs/exact_rational"
+          }
+        },
+        "required": [
+          "quantity",
+          "unit",
+          "min",
+          "max"
+        ]
+      },
+      "minItems": 0
+    },
+    "allowed_material_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "measurement_channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._/-]+$"
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._/-]+$"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "range": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lower": {
+                "$ref": "#/$defs/exact_rational"
+              },
+              "upper": {
+                "$ref": "#/$defs/exact_rational"
+              }
+            },
+            "required": [
+              "lower",
+              "upper"
+            ]
+          },
+          "sampling_hz": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/exact_rational"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "unit"
+            ]
+          }
+        },
+        "required": [
+          "channel_id",
+          "quantity",
+          "unit",
+          "range",
+          "sampling_hz",
+          "uncertainty"
+        ]
+      },
+      "minItems": 0
+    },
+    "required_preconditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "params"
+        ]
+      },
+      "minItems": 0
+    },
+    "required_postconditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "params"
+        ]
+      },
+      "minItems": 0
+    },
+    "max_steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "approval_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "human_approval_required": {
+          "type": "boolean"
+        },
+        "allow_auto_dispatch_without_manual_steps": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "human_approval_required",
+        "allow_auto_dispatch_without_manual_steps"
+      ]
+    },
+    "valid_until": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_digest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "domain_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "electrode_area_cm2": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/exact_rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voltage_basis": {
+          "enum": [
+            "cell_voltage",
+            "working_vs_reference",
+            "rhe",
+            "she"
+          ]
+        },
+        "reference_scale": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bed_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pressure_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "schema",
+    "producer_commit_sha",
+    "capability_id",
+    "bench_id",
+    "bench_class",
+    "protocol_version",
+    "transport_class",
+    "local_interlock_owner",
+    "dispatchable",
+    "control_granularity",
+    "supported_step_types",
+    "manual_only_steps",
+    "step_parameter_limits",
+    "global_safety_limits",
+    "measurement_channels",
+    "required_preconditions",
+    "required_postconditions",
+    "max_steps",
+    "approval_policy",
+    "valid_until",
+    "source_digest"
+  ]
+}
