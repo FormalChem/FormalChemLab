@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from ..core import canonical_rat, obj_to_rat
 from .provenance import sha256_anchor
-from .registry import registry, validate_contract
+from .registry import V1_FROZEN_SCHEMAS, registry, validate_contract
 
 TARGETS = {
     "mechanism_ref": "assumption_ledger", "parameter_interval": "assumption_ledger",
@@ -57,10 +57,10 @@ def migrate_v1_to_v2(record, *, system_id, provenance_tier=None, source_benchmar
     artifacts for non-null A-G and discrepancy references. The source hash is
     over canonical JSON because the record can be embedded in a larger audit.
     """
-    validate_contract(record)
-    name = record["schema"]
-    if not name.endswith("@1"):
+    name = record.get("schema") if isinstance(record, dict) else None
+    if not isinstance(name, str) or name not in V1_FROZEN_SCHEMAS:
         raise ValueError("expected a frozen v1 contract")
+    validate_contract(record)
     kind = name[:-2]
     target = TARGETS[kind] + "@2"
     tokens = []
@@ -123,6 +123,8 @@ def recover_v1(result):
     """Rebuild a migrated source, checking every text rational and the original digest."""
     meta = result["migration_metadata"]
     name = meta["migrated_from_v1_schema"]
+    if not isinstance(name, str) or name not in V1_FROZEN_SCHEMAS:
+        raise ValueError("expected a frozen v1 source")
     source = deepcopy(result)
     if name in ("parameter_interval@1", "mechanism_ref@1"):
         source = source["parameters" if name.startswith("parameter") else "mechanisms"][0]

@@ -1,0 +1,1073 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_dispatch_package@1",
+  "$defs": {
+    "exact_rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "type": "integer"
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subcode": {
+      "enum": [
+        "discriminability_below_threshold",
+        "discriminability_zero_after_projection",
+        "discriminability_not_established",
+        "discriminability_not_evaluated"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "protocol_dispatch_package@1"
+    },
+    "producer_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^(fixture:)?[a-f0-9]{64}$"
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "bench_id": {
+      "type": "string",
+      "pattern": "^(fixture:)?[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "provenance_tier": {
+      "enum": [
+        "lab_measured",
+        "real_experimental_time_series",
+        "simulated_benchmark",
+        "literature"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "compiler_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ]
+        },
+        "protocol_cert": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ]
+        },
+        "protocol_ag_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ]
+        },
+        "bench_capability": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ]
+        },
+        "system_ref": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assumption_ledger": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "discrepancy_cert": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocol_spec",
+        "protocol_cert",
+        "protocol_ag_contract",
+        "bench_capability"
+      ]
+    },
+    "compile_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "compiler_domain": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "compile_inputs_canonical": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {}
+          }
+        },
+        "compile_inputs_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "safety_assumptions_complete": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {}
+          }
+        },
+        "protocol_spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "protocol_cert_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "protocol_ag_contract_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "recompile_triggered": {
+          "type": "boolean"
+        },
+        "recompile_verdict": {
+          "enum": [
+            "compiled_safe",
+            "rejected",
+            "not_needed"
+          ]
+        },
+        "recompiled_inputs_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recompiled_spec_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recompiled_cert_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recompiled_ag_contract_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "compiler_domain",
+        "compile_inputs_canonical",
+        "compile_inputs_sha256",
+        "safety_assumptions_complete",
+        "protocol_spec_sha256",
+        "protocol_cert_sha256",
+        "protocol_ag_contract_sha256",
+        "recompile_triggered",
+        "recompile_verdict",
+        "recompiled_inputs_sha256",
+        "recompiled_spec_sha256",
+        "recompiled_cert_sha256",
+        "recompiled_ag_contract_sha256"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recompile_triggered": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recompiled_inputs_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recompiled_spec_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recompiled_cert_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recompiled_ag_contract_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recompile_verdict": {
+                "enum": [
+                  "compiled_safe",
+                  "rejected"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recompile_triggered": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recompiled_inputs_sha256": {
+                "type": "null"
+              },
+              "recompiled_spec_sha256": {
+                "type": "null"
+              },
+              "recompiled_cert_sha256": {
+                "type": "null"
+              },
+              "recompiled_ag_contract_sha256": {
+                "type": "null"
+              },
+              "recompile_verdict": {
+                "const": "not_needed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "projection_status": {
+      "enum": [
+        "blocked",
+        "draft_only",
+        "dispatchable"
+      ]
+    },
+    "blocked_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "blocked_protocol_not_compiled_safe",
+              "blocked_stale_capability",
+              "blocked_unknown_bench",
+              "blocked_interlock_owner_unsupported",
+              "blocked_unsupported_step",
+              "blocked_unit_or_param_unmappable",
+              "blocked_parameter_out_of_range",
+              "blocked_current_scale",
+              "blocked_barrier_unverified",
+              "blocked_incompatibility_unresolved",
+              "blocked_material_not_allowed",
+              "blocked_pre_or_postcondition_missing",
+              "blocked_discriminability_lost",
+              "blocked_dispatch_transport_disabled",
+              "draft_manual_step_required",
+              "draft_manual_parameters_required"
+            ]
+          },
+          "step_index": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "subcode": {
+            "$ref": "#/$defs/subcode"
+          }
+        },
+        "required": [
+          "code",
+          "step_index",
+          "detail"
+        ]
+      },
+      "minItems": 0
+    },
+    "can_auto_dispatch": {
+      "const": false
+    },
+    "requires_human_approval": {
+      "const": true
+    },
+    "projected_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "step_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_step_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_operation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "bench_step_type": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/exact_rational"
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "source": {
+                  "enum": [
+                    "direct",
+                    "converted",
+                    "defaulted_from_bench"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "unit",
+                "source"
+              ]
+            },
+            "minItems": 0
+          },
+          "manual_required": {
+            "type": "boolean"
+          },
+          "manual_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "precondition_refs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 0
+          },
+          "postcondition_refs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "step_index",
+          "source_step_index",
+          "source_operation",
+          "bench_step_type",
+          "parameters",
+          "manual_required"
+        ]
+      },
+      "minItems": 0
+    },
+    "manual_parameters_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "projection_changed": {
+      "type": "boolean"
+    },
+    "manual_parameters_completed": {
+      "type": "boolean"
+    },
+    "discriminability_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_positive_discriminability": {
+          "type": "boolean"
+        },
+        "min_retention_ratio": {
+          "$ref": "#/$defs/exact_rational"
+        },
+        "observable_scales": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+              "$ref": "#/$defs/exact_rational"
+            }
+          }
+        }
+      },
+      "required": [
+        "require_positive_discriminability",
+        "min_retention_ratio",
+        "observable_scales"
+      ]
+    },
+    "discriminability_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "retained",
+            "blocked",
+            "not_established",
+            "not_evaluated"
+          ]
+        },
+        "D_before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/exact_rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "D_after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/exact_rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "separation_retention_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/exact_rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subcode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/subcode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "D_before",
+        "D_after",
+        "separation_retention_ratio",
+        "subcode"
+      ]
+    },
+    "material_compatibility_attestations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pair_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "conditions_window": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "lower": {
+                        "$ref": "#/$defs/exact_rational"
+                      },
+                      "upper": {
+                        "$ref": "#/$defs/exact_rational"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "lower",
+                      "upper",
+                      "unit"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                ]
+              }
+            }
+          },
+          "status": {
+            "const": "compatible_under_conditions"
+          },
+          "evidence_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "pair_id",
+          "materials",
+          "conditions_window",
+          "status",
+          "evidence_sha256",
+          "source_ref"
+        ]
+      },
+      "minItems": 0
+    },
+    "contact_pair_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "operating_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "upper": {
+                  "$ref": "#/$defs/exact_rational"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "lower",
+                "upper",
+                "unit"
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          ]
+        }
+      }
+    },
+    "falsified_pair_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "manual_preconditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "params"
+        ]
+      },
+      "minItems": 0
+    },
+    "manual_postconditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[A-Za-z0-9_][A-Za-z0-9._/-]*$": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exact_rational"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "params"
+        ]
+      },
+      "minItems": 0
+    },
+    "unit_conversions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "from_unit": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "to_unit": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "path",
+          "from_unit",
+          "to_unit",
+          "rule"
+        ]
+      },
+      "minItems": 0
+    },
+    "barrier_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "constraint_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "binding_kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "bench_field": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "satisfied",
+              "violated",
+              "unsupported"
+            ]
+          }
+        },
+        "required": [
+          "constraint_id",
+          "binding_kind",
+          "bench_field",
+          "status"
+        ]
+      },
+      "minItems": 0
+    },
+    "material_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "bench_allowlisted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "material_id",
+          "role",
+          "bench_allowlisted"
+        ]
+      },
+      "minItems": 0
+    },
+    "envelope_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "required_bound": {
+            "$ref": "#/$defs/exact_rational"
+          },
+          "bench_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/exact_rational"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "satisfied",
+              "violated",
+              "unsupported"
+            ]
+          }
+        },
+        "required": [
+          "check_id",
+          "kind",
+          "required_bound",
+          "bench_limit",
+          "status"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema",
+    "producer_commit_sha",
+    "package_id",
+    "system_id",
+    "bench_id",
+    "provenance_tier",
+    "created_at",
+    "compiler_version",
+    "source_refs",
+    "compile_binding",
+    "projection_status",
+    "blocked_reasons",
+    "can_auto_dispatch",
+    "requires_human_approval",
+    "projected_steps",
+    "manual_parameters_required",
+    "projection_changed",
+    "manual_parameters_completed",
+    "discriminability_policy",
+    "discriminability_check"
+  ]
+}

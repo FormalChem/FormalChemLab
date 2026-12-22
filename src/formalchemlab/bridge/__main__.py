@@ -1,8 +1,7 @@
-"""Validate a ledger and a feedback example in an independent bridge process."""
+"""Report the catalog and optionally validate a ledger and feedback from stdin."""
 
 import json
 import sys
-from collections import Counter
 
 from .chemlib_catalog import CATALOG_SHA256, ChemlibCatalog
 from .formalchemgen_sidecar import (emit_assumption_ledger, emit_discovery_feedback,
@@ -12,7 +11,13 @@ from .lean_verifier import verify_instance_in_lean
 
 def main():
     catalog = ChemlibCatalog()
-    data = json.load(sys.stdin)
+    result = dict(catalog=CATALOG_SHA256, entries=len(catalog.modules),
+                  split=catalog.catalog_meta["reference_counts"], catalog_meta=catalog.catalog_meta)
+    payload = "" if sys.stdin.isatty() else sys.stdin.read()
+    if not payload.strip():
+        print(json.dumps(result))
+        return
+    data = json.loads(payload)
     ledger = read_assumption_ledger(json.dumps(data["ledger"]))
     assert json.loads(emit_assumption_ledger(ledger)) == data["ledger"]
     packet = data["feedback"]
@@ -47,8 +52,7 @@ def main():
             rejected += 1
         else:
             raise AssertionError("accepted cross-system evidence")
-    print(json.dumps(dict(feedback=packet, catalog=CATALOG_SHA256, entries=len(catalog.modules),
-                          split=Counter(v["repo"] for v in catalog.references.values()), rejected=rejected)))
+    print(json.dumps(dict(result, feedback=packet, rejected=rejected)))
 
 
 if __name__ == "__main__":
