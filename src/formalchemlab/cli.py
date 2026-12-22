@@ -1,14 +1,16 @@
-"""Command-line access to contract validation and static protocol compilation."""
+"""Offline contract validation, protocol compilation, bench projection and wet-lab intake."""
 
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import (__version__, compile_dispatch_package, ingest_wetlab_return_bundle,
+               validate_wetlab_return_bundle)
 from .bridge import ChemlibCatalog, read_system_ref_v2, reconcile_system_ref_with_protocol
-from .contracts import migrate_v1_to_v2, sha256_anchor, validate_contract
+from .contracts import migrate_v1_to_v2, sha256_anchor, strict_loads, validate_contract
 from .contracts.registry import V1_FROZEN_SCHEMAS, registry
+from .contracts.v3_checks import _public_fields
 from .engines.protocols import electrochem_cell as ec, reactor_thermal as rt
 
 
@@ -43,10 +45,11 @@ def _info(args):
     schemas = registry().schemas
     counts = registry().counts
     breakdown = " + ".join(f"{n} {version}" for version, n in counts.items())
-    modules = len(ChemlibCatalog().modules)
+    catalog = ChemlibCatalog()
+    modules = len(catalog.modules)
     domains = ["electrochem_cell", "reactor_thermal", "synthesis_xdl"]
     return (dict(version=__version__, schemas={**counts, "total": len(schemas)},
-                 chemlib_modules=modules, protocol_domains=domains),
+                 chemlib_modules=modules, protocol_domains=domains, catalog_meta=catalog.catalog_meta),
             f"FormalChemLab {__version__}\nSchemas: {breakdown} = {len(schemas)}\n"
             f"Pinned Chemlib modules: {modules}\nProtocol domains: {', '.join(domains)}")
 
@@ -168,6 +171,63 @@ def _reconcile(args):
                     f"Incompatibility evidence: {', '.join(pairs) or 'none'}")
 
 
+def _load_v3(path):
+    data = strict_loads(path.read_bytes())
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    return data
+
+
+_DISPATCH_FIELDS = ("protocol_spec", "protocol_cert", "protocol_ag_contract",
+                    "bench_capability", "compile_inputs", "safety_assumptions_complete")
+
+
+def _dispatch(args):
+    paths = [getattr(args, name) for name in _DISPATCH_FIELDS]
+    if args.bundle:
+        if any(paths):
+            raise ValueError("--bundle cannot be combined with separate input files")
+        request = _load_v3(args.bundle)
+        if "allow_test_fixtures" in request:
+            raise ValueError("fixture permission requires the CLI flag --allow-test-fixtures")
+        if "now" in request and not args.allow_test_fixtures:
+            raise ValueError("clock overrides require --allow-test-fixtures")
+        for name in _DISPATCH_FIELDS:
+            if not isinstance(request.get(name), dict):
+                raise ValueError(f"expected an object for {name}")
+    else:
+        if not all(paths):
+            raise ValueError("provide spec, cert, ag, bench, --compile-inputs and --assumptions or --bundle")
+        request = {key: _load_v3(path) for key, path in zip(_DISPATCH_FIELDS, paths)}
+    # Some source fields only survive projection as digests.
+    _public_fields(request, args.allow_test_fixtures)
+    result = compile_dispatch_package(**request, allow_test_fixtures=args.allow_test_fixtures)
+    if args.out:
+        _write(args.out, result)
+    reasons = ", ".join(row["code"] for row in result["blocked_reasons"])
+    return result, (f"Projection: {result['projection_status']} (human approval required)\n"
+                    f"Reasons: {reasons or 'none'}\nPackage: {result['package_id']}")
+
+
+def _wetlab_validate(args):
+    report = validate_wetlab_return_bundle(
+        _load_v3(args.bundle), verified_at=args.verified_at, allow_test_fixtures=args.allow_test_fixtures)
+    return report, (f"Structurally valid bundle: {report['bundle_id']}\n"
+                    f"Events: {len(report['new_event_digests'])}")
+
+
+def _wetlab_ingest(args):
+    intake = ingest_wetlab_return_bundle(
+        _load_v3(args.bundle), dataset_license=args.license, private_custody_receipt_ref=args.custody_ref,
+        allow_test_fixtures=args.allow_test_fixtures)
+    if args.out_dir:
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        for name in ("observations", "receipt"):
+            _write(args.out_dir / f"{name}.json", intake[name])
+    return intake, (f"Observations: {len(intake['observations'])}\n"
+                    f"Custody: {intake['receipt']['custody_gate_status']}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="formalchemlab", description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -196,14 +256,33 @@ def main(argv=None):
     reconcile = command("reconcile", _reconcile, "Compare a FormalChemGen system reference with a protocol.")
     reconcile.add_argument("system_ref", type=Path, metavar="system_ref.json")
     reconcile.add_argument("protocol", type=Path, metavar="protocol_ag_contract.json")
-    for sub in (migrate, reconcile):
+    dispatch = command("dispatch-compile", _dispatch, "Project a protocol without actuating a bench.")
+    for field, label in zip(_DISPATCH_FIELDS[:4], ("spec", "cert", "ag", "bench_capability")):
+        dispatch.add_argument(field, type=Path, nargs="?", metavar=label + ".json")
+    dispatch.add_argument("--compile-inputs", type=Path, metavar="inputs.json")
+    dispatch.add_argument("--assumptions", dest="safety_assumptions_complete", type=Path,
+                          metavar="assumptions.json")
+    dispatch.add_argument("--bundle", type=Path, metavar="req.json",
+                          help="single object with compile_dispatch_package keyword arguments")
+    check = command("wetlab-validate", _wetlab_validate, "Check a return bundle without replay state.")
+    check.add_argument("--verified-at", metavar="ISO")
+    ingest = command("wetlab-ingest", _wetlab_ingest, "Build observations and a structural intake receipt.")
+    ingest.add_argument("--license", required=True)
+    ingest.add_argument("--custody-ref")
+    ingest.add_argument("--out-dir", type=Path, help="write observations.json and receipt.json")
+    for sub in (check, ingest):
+        sub.add_argument("bundle", type=Path, metavar="bundle.json")
+    for sub in (dispatch, check, ingest):
+        sub.add_argument("--allow-test-fixtures", action="store_true",
+                         help="accept fixture: identifiers for offline simulations")
+    for sub in (migrate, reconcile, dispatch):
         sub.add_argument("--out", type=Path, help="write result to a JSON file")
 
     args = parser.parse_args(argv)
     try:
         result, summary = args.handler(args)
         print(_json(result) if args.json else summary)
-    except (OSError, ValueError, TypeError, ArithmeticError, KeyError, RecursionError) as error:
+    except (OSError, ValueError, TypeError, ArithmeticError, LookupError, AttributeError, RecursionError) as error:
         print(_json({"error": str(error)}) if args.json else f"error: {error}", file=sys.stderr)
         return 1
     return 0
